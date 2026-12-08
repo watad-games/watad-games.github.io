@@ -423,6 +423,15 @@ html[data-occ]:not([data-occ="def"])[data-theme="dark"]{--paper:#070a0d;--card2:
 @media (prefers-reduced-motion:reduce){.fx-gold::after,.fx-silver::after,.fx-rainbow::after,.fx-fire::after,.fx-ocean::after,.fx-rainbow{animation:none!important}}
 .tasgrow{padding:8px 0;border-bottom:1px dashed var(--line)}.tasgrow:last-of-type{border-bottom:0}
 .tasgb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tasgb button{border-inline-start:6px solid var(--c)}.tasgb button.on{background:var(--c);outline:3px solid var(--text);outline-offset:1px}
+.sjgh{font-weight:800;margin:14px 2px 8px;opacity:.9}
+.sjtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.sjt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 8px!important;border-radius:16px!important;background:var(--card2)!important;color:inherit!important;border:2px solid var(--line)!important;box-shadow:none!important;position:relative;min-height:0}
+.sjt b{font-size:.92rem;line-height:1.25;text-align:center}
+.sjt small{opacity:.65;font-size:.72rem}
+.sjt .ca.tl{width:58px;height:58px}
+.sjt.on{border-color:var(--pri)!important;background:color-mix(in srgb,var(--pri) 18%,var(--card2))!important;box-shadow:var(--glow)!important}
+.sjt.on::after{content:"✓";position:absolute;top:6px;inset-inline-start:8px;background:var(--pri);color:#04140d;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:900}
+.sjt[disabled]{opacity:.4;cursor:not-allowed}
 
 /* ===== التصميم الداكن العصري ===== */
 :root{--ink:#04050b;--paper:#070a0d;--card:#0f1519;--card2:#172026;--text:#eef1ff;--muted:#98a0bd;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
@@ -1362,7 +1371,9 @@ return A;})();
 (function(){var m={"ظ":["quill","#fff3cf","#ffb86b"],"ئ":["bulb","#e0f7ff","#7fd3ff"],"ء":["hourglass","#ffe9e0","#ff9e7a"],"ؤ":["puzzle","#e8ffe9","#7be0a0"],"إ":["quran","#fff3cf","#ffd27a"],"ي":["mosque","#e6f6ff","#8fd0ff"],"خ":["moon","#2b3a6b","#121a36"],"ذ":["star","#fff1c9","#ffc94a"]};
  Object.keys(m).forEach(function(k,i){var v=m[k],id="cx"+i;if(CATART[k])return;CATART[k]='<svg viewBox="0 0 96 96" role="img" aria-label="'+(CATN[k]||"")+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+v[1]+'"/><stop offset="1" stop-color="'+v[2]+'"/></linearGradient></defs><rect x="2" y="2" width="92" height="92" rx="22" fill="url(#'+id+')" stroke="#17121b" stroke-width="3"/><path d="M14 10h50c-30 6-46 20-52 44V22a12 12 0 0 1 2-12z" fill="#fff" opacity=".18"/><g transform="translate(16 16)" stroke="#17121b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+(ICON_D[v[0]]||"")+'</g></svg>';});})();
 var SECN={"§1":"السيرة والصحابة","§2":"التاريخ","§3":"دينية","§4":"الجغرافيا","§5":"عالم الحيوانات","§6":"عامة"},SECOF={"م":"§1","ص":"§1","ت":"§2","ه":"§2","ف":"§3","ق":"§3","ن":"§3","ج":"§4","و":"§4","ط":"§5","ح":"§5"},SECREP={"§1":"م","§2":"ه","§3":"ف","§4":"ج","§5":"ط","§6":"ث"};
-function sjOf(r){return r?(G&&G.wonly?(SECOF[r[0]]||"§6"):r[0]):null;}function catNm(k){return CATN[k]||SECN[k]||"";}
+var SJM={"خ":"ر","ه":"ت","إ":"ق","ذ":"ز","ط":"ح","و":"ج","ل":"ج","ض":"ب"},SJNM={"ر":"رمضان","ت":"التاريخ","ق":"القرآن الكريم","ز":"للصغار","ح":"الحيوانات","ج":"الدول والجغرافيا","ب":"العلوم والفضاء"};
+var SJGRP=[["📖 ديني",["ق","ن","م","ص","ف","ر","ي"]],["🌍 تاريخ وجغرافيا",["ت","ك","ج"]],["🔬 علوم وطبيعة",["ب","ح","ش"]],["🎯 منوعات وتحديات",["ث","أ","غ","ظ","ئ","ء","ؤ"]],["🧒 للصغار",["ز"]]];
+function sjKey(k){return SJM[k]||k;}function sjOf(r){return r?(G&&G.wonly?(SECOF[r[0]]||"§6"):sjKey(r[0])):null;}function catNm(k){return (SECN[k]||SJNM[k]||CATN[k]||"");}
 function catArt(k,cls){if(SECREP[k])k=SECREP[k];return '<span class="ca '+(cls||'')+'">'+(CATART[k]||icon(CATICON[k],"ic"))+'</span>';}
 
 /* ===== منع التكرار بين الجلسات ===== */
@@ -2682,7 +2693,7 @@ function srcTag(id,r){if(id.charAt(0)==="c")return '<span class="chip" style="ba
 function freshG(){return {v:"setup",game:"rank",teams:[],players:8,open:{},cat:0,
  wh:{d:[],cur:-1,rev:false},
  hx:{on:false,parts:[],n:0,order:[],cells:[],letters:[],pos:0,cur:-1,q:null,rev:false,over:-1,used:{},lv:"all"},
- sj:{on:false,cats:["ق","ن","ص","و","ح","ب"],tm:[],po:-1,steal:false,turn:0,board:[],cur:null,phase:"",t:60,st:30,qAt:0,helps:[{},{}],pit:-1,used:{},sc:[0,0]},
+ sj:{on:false,cats:["ق","ن","ص","ج","ح","ب"],tm:[],po:-1,steal:false,turn:0,board:[],cur:null,phase:"",t:60,st:30,qAt:0,helps:[{},{}],pit:-1,used:{},sc:[0,0]},
  fd:{deck:[],cur:-1,rev:{},strikes:0,mult:1,a:0,b:1},
  bz:{round:null,open:false},by:{},
  wm:{deck:[],cur:-1,k:1,rev:false},lk:{deck:[],cur:-1,k:1,rev:false},
@@ -3044,9 +3055,9 @@ function vSJS(){
  h+='<div class="card"><h2>الفرق المشاركة ('+ar(tm.length)+')</h2>';
  G.teams.forEach(function(t,i){var on=tm.indexOf(i)>=0;h+='<div class="opt">'+emb(i)+'<span class="n">'+esc(tname(i))+'</span><button class="sm'+(on?' g':'')+'" data-a="sjm" data-v="'+i+'">'+(on?'✓ مشارك':'غير مشارك')+'</button></div>';});
  h+='</div>'+(G.wonly?'<div class="card wpk on"><b>📦 اللوحة من أسئلة '+esc(BR.name)+' فقط</b></div>':'')+(G.wonly?'<div>':'<div class="card"><h2>📦 باقات جاهزة</h2><div class="chips">'+PACKS.map(function(pk,i){return '<button class="sjc" data-a="sjpack" data-v="'+i+'">'+catArt({bulb:"ث",moon:"ر",star:"ز",tent:"ش"}[pk[1]]||pk[2][0],"sm")+pk[0]+'</button>';}).join('')+'</div></div>')+(G.wonly?'</div>':'');
- s.cats=s.cats.filter(function(k){return G.wonly?!!SECN[k]:!SECN[k];});if(G.wonly&&!s.cats.length)s.cats=Object.keys(SECN).filter(function(k){return allIds().filter(function(id){var r=Q(id);return r&&sjOf(r)===k;}).length>=6;});else if(!G.wonly&&!s.cats.length)s.cats=freshG().sj.cats;
+ s.cats=s.cats.filter(function(k){return G.wonly?!!SECN[k]:!SECN[k];});if(!G.wonly){s.cats=s.cats.map(sjKey).filter(function(k,i,a){return a.indexOf(k)===i;});}if(G.wonly&&!s.cats.length)s.cats=Object.keys(SECN).filter(function(k){return allIds().filter(function(id){var r=Q(id);return r&&sjOf(r)===k;}).length>=6;});else if(!G.wonly&&!s.cats.length)s.cats=freshG().sj.cats;
  h+='<div class="card"><h2>اختر الفئات ('+ar(s.cats.length)+' من ٦)</h2><div class="chips">';
- (G.wonly?Object.keys(SECN):Object.keys(CATN)).forEach(function(k){var n=allIds().filter(function(id){var r=Q(id);return r&&sjOf(r)===k;}).length;if(G.wonly&&!n)return;h+='<button class="sjc '+(s.cats.indexOf(k)>=0?'on':'')+'" data-a="sjcat" data-k="'+k+'"'+(n<6&&s.cats.indexOf(k)<0?' disabled title="أسئلة قليلة"':'')+'>'+catArt(k,"sm")+catNm(k)+' <small>('+ar(n)+')</small></button>';});
+ var CNT={};allIds().forEach(function(id){var k=sjOf(Q(id));if(k)CNT[k]=(CNT[k]||0)+1;});function tile(k){var n=CNT[k]||0;if(!n&&G.wonly)return '';return '<button class="sjt '+(s.cats.indexOf(k)>=0?'on':'')+'" data-a="sjcat" data-k="'+k+'"'+(n<6&&s.cats.indexOf(k)<0?' disabled title="أسئلة قليلة"':'')+'>'+catArt(k,"tl")+'<b>'+esc(catNm(k))+'</b><small>'+ar(n)+' سؤال</small></button>';}h+='</div>';if(G.wonly){h+='<div class="sjtiles">'+Object.keys(SECN).map(tile).join('')+'</div>';}else{var seen={};SJGRP.forEach(function(g){g[1].forEach(function(k){seen[k]=1;});h+='<div class="sjgh">'+g[0]+'</div><div class="sjtiles">'+g[1].map(tile).join('')+'</div>';});var rest=Object.keys(CNT).filter(function(k){return !seen[k]&&!SECN[k];});if(rest.length)h+='<div class="sjgh">➕ أخرى</div><div class="sjtiles">'+rest.map(tile).join('')+'</div>';}h+='<div>';
  h+='</div><div class="opt"><span class="n">⏱ وقت الفريق صاحب الدور</span><button class="sm" data-a="sjt1">'+tLbl(s.t)+'</button></div><div class="opt"><span class="n">⏱ وقت الفرصة لباقي الفرق</span><button class="sm" data-a="sjt2">'+tLbl(s.st)+'</button></div></div>';
  var ok=s.cats.length>=2&&s.cats.length<=6&&tm.length>=2;
  return h+(ok?'':'<p class="muted">اختر من فئتين إلى ٦ فئات، وفريقين أو أكثر.</p>')+''+resBtn("sj")+'<button class="g" style="width:100%;padding:14px;font-size:1.1rem" data-a="sjgo" '+(ok?'':'disabled')+'>ابدأ اللوحة</button><div style="height:80px"></div>';
@@ -3333,7 +3344,7 @@ app.addEventListener("click",function(e){
  else if(a==="sjcat"){var cs=G.sj.cats,ix=cs.indexOf(el.dataset.k);if(ix>=0)cs.splice(ix,1);else if(cs.length<6)cs.push(el.dataset.k);}
  else if(a==="sjt1"){G.sj.t=cyc(G.sj.t,[60,90,30,0]);}
  else if(a==="sjt2"){G.sj.st=cyc(G.sj.st,[30,15,60,0]);}
- else if(a==="sjpack"){var pk=PACKS[v][2].filter(function(k){return allIds().some(function(id){var r=Q(id);return r&&r[0]===k;});});if(pk.length>=2)G.sj.cats=pk.slice(0,6);}
+ else if(a==="sjpack"){var pk=PACKS[v][2].map(sjKey).filter(function(k,i,a){return a.indexOf(k)===i;}).filter(function(k){return allIds().some(function(id){var r=Q(id);return r&&r[0]===k;});});if(pk.length>=2)G.sj.cats=pk.slice(0,6);}
  else if(a==="sjgo"){G.sj.used=G.sj.used||{};sjBuild();}
  else if(a==="sjset"){G.sj.on=false;}
  else if(a==="sjq"){var s=G.sj;if(!s.cur){var ci=Math.floor(v/6),ki=v%6,c=s.board[ci][ki];if(!c.d){s.cur=[ci,ki];s.phase="ans";s.qAt=Date.now();c.h=[];if(s.pit===s.turn){c.pit=s.turn;c.po=s.po>=0&&s.po!==s.turn?s.po:(s.turn+1)%s.tm.length;s.helps[s.turn].pit=1;s.pit=-1;s.po=-1;}}}}
