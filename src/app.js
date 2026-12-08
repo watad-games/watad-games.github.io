@@ -210,7 +210,7 @@ var COUNT=[
 
 /* ===== باقات المناسبات — مصادرها من دلائل: صحيح مسلم ١٢١٨ (حديث جابر)، البخاري ومسلم وأبو داود وغيرها ===== */
 
-try{CATICON["ي"]="mosque";CATICON["خ"]="moon";CATICON["ذ"]="star";CATICON["ظ"]="quill";CATICON["ئ"]="bulb";CATICON["ء"]="hourglass";CATICON["ؤ"]="puzzle";CATICON["إ"]="quran";}catch(_){}
+try{CATICON["س"]="food";CATICON["ع"]="abc";CATICON["ى"]="city";CATICON["ة"]="car";CATICON["آ"]="flag";CATICON["ڤ"]="chip";CATICON["پ"]="dalla";CATICON["ي"]="mosque";CATICON["خ"]="moon";CATICON["ذ"]="star";CATICON["ظ"]="quill";CATICON["ئ"]="bulb";CATICON["ء"]="hourglass";CATICON["ؤ"]="puzzle";CATICON["إ"]="quran";}catch(_){}
 
 PACKS.push(["الحج","mosque",["ي","ف","م","ق","ص","ن"]],["العشر الأواخر","moon",["خ","ر","ق","ف","م","ن"]],["السيرة للصغار","star",["ذ","ز","م","ن","ص","ح"]]);
 
@@ -316,6 +316,12 @@ where:'<svg viewBox="0 0 320 180" role="img" aria-label="مصحف على حام�
  +'<path d="M40 109q1.8 7.2 9 9q-7.2 1.8 -9 9q-1.8 -7.2 -9 -9q7.2 -1.8 9 -9z" fill="#d62828" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M66 143q1.4 5.6 7 7q-5.6 1.4 -7 7q-1.4 -5.6 -7 -7q5.6 -1.4 7 -7z" fill="#fff" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/></svg>'
 };
 var ICON_D={
+ food:'<path d="M8 34h48c0 12-10 20-24 20S8 46 8 34z" fill="#fff"/><path d="M14 34c2-10 10-16 18-16s16 6 18 16z" fill="#fbc52b"/><path d="M26 25l2 3M33 22l1 4M40 26l-1 3" stroke-width="2"/><path d="M22 14c0-4 4-4 4-8M33 13c0-4 4-4 4-8" fill="none" stroke="#ff8a1f" stroke-width="2.5"/>',
+ abc:'<rect x="8" y="8" width="48" height="48" rx="10" fill="#fff"/><text x="32" y="45" text-anchor="middle" font-size="34" font-weight="900" fill="#2a62d0" stroke="none" font-family="Lalezar,serif">ض</text>',
+ car:'<path d="M6 40l6-13c1-3 3-5 6-5h28c3 0 5 2 6 5l6 13v8H6z" fill="#e94b3c"/><path d="M17 26h30l4 11H13z" fill="#bfe9ff"/><path d="M32 26v11"/><circle cx="18" cy="48" r="6" fill="#333"/><circle cx="46" cy="48" r="6" fill="#333"/>',
+ flag:'<path d="M14 6v52"/><path d="M14 10c10-6 18 6 28 0s12-2 14 0v24c-2-2-6-4-14 0s-18-6-28 0z" fill="#1f9d74"/><path d="M23 21h22M25 27h18" stroke="#fff" stroke-width="2.5"/>',
+ chip:'<rect x="12" y="12" width="40" height="28" rx="3" fill="#2a62d0"/><rect x="16" y="16" width="32" height="20" rx="1" fill="#bfe9ff"/><path d="M6 46h52l-4 6H10z" fill="#d8dde3"/><path d="M25 22l-4 4 4 4M39 22l4 4-4 4M34 20l-4 12" fill="none" stroke-width="2.5"/>',
+ dalla:'<path d="M24 16h16l-2 5c8 4 12 13 10 29H16c-2-16 2-25 10-29z" fill="#fbc52b"/><path d="M26 11h12v5H26z" fill="#fbc52b"/><path d="M32 4v7"/><path d="M17 31c-6-2-10-8-12-16l8 2c2 6 4 10 6 12" fill="#fbc52b"/><path d="M14 50h36v6H14z" fill="#c98a4b"/>',
  quran:'<path d="M32 50c-8-5-17-5-24-2V16c7-3 16-3 24 2z" fill="#fff"/><path d="M32 50c8-5 17-5 24-2V16c-7-3-16-3-24 2z" fill="#fff"/><path d="M32 18v32"/><path d="M14 24c5-1 9-1 13 1M14 31c5-1 9-1 13 1M37 25c4-2 8-2 13-1M37 32c4-2 8-2 13-1" stroke-width="2"/><path d="M32 6l2.5 4.5L39 11l-3.5 3 1 5L32 16.5 27.5 19l1-5L25 11l4.5-.5z" fill="#fbc52b" stroke-width="2"/>',
  ship:'<path d="M8 40h48l-8 12H16z" fill="#c98a4b"/><path d="M30 10v30" /><path d="M30 12l18 22H30z" fill="#fff"/><path d="M28 18L14 34h14z" fill="#fff"/><path d="M4 56c6-3 10-3 14 0s8 3 14 0 10-3 14 0 8 3 14 0" fill="none" stroke="#2cc9d0"/>',
  mosque:'<path d="M14 54V36h36v18z" fill="#fff"/><path d="M14 36c0-12 8-18 18-20 10 2 18 8 18 20z" fill="#2cc9d0"/><path d="M32 16v-6"/><path d="M29 8a4 4 0 1 0 6 0" fill="none" stroke-width="2"/><path d="M26 54v-9a6 6 0 0 1 12 0v9" fill="#fbc52b"/><path d="M54 54V22h6v32z" fill="#fff"/><path d="M57 22l-4-6h8z" fill="#2cc9d0"/>',
@@ -621,11 +627,11 @@ A["ش"]=T('csh','#2a2a6a','#f08a4b',lg('cst','#ff8a5b','#c9472b')+lg('csf','#ffe
  '<circle cx="20" cy="16" r="1.5" fill="#fff"/><circle cx="36" cy="10" r="1.2" fill="#fff"/><path d="M78 10a9 9 0 1 0 6 15 7 7 0 1 1-6-15z" fill="#ffe08a"/><path d="M2 76c20-6 40-6 92 0v18H2z" fill="#e6b87a" stroke="'+K+'" stroke-width="2.5"/><g'+S+'><path d="M8 78L34 34l26 44z" fill="url(#cst)"/><path d="M34 34v44M28 78l6-14 6 14" fill="#5a2414"/><path d="M62 84l20-6M62 78l20 6" stroke="#6b3e17" stroke-width="4"/><path d="M72 76c-6-4-6-12 0-18 0 6 4 6 4 10 3-2 3-6 2-9 6 5 6 13 0 17z" fill="url(#csf)"/></g>',"البر والكشتة");
 return A;})();
 /* صور فئات سين جيم المأخوذة من المسابقات الثانية */
-(function(){var m={"ظ":["quill","#fff3cf","#ffb86b"],"ئ":["bulb","#e0f7ff","#7fd3ff"],"ء":["hourglass","#ffe9e0","#ff9e7a"],"ؤ":["puzzle","#e8ffe9","#7be0a0"],"إ":["quran","#fff3cf","#ffd27a"],"ي":["mosque","#e6f6ff","#8fd0ff"],"خ":["moon","#2b3a6b","#121a36"],"ذ":["star","#fff1c9","#ffc94a"]};
+(function(){var m={"ظ":["quill","#fff3cf","#ffb86b"],"ئ":["bulb","#e0f7ff","#7fd3ff"],"ء":["hourglass","#ffe9e0","#ff9e7a"],"ؤ":["puzzle","#e8ffe9","#7be0a0"],"إ":["quran","#fff3cf","#ffd27a"],"ي":["mosque","#e6f6ff","#8fd0ff"],"خ":["moon","#2b3a6b","#121a36"],"ذ":["star","#fff1c9","#ffc94a"],"س":["food","#ffe9d6","#ffb27a"],"ع":["abc","#e3eeff","#8fb3ff"],"ى":["city","#e6f0ff","#9cc0ff"],"ة":["car","#eef2f6","#b8c4d1"],"آ":["flag","#e6fff2","#8fe0b8"],"ڤ":["chip","#e8f3ff","#7fb6ff"],"پ":["dalla","#fff1d6","#e8b45a"]};
  Object.keys(m).forEach(function(k,i){var v=m[k],id="cx"+i;if(CATART[k])return;CATART[k]='<svg viewBox="0 0 96 96" role="img" aria-label="'+(CATN[k]||"")+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+v[1]+'"/><stop offset="1" stop-color="'+v[2]+'"/></linearGradient></defs><rect x="2" y="2" width="92" height="92" rx="22" fill="url(#'+id+')" stroke="#17121b" stroke-width="3"/><path d="M14 10h50c-30 6-46 20-52 44V22a12 12 0 0 1 2-12z" fill="#fff" opacity=".18"/><g transform="translate(16 16)" stroke="#17121b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+(ICON_D[v[0]]||"")+'</g></svg>';});})();
 var SECN={"§1":"السيرة والصحابة","§2":"التاريخ","§3":"دينية","§4":"الجغرافيا","§5":"عالم الحيوانات","§6":"عامة"},SECOF={"م":"§1","ص":"§1","ت":"§2","ه":"§2","ف":"§3","ق":"§3","ن":"§3","ج":"§4","و":"§4","ط":"§5","ح":"§5"},SECREP={"§1":"م","§2":"ه","§3":"ف","§4":"ج","§5":"ط","§6":"ث"};
 var SJM={"خ":"ر","ه":"ت","إ":"ق","ذ":"ز","ط":"ح","و":"ج","ل":"ج","ض":"ب"},SJNM={"ر":"رمضان","ت":"التاريخ","ق":"القرآن الكريم","ز":"للصغار","ح":"الحيوانات","ج":"الدول والجغرافيا","ب":"العلوم والفضاء"};
-var SJGRP=[["📖 ديني",["ق","ن","م","ص","ف","ر","ي"]],["🌍 تاريخ وجغرافيا",["ت","ك","ج"]],["🔬 علوم وطبيعة",["ب","ح","ش"]],["🎯 منوعات وتحديات",["ث","أ","غ","ظ","ئ","ء","ؤ"]],["🧒 للصغار",["ز"]]];
+var SJGRP=[["📖 ديني",["ق","ن","م","ص","ف","ر","ي"]],["🌍 تاريخ وجغرافيا",["ت","ك","ج","ى","آ"]],["🔬 علوم وتقنية",["ب","ة","ڤ","ح","ش"]],["🏺 لغة وتراث",["ع","پ","أ","س"]],["🎯 منوعات وتحديات",["ث","غ","ظ","ئ","ء","ؤ"]],["🧒 للصغار",["ز"]]];
 function sjKey(k){return SJM[k]||k;}function sjOf(r){return r?(G&&G.wonly?(SECOF[r[0]]||"§6"):sjKey(r[0])):null;}function catNm(k){return (SECN[k]||SJNM[k]||CATN[k]||"");}
 function catArt(k,cls){if(SECREP[k])k=SECREP[k];return '<span class="ca '+(cls||'')+'">'+(CATART[k]||icon(CATICON[k],"ic"))+'</span>';}
 
