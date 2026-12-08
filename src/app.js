@@ -623,7 +623,9 @@ return A;})();
 /* صور فئات سين جيم المأخوذة من المسابقات الثانية */
 (function(){var m={"ظ":["quill","#fff3cf","#ffb86b"],"ئ":["bulb","#e0f7ff","#7fd3ff"],"ء":["hourglass","#ffe9e0","#ff9e7a"],"ؤ":["puzzle","#e8ffe9","#7be0a0"],"إ":["quran","#fff3cf","#ffd27a"],"ي":["mosque","#e6f6ff","#8fd0ff"],"خ":["moon","#2b3a6b","#121a36"],"ذ":["star","#fff1c9","#ffc94a"]};
  Object.keys(m).forEach(function(k,i){var v=m[k],id="cx"+i;if(CATART[k])return;CATART[k]='<svg viewBox="0 0 96 96" role="img" aria-label="'+(CATN[k]||"")+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+v[1]+'"/><stop offset="1" stop-color="'+v[2]+'"/></linearGradient></defs><rect x="2" y="2" width="92" height="92" rx="22" fill="url(#'+id+')" stroke="#17121b" stroke-width="3"/><path d="M14 10h50c-30 6-46 20-52 44V22a12 12 0 0 1 2-12z" fill="#fff" opacity=".18"/><g transform="translate(16 16)" stroke="#17121b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+(ICON_D[v[0]]||"")+'</g></svg>';});})();
-function catArt(k,cls){return '<span class="ca '+(cls||'')+'">'+(CATART[k]||icon(CATICON[k],"ic"))+'</span>';}
+var SECN={"§1":"السيرة والصحابة","§2":"التاريخ","§3":"دينية","§4":"الجغرافيا","§5":"عالم الحيوانات","§6":"عامة"},SECOF={"م":"§1","ص":"§1","ت":"§2","ه":"§2","ف":"§3","ق":"§3","ن":"§3","ج":"§4","و":"§4","ط":"§5","ح":"§5"},SECREP={"§1":"م","§2":"ه","§3":"ف","§4":"ج","§5":"ط","§6":"ث"};
+function sjOf(r){return r?(G&&G.wonly?(SECOF[r[0]]||"§6"):r[0]):null;}function catNm(k){return CATN[k]||SECN[k]||"";}
+function catArt(k,cls){if(SECREP[k])k=SECREP[k];return '<span class="ca '+(cls||'')+'">'+(CATART[k]||icon(CATICON[k],"ic"))+'</span>';}
 
 /* ===== منع التكرار بين الجلسات ===== */
 function hq(s){var h=5381;s=String(s);for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36);}
@@ -822,7 +824,7 @@ function moreAct(a,el,v,t){
  if(a==="tbknx"){if(G.tbk){var ids2=allIds().filter(function(id){return !isSeen(qkey(id));});if(!ids2.length)ids2=allIds();G.tbk.id=ids2[Math.floor(Math.random()*ids2.length)];markSeen(qkey(G.tbk.id));G.tbk.rev=false;bzOpen();}return true;}
  if(a==="tbkw"){var tb=G.tbk;if(tb){addPts(+el.dataset.v,1);G.v=tb.back||"home";G.tbk=null;G.bz={round:null,open:false};L.panel=true;L.rendAsk=true;}return true;}
  if(a==="tbkx"){var tb2=G.tbk;G.v=(tb2&&tb2.back)||"home";G.tbk=null;return true;}
- if(a==="wpk"){G.wonly=!G.wonly;LMAP=null;if(G.wonly&&G.sj&&G.sj.cats){G.sj.cats=G.sj.cats.filter(function(k){return allIds().filter(function(id){var r=Q(id);return r&&r[0]===k;}).length>=6;});}return true;}
+ if(a==="wpk"){G.wonly=!G.wonly;LMAP=null;if(G.sj){if(G.wonly){G.sj.cats=Object.keys(SECN).filter(function(k){return allIds().filter(function(id){var r=Q(id);return r&&sjOf(r)===k;}).length>=6;});}else{G.sj.cats=(G.sj.cats||[]).filter(function(k){return !SECN[k];});if(G.sj.cats.length<2)G.sj.cats=freshG().sj.cats;}}return true;}
  if(a==="scheme"){var nx=schemeGet()==="light"?"dark":"light";try{localStorage.setItem(BR.sp+"scheme",nx);}catch(e){}schemeApply();render();return "local";}
  if(a==="wmk"){if(w.k<5)w.k++;}else if(a==="wmr"){w.rev=true;}else if(a==="wmn"){wmNext();}
  else if(a==="lkk"){if(k.k<4)k.k++;}else if(a==="lkr"){k.rev=true;}else if(a==="lkn"){lkNext();}
@@ -2284,7 +2286,7 @@ function vHX(){
 var SJV=[200,400,600,200,400,600];
 var HELPS=[["call","📞","اتصال بصديق"],["two","✌️","جاوب جوابين"],["pit","🕳️","الحفرة"]];
 function qLv(id){return qEff(id);}
-function sjPick(c,v){var s=G.sj,ids=allIds().filter(function(id){var r=Q(id);return r&&r[0]===c;});
+function sjPick(c,v){var s=G.sj,ids=allIds().filter(function(id){var r=Q(id);return r&&sjOf(r)===c;});
  var order=v===200?[200,400,600]:v===600?[600,400,200]:[400,200,600];
  for(var k=0;k<order.length;k++){var p=ids.filter(function(id){return qLv(id)===order[k]&&!s.used[id];});if(p.length){p=preferFresh(p);var q=p[Math.floor(Math.random()*p.length)];s.used[q]=1;markSeen(qkey(q));return q;}}
  var any=ids.filter(function(id){return qLv(id)===v;});if(!any.length)any=ids;return any.length?any[Math.floor(Math.random()*any.length)]:null;}
@@ -2304,8 +2306,9 @@ function vSJS(){
  h+='<div class="card"><h2>الفرق المشاركة ('+ar(tm.length)+')</h2>';
  G.teams.forEach(function(t,i){var on=tm.indexOf(i)>=0;h+='<div class="opt">'+emb(i)+'<span class="n">'+esc(tname(i))+'</span><button class="sm'+(on?' g':'')+'" data-a="sjm" data-v="'+i+'">'+(on?'✓ مشارك':'غير مشارك')+'</button></div>';});
  h+='</div>'+(G.wonly?'<div class="card wpk on"><b>📦 اللوحة من أسئلة '+esc(BR.name)+' فقط</b></div>':'')+(G.wonly?'<div>':'<div class="card"><h2>📦 باقات جاهزة</h2><div class="chips">'+PACKS.map(function(pk,i){return '<button class="sjc" data-a="sjpack" data-v="'+i+'">'+catArt({bulb:"ث",moon:"ر",star:"ز",tent:"ش"}[pk[1]]||pk[2][0],"sm")+pk[0]+'</button>';}).join('')+'</div></div>')+(G.wonly?'</div>':'');
+ s.cats=s.cats.filter(function(k){return G.wonly?!!SECN[k]:!SECN[k];});if(G.wonly&&!s.cats.length)s.cats=Object.keys(SECN).filter(function(k){return allIds().filter(function(id){var r=Q(id);return r&&sjOf(r)===k;}).length>=6;});else if(!G.wonly&&!s.cats.length)s.cats=freshG().sj.cats;
  h+='<div class="card"><h2>اختر الفئات ('+ar(s.cats.length)+' من ٦)</h2><div class="chips">';
- Object.keys(CATN).forEach(function(k){var n=allIds().filter(function(id){var r=Q(id);return r&&r[0]===k;}).length;if(G.wonly&&!n)return;h+='<button class="sjc '+(s.cats.indexOf(k)>=0?'on':'')+'" data-a="sjcat" data-k="'+k+'"'+(n<6&&s.cats.indexOf(k)<0?' disabled title="أسئلة قليلة"':'')+'>'+catArt(k,"sm")+CATN[k]+' <small>('+ar(n)+')</small></button>';});
+ (G.wonly?Object.keys(SECN):Object.keys(CATN)).forEach(function(k){var n=allIds().filter(function(id){var r=Q(id);return r&&sjOf(r)===k;}).length;if(G.wonly&&!n)return;h+='<button class="sjc '+(s.cats.indexOf(k)>=0?'on':'')+'" data-a="sjcat" data-k="'+k+'"'+(n<6&&s.cats.indexOf(k)<0?' disabled title="أسئلة قليلة"':'')+'>'+catArt(k,"sm")+catNm(k)+' <small>('+ar(n)+')</small></button>';});
  h+='</div><div class="opt"><span class="n">⏱ وقت الفريق صاحب الدور</span><button class="sm" data-a="sjt1">'+tLbl(s.t)+'</button></div><div class="opt"><span class="n">⏱ وقت الفرصة لباقي الفرق</span><button class="sm" data-a="sjt2">'+tLbl(s.st)+'</button></div></div>';
  var ok=s.cats.length>=2&&s.cats.length<=6&&tm.length>=2;
  return h+(ok?'':'<p class="muted">اختر من فئتين إلى ٦ فئات، وفريقين أو أكثر.</p>')+''+resBtn("sj")+'<button class="g" style="width:100%;padding:14px;font-size:1.1rem" data-a="sjgo" '+(ok?'':'disabled')+'>ابدأ اللوحة</button><div style="height:80px"></div>';
@@ -2318,7 +2321,7 @@ function vSJ(){
  var n=s.tm.length,h='<div class="top"><button class="sm" data-a="home">🏠</button><button class="sm" data-a="sjset">⚙️ إعداد</button>'+pres()+tmCtl()+'<div class="sp"></div><button class="sm" data-a="finish">🏁 الفائز</button></div>';
  h+=koSjBar()+'<div class="sjteams">'+s.tm.map(function(_,k){return sjTeamCard(k);}).join('')+'</div>';
  if(s.cur){var c=s.board[s.cur[0]][s.cur[1]],b=Q(c.q),cat=s.cats[s.cur[0]],V=sjVal(c),A=sjTeam(s.turn);
-  h+='<div class="card sjq" style="text-align:center"><div><span class="chip">'+CATN[cat]+'</span> <span class="chip" style="background:var(--c3)">'+ar(V)+' نقطة</span>'+(c.g?' <span class="chip gold">⭐ سؤال ذهبي ×٢</span>':'')+(c.pit>=0?' <span class="chip" style="background:var(--c1);color:#fff">🕳️ حفرة على '+esc(tname(sjTeam(c.po)))+'</span>':'')+edBtn(c.q)+c.h.map(function(x){var hp=HELPS.filter(function(y){return y[0]===x;})[0];return hp?' <span class="chip">'+hp[1]+' '+hp[2]+'</span>':'';}).join('')+'</div>';
+  h+='<div class="card sjq" style="text-align:center"><div><span class="chip">'+catNm(cat)+'</span> <span class="chip" style="background:var(--c3)">'+ar(V)+' نقطة</span>'+(c.g?' <span class="chip gold">⭐ سؤال ذهبي ×٢</span>':'')+(c.pit>=0?' <span class="chip" style="background:var(--c1);color:#fff">🕳️ حفرة على '+esc(tname(sjTeam(c.po)))+'</span>':'')+edBtn(c.q)+c.h.map(function(x){var hp=HELPS.filter(function(y){return y[0]===x;})[0];return hp?' <span class="chip">'+hp[1]+' '+hp[2]+'</span>':'';}).join('')+'</div>';
   h+='<div class="muted" style="margin-top:8px">'+(s.phase==="steal"?'الفرصة الحين لباقي الفرق، أول من يجاوب':'يجاوب: <b style="color:'+tc(COL[A%8])+'">'+esc(tname(A))+'</b>')+'</div>';
   h+='<h2 style="font-size:1.5rem;margin:14px 0">'+(b?srcTag(c.q,b)+esc(b[1]):'ما فيه سؤال لهذه الخانة')+'</h2>';
   if(s.phase!=="rev")h+=(sjT()>0?tmHtml():'')+(b?peekBox(esc(b[2])):'');
@@ -2333,7 +2336,7 @@ function vSJ(){
  if(sjDone()){var mx=Math.max.apply(null,s.sc),ws=s.tm.filter(function(_,k){return s.sc[k]===mx;});h+='<div class="win"><span>'+(ws.length>1?'🤝 تعادل':'🏆 فاز في سين جيم')+'</span><b>'+ws.map(function(t){return esc(tname(t));}).join(' و ')+'</b><span>'+ar(mx)+' نقطة</span></div><button class="g" style="width:100%;padding:14px" data-a="sjset">🔄 لوحة جديدة</button>';}
  if(s.pit>=0){h+='<div class="peekbox" style="text-align:center">🕳️ '+esc(tname(sjTeam(s.pit)))+' فعّل الحفرة على السؤال الجاي'+(n>2?'، على مين؟<div class="chips" style="justify-content:center;margin-top:6px">'+s.tm.map(function(ti,k){return k===s.pit?'':'<button class="sm'+(s.po===k?' g':'')+'" data-a="sjpo" data-v="'+k+'">'+esc(tname(ti))+'</button>';}).join('')+'</div>':'')+'</div>';}
  h+='<div class="sjboard" style="grid-template-columns:repeat('+Math.min(s.cats.length,3)+',1fr)">';
- s.cats.forEach(function(cat,ci){var k=KC[ci%KC.length];h+='<div class="sjcol"><div class="sjhead" style="background:'+k[0]+';color:'+k[1]+'">'+catArt(cat,"hd")+'<span>'+CATN[cat]+'</span></div><div class="sjcells">';
+ s.cats.forEach(function(cat,ci){var k=KC[ci%KC.length];h+='<div class="sjcol"><div class="sjhead" style="background:'+k[0]+';color:'+k[1]+'">'+catArt(cat,"hd")+'<span>'+catNm(cat)+'</span></div><div class="sjcells">';
   [0,3,1,4,2,5].forEach(function(ki){var c=s.board[ci][ki];h+='<button class="sjcell'+(c.d?' done':'')+'" data-a="sjq" data-v="'+(ci*6+ki)+'" '+(c.d?'disabled':'')+'>'+(c.d?(c.w>=0?'<span style="color:'+tc(COL[sjTeam(c.w)%8])+'">●</span>':'—'):ar(c.v))+'</button>';});
   h+='</div></div>';});
  return h+'</div><p class="muted" style="text-align:center">الدور على <b style="color:'+tc(COL[sjTeam(s.turn)%8])+'">'+esc(tname(sjTeam(s.turn)))+'</b> يختار سؤال</p><div style="height:80px"></div>';
