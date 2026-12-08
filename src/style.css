@@ -425,3 +425,5 @@ html[data-occ]:not([data-occ="def"])[data-theme="dark"]{--paper:#070a0d;--card2:
 .phcred{margin-top:14px;font-size:.78rem;opacity:.75}
 .phcred div div{margin:3px 0}
 .phcred a{color:var(--pri)}
+.sjt .ca.tl.ph,.ca.hd.ph{position:relative;display:block;overflow:hidden;border-radius:12px}
+.sjt .ca.tl.ph img,.ca.hd.ph img{position:absolute;inset:0}
