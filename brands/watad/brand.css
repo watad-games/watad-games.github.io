@@ -77,3 +77,6 @@ body{background-image:radial-gradient(rgba(244,230,207,.05) 1.2px,transparent 1.
 button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .gccov.scene .gcwm{bottom:16px;inset-inline-start:0;padding:2px 14px 4px 12px;background:var(--w-ind);border-radius:0 12px 12px 0;color:var(--w-saf);text-shadow:2px 2px 0 var(--w-ter);box-shadow:3px 3px 0 rgba(0,0,0,.25)}
 .gc.gfeat .gccov.scene .gcwm{font-size:2.4rem}
+.gban{box-shadow:-5px 6px 0 var(--w-ind);border-radius:18px}
+.gban .gcwm{bottom:14px;padding:2px 14px 4px 12px;background:var(--w-ind);border-radius:0 12px 12px 0;color:var(--w-saf);text-shadow:2px 2px 0 var(--w-ter);font-size:1.8rem}
+.gban::after{content:"";position:absolute;inset-inline:0;bottom:0;height:9px;z-index:3;background:linear-gradient(135deg,var(--w-ter) 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(225deg,var(--w-ter) 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(315deg,var(--w-ind) 25%,transparent 25%) 0 0/10px 10px,linear-gradient(45deg,var(--w-ind) 25%,transparent 25%) 0 0/10px 10px,var(--w-sand)}

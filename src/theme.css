@@ -292,3 +292,11 @@ h2{font-weight:700}
 .gccov.scene .gcscene svg{width:100%;height:100%;display:block}
 .gccov.scene .gcwm{z-index:2}
 .gc.gfeat .gccov.scene{aspect-ratio:16/8}
+.ca.im img{width:100%;height:100%;object-fit:cover;display:block}
+.sjt .ca.tl.im{padding:0!important;display:block;flex:1;overflow:hidden}
+.sjt .ca.tl.im img{height:100%}
+.ca.hd.im{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;margin:0 auto 4px;max-width:150px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.gban{position:relative;height:118px;border-radius:18px;overflow:hidden;margin:4px 0 10px}
+.gban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gban .gcwm{position:absolute;bottom:12px;inset-inline-start:0;font-size:1.9rem;z-index:2}
+.gban+h1{display:none}
