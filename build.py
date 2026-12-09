@@ -90,12 +90,13 @@ def build():
     app = rd(os.path.join(SRC, 'app.js'))
     data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\n' % (js(cats), js(bank), js(wrong))
     app = app.replace('/*@@DATA@@*/', data, 1)
-    cov = os.path.join(SRC, 'covers.js')
-    app = app.replace('/*@@COVERS@@*/', rd(cov) if os.path.exists(cov) else '', 1)
+    covd = os.path.join(SRC, 'covers')
+    covids = sorted(f[:-5] for f in os.listdir(covd) if f.endswith('.webp')) if os.path.isdir(covd) else []
     head_extra = os.path.join(BRAND, 'head.html')
     pages = {}
     for name, online in (('index.html', True), ('offline.html', False)):
-        body = 'var BR=%s;\n' % js(BR) + ('' if online else 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + app.replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
+        covmap = {k: ('covers/%s.webp' % k if online else 'data:image/webp;base64,' + b64(os.path.join(covd, k + '.webp'))) for k in covids}
+        body = 'var COVER=%s;\n' % js(covmap) + 'var BR=%s;\n' % js(BR) + ('' if online else 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + app.replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
         meta = ''
         if online:
             meta = (rd(head_extra) if os.path.exists(head_extra) else '') + \
@@ -120,6 +121,10 @@ def build():
     with open(os.path.join(OUT, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(man, f, ensure_ascii=False)
     shutil.copy(os.path.join(SRC, 'quran.json'), os.path.join(OUT, 'quran.json'))
+    if covids:
+        os.makedirs(os.path.join(OUT, 'covers'), exist_ok=True)
+        for k in covids:
+            shutil.copy(os.path.join(covd, k + '.webp'), os.path.join(OUT, 'covers', k + '.webp'))
     icons = os.path.join(BRAND, 'icons')
     if os.path.isdir(icons):
         for fn in os.listdir(icons):

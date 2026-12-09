@@ -7,6 +7,7 @@ self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")re
  var API=/^api\.(alquran\.cloud|quran\.com)$/.test(u.hostname)||/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
  if(API){e.respondWith(caches.open(C).then(function(c){return c.match(r).then(function(m){if(m)return m;return fetch(r).then(function(res){if(res&&(res.ok||res.type==="opaque"))c.put(r,res.clone());return res;});});}));return;}
  if(u.origin!==location.origin&&u.hostname!=="cdnjs.cloudflare.com")return;
+ if(u.origin===location.origin&&u.pathname.indexOf("/covers/")>=0){e.respondWith(caches.open(C).then(function(c){return c.match(r).then(function(m){return m||fetch(r).then(function(res){if(res&&res.ok)c.put(r,res.clone());return res;});});}));return;}
  var cached=function(){return caches.match(r,{ignoreSearch:true}).then(function(m){return m||(r.mode==="navigate"?caches.match("./index.html"):undefined);});};
  var net=fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp);});}return res;});
  e.respondWith(new Promise(function(ok){var done=false;var t=setTimeout(function(){cached().then(function(m){if(m&&!done){done=true;ok(m);}});},3500);

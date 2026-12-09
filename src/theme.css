@@ -288,7 +288,7 @@ h2{font-weight:700}
 .l3dl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 8px}
 @media (min-width:700px){.gc.gfeat{grid-column:span 2}.l3hero h1{font-size:3.4rem}.l3art{width:36%}}
 @media (max-width:380px){.ggrid2{grid-template-columns:1fr 1fr;gap:10px}.gcwm{font-size:1.35rem}.l3hero h1{font-size:2.2rem}.l3stats b{font-size:1.3rem}}
-.gccov.scene .gcscene{position:absolute;inset:0;z-index:0}
+.gccov.scene .gcscene{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;display:block}
 .gccov.scene .gcscene svg{width:100%;height:100%;display:block}
 .gccov.scene .gcwm{z-index:2}
 .gc.gfeat .gccov.scene{aspect-ratio:16/8}
