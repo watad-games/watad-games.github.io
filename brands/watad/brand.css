@@ -1,0 +1,77 @@
+/* ===== هوية وتد: خيمة السدو — نيلي وزعفران وطين على رمل ===== */
+:root{--w-ind:#1b1a4b;--w-night:#100f2a;--w-saf:#f2a93b;--w-ter:#c8432b;--w-sand:#f4e6cf;--w-teal:#1f7a6d;--saf:#f2a93b;--crim:#c8432b;--cream:#f4e6cf;
+--paper:#100f2a;--card:#1c1b46;--card2:#262559;--text:#fbf3e4;--muted:#bcb6da;--line:rgba(244,230,207,.12);--line2:rgba(244,230,207,.22);
+--pri:#f2a93b;--pri2:#e0613b;--onpri:#2a1204;--acc:#e0613b;--glow:0 0 0 2px #f2a93b,0 10px 30px -8px rgba(242,169,59,.6)}
+:root[data-theme="light"]{--paper:#f4e6cf;--card:#fffaf0;--card2:#efdfc3;--text:#1b1a4b;--muted:#6b6288;--line:rgba(27,26,75,.14);--line2:rgba(27,26,75,.24);
+--pri:#c8432b;--pri2:#e08a1e;--onpri:#fff;--acc:#e08a1e;--glow:0 0 0 2px #c8432b,0 10px 26px -10px rgba(200,67,43,.6)}
+html[data-occ]:not([data-occ="def"]):not([data-theme="light"]){--paper:#100f2a;--pri:#f2a93b;--onpri:#2a1204}
+:root[data-theme="light"] body{background-image:radial-gradient(rgba(27,26,75,.05) 1.2px,transparent 1.6px);background-size:18px 18px}
+body{background-image:radial-gradient(rgba(244,230,207,.05) 1.2px,transparent 1.6px);background-size:18px 18px}
+/* شريط السدو */
+.L3 .l3hero::before,.L3 .l3hero::after,.gccov::after{content:"";position:absolute;inset-inline:0;height:12px;z-index:3;background:
+ linear-gradient(135deg,var(--w-ter) 25%,transparent 25%) -6px 0/12px 12px,
+ linear-gradient(225deg,var(--w-ter) 25%,transparent 25%) -6px 0/12px 12px,
+ linear-gradient(315deg,var(--w-ind) 25%,transparent 25%) 0 0/12px 12px,
+ linear-gradient(45deg,var(--w-ind) 25%,transparent 25%) 0 0/12px 12px,var(--w-sand)}
+.L3 .l3hero::before{top:0;box-shadow:0 3px 0 var(--w-saf)}
+.L3 .l3hero::after{bottom:0;box-shadow:0 -3px 0 var(--w-saf)}
+/* الرأس */
+.l3top img{filter:drop-shadow(0 4px 0 rgba(27,26,75,.35))}
+.l3wm b{color:var(--w-saf);text-shadow:2px 2px 0 var(--w-ind),3px 3px 0 var(--w-ind),4px 4px 0 var(--w-ter)}
+:root[data-theme="light"] .l3wm b{color:var(--w-ter);text-shadow:2px 2px 0 var(--w-ind),3px 3px 0 var(--w-ind),4px 4px 0 var(--w-saf)}
+/* البطل: ليل البر وخيمة */
+.l3hero{border-radius:28px;color:var(--w-sand);padding:34px 18px 30px;background:
+ radial-gradient(70% 60% at 85% 15%,rgba(242,169,59,.35),transparent 60%),
+ linear-gradient(170deg,#24226a 0%,var(--w-ind) 45%,#0d0c26 100%);box-shadow:8px 8px 0 var(--w-ter)}
+.l3deco{background:
+ linear-gradient(135deg,transparent 49.5%,rgba(242,169,59,.12) 50%,transparent 50.5%) 0 0/48px 48px,
+ linear-gradient(225deg,transparent 49.5%,rgba(242,169,59,.12) 50%,transparent 50.5%) 0 0/48px 48px;mask-image:linear-gradient(90deg,transparent 30%,#000);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000)}
+.l3deco::after{content:"";position:absolute;inset-inline-start:-30px;bottom:12px;width:260px;height:150px;background:linear-gradient(160deg,rgba(242,169,59,.22),rgba(200,67,43,.18));clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.8}
+.l3kick{background:var(--w-saf);color:var(--w-ind);border-radius:6px 16px 6px 16px;box-shadow:3px 3px 0 var(--w-ter)}
+.l3hero h1{color:var(--w-sand)}
+.l3hero h1 em{color:var(--w-saf);text-shadow:3px 3px 0 var(--w-ter),5px 5px 0 #0d0c26;font-size:1.25em}
+.l3hero p{color:rgba(244,230,207,.85)}
+.l3go{background:var(--w-saf)!important;color:var(--w-ind)!important;border:none!important;border-radius:14px 4px 14px 4px!important;box-shadow:0 6px 0 #9a5a0f!important}
+.l3room{background:transparent!important;color:var(--w-sand)!important;border:2px dashed rgba(244,230,207,.6)!important;border-radius:4px 14px 4px 14px!important;box-shadow:none!important}
+.l3join{background:rgba(244,230,207,.1);border:1px solid rgba(244,230,207,.25);border-radius:14px;color:var(--w-sand)}
+.l3join input{background:rgba(16,15,42,.6)!important;color:#fff!important;border:1px solid rgba(244,230,207,.3)!important;border-radius:10px!important}
+.l3join button{background:var(--w-teal)!important;color:#fff!important;border:none!important;border-radius:10px!important;box-shadow:0 4px 0 #0e4740!important}
+/* الأرقام: أوتاد */
+.l3stats div{background:var(--card);border-radius:14px 14px 4px 4px;border-bottom:5px solid var(--w-saf);box-shadow:4px 4px 0 var(--line2)}
+.l3stats div:nth-child(2){border-bottom-color:var(--w-ter)}.l3stats div:nth-child(3){border-bottom-color:var(--w-teal)}.l3stats div:nth-child(4){border-bottom-color:var(--w-ind)}
+.l3stats b{color:var(--pri)}
+.l3sec h2{color:var(--text);position:relative;padding-inline-start:18px}
+.l3sec h2::before{content:"";position:absolute;inset-inline-start:0;top:12%;width:8px;height:76%;background:linear-gradient(180deg,var(--w-saf) 0 33%,var(--w-ter) 33% 66%,var(--w-teal) 66%);border-radius:2px}
+/* الفلاتر: رقع منسوجة */
+.gfil button{transform:none;border-radius:10px!important;border:2px dashed var(--line2)!important;background:var(--card)!important;color:var(--text)!important;box-shadow:none!important}
+.gfil button>*{transform:none}
+.gfil button em{background:var(--card2);color:var(--text)}
+.gfil button.on{background:var(--w-ind)!important;color:var(--w-sand)!important;border:2px solid var(--w-saf)!important;box-shadow:3px 3px 0 var(--w-saf)!important}
+.gfil button.on em{background:var(--w-saf);color:var(--w-ind)}
+/* بطاقات الألعاب: علم الخيمة */
+.gc{background:var(--card)!important;color:var(--text)!important;border:none!important;border-radius:20px 20px 20px 20px!important;box-shadow:-5px 6px 0 var(--w-ind)!important}
+:root:not([data-theme="light"]) .gc{box-shadow:-5px 6px 0 #070617,0 0 0 1px var(--line2)!important}
+.gc::before{content:"";position:absolute;top:0;left:0;width:30px;height:30px;z-index:5;background:linear-gradient(to bottom right,var(--paper) 50%,var(--w-saf) 50%,var(--w-saf) 58%,transparent 58%)}
+.gc:hover{transform:translateY(-3px)}
+.gccov{background:radial-gradient(90% 80% at 85% 10%,color-mix(in srgb,var(--a) 70%,#fff),transparent 60%),linear-gradient(160deg,var(--a),var(--b))}
+.gccov::after{bottom:0;height:10px;background-size:10px 10px}
+.gcpat{background:linear-gradient(135deg,transparent 48%,rgba(255,255,255,.12) 49%,rgba(255,255,255,.12) 51%,transparent 52%) 0 0/26px 26px;mask-image:linear-gradient(180deg,#000,transparent 80%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.gcwm{bottom:16px;color:var(--w-sand);text-shadow:2px 2px 0 var(--w-ind),3px 3px 0 var(--w-ind),4px 4px 0 rgba(0,0,0,.35)}
+.gcbadge{background:var(--w-sand);color:var(--w-ind);border-radius:4px 10px 4px 10px;box-shadow:2px 2px 0 var(--w-ind)}
+.gckick{color:var(--pri)}
+.gcmeta i{background:var(--card2);border-radius:6px;color:var(--text)}
+.gcplay{background:var(--w-ter);color:#fff;border-radius:10px 4px 10px 4px;box-shadow:0 4px 0 #7d2414}
+:root:not([data-theme="light"]) .gcplay{background:var(--w-saf);color:var(--w-ind);box-shadow:0 4px 0 #9a5a0f}
+.gc.gfeat .gcwm{font-size:2.8rem}
+/* المميزات */
+.l3feat div{background:var(--card);border-radius:16px;border-top:5px solid var(--w-saf);box-shadow:4px 4px 0 var(--line2)}
+.l3feat div:nth-child(3n+2){border-top-color:var(--w-ter)}.l3feat div:nth-child(3n){border-top-color:var(--w-teal)}
+/* الشريط السفلي */
+.bnav{background:var(--w-ind)!important;border:2px solid var(--w-saf)!important;border-radius:18px!important}
+.bnav button{color:rgba(244,230,207,.7)!important}
+.bnav button.on{color:var(--w-saf)!important}
+.bnav .bmid,.bnav .bmid:hover{background:var(--w-saf)!important;color:var(--w-ind)!important;border-radius:16px!important;transform:rotate(45deg);width:54px;height:54px;box-shadow:0 0 0 5px var(--w-ind),4px 4px 0 5px var(--w-ter)!important}
+.bnav .bmid span{transform:rotate(-45deg)}
+/* بطاقات عامة داخل الموقع */
+.card{border-radius:18px}
+button.g,.btn.g{border-radius:12px 4px 12px 4px}

@@ -85,7 +85,8 @@ def build():
     BR['logo'] = 'data:image/webp;base64,' + b64(os.path.join(BRAND, 'logo.webp'))
     fonts = '\n'.join('@font-face{font-family:"%s";font-style:normal;font-display:swap;font-weight:%d;src:url(data:font/woff2;base64,%s) format("woff2");unicode-range:%s}'
                       % (fam, w, b64(os.path.join(SRC, 'fonts', f + '.woff2')), rng) for fam, w, f, rng in FONTS)
-    css = '\n'.join([fonts, rd(os.path.join(SRC, 'style.css')), rd(os.path.join(SRC, 'theme.css')), br.get('css', '')])
+    bcss = os.path.join(BRAND, 'brand.css')
+    css = '\n'.join([fonts, rd(os.path.join(SRC, 'style.css')), rd(os.path.join(SRC, 'theme.css')), br.get('css', ''), rd(bcss) if os.path.exists(bcss) else ''])
     app = rd(os.path.join(SRC, 'app.js'))
     data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\n' % (js(cats), js(bank), js(wrong))
     app = app.replace('/*@@DATA@@*/', data, 1)

@@ -60,5 +60,10 @@
   "name": "ألعاب وتد",
   "short_name": "وتد"
  },
- "css": ".hero img{background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.55) 60%,transparent);border-radius:50%;padding:8px}\n.bar img{background:radial-gradient(closest-side,rgba(255,255,255,.9),transparent);border-radius:50%}"
+ "css": ".hero img{background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.55) 60%,transparent);border-radius:50%;padding:8px}\n.bar img{background:radial-gradient(closest-side,rgba(255,255,255,.9),transparent);border-radius:50%}",
+ "scheme": "light",
+ "tagline": "ألعاب المجالس والجلسات",
+ "heroKick": "🏕️ من المجلس للمخيّم",
+ "hero1": "سهرتكم تبي لها",
+ "hero2": "وتد!"
 }
