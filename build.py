@@ -90,6 +90,8 @@ def build():
     app = rd(os.path.join(SRC, 'app.js'))
     data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\n' % (js(cats), js(bank), js(wrong))
     app = app.replace('/*@@DATA@@*/', data, 1)
+    cov = os.path.join(SRC, 'covers.js')
+    app = app.replace('/*@@COVERS@@*/', rd(cov) if os.path.exists(cov) else '', 1)
     head_extra = os.path.join(BRAND, 'head.html')
     pages = {}
     for name, online in (('index.html', True), ('offline.html', False)):
