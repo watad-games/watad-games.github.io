@@ -2918,7 +2918,7 @@ function render(){
 var APPH=null;function setApp(h){if(h===APPH&&app.firstChild)return;APPH=h;app.innerHTML=h;}
 function renderInner(){
  app.classList.toggle("tv",!!L.tv);a11yApply();
- if(/demo=1/.test(location.hash)&&!G.teams.length&&!L.demoDone){L.demoDone=true;L.nTeams=2;L.names=["الصقور","النمور"];mk();G.v="home";var dgm=(location.hash.match(/[&#]g=(\w+)/)||[])[1];if(dgm&&GAMES.some(function(x){return x.id===dgm;})){try{startGame(dgm);}catch(_){G.v="home";}}saveLocal();setTimeout(function(){toast("👋 هذي جلسة تجريبية، اختر أي لعبة وجرّب");},400);}document.documentElement.classList.toggle("tvh",!!L.tv);document.documentElement.setAttribute("data-occ",G.theme||"def");
+ if(/demo=1/.test(location.hash)){var dgm=(location.hash.match(/[&#]g=(\w+)/)||[])[1],fresh=!G.teams.length;if(fresh){L.nTeams=2;L.names=["الصقور","النمور"];mk();}if(G.grp)grpEnd();G.v="home";if(dgm&&GAMES.some(function(x){return x.id===dgm;})){if(SOLOG.indexOf(dgm)>=0&&!G.indiv)G.indiv=true;try{startGame(dgm);}catch(_){G.v="home";}}saveLocal();try{history.replaceState(null,"",location.pathname+location.search+"#solo");}catch(_){}if(fresh)setTimeout(function(){toast("👋 هذي جلسة تجريبية، اختر أي لعبة وجرّب");},400);}document.documentElement.classList.toggle("tvh",!!L.tv);document.documentElement.setAttribute("data-occ",G.theme||"def");
  if(DAILYP&&window.WSHIM&&WSHIM.room){setApp(vDailyPlayer());return;}
  if(WATCH&&(!window.WSHIM||WSHIM.room)){setApp(vWatch());return;}
  if(window.WSHIM&&WSHIM.landing){setApp((L.prac?vPrac():vLanding())+(L.inst?vInstallHelp():""));return;}
