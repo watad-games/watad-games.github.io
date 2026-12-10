@@ -300,3 +300,39 @@ h2{font-weight:700}
 .gban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gban .gcwm{position:absolute;bottom:12px;inset-inline-start:0;font-size:1.9rem;z-index:2}
 .gban+h1{display:none}
+/* ===== لوحات الكشف (الترتيب، الفيود، التلميحات، الربط) ===== */
+:root{--pn:#1a2130;--pn2:#26324a;--pnt:#fff;--pnk:#19e39b}
+.item{min-height:64px;border-radius:16px}
+.cover,.fdrow .cv{display:flex!important;align-items:center;gap:12px;justify-content:flex-start!important;padding:0 12px!important;background:linear-gradient(180deg,var(--pn2),var(--pn))!important;color:var(--pnt)!important;text-shadow:none!important;border-bottom:4px solid rgba(0,0,0,.35)!important;font-family:inherit;overflow:hidden;transition:filter .15s,transform .1s}
+.cover::before,.fdrow .cv::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 12px,transparent 12px 24px);pointer-events:none}
+.cover:hover,.fdrow .cv:hover{filter:brightness(1.12)}
+.cover:active,.fdrow .cv:active{transform:translateY(2px)}
+.cvn{position:relative;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--pnk);color:var(--pn);font-family:Lalezar,Readex Pro,sans-serif;font-size:1.45rem;line-height:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 3px rgba(255,255,255,.12)}
+.cvt{position:relative;flex:1;text-align:start;font-weight:800;font-size:1.05rem;opacity:.9}
+.cvt b{font-family:Lalezar,Readex Pro,sans-serif;font-weight:400;font-size:1.3rem;color:var(--pnk);margin-inline-start:4px}
+.cvp{position:relative;flex:none;font-family:Lalezar,Readex Pro,sans-serif;font-size:1.15rem;padding:4px 12px;border-radius:10px;background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.35);color:var(--pnt)}
+.cvq{position:relative;flex:1;display:flex;gap:6px}
+.cvq i{flex:1;max-width:60px;height:10px;border-radius:6px;background:rgba(255,255,255,.14)}
+.cvq i:nth-child(2){max-width:90px}
+.rkc.t1 .cvn,.item.t1 .rk{background:linear-gradient(180deg,#ffe27a,#e0a100)!important;color:#5a3d00!important}
+.rkc.t2 .cvn,.item.t2 .rk{background:linear-gradient(180deg,#f4f7fa,#a9b4bf)!important;color:#36414b!important}
+.rkc.t3 .cvn,.item.t3 .rk{background:linear-gradient(180deg,#f7b37c,#b5652c)!important;color:#4a2207!important}
+.rkc.t1{border-inline-start:6px solid #ffd23f!important}.rkc.t2{border-inline-start:6px solid #cfd8e0!important}.rkc.t3{border-inline-start:6px solid #e08a4a!important}
+.item .rk{width:42px;height:42px;font-family:Lalezar,Readex Pro,sans-serif;font-size:1.4rem;background:var(--c);color:#fff;border-radius:50%}
+.item.open{border-inline-start:6px solid var(--c)}
+.item.open .nm b{font-size:1.12rem}
+.fdrow{min-height:58px;border-radius:14px}
+.fdrow.open{border-inline-start:6px solid var(--pnk)}
+.fdrow .no{width:38px;height:38px;font-family:Lalezar,Readex Pro,sans-serif;font-size:1.3rem;background:var(--pnk)!important;color:var(--pn)!important}
+.fdrow .p{font-family:Lalezar,Readex Pro,sans-serif;font-size:1.25rem;background:var(--pn)!important;color:var(--pnk)!important;border:0!important;padding:4px 14px!important}
+.clue{min-height:52px;border-radius:14px;background:linear-gradient(180deg,var(--pn2),var(--pn));color:rgba(255,255,255,.78);border:0;border-bottom:3px solid rgba(0,0,0,.3);position:relative;overflow:hidden}
+.clue::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 12px,transparent 12px 24px)}
+.clue .ct{position:relative;flex:1}
+.clue .cn{position:relative;background:var(--pnk);color:var(--pn);font-family:Lalezar,Readex Pro,sans-serif;font-size:1.2rem;border:0}
+.clue.open{background:var(--card);color:var(--text);border-inline-start:6px solid var(--pnk)}
+.clue.open::before{display:none}
+.lkw:not(.open){background:linear-gradient(180deg,var(--pn2),var(--pn));color:var(--pnk);border:0;border-bottom:4px solid rgba(0,0,0,.35);font-family:Lalezar,Readex Pro,sans-serif;font-size:2rem;position:relative;overflow:hidden}
+.lkw:not(.open)::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 12px,transparent 12px 24px)}
+.lkw.open{border-bottom:4px solid rgba(0,0,0,.25);animation:lkpop .35s ease}
+@keyframes lkpop{0%{transform:scale(.85) rotateX(80deg)}100%{transform:none}}
+.tv .cvt b{font-size:1.8rem}.tv .cvn{width:56px;height:56px;font-size:1.9rem}

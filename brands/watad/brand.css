@@ -80,3 +80,7 @@ button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .gban{box-shadow:-5px 6px 0 var(--w-ind);border-radius:18px}
 .gban .gcwm{bottom:14px;padding:2px 14px 4px 12px;background:var(--w-ind);border-radius:0 12px 12px 0;color:var(--w-saf);text-shadow:2px 2px 0 var(--w-ter);font-size:1.8rem}
 .gban::after{content:"";position:absolute;inset-inline:0;bottom:0;height:9px;z-index:3;background:linear-gradient(135deg,var(--w-ter) 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(225deg,var(--w-ter) 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(315deg,var(--w-ind) 25%,transparent 25%) 0 0/10px 10px,linear-gradient(45deg,var(--w-ind) 25%,transparent 25%) 0 0/10px 10px,var(--w-sand)}
+:root{--pn:#1b1a4b;--pn2:#2c2a78;--pnt:#f4e6cf;--pnk:#f2a93b}
+.cover::after,.fdrow .cv::after,.lkw:not(.open)::after{content:"";position:absolute;inset-block:0;left:0;width:10px;background:linear-gradient(135deg,var(--w-ter) 25%,transparent 25%) 0 -5px/10px 10px,linear-gradient(45deg,var(--w-ter) 25%,transparent 25%) 0 -5px/10px 10px,linear-gradient(315deg,var(--w-saf) 25%,transparent 25%) 0 0/10px 10px,linear-gradient(225deg,var(--w-saf) 25%,transparent 25%) 0 0/10px 10px,var(--w-sand)}
+.cover,.fdrow .cv{border-radius:14px 4px 14px 4px!important}
+.cvn{border-radius:12px 3px 12px 3px}
