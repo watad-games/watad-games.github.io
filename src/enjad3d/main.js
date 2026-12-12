@@ -166,7 +166,9 @@ const MODELS = [
   { id: 'fortuner', glb: 'enjad-cars/fortuner.glb', W: 1.9, r: .45, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4,
     mats: {"Material.005":"paint","Material_20.001":"paint","Material_4.001":"trim","glass.003":"glass","Material_8.001":"glass","Aluminum Polished":"alloy","RimMaterial":"alloy","esr cs1 gloss black":"alloy","Car rubber wheel":"tire","paint":"alloy","paint.004":"alloy","glass":"head"} },
   { id: 'hilux', glb: 'enjad-cars/hilux.glb', W: 1.85, r: .4, wx: [-1.4, 1.6], ar: .5, front: 2.55, rear: -2.55 },
-  { id: 'fj', glb: 'enjad-cars/fj.glb', W: 1.95, r: .46, wx: [-1.44, 1.49], ar: .5, front: 2.3, rear: -2.3 }
+  { id: 'fj', glb: 'enjad-cars/fj.glb', W: 1.95, r: .46, wx: [-1.44, 1.49], ar: .5, front: 2.3, rear: -2.3 },
+  { id: 'tacoma', glb: 'enjad-cars/tacoma.glb', W: 1.9, r: .4, wx: [-1.38, 1.72], ar: .5, front: 2.5, rear: -2.5 },
+  { id: 'gclass', glb: 'enjad-cars/gclass.glb', W: 1.95, r: .43, wx: [-1.33, 1.6], ar: .5, front: 2.4, rear: -2.4 }
 ];
 /* تحميل الموديلات الحقيقية مرة واحدة والاحتفاظ بها */
 const GLB = {};
