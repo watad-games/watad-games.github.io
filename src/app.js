@@ -1485,8 +1485,8 @@ function njState(){var x=G.nj,on=x.on&&x.tm&&x.tm.length===G.teams.length;
  if(on){st.teams=x.tm.map(function(m,t){var c=njCarOf(t);return {name:tname(t),col:COL[t%8],model:c.m,paint:NJPAINT[c.p][1],frac:njFrac(t),stuck:m.stuck,out:m.out,lamp:!!m.inv.lamp,km:m.km,lost:m.sp||0};});
   if(x.st==="garage"){var c=njCarOf(x.gt||0);st.garage={model:c.m,paint:NJPAINT[c.p][1]};}}
  return st;}
-function njSync(){
- var on=njFSon(),host=document.getElementById("nj3d");document.documentElement.classList.toggle("njfs",on);
+function njSync(shown){
+ var on=!!shown&&njFSon(),host=document.getElementById("nj3d");document.documentElement.classList.toggle("njfs",on);
  if(!on){if(host)host.style.display="none";if(window.NJ3D)NJ3D.unmount();return;}
  if(!host){host=document.createElement("div");host.id="nj3d";document.body.insertBefore(host,document.body.firstChild);}
  host.style.display="";
@@ -2351,7 +2351,7 @@ function render(){
  if(G.v==="ka"&&G.ka.q&&Date.now()<G.ka.qAt){setTimeout(vReady,200);clearTimeout(window.KAT);window.KAT=setTimeout(render,G.ka.qAt-Date.now()+80);}
 }
 /* ما نعيد بناء الصفحة إذا ما تغير شي (مثل نبضات حضور اللاعبين كل كم ثانية) */
-var APPH=null;function setApp(h){try{njSync();}catch(e){}if(h===APPH&&app.firstChild)return;APPH=h;app.innerHTML=h;}
+var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh">')>=0);}catch(e){}if(h===APPH&&app.firstChild)return;APPH=h;app.innerHTML=h;}
 function renderInner(){
  app.classList.toggle("tv",!!L.tv);a11yApply();
  if(/demo=1/.test(location.hash)){var dgm=(location.hash.match(/[&#]g=(\w+)/)||[])[1],fresh=!G.teams.length;if(fresh){L.nTeams=2;L.names=["الصقور","النمور"];mk();}if(G.grp)grpEnd();G.v="home";if(dgm&&GAMES.some(function(x){return x.id===dgm;})){if(SOLOG.indexOf(dgm)>=0&&!G.indiv)G.indiv=true;try{startGame(dgm);}catch(_){G.v="home";}}saveLocal();try{history.replaceState(null,"",location.pathname+location.search+"#solo");}catch(_){}if(fresh)setTimeout(function(){toast("👋 هذي جلسة تجريبية، اختر أي لعبة وجرّب");},400);}document.documentElement.classList.toggle("tvh",!!L.tv);document.documentElement.setAttribute("data-occ",G.theme||"def");
