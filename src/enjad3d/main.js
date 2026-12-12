@@ -3,6 +3,9 @@
 import * as THREE from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { audioInit, audioFrame, sfx, audioMute, audioMuted } from './audio.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
 /* ========== ضوضاء للتضاريس ========== */
 function hash(x, y) { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967295; }
@@ -153,8 +156,39 @@ const MODELS = [
     lower: [[-2.7, .52], [2.32, .52], [2.5, .68], [2.5, 1.06], [2.36, 1.17], [.9, 1.25], [-.95, 1.27], [-.95, 1.22], [-2.7, 1.22]],
     cab: [[.9, 1.25], [.5, 1.9], [-.86, 1.92], [-.95, 1.27]],
     win: [[[.74, 1.32], [.46, 1.84], [-.08, 1.84], [-.08, 1.32]], [[-.16, 1.32], [-.16, 1.84], [-.78, 1.84], [-.82, 1.32]]],
-    head: 'rect', flare: true, bed: true, bar: true }
+    head: 'rect', flare: true, bed: true, bar: true },
+  /* موديلات حقيقية (GLB) يحمّلها اللاعب عند الحاجة: الطول 4.8 م، المقدمة نحو +x */
+  { id: 'patrol', glb: 'enjad-cars/patrol.glb', W: 1.85, r: .43, wx: [-1.4, 1.45], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'pajero', glb: 'enjad-cars/pajero.glb', W: 1.88, r: .44, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'lc', glb: 'enjad-cars/landcruiser.glb', W: 2.0, r: .46, wx: [-1.45, 1.45], ar: .52, front: 2.4, rear: -2.4 },
+  { id: 'fortuner', glb: 'enjad-cars/fortuner.glb', W: 1.9, r: .45, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4 }
 ];
+/* تحميل الموديلات الحقيقية مرة واحدة والاحتفاظ بها */
+const GLB = {};
+function loadGLB(M) {
+  if (GLB[M.id]) return GLB[M.id].p;
+  const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder);
+  const e = GLB[M.id] = { scene: null, p: null };
+  e.p = ld.loadAsync(M.glb).then(g => { e.scene = g.scene; g.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); window.dispatchEvent(new Event('njmodels')); return e; }).catch(err => { e.err = err; console.warn('glb', M.id, err); return e; });
+  return e.p;
+}
+function skinGLB(root, hex) {
+  baseMats();
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const nm = o.material && o.material.name;
+    if (nm === 'paint') { o.material = paintMat(hex); }
+    else if (nm === 'glass') { o.material = MAT.glass; }
+    else if (o.material) {
+      const m = o.material; if (m.transmission) m.transmission = 0; if (m.opacity < 1 && m.transparent) { m.depthWrite = false; }
+      if ('envMapIntensity' in m) m.envMapIntensity = 1;
+    }
+  });
+}
+function attachGLB(body, M, hex) {
+  const put = () => { const e = GLB[M.id]; if (!e || !e.scene) return; const inst = e.scene.clone(true); skinGLB(inst, hex); body.add(inst); };
+  if (GLB[M.id] && GLB[M.id].scene) put(); else loadGLB(M).then(put);
+}
 function extrude(pts, depth, bevel, arches, r) {
   const s = new THREE.Shape();
   if (arches) {
@@ -186,7 +220,9 @@ function wheel(r, w) {
 function makeCar(mi, hex) {
   baseMats();
   const M = MODELS[mi] || MODELS[0], paint = paintMat(hex), car = new THREE.Group(), body = new THREE.Group(); car.add(body);
-  const W = M.W, r = M.r * 1.06;
+  const W = M.W, r = M.r * 1.06, G = !!M.glb;
+  let heads = [], front = M.front || 0, rear = M.rear || 0;
+  if (G) attachGLB(body, M, hex); else {
   const lower = new THREE.Mesh(extrude(M.lower, W - .16, .08, { wx: M.wx, ar: M.ar }, r), paint); lower.castShadow = true; body.add(lower);
   const cab = new THREE.Mesh(extrude(M.cab, W - .24, .09), M.whiteRoof ? MAT.white : paint); cab.castShadow = true; body.add(cab);
   const zc = (W - .24) / 2 + .092;
@@ -198,14 +234,14 @@ function makeCar(mi, hex) {
   body.add(quad([a1[0] + ox, a1[1] + oy, zw], [b1[0] + ox, b1[1] + oy, zw], [b1[0] + ox, b1[1] + oy, -zw], [a1[0] + ox, a1[1] + oy, -zw], MAT.glass));
   const c1 = inset(C, D, .1), d1 = inset(D, C, .25), mx = -(D[1] - C[1]), my = (D[0] - C[0]), ml = Math.hypot(mx, my), px = -mx / ml * .065, py = -my / ml * .065;
   body.add(quad([c1[0] + px, c1[1] + py, -zw], [d1[0] + px, d1[1] + py, -zw], [d1[0] + px, d1[1] + py, zw], [c1[0] + px, c1[1] + py, zw], MAT.glass));
-  const front = Math.max(...M.lower.map(p => p[0])), rear = Math.min(...M.lower.map(p => p[0]));
+  front = Math.max(...M.lower.map(p => p[0])); rear = Math.min(...M.lower.map(p => p[0]));
   /* المصدات والشبك */
   const bf = new THREE.Mesh(new THREE.BoxGeometry(.22, .26, W + .04), M.chromeBelt ? MAT.trim : MAT.black); bf.position.set(front + .06, .6, 0); bf.castShadow = true; body.add(bf);
   const br = new THREE.Mesh(new THREE.BoxGeometry(.2, .24, W + .02), MAT.black); br.position.set(rear - .05, .6, 0); body.add(br);
   const gr = new THREE.Mesh(new THREE.BoxGeometry(.04, .3, W * .5), MAT.black); gr.position.set(front + .055, .92, 0); body.add(gr);
   for (let k = 0; k < (M.chromeBelt ? 5 : 3); k++) { const bar = new THREE.Mesh(new THREE.BoxGeometry(.03, .035, W * .5), M.chromeBelt ? MAT.chrome : MAT.trim); bar.position.set(front + .07, .8 + k * (M.chromeBelt ? .06 : .1), 0); body.add(bar); }
   /* الأنوار */
-  const heads = [];
+  heads = [];
   [1, -1].forEach(sg => {
     let h;
     if (M.head === 'round') { h = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, .06, 24).rotateZ(Math.PI / 2), MAT.head); h.position.set(front + .05, .95, sg * W * .36); const ring = new THREE.Mesh(new THREE.TorusGeometry(.115, .018, 8, 24).rotateY(Math.PI / 2), MAT.chrome); ring.position.copy(h.position); ring.position.x += .02; body.add(ring); }
@@ -255,6 +291,7 @@ function makeCar(mi, hex) {
   const plateM = new THREE.MeshStandardMaterial({ map: plateTex(), roughness: .4 });
   const pf = new THREE.Mesh(new THREE.BoxGeometry(.02, .15, .5), [plateM, plateM, MAT.black, MAT.black, MAT.black, MAT.black]); pf.position.set(front + .18, .62, 0); body.add(pf);
   const pr2 = pf.clone(); pr2.position.set(rear - .16, .82, 0); body.add(pr2);
+  }
   /* رمل الغراز حول الكفرات */
   const mounds = new THREE.Group(); mounds.visible = false;
   M.wx.forEach(wx => [1, -1].forEach(sg => { const mg = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), mp = mg.attributes.position; for (let k = 0; k < mp.count; k++) { const x = mp.getX(k), z = mp.getZ(k); mp.setY(k, mp.getY(k) * (.7 + hash(k, wx * 10 | 0) * .5)); mp.setX(k, x * (1 + hash(k, 3) * .2)); } mg.computeVertexNormals(); const md = new THREE.Mesh(mg, MAT.sand); md.scale.set(.75, .42, .45); md.position.set(wx + .12, -.02, sg * (W / 2 - .05)); md.receiveShadow = true; mounds.add(md); }));
@@ -267,7 +304,7 @@ function makeCar(mi, hex) {
   const ropeG = new THREE.Group(); ropeG.add(strap, anchor); ropeG.visible = false; car.add(ropeG);
   /* العجلات */
   const wheels = [];
-  M.wx.forEach(wx => [1, -1].forEach(sg => { const wh = wheel(r, .3); wh.position.set(wx, r, sg * (W / 2 - .12)); if (sg < 0) wh.rotation.y = Math.PI; car.add(wh); wheels.push(wh); }));
+  if (!G) M.wx.forEach(wx => [1, -1].forEach(sg => { const wh = wheel(r, .3); wh.position.set(wx, r, sg * (W / 2 - .12)); if (sg < 0) wh.rotation.y = Math.PI; car.add(wh); wheels.push(wh); }));
   /* ظل ناعم تحت السيارة */
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.4).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: SHT(), transparent: true, depthWrite: false, opacity: .55 })); sh.position.y = .03; sh.renderOrder = 1; car.add(sh);
   car.userData = { body, wheels, heads, M, front, rear, mounds, ropeG };
@@ -520,6 +557,10 @@ function ar(n) { return String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])
 const tmpV = new THREE.Vector3(), tmpL = new THREE.Vector3();
 function frame(dt) {
   const S = R.state; if (!S) { R.renderer.render(R.scene, R.camera); return; }
+  try {
+    let near = 0; if (R.camera) { const d = Math.hypot(R.camera.position.x - CAMP.x, R.camera.position.z - CAMP.z); near = Math.max(0, 1 - d / 90); }
+    audioFrame(dt, { env: S.night ? 'night' : S.rain ? 'rain' : 'day', moving: R.t < R.moveUntil && S.mode === 'race', spinning: R.cars.some(c => c.spin > 0) && S.mode !== 'garage', mode: S.mode, t: R.t, title: S.mode === 'title', campNear: S.mode === 'garage' ? 0 : near });
+  } catch (e) { }
   if (S.mode === 'garage') return garageFrame(dt);
   const night = S.night, T = S.teams;
   /* السيارات */
@@ -623,6 +664,14 @@ function garageFrame(dt) {
 function setState(s) {
   if (!R) return;
   const prev = R.state; R.state = s;
+  try {
+    if (prev) {
+      if (prev.mode === 'garage' && s.mode === 'race') sfx('start');
+      if (prev.mode !== 'end' && s.mode === 'end') sfx('win');
+      s.teams.forEach((tm, i) => { const p = prev.teams[i]; if (!p) return; if (!p.stuck && tm.stuck) sfx('stuck'); else if (p.stuck && !tm.stuck) sfx('free'); });
+      if (s.lgn !== prev.lgn && s.log) { const ch = s.log.charAt(0); if (ch === '\u2713') { sfx('ok'); if (s.log.indexOf('\u0644\u062a\u0631') > -1) setTimeout(() => sfx('fuel'), 600); } else if (ch === '\u2717') sfx('bad'); else if (s.log.indexOf('\ud83d\uded2') === 0) sfx('buy'); else if (s.log.indexOf('\ud83d\udcb0') === 0) sfx('deny'); }
+    }
+  } catch (e) { }
   if (s.mode === 'garage') { R.cars.forEach(c => c.lab.style.display = 'none'); return; }
   if (prev && prev.mode === 'garage') { R.env = ''; R.camera.clearViewOffset(); }
   if (!prev || prev.mode === 'garage') R.snap = 1;
@@ -634,6 +683,7 @@ function setState(s) {
 function unmount() { if (!R) return; R.paused = true; }
 function thumb(mi, hex, w, h) {
   baseMats();
+  { const M0 = MODELS[mi] || MODELS[0]; if (M0.glb && !(GLB[M0.id] && GLB[M0.id].scene)) { loadGLB(M0); return ''; } }
   if (!R || !R.thumbR) {
     const tr = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true }); tr.setSize(w || 360, h || 220); tr.outputColorSpace = THREE.SRGBColorSpace; tr.toneMapping = THREE.ACESFilmicToneMapping; tr.toneMappingExposure = 1;
     const sc = new THREE.Scene(); const pm = new THREE.PMREMGenerator(tr); sc.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
@@ -644,4 +694,6 @@ function thumb(mi, hex, w, h) {
   const T = (R && R.thumbR) || window.__njT; T.sc.children.filter(o => o.userData && o.userData.M).forEach(o => T.sc.remove(o));
   const car = makeCar(mi, hex); T.sc.add(car); T.tr.render(T.sc, T.cam); const url = T.tr.domElement.toDataURL('image/png'); T.sc.remove(car); return url;
 }
-window.NJ3D = { mount, setState, unmount, thumb, models: MODELS.length };
+window.addEventListener('pointerdown', () => { try { audioInit(); } catch (e) { } }, { once: false, passive: true });
+window.addEventListener('keydown', () => { try { audioInit(); } catch (e) { } }, { passive: true });
+window.NJ3D = { sfx, mute: audioMute, muted: audioMuted, mount, setState, unmount, thumb, models: MODELS.length, preload: () => Promise.all(MODELS.filter(m => m.glb).map(loadGLB)) };
