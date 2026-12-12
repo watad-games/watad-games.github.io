@@ -782,6 +782,9 @@ h2{font-weight:700}
 .lkw.open{border-bottom:4px solid rgba(0,0,0,.25);animation:lkpop .35s ease}
 @keyframes lkpop{0%{transform:scale(.85) rotateX(80deg)}100%{transform:none}}
 .tv .cvt b{font-size:1.8rem}.tv .cvn{width:56px;height:56px;font-size:1.9rem}
+.hxal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.hxal>div{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:var(--card2)}
+.hxal b{font-size:.85rem}
 
 .hero img{background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.55) 60%,transparent);border-radius:50%;padding:8px}
 .bar img{background:radial-gradient(closest-side,rgba(255,255,255,.9),transparent);border-radius:50%}
@@ -3245,32 +3248,42 @@ function hxLayout(n){
   for(var r=0;r<5;r++)for(var c=0;c<5;c++){var k=r*5+c;pos.push([R3*(c+(r%2?0.5:0)),1.5*r]);
    var o=r%2?[[r,c-1],[r,c+1],[r-1,c],[r-1,c+1],[r+1,c],[r+1,c+1]]:[[r,c-1],[r,c+1],[r-1,c-1],[r-1,c],[r+1,c-1],[r+1,c]],a=[];o.forEach(function(p){if(p[0]>=0&&p[0]<5&&p[1]>=0&&p[1]<5)a.push(p[0]*5+p[1]);});nb.push(a);
    if(r===0)S[0].push(k);if(c===0)S[1].push(k);if(r===4)S[2].push(k);if(c===4)S[3].push(k);}
- }else{N=2*n;for(var j=0;j<N;j++)S.push([]);var RD=n>4?4:3,ax=[],idx={};
+ }else{N=2*n;var RD={3:3,4:4,5:5,6:4}[n]||4,ax=[],idx={},bd=[];
   for(var q=-RD;q<=RD;q++)for(var rr=-RD;rr<=RD;rr++){var s=-q-rr;if(Math.abs(s)>RD)continue;idx[q+","+rr]=ax.length;ax.push([q,rr]);}
   var dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
   ax.forEach(function(p,k){pos.push([R3*(p[0]+p[1]/2),1.5*p[1]]);nb.push(dirs.map(function(d){return idx[(p[0]+d[0])+","+(p[1]+d[1])];}).filter(function(v){return v!==undefined;}));
-   if(Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[0]+p[1]))===RD){var x=pos[k][0],y=pos[k][1],ang=(Math.atan2(y,x)+2*Math.PI+1e-6)%(2*Math.PI);S[Math.floor(ang/(2*Math.PI/N))%N].push(k);}});
+   if(Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[0]+p[1]))===RD)bd.push([k,(Math.atan2(pos[k][1],pos[k][0])+2*Math.PI+1e-6)%(2*Math.PI)]);});
+  bd.sort(function(a,b){return a[1]-b[1];});var B=bd.length,c=Math.floor(B/N);
+  function hd(a,b){var dq=ax[a][0]-ax[b][0],dr=ax[a][1]-ax[b][1];return (Math.abs(dq)+Math.abs(dr)+Math.abs(dq+dr))/2;}
+  function segs(off){var o=[];for(var g=0;g<N;g++){var sg=[];for(var m=0;m<c;m++)sg.push(bd[(off+g*c+m)%B][0]);o.push(sg);}return o;}
+  var best=null,bs=1e9;for(var off=0;off<c;off++){var sg=segs(off),ds=[];for(var g=0;g<n;g++){var mn=1e9;sg[g].forEach(function(a){sg[g+n].forEach(function(b){mn=Math.min(mn,hd(a,b));});});ds.push(mn);}var sp=Math.max.apply(null,ds)-Math.min.apply(null,ds);if(sp<bs){bs=sp;best=sg;}}
+  S=best;
  }
- if(n>2){var mn=Math.min.apply(null,S.map(function(s){return s.length;}));S=S.map(function(s){if(s.length<=mn)return s;return s.map(function(c){var x=pos[c][0],y=pos[c][1];return [c,(Math.atan2(y,x)+2*Math.PI+1e-6)%(2*Math.PI)];}).sort(function(a,b){return a[1]-b[1];}).slice(0,mn).map(function(z){return z[0];});});}
  return (LAYC[n]={pos:pos,nb:nb,S:S,N:N,n:Math.max(2,n)});
 }
+function hxAllyOn(){var x=G.hx,n=(x.parts||[]).length;return !!x.ally&&n>=4&&n%2===0;}
+function hxAl(k){var x=G.hx;x.al=x.al||[];return x.al[k]!=null?x.al[k]:k%2;}
+function hxAlOk(){var x=G.hx,n=x.parts.length,a=0;for(var k=0;k<n;k++)if(hxAl(k)===0)a++;return a*2===n;}
+function hxAlTeams(a){var x=G.hx;return x.parts.filter(function(_,k){return hxAl(k)===a;});}
 function hxParts(){var x=G.hx;if(!x.parts||!x.parts.length)x.parts=G.teams.slice(0,Math.min(6,G.teams.length)).map(function(_,i){return i;});x.parts=x.parts.filter(function(t){return t<G.teams.length;});return x.parts;}
 function vHXS(){
  var p=hxParts(),n=p.length;
  var h='<div class="top"><button class="sm" data-a="home">🏠 الألعاب</button></div>'+gBanner()+'<h1>🔤 خلية الحروف</h1><p class="muted">كل فريق له لون وحدّين متقابلين في اللوحة، واللي يربط حدّيه بخلايا من لونه يفوز. اختر من ٢ إلى ٦ فرق:</p><div class="card">';
  G.teams.forEach(function(t,i){var on=p.indexOf(i)>=0;h+='<div class="opt"><span class="dot" style="background:'+COL[i%8]+'"></span><span class="n">'+esc(tname(i))+'</span><button class="sm'+(on?' g':'')+'" data-a="hxm" data-v="'+i+'">'+(on?'✓ مشارك':'غير مشارك')+'</button></div>';});
- h+='</div><div class="card"><h2>مستوى الأسئلة</h2><div class="chips">'+[["all","الكل"],["easy","سهلة"],["hard","صعبة"]].map(function(o){return '<button class="'+((G.hx.lv||"all")===o[0]?'on':'')+'" data-a="hxlv" data-k="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div></div><div class="card" style="text-align:center"><b>'+(n<=2?'⬡ لوحة بأربع حدود: فريقين، كل فريق حدّين':'⬡ لوحة بـ'+ar(2*n)+' حدود: '+ar(n)+' فرق، كل فريق حدّين متقابلين')+'</b>'+(n>=2?hxSVG(true):'')+'</div>';
- var ok=n>=2&&n<=6;
- return h+(ok?'':'<p class="muted">اختر من فريقين إلى ٦ فرق.</p>')+''+resBtn("hx")+'<button class="g" style="width:100%;padding:14px;font-size:1.1rem" data-a="hxgo" '+(ok?'':'disabled')+'>ابدأ اللوحة</button><div style="height:80px"></div>';
+ if(n>=4&&n%2===0){var ao=hxAllyOn();h+='</div><div class="card"><h2>🤝 طريقة اللعب</h2><div class="chips"><button class="sm'+(!ao?' g':'')+'" data-a="hxally" data-v="0">كل فريق لحاله</button><button class="sm'+(ao?' g':'')+'" data-a="hxally" data-v="1">تحالفات: '+ar(n/2)+' ضد '+ar(n/2)+'</button></div>'+(ao?'<p class="muted">اضغط على الفريق عشان تنقله للتحالف الثاني:</p><div class="hxal">'+[0,1].map(function(a){return '<div><b>'+(a?'تحالف ب ↔️ يمين ويسار':'تحالف أ ↕️ فوق وتحت')+'</b>'+p.map(function(t,k){return hxAl(k)===a?'<button class="sm" style="background:'+COL[t%8]+';color:'+inkOn(COL[t%8])+'" data-a="hxalt" data-v="'+k+'">'+esc(tname(t))+'</button>':'';}).join('')+'</div>';}).join('')+'</div>'+(hxAlOk()?'':'<p class="muted" style="color:var(--acc)">لازم يكون عدد الفرق في التحالفين متساوي.</p>'):'');}
+ h+='</div><div class="card"><h2>مستوى الأسئلة</h2><div class="chips">'+[["all","الكل"],["easy","سهلة"],["hard","صعبة"]].map(function(o){return '<button class="'+((G.hx.lv||"all")===o[0]?'on':'')+'" data-a="hxlv" data-k="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div></div><div class="card" style="text-align:center"><b>'+(hxAllyOn()?'⬡ لوحة التحالفات: كل تحالف حدّين متقابلين':n<=2?'⬡ لوحة بأربع حدود: فريقين، كل فريق حدّين':'⬡ لوحة بـ'+ar(2*n)+' حدود متساوية: '+ar(n)+' فرق، كل فريق حدّين متقابلين')+'</b>'+(n>=2?hxSVG(true):'')+'</div>';
+ var ok=n>=2&&n<=6&&(!hxAllyOn()||hxAlOk());
+ return h+(ok||hxAllyOn()?'':'<p class="muted">اختر من فريقين إلى ٦ فرق.</p>')+''+resBtn("hx")+'<button class="g" style="width:100%;padding:14px;font-size:1.1rem" data-a="hxgo" '+(ok?'':'disabled')+'>ابدأ اللوحة</button><div style="height:80px"></div>';
 }
 function hxNew(){
- var x=G.hx,p=hxParts(),lay=hxLayout(p.length),M=lay.pos.length;
- x.order=p.slice();
+ var x=G.hx,p=hxParts(),ally=hxAllyOn(),lay=hxLayout(ally?2:p.length),M=lay.pos.length;
+ x.order=p.slice();if(ally){var A0=hxAlTeams(0),A1=hxAlTeams(1);x.order=[];for(var z=0;z<A0.length;z++){x.order.push(A0[z],A1[z]);}}x.isAlly=ally;
  var map=lmap(),pool=Object.keys(map).filter(function(L){return map[L].length>=2;});shuf(pool);
  var ls=[];while(ls.length<M)ls=ls.concat(shuf(pool.slice()));ls=ls.slice(0,M);
  x.letters=shuf(ls);x.cells=[];for(var k=0;k<M;k++)x.cells.push(-1);
- x.n=p.length;x.pos=0;x.cur=-1;x.q=null;x.rev=false;x.over=-1;x.used={};x.on=true;
+ x.n=ally?2:p.length;x.pos=0;x.cur=-1;x.q=null;x.rev=false;x.over=-1;x.used={};x.on=true;
 }
+function hxConnAl(a){var x=G.hx,lay=hxLayout(2),mem=hxAlTeams(a),B={},seen={},st=[];lay.S[a+2].forEach(function(c){B[c]=1;});function own(c){return mem.indexOf(x.cells[c])>=0;}lay.S[a].forEach(function(c){if(own(c)&&!seen[c]){seen[c]=1;st.push(c);}});while(st.length){var c=st.pop();if(B[c])return true;lay.nb[c].forEach(function(y){if(!seen[y]&&own(y)){seen[y]=1;st.push(y);}});}return false;}
 function hxConn(k){
  var x=G.hx,lay=hxLayout(x.n),t=x.parts[k],A=lay.S[k],B={},seen={},st=[];
  lay.S[k+lay.n].forEach(function(c){B[c]=1;});
@@ -3291,12 +3304,13 @@ function hxLetter(){var x=G.hx;if(!x.q||x.rev)return;var map=lmap(),cur=x.letter
 function hxClaim(t){
  var x=G.hx;qsAdd(x.q,t>=0);
  if(t>=0){x.cells[x.cur]=t;addPts(t,1);
-  for(var k=0;k<x.parts.length&&x.over===-1;k++){if(hxConn(k)){x.over=k;addPts(x.parts[k],5);fxSet("conf");momentAdd(tname(x.parts[k])+" ربط الخلية وفاز في خلية الحروف","⬡");}}
+  if(x.isAlly){for(var a=0;a<2&&x.over===-1;a++){if(hxConnAl(a)){x.over=-10-a;hxAlTeams(a).forEach(function(t2){addPts(t2,5);});fxSet("conf");momentAdd(hxAlTeams(a).map(tname).join(" و")+" ربطوا الخلية","⬡");}}}
+  else for(var k=0;k<x.parts.length&&x.over===-1;k++){if(hxConn(k)){x.over=k;addPts(x.parts[k],5);fxSet("conf");momentAdd(tname(x.parts[k])+" ربط الخلية وفاز في خلية الحروف","⬡");}}
   if(x.over===-1&&x.cells.every(function(c){return c>=0;}))x.over=-2;}
  x.pos=(x.pos+1)%x.order.length;x.cur=-1;x.q=null;x.rev=false;
 }
 function hxSVG(preview){
- var x=G.hx,p=preview?hxParts():x.parts,n=p.length,lay=hxLayout(n),s=n<=2?30:n<=4?25:21;
+ var x=G.hx,p=preview?hxParts():x.parts,n=p.length;if(n>=4&&hxAllyOn())return hxBoard2(preview,p,hxLayout(2),30,[hxAlTeams(0),hxAlTeams(1)]);var lay=hxLayout(n),s=n<=2?30:n<=4?25:n===5?18:21;
  if(n<=2)return hxBoard2(preview,p,lay,s);
  return hxBoardN(preview,p,lay,s,n);
 }
@@ -3322,24 +3336,26 @@ function hxBoardN(preview,p,lay,s,n){var x=G.hx,xs=lay.pos.map(function(q){retur
   o+='<g data-a="hxc" data-v="'+i+'" class="hxcell"><polygon points="'+poly(xs[i],ys[i],0.97)+'" fill="'+fill+'" stroke="#1b2440" stroke-width="'+(s*0.09).toFixed(1)+'" stroke-linejoin="round"/>'+(preview?'':'<text x="'+xs[i].toFixed(1)+'" y="'+(ys[i]+s*0.3).toFixed(1)+'" text-anchor="middle" fill="'+txt+'" style="font-family:Lalezar,\'Readex Pro\',sans-serif;font-size:'+(s*0.95).toFixed(0)+'px">'+x.letters[i]+'</text>')+'</g>';});
  return o+'</svg>';}
 /* لوحة فريقين: مستطيل، الفريق الأول يربط فوق وتحت، والثاني يمين ويسار */
-function hxBoard2(preview,p,lay,s){var x=G.hx,xs=lay.pos.map(function(q){return q[0]*s;}),ys=lay.pos.map(function(q){return q[1]*s;});
+function hxBoard2(preview,p,lay,s,al){var x=G.hx,xs=lay.pos.map(function(q){return q[0]*s;}),ys=lay.pos.map(function(q){return q[1]*s;});
  var pad=s*1.25,L0=Math.min.apply(null,xs)-pad,T0=Math.min.apply(null,ys)-pad,R0=Math.max.apply(null,xs)+pad,B0=Math.max.apply(null,ys)+pad,W=R0-L0,H=B0-T0,cx=(L0+R0)/2,cy=(T0+B0)/2,fr=s*0.35;
  var cA=COL[p[0]%8],cB=COL[(p[1]!=null?p[1]:1)%8];
  function poly(px,py,sc){var o=[];for(var k=0;k<6;k++){var a=Math.PI/180*(60*k-30);o.push((px+s*sc*Math.cos(a)).toFixed(1)+','+(py+s*sc*Math.sin(a)).toFixed(1));}return o.join(' ');}
  var o='<svg class="hexsvg hx2'+(preview?' prev':'')+'" viewBox="'+(L0-fr).toFixed(1)+' '+(T0-fr).toFixed(1)+' '+(W+2*fr).toFixed(1)+' '+(H+2*fr).toFixed(1)+'" role="img" aria-label="لوحة خلية الحروف">';
  o+='<rect x="'+(L0-fr).toFixed(1)+'" y="'+(T0-fr).toFixed(1)+'" width="'+(W+2*fr).toFixed(1)+'" height="'+(H+2*fr).toFixed(1)+'" rx="'+(s*0.7).toFixed(1)+'" fill="#0d1218"/>';
  o+='<clipPath id="hxc2"><rect x="'+L0.toFixed(1)+'" y="'+T0.toFixed(1)+'" width="'+W.toFixed(1)+'" height="'+H.toFixed(1)+'" rx="'+(s*0.45).toFixed(1)+'"/></clipPath><g clip-path="url(#hxc2)">';
- o+='<polygon points="'+L0+','+T0+' '+R0+','+T0+' '+cx+','+cy+'" fill="'+cA+'"/><polygon points="'+L0+','+B0+' '+R0+','+B0+' '+cx+','+cy+'" fill="'+cA+'"/>';
- o+='<polygon points="'+L0+','+T0+' '+L0+','+B0+' '+cx+','+cy+'" fill="'+cB+'"/><polygon points="'+R0+','+T0+' '+R0+','+B0+' '+cx+','+cy+'" fill="'+cB+'"/></g>';
+ function tri(ax,ay,bx,by,arr){var m=arr.length,o2='';for(var z=0;z<m;z++){var x1=ax+(bx-ax)*z/m,y1=ay+(by-ay)*z/m,x2=ax+(bx-ax)*(z+1)/m,y2=ay+(by-ay)*(z+1)/m;o2+='<polygon points="'+x1.toFixed(1)+','+y1.toFixed(1)+' '+x2.toFixed(1)+','+y2.toFixed(1)+' '+cx+','+cy+'" fill="'+COL[arr[z]%8]+'"/>';}return o2;}
+ var gA=al?al[0]:[p[0]],gB=al?al[1]:[(p[1]!=null?p[1]:1)];
+ o+=tri(L0,T0,R0,T0,gA)+tri(R0,B0,L0,B0,gA)+tri(L0,B0,L0,T0,gB)+tri(R0,T0,R0,B0,gB)+'</g>';
  o+='<rect x="'+L0.toFixed(1)+'" y="'+T0.toFixed(1)+'" width="'+W.toFixed(1)+'" height="'+H.toFixed(1)+'" rx="'+(s*0.45).toFixed(1)+'" fill="none" stroke="#ffcf4a" stroke-width="'+(s*0.16).toFixed(1)+'"/>';
  lay.pos.forEach(function(_,i){var own=preview?-1:x.cells[i],cur=!preview&&i===x.cur,fill=own>=0?COL[own%8]:cur?'#ffcf4a':'#ffffff',txt=own>=0?inkOn(COL[own%8]):'#1b2440';
   o+='<g data-a="hxc" data-v="'+i+'" class="hxcell"><polygon points="'+poly(xs[i],ys[i],0.97)+'" fill="'+fill+'" stroke="#1b2440" stroke-width="'+(s*0.09).toFixed(1)+'" stroke-linejoin="round"/>'+(preview?'':'<text x="'+xs[i].toFixed(1)+'" y="'+(ys[i]+s*0.3).toFixed(1)+'" text-anchor="middle" fill="'+txt+'" style="font-family:Lalezar,\'Readex Pro\',sans-serif;font-size:'+(s*0.95).toFixed(0)+'px">'+x.letters[i]+'</text>')+'</g>';});
  return o+'</svg>';}
 function hxShuffle(){var x=G.hx,map=lmap(),pool=Object.keys(map).filter(function(L){return map[L].length>=2;});if(!pool.length)return;shuf(pool);var j=0;x.letters=x.letters.map(function(Lt,i){if(x.cells[i]>=0||i===x.cur)return Lt;var nl=pool[j%pool.length];j++;return nl;});}
 function vHX(){
- var x=G.hx;if(!x.on||!x.parts||x.n!==x.parts.length||x.cells.length!==hxLayout(x.n||2).pos.length)return vHXS();
+ var x=G.hx;if(!x.on||!x.parts||x.n!==(x.isAlly?2:x.parts.length)||x.cells.length!==hxLayout(x.n||2).pos.length)return vHXS();
  var cur=x.order[x.pos],h='<div class="top"><button class="sm" data-a="home">🏠</button><button class="sm" data-a="hxset">⚙️ الفرق</button>'+pres()+tmCtl()+'<div class="sp"></div><button class="sm" data-a="hxshuf">🔀 تغيير الحروف</button><button class="sm" data-a="hxgo">🔄 لوحة جديدة</button><button class="sm" data-a="finish">🏁 الفائز</button></div><h2>🔤 خلية الحروف</h2>';
- h+='<div class="card" style="padding:10px"><div class="muted" style="text-align:center">الدور على: <b style="color:'+tc(COL[cur%8])+'">'+esc(tname(cur))+'</b></div>'+hxSVG(false)+'<div class="chips" style="justify-content:center">'+x.parts.map(function(t){var c=x.cells.filter(function(v){return v===t;}).length;return '<span class="chip" style="background:'+COL[t%8]+'"><bdi>'+esc(tname(t))+'</bdi>: <b>'+ar(c)+'</b> خلية</span>';}).join('')+'</div><div class="muted" style="text-align:center">'+(x.n<=2?'<b style="color:'+tc(COL[x.parts[0]%8])+'">'+esc(tname(x.parts[0]))+'</b> يربط فوق بتحت، و<b style="color:'+tc(COL[x.parts[1]%8])+'">'+esc(tname(x.parts[1]))+'</b> يربط يمين بيسار':'كل فريق يربط حدّيه المتقابلين بلونه')+'</div></div>';
+ h+='<div class="card" style="padding:10px"><div class="muted" style="text-align:center">الدور على: <b style="color:'+tc(COL[cur%8])+'">'+esc(tname(cur))+'</b></div>'+hxSVG(false)+'<div class="chips" style="justify-content:center">'+x.parts.map(function(t){var c=x.cells.filter(function(v){return v===t;}).length;return '<span class="chip" style="background:'+COL[t%8]+'"><bdi>'+esc(tname(t))+'</bdi>: <b>'+ar(c)+'</b> خلية</span>';}).join('')+'</div><div class="muted" style="text-align:center">'+(x.isAlly?'تحالف <b>'+hxAlTeams(0).map(function(t){return esc(tname(t));}).join(' و')+'</b> يربط فوق بتحت، وتحالف <b>'+hxAlTeams(1).map(function(t){return esc(tname(t));}).join(' و')+'</b> يربط يمين بيسار. خلايا الحلفاء تُحسب سوا.':x.n<=2?'<b style="color:'+tc(COL[x.parts[0]%8])+'">'+esc(tname(x.parts[0]))+'</b> يربط فوق بتحت، و<b style="color:'+tc(COL[x.parts[1]%8])+'">'+esc(tname(x.parts[1]))+'</b> يربط يمين بيسار':'كل فريق يربط حدّيه المتقابلين بلونه')+'</div></div>';
+ if(x.over<=-10)h+='<div class="win"><span>🏆 فاز التحالف بالربط</span><b>'+hxAlTeams(-10-x.over).map(function(t){return esc(tname(t));}).join(' و')+'</b><span>+٥ نقاط لكل فريق</span></div>';
  if(x.over>=0)h+='<div class="win"><span>🏆 فاز بالربط</span><b>'+esc(tname(x.parts[x.over]))+'</b><span>+٥ نقاط</span></div>';
  else if(x.over===-2){var best=-1,bc=-1;x.parts.forEach(function(t){var c=x.cells.filter(function(v){return v===t;}).length;if(c>bc){bc=c;best=t;}});h+='<div class="win"><span>امتلأت اللوحة بدون ربط، الأكثر خلايا</span><b>'+esc(tname(best))+'</b><span>'+ar(bc)+' خلية</span></div>';}
  var b=Q(x.q);
@@ -3664,7 +3680,9 @@ app.addEventListener("click",function(e){
  else if(a==="wdraw"){wdraw();}
  else if(a==="wr"){G.wh.rev=true;}
  else if(a==="hxm"){var pp=hxParts(),ix=pp.indexOf(v);if(ix>=0)pp.splice(ix,1);else if(pp.length<6){pp.push(v);pp.sort(function(a1,b1){return a1-b1;});}}
- else if(a==="hxgo"){hxNew();}
+ else if(a==="hxgo"){if(!hxAllyOn()||hxAlOk())hxNew();}
+ else if(a==="hxally"){x.ally=v===1;}
+ else if(a==="hxalt"){x.al=x.al||[];x.al[v]=1-hxAl(v);}
  else if(a==="hxset"){x.on=false;}
  else if(a==="hxc"){hxClick(v);}
  else if(a==="hxrv"){x.rev=true;}
