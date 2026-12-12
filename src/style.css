@@ -522,7 +522,7 @@ html.njfs .rmbar{position:fixed;top:auto;bottom:8px;left:50%;transform:translate
 .njh-clock{display:flex;align-items:center;gap:8px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line2);padding:7px 14px;border-radius:14px}
 .njh-clock i{font-style:normal;font-size:1.4rem}
 .njh-clock b{font-size:1rem}.njh-clock span{font-size:.8rem;opacity:.8}
-.njh-clock.night{background:rgba(20,30,70,.7)}
+.njh-clock.night{background:rgba(20,30,70,.7)}.njh-clock.wet{background:rgba(55,70,90,.72)}
 .njh-board{position:absolute;top:84px;inset-inline-start:14px;width:min(330px,40vw);display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 270px);overflow:auto;scrollbar-width:none}
 .njh-bh{font-size:.75rem;font-weight:900;letter-spacing:1px;opacity:.75;padding:0 4px}
 .njr{position:relative;display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"e n k" "e i v";gap:2px 8px;align-items:center;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line2);border-inline-start:5px solid var(--c);border-radius:12px;padding:7px 10px;transition:transform .3s}

@@ -100,19 +100,20 @@ function treadTex() { const c = cnv(64, 256, (g, w, h) => { g.fillStyle = '#1a1a
 
 /* ========== المواد ========== */
 const MAT = {};
-function paintMat(hex) {
-  const k = 'p' + hex; if (MAT[k]) return MAT[k];
+function paintMat(hex, g) {
+  /* g: موديل حقيقي، ارتفاع كل نقطة محسوب مسبقاً في carY لأن إحداثيات الملف مضغوطة */
+  const k = 'p' + hex + (g ? 'g' : ''); if (MAT[k]) return MAT[k];
   const c = new THREE.Color(hex), l = c.getHSL({}).l;
   const m = new THREE.MeshPhysicalMaterial({ color: c, metalness: l > .8 ? .25 : .55, roughness: .32, clearcoat: 1, clearcoatRoughness: .06, envMapIntensity: 1.1 });
   /* غبار البر على الجزء السفلي من السيارة */
   m.onBeforeCompile = sh => {
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vLy;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLy = position.y;');
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vLy;' + (g ? '\nattribute float carY;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvLy = ' + (g ? 'carY' : 'position.y') + ';');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLy;')
       .replace('#include <color_fragment>', '#include <color_fragment>\nfloat dust = smoothstep(1.0, .4, vLy) * .45;\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62,.45,.29), dust);')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .95, smoothstep(1.05, .42, vLy));')
       .replace('#include <clearcoat_normal_fragment_begin>', '#include <clearcoat_normal_fragment_begin>');
   };
-  m.customProgramCacheKey = () => 'dust';
+  m.customProgramCacheKey = () => g ? 'dustg' : 'dust';
   return MAT[k] = m;
 }
 function baseMats() {
@@ -160,8 +161,10 @@ const MODELS = [
   /* موديلات حقيقية (GLB) يحمّلها اللاعب عند الحاجة: الطول 4.8 م، المقدمة نحو +x */
   { id: 'patrol', glb: 'enjad-cars/patrol.glb', W: 1.85, r: .43, wx: [-1.4, 1.45], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'pajero', glb: 'enjad-cars/pajero.glb', W: 1.88, r: .44, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'lc', glb: 'enjad-cars/landcruiser.glb', W: 2.0, r: .46, wx: [-1.45, 1.45], ar: .52, front: 2.4, rear: -2.4 },
-  { id: 'fortuner', glb: 'enjad-cars/fortuner.glb', W: 1.9, r: .45, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'lc', glb: 'enjad-cars/landcruiser.glb', W: 2.0, r: .46, wx: [-1.45, 1.45], ar: .52, front: 2.4, rear: -2.4,
+    mats: {"paint.006":"paint","paint.004":"paint","Material.016":"glass","glass":"head","Material.065":"tire","paint.003":"alloy","paint.001":"trim","paint.002":"tail","paint.005":"chrome","Material.071":"black","Material.013":"chrome","Material.018":"chrome","Material.069":"black","Material.070":"black","Material.076":"black","Material.077":"black"} },
+  { id: 'fortuner', glb: 'enjad-cars/fortuner.glb', W: 1.9, r: .45, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4,
+    mats: {"Material.005":"paint","Material_20.001":"paint","Material_4.001":"trim","glass.003":"glass","Material_8.001":"glass","Aluminum Polished":"alloy","RimMaterial":"alloy","esr cs1 gloss black":"alloy","Car rubber wheel":"tire","paint":"alloy","paint.004":"alloy","glass":"head"} },
   { id: 'hilux', glb: 'enjad-cars/hilux.glb', W: 1.85, r: .4, wx: [-1.4, 1.6], ar: .5, front: 2.55, rear: -2.55 },
   { id: 'fj', glb: 'enjad-cars/fj.glb', W: 1.95, r: .46, wx: [-1.44, 1.49], ar: .5, front: 2.3, rear: -2.3 }
 ];
@@ -174,12 +177,24 @@ function loadGLB(M) {
   e.p = ld.loadAsync(M.glb).then(g => { e.scene = g.scene; g.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); window.dispatchEvent(new Event('njmodels')); return e; }).catch(err => { e.err = err; console.warn('glb', M.id, err); return e; });
   return e.p;
 }
-function skinGLB(root, hex) {
+/* ارتفاع كل نقطة عن أرض السيارة (لغبار البر على الجزء السفلي) */
+function carY(o, root) {
+  const g = o.geometry; if (g.attributes.carY) return;
+  root.updateMatrixWorld(true);
+  const m = new THREE.Matrix4().copy(root.matrixWorld).invert().multiply(o.matrixWorld);
+  const p = g.attributes.position, a = new Float32Array(p.count), v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m); a[i] = v.y; }
+  g.setAttribute('carY', new THREE.BufferAttribute(a, 1));
+}
+function skinGLB(root, hex, M) {
   baseMats();
+  const map = (M && M.mats) || {};
   root.traverse(o => {
     if (!o.isMesh) return;
-    const nm = o.material && o.material.name;
-    if (nm === 'paint') { o.material = paintMat(hex); }
+    const nm = o.material && o.material.name, k = map[nm];
+    /* بعض الموديلات أسماء موادها مختلفة: نحدد لكل مادة هل هي صبغ أو زجاج أو إطار ... */
+    if (k === 'paint' || (!k && nm === 'paint')) { carY(o, root); o.material = paintMat(hex, true); }
+    else if (k && MAT[k]) { o.material = MAT[k]; }
     else if (nm === 'glass') { o.material = MAT.glass; }
     else if (o.material) {
       const m = o.material; if (m.transmission) m.transmission = 0; if (m.opacity < 1 && m.transparent) { m.depthWrite = false; }
@@ -188,7 +203,7 @@ function skinGLB(root, hex) {
   });
 }
 function attachGLB(body, M, hex) {
-  const put = () => { const e = GLB[M.id]; if (!e || !e.scene) return; const inst = e.scene.clone(true); skinGLB(inst, hex); body.add(inst); };
+  const put = () => { const e = GLB[M.id]; if (!e || !e.scene) return; const inst = e.scene.clone(true); skinGLB(inst, hex, M); body.add(inst); };
   if (GLB[M.id] && GLB[M.id].scene) put(); else loadGLB(M).then(put);
 }
 function extrude(pts, depth, bevel, arches, r) {
