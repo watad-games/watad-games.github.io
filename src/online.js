@@ -12,7 +12,7 @@
  var BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt","wss://test.mosquitto.org:8081/mqtt"];
  try{var qb=new URLSearchParams(location.search).get("broker");if(qb)BROKERS=qb.split(",");}catch(e){}
  function hp(){var o={};location.hash.replace(/^#/,"").split("&").forEach(function(kv){var p=kv.split("=");if(p[0])o[p[0]]=decodeURIComponent(p[1]||"");});return o;}
- var H=hp();if("solo" in H){window.WSOLO=true;return;}
+ var H=hp(),SOLO="solo" in H;
  var ROOMC=(H.r||"").toUpperCase().replace(/[^A-Z0-9]/g,""),KEY=H.k||"";
  var enc=new TextEncoder(),dec=new TextDecoder(),SUB=(window.crypto&&crypto.subtle)||null,AL="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
  /* --- أدوات التشفير --- */
@@ -27,10 +27,14 @@
  function unseal(aes,txt){if(txt.slice(0,2)!=="E1")return Promise.reject("plain");var b=ub64(txt.slice(2));return SUB.decrypt({name:"AES-GCM",iv:b.slice(0,12)},aes,b.slice(12)).then(function(p){return dec.decode(p);});}
  var ECDSA={name:"ECDSA",namedCurve:"P-256"},SIGN={name:"ECDSA",hash:"SHA-256"};
  function pubRawOf(priv){return SUB.exportKey("jwk",priv).then(function(j){var x=ub64(j.x),y=ub64(j.y),r=new Uint8Array(65);r[0]=4;r.set(x,1);r.set(y,33);return r;});}
+ /* غرفة جديدة آمنة: يرجع نص الرابط بعد # (متاحة حتى من الجلسة التجريبية عشان «تحكم من الجوال») */
+ function newRoom(){if(!SUB)return Promise.reject("nocrypto");var kp;return SUB.generateKey(ECDSA,true,["sign","verify"]).then(function(k){kp=k;return Promise.all([SUB.exportKey("raw",k.publicKey),SUB.exportKey("pkcs8",k.privateKey)]);})
+   .then(function(a){return codeOf(new Uint8Array(a[0])).then(function(code){return "r="+code+"&k="+b64u(new Uint8Array(a[1]));});});}
+ window.WSNEW=newRoom;
+ if(SOLO){window.WSOLO=true;return;}
  window.WSHIM={room:ROOMC,key:KEY,online:true,status:"off",links:function(){var u=location.href.split("#")[0];return {player:u+"#r="+ROOMC,host:u+"#r="+ROOMC+"&k="+encodeURIComponent(KEY)};},
   /* غرفة جديدة آمنة: يرجع نص الرابط بعد # */
-  newRoom:function(){if(!SUB)return Promise.reject("nocrypto");var kp;return SUB.generateKey(ECDSA,true,["sign","verify"]).then(function(k){kp=k;return Promise.all([SUB.exportKey("raw",k.publicKey),SUB.exportKey("pkcs8",k.privateKey)]);})
-   .then(function(a){return codeOf(new Uint8Array(a[0])).then(function(code){return "r="+code+"&k="+b64u(new Uint8Array(a[1]));});});}};
+  newRoom:newRoom};
  if(!ROOMC){window.WSHIM.landing=true;return;}
  var SEC=ROOMC.length>=8;
  if(SEC&&!SUB){window.WSHIM.status="err";window.WSHIM.nocrypto=true;}
