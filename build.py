@@ -124,6 +124,8 @@ def build():
     with open(os.path.join(OUT, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(man, f, ensure_ascii=False)
     shutil.copy(os.path.join(SRC, 'quran.json'), os.path.join(OUT, 'quran.json'))
+    if os.path.exists(os.path.join(SRC, 'enjad3d.js')):
+        shutil.copy(os.path.join(SRC, 'enjad3d.js'), os.path.join(OUT, 'enjad3d.js'))
     if catids:
         os.makedirs(os.path.join(OUT, 'catimg'), exist_ok=True)
         for k in catids:
