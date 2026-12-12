@@ -161,7 +161,9 @@ const MODELS = [
   { id: 'patrol', glb: 'enjad-cars/patrol.glb', W: 1.85, r: .43, wx: [-1.4, 1.45], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'pajero', glb: 'enjad-cars/pajero.glb', W: 1.88, r: .44, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'lc', glb: 'enjad-cars/landcruiser.glb', W: 2.0, r: .46, wx: [-1.45, 1.45], ar: .52, front: 2.4, rear: -2.4 },
-  { id: 'fortuner', glb: 'enjad-cars/fortuner.glb', W: 1.9, r: .45, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4 }
+  { id: 'fortuner', glb: 'enjad-cars/fortuner.glb', W: 1.9, r: .45, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'hilux', glb: 'enjad-cars/hilux.glb', W: 1.85, r: .4, wx: [-1.4, 1.6], ar: .5, front: 2.55, rear: -2.55 },
+  { id: 'fj', glb: 'enjad-cars/fj.glb', W: 1.95, r: .46, wx: [-1.44, 1.49], ar: .5, front: 2.3, rear: -2.3 }
 ];
 /* تحميل الموديلات الحقيقية مرة واحدة والاحتفاظ بها */
 const GLB = {};
