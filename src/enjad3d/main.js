@@ -100,11 +100,12 @@ function treadTex() { const c = cnv(64, 256, (g, w, h) => { g.fillStyle = '#1a1a
 
 /* ========== المواد ========== */
 const MAT = {};
-function paintMat(hex, g) {
+function paintMat(hex, g, mt) {
   /* g: موديل حقيقي، ارتفاع كل نقطة محسوب مسبقاً في carY لأن إحداثيات الملف مضغوطة */
-  const k = 'p' + hex + (g ? 'g' : ''); if (MAT[k]) return MAT[k];
+  const k = 'p' + hex + (g ? 'g' : '') + (mt ? 'm' : ''); if (MAT[k]) return MAT[k];
   const c = new THREE.Color(hex), l = c.getHSL({}).l;
-  const m = new THREE.MeshPhysicalMaterial({ color: c, metalness: l > .8 ? .25 : .55, roughness: .32, clearcoat: 1, clearcoatRoughness: .06, envMapIntensity: 1.1 });
+  /* mt: صبغ مطفي شوي للموديلات الي سطحها فيه تموّج، عشان ما تبان مصدومة */
+  const m = new THREE.MeshPhysicalMaterial(mt ? { color: c, metalness: .2, roughness: .58, clearcoat: .2, clearcoatRoughness: .4, envMapIntensity: .85 } : { color: c, metalness: l > .8 ? .2 : .4, roughness: .4, clearcoat: .55, clearcoatRoughness: .2, envMapIntensity: 1 });
   /* غبار البر على الجزء السفلي من السيارة */
   m.onBeforeCompile = sh => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vLy;' + (g ? '\nattribute float carY;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvLy = ' + (g ? 'carY' : 'position.y') + ';');
@@ -138,32 +139,12 @@ function baseMats() {
 /* ========== السيارات ==========
    كل موديل: طول، عرض، عجلات، شكل الهيكل السفلي، الكابينة، النوافذ، وإضافات. المحور x للأمام. */
 const MODELS = [
-  { id: 'classic', W: 1.88, r: .41, wx: [-1.45, 1.42], ar: .5,
-    lower: [[-2.45, .5], [2.28, .5], [2.45, .68], [2.45, 1.08], [2.33, 1.18], [.78, 1.27], [-2.45, 1.27]],
-    cab: [[.78, 1.27], [.56, 1.98], [-2.4, 2.0], [-2.45, 1.27]],
-    win: [[[.62, 1.35], [.47, 1.9], [-.32, 1.9], [-.32, 1.35]], [[-.42, 1.35], [-.42, 1.9], [-1.28, 1.9], [-1.28, 1.35]], [[-1.38, 1.35], [-1.38, 1.9], [-2.3, 1.9], [-2.3, 1.35]]],
-    head: 'round', flare: true, snorkel: true, spare: true, rack: true, bar: true },
-  { id: 'luxury', W: 1.98, r: .42, wx: [-1.5, 1.48], ar: .5,
-    lower: [[-2.55, .52], [2.35, .52], [2.58, .72], [2.58, 1.02], [2.42, 1.2], [.98, 1.32], [-2.55, 1.36], [-2.6, 1.0]],
-    cab: [[.98, 1.32], [.22, 1.92], [-2.2, 1.95], [-2.55, 1.36]],
-    win: [[[.8, 1.4], [.24, 1.86], [-.42, 1.86], [-.42, 1.4]], [[-.52, 1.4], [-.52, 1.86], [-1.5, 1.86], [-1.5, 1.4]], [[-1.6, 1.4], [-1.6, 1.86], [-2.18, 1.88], [-2.42, 1.42]]],
-    head: 'rect', flare: false, chromeBelt: true, rails: true },
-  { id: 'retro', W: 1.9, r: .43, wx: [-1.32, 1.34], ar: .52,
-    lower: [[-2.2, .55], [2.1, .55], [2.3, .7], [2.3, 1.12], [2.18, 1.24], [.8, 1.3], [-2.25, 1.32]],
-    cab: [[.8, 1.3], [.6, 1.8], [-1.9, 1.82], [-2.22, 1.32]],
-    win: [[[.66, 1.38], [.52, 1.74], [-.4, 1.74], [-.4, 1.38]], [[-.5, 1.38], [-.5, 1.74], [-1.3, 1.74], [-1.3, 1.38]], [[-1.42, 1.42], [-1.42, 1.72], [-1.86, 1.74], [-2.08, 1.42]]],
-    head: 'round', flare: true, spare: true, whiteRoof: true, rack: true },
-  { id: 'pickup', W: 1.86, r: .41, wx: [-1.65, 1.5], ar: .5,
-    lower: [[-2.7, .52], [2.32, .52], [2.5, .68], [2.5, 1.06], [2.36, 1.17], [.9, 1.25], [-.95, 1.27], [-.95, 1.22], [-2.7, 1.22]],
-    cab: [[.9, 1.25], [.5, 1.9], [-.86, 1.92], [-.95, 1.27]],
-    win: [[[.74, 1.32], [.46, 1.84], [-.08, 1.84], [-.08, 1.32]], [[-.16, 1.32], [-.16, 1.84], [-.78, 1.84], [-.82, 1.32]]],
-    head: 'rect', flare: true, bed: true, bar: true },
   /* موديلات حقيقية (GLB) يحمّلها اللاعب عند الحاجة: الطول 4.8 م، المقدمة نحو +x */
-  { id: 'patrol', glb: 'enjad-cars/patrol.glb', W: 1.85, r: .43, wx: [-1.4, 1.45], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'pajero', glb: 'enjad-cars/pajero.glb', W: 1.88, r: .44, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'lc', glb: 'enjad-cars/landcruiser.glb', W: 2.0, r: .46, wx: [-1.45, 1.45], ar: .52, front: 2.4, rear: -2.4,
+  { id: 'patrol', glb: 'enjad-cars/patrol.glb', W: 1.85, r: .43, wx: [-1.4, 1.45], ar: .5, front: 2.4, rear: -2.4, wcut: { '@mesh_8': 'alloy' } },
+  { id: 'pajero', glb: 'enjad-cars/pajero.glb', mats: { '@mesh_0': 'tire', '@mesh_21': 'alloy' }, cut: { '@mesh_21': [.385, 'tireSide'] }, W: 1.88, r: .44, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'lc', glb: 'enjad-cars/landcruiser.glb', sm: 42, mt: 1, W: 2.0, r: .46, wx: [-1.45, 1.45], ar: .52, front: 2.4, rear: -2.4,
     mats: {"paint.006":"paint","paint.004":"paint","Material.016":"glass","glass":"head","Material.065":"tire","paint.003":"alloy","paint.001":"trim","paint.002":"tail","paint.005":"chrome","Material.071":"black","Material.013":"chrome","Material.018":"chrome","Material.069":"black","Material.070":"black","Material.076":"black","Material.077":"black"} },
-  { id: 'fortuner', glb: 'enjad-cars/fortuner.glb', W: 1.9, r: .45, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4,
+  { id: 'fortuner', glb: 'enjad-cars/fortuner.glb', sm: 60, mt: 1, W: 1.9, r: .45, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4,
     mats: {"Material.005":"paint","Material_20.001":"paint","Material_4.001":"trim","glass.003":"glass","Material_8.001":"glass","Aluminum Polished":"alloy","RimMaterial":"alloy","esr cs1 gloss black":"alloy","Car rubber wheel":"tire","paint":"alloy","paint.004":"alloy","glass":"head"} },
   { id: 'hilux', glb: 'enjad-cars/hilux.glb', W: 1.85, r: .4, wx: [-1.4, 1.6], ar: .5, front: 2.55, rear: -2.55 },
   { id: 'fj', glb: 'enjad-cars/fj.glb', W: 1.95, r: .46, wx: [-1.44, 1.49], ar: .5, front: 2.3, rear: -2.3 },
@@ -188,15 +169,64 @@ function carY(o, root) {
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m); a[i] = v.y; }
   g.setAttribute('carY', new THREE.BufferAttribute(a, 1));
 }
+/* بعض الملفات اتجاهات أسطحها مضغوطة فتطلع السيارة كأنها مصدومة: نعيد حسابها بنعومة مع حفظ الحواف الحادة */
+function creaseNormals(o, deg) {
+  let g = o.geometry; if (g.userData.cr) { o.geometry = g.userData.cr; return; }
+  const orig = g; if (g.index) g = g.toNonIndexed();
+  const p = g.attributes.position, c = p.count, N = new Float32Array(c * 3), groups = new Map(), q = x => Math.round(x * 2e3);
+  const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), ct = Math.cos(deg * Math.PI / 180);
+  for (let i = 0; i < c - 2; i += 3) {
+    A.fromBufferAttribute(p, i); B.fromBufferAttribute(p, i + 1); C.fromBufferAttribute(p, i + 2); C.sub(B); A.sub(B); C.cross(A).normalize();
+    for (let j = 0; j < 3; j++) { N.set([C.x, C.y, C.z], (i + j) * 3); const k = q(p.getX(i + j)) + ',' + q(p.getY(i + j)) + ',' + q(p.getZ(i + j)); let l = groups.get(k); if (!l) groups.set(k, l = []); l.push(i + j); }
+  }
+  const O = new Float32Array(c * 3);
+  for (const l of groups.values()) for (const i of l) {
+    let x = 0, y = 0, z = 0;
+    for (const j of l) { const d = N[i * 3] * N[j * 3] + N[i * 3 + 1] * N[j * 3 + 1] + N[i * 3 + 2] * N[j * 3 + 2]; if (d >= ct) { x += N[j * 3]; y += N[j * 3 + 1]; z += N[j * 3 + 2]; } }
+    const s = Math.hypot(x, y, z) || 1; O[i * 3] = x / s; O[i * 3 + 1] = y / s; O[i * 3 + 2] = z / s;
+  }
+  g.setAttribute('normal', new THREE.BufferAttribute(O, 3)); orig.userData.cr = g; o.geometry = g;
+}
+/* نقسم الجنط: الوجه الظاهر فضي، والجزء الداخلي غامق حتى ما يبان كأنه جنط بلا كفر */
+function splitZ(o, thr, a, b) {
+  const g = o.geometry;
+  if (!g.userData.sz) {
+    const pa = g.attributes.position, ix = g.index ? g.index.array : null, n = ix ? ix.length : pa.count, A = [], B = [];
+    for (let t = 0; t < n; t += 3) {
+      const i0 = ix ? ix[t] : t, i1 = ix ? ix[t + 1] : t + 1, i2 = ix ? ix[t + 2] : t + 2;
+      const z = (Math.abs(pa.getZ(i0)) + Math.abs(pa.getZ(i1)) + Math.abs(pa.getZ(i2))) / 3;
+      (z < thr ? B : A).push(i0, i1, i2);
+    }
+    g.setIndex(A.concat(B)); g.clearGroups(); g.addGroup(0, A.length, 0); g.addGroup(A.length, B.length, 1); g.userData.sz = 1;
+  }
+  o.material = [MAT[a], MAT[b]];
+}
+/* أجزاء من الجنط مرسومة بنفس مادة الصبغ: نخلي اللي داخل دائرة العجلة معدن */
+function splitW(o, root, M, pm, b) {
+  const g = o.geometry;
+  if (!g.userData.sw) {
+    root.updateMatrixWorld(true);
+    const m = new THREE.Matrix4().copy(root.matrixWorld).invert().multiply(o.matrixWorld);
+    const pa = g.attributes.position, ix = g.index ? g.index.array : null, n = ix ? ix.length : pa.count, A = [], B = [], v = new THREE.Vector3(), c = new THREE.Vector3();
+    for (let t = 0; t < n; t += 3) {
+      const i0 = ix ? ix[t] : t, i1 = ix ? ix[t + 1] : t + 1, i2 = ix ? ix[t + 2] : t + 2; c.set(0, 0, 0);
+      for (const i of [i0, i1, i2]) c.add(v.fromBufferAttribute(pa, i)); c.multiplyScalar(1 / 3).applyMatrix4(m);
+      (M.wx.some(x => Math.hypot(c.x - x, c.y - M.r) < M.r * .82) ? B : A).push(i0, i1, i2);
+    }
+    g.setIndex(A.concat(B)); g.clearGroups(); g.addGroup(0, A.length, 0); g.addGroup(A.length, B.length, 1); g.userData.sw = 1;
+  }
+  o.material = [pm, MAT[b]];
+}
 function skinGLB(root, hex, M) {
   baseMats();
   const map = (M && M.mats) || {};
   root.traverse(o => {
     if (!o.isMesh) return;
-    const nm = o.material && o.material.name, k = map[nm];
+    if (M && M.sm) creaseNormals(o, M.sm);
+    const nm = o.material && o.material.name, k = map[nm] || map['@' + o.name];
     /* بعض الموديلات أسماء موادها مختلفة: نحدد لكل مادة هل هي صبغ أو زجاج أو إطار ... */
-    if (k === 'paint' || (!k && nm === 'paint')) { carY(o, root); o.material = paintMat(hex, true); }
-    else if (k && MAT[k]) { o.material = MAT[k]; }
+    if (k === 'paint' || (!k && nm === 'paint')) { carY(o, root); o.material = paintMat(hex, true, M && M.mt); const w = M && M.wcut && M.wcut['@' + o.name]; if (w) splitW(o, root, M, o.material, w); }
+    else if (k && MAT[k]) { o.material = MAT[k]; const c = M.cut && M.cut['@' + o.name]; if (c) splitZ(o, c[0], k, c[1]); }
     else if (nm === 'glass') { o.material = MAT.glass; }
     else if (o.material) {
       const m = o.material; if (m.transmission) m.transmission = 0; if (m.opacity < 1 && m.transparent) { m.depthWrite = false; }
@@ -562,10 +592,12 @@ function syncCars() {
       const obj = makeCar(tm.model, tm.paint); R.scene.add(obj);
       c = R.cars[i] = { obj, key, df: tm.frac, tf: tm.frac, lane: 0, lab: el('div', 'nj3lab', R.labels), lost: tm.lost || 0, spin: 0, sink: tm.stuck ? .38 : 0, exitAnim: 0, wasStuck: !!tm.stuck, slot: i };
     }
-    if ((tm.lost || 0) > c.lost) { c.spin = 2.6; c.lost = tm.lost; }
-    if (c.wasStuck && !tm.stuck) { c.exitAnim = 2.2; c.spin = 2.2; }
+    /* أي سيارة يصير لها شي (تمشي، تطلع من الغراز، تدور) تروح لها الكاميرا شوي ثم ترجع لصاحب الدور */
+    const spot = s => { const u = R.moving === i ? R.moveUntil : 0; R.moving = i; R.moveUntil = Math.max(u, R.t + s); };
+    if ((tm.lost || 0) > c.lost) { c.spin = 2.6; c.lost = tm.lost; spot(3.5); }
+    if (c.wasStuck && !tm.stuck) { c.exitAnim = 2.2; c.spin = 2.2; spot(4.5); }
     c.wasStuck = !!tm.stuck;
-    if (tm.frac > c.tf + 1e-6) { R.moving = i; R.moveUntil = R.t + 1.5 + (tm.frac - c.df) * 40; }
+    if (tm.frac > c.tf + 1e-6) spot(Math.max(4, 2 + (tm.frac - c.df) * 40));
     c.tf = tm.frac;
     c.lab.innerHTML = '<b style="--c:' + tm.col + '">' + esc(tm.name) + '</b><span>' + (tm.out ? '💧 خارج' : tm.stuck === 'sand' ? '🏜️ مغرزة' : tm.stuck === 'rope' ? '🪢 يسحب' : ar(Math.round(tm.km)) + ' كم') + '</span>';
     c.lab.classList.toggle('cur', S.focus === i); c.lab.classList.toggle('out', !!tm.out);
@@ -641,9 +673,63 @@ function frame(dt) {
   R.sun.target.position.copy(R.camLook); R.sun.position.copy(R.camLook).addScaledVector(R.sunDir, 250);
   R.renderer.render(R.scene, R.camera);
 }
+/* الكاميرا الحرة: يشغّلها المقدم متى ما بغى ويتحكم فيها بنفسه */
+function fcOn(on) {
+  if (!R) return false; on = !!on; if (on === !!R.free) return on;
+  const cv = R.renderer.domElement;
+  if (on) {
+    const d = new THREE.Vector3().subVectors(R.camPos, R.camLook), L = Math.max(6, d.length());
+    R.free = { t: R.camLook.clone(), yaw: Math.atan2(d.x, d.z), pit: Math.asin(Math.min(.98, Math.max(.06, d.y / L))), dist: Math.min(L, 400), p: new Map(), pd: 0, keys: {} };
+    cv.style.touchAction = 'none'; cv.style.cursor = 'grab';
+    if (!R.fcB) { R.fcB = 1; fcBind(cv); }
+  } else { R.free = null; cv.style.touchAction = ''; cv.style.cursor = ''; }
+  return on;
+}
+function fcPan(F, dx, dy) {
+  const s = F.dist * .0017, sy = Math.sin(F.yaw), cy = Math.cos(F.yaw);
+  F.t.x += (-cy * dx - sy * dy) * s; F.t.z += (sy * dx - cy * dy) * s;
+}
+function fcBind(cv) {
+  const F = () => R && R.free;
+  cv.addEventListener('pointerdown', e => {
+    const f = F(); if (!f) return; try { cv.setPointerCapture(e.pointerId); } catch (_) { }
+    f.p.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button, sh: e.shiftKey || e.ctrlKey || e.metaKey }); f.pd = 0; cv.style.cursor = 'grabbing';
+  });
+  cv.addEventListener('pointermove', e => {
+    const f = F(); if (!f || !f.p.has(e.pointerId)) return;
+    const o = f.p.get(e.pointerId), dx = e.clientX - o.x, dy = e.clientY - o.y; o.x = e.clientX; o.y = e.clientY;
+    if (f.p.size >= 2) {
+      const a = [...f.p.values()], nd = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      if (f.pd > 0 && nd > 0) f.dist = Math.min(700, Math.max(3, f.dist * f.pd / nd)); f.pd = nd;
+      fcPan(f, dx / 2, dy / 2);
+    } else if (o.b === 2 || o.b === 1 || o.sh) fcPan(f, dx, dy);
+    else { f.yaw -= dx * .006; f.pit = Math.min(1.45, Math.max(.04, f.pit + dy * .005)); }
+  });
+  const up = e => { const f = F(); if (!f) return; f.p.delete(e.pointerId); f.pd = 0; if (!f.p.size) cv.style.cursor = 'grab'; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', e => { const f = F(); if (!f) return; e.preventDefault(); f.dist = Math.min(700, Math.max(3, f.dist * Math.exp(e.deltaY * .0012))); }, { passive: false });
+  cv.addEventListener('contextmenu', e => { if (F()) e.preventDefault(); });
+  const kk = { ArrowUp: 'f', w: 'f', W: 'f', 'ص': 'f', ArrowDown: 'b', s: 'b', S: 'b', 'س': 'b', ArrowLeft: 'l', a: 'l', A: 'l', 'ش': 'l', ArrowRight: 'r', d: 'r', D: 'r', 'ي': 'r', q: 'o', Q: 'o', '-': 'o', e: 'i', E: 'i', '+': 'i', '=': 'i' };
+  addEventListener('keydown', e => { const f = F(), t = e.target; if (!f || !kk[e.key] || (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName))) return; f.keys[kk[e.key]] = 1; if (e.key.indexOf('Arrow') === 0) e.preventDefault(); });
+  addEventListener('keyup', e => { const f = F(); if (f && kk[e.key]) f.keys[kk[e.key]] = 0; });
+  addEventListener('blur', () => { const f = F(); if (f) f.keys = {}; });
+}
+function fcFrame(dt) {
+  const f = R.free, K = f.keys, v = f.dist * .9 * dt;
+  if (K.f) fcPan(f, 0, -v / (f.dist * .0017)); if (K.b) fcPan(f, 0, v / (f.dist * .0017));
+  if (K.l) fcPan(f, -v / (f.dist * .0017), 0); if (K.r) fcPan(f, v / (f.dist * .0017), 0);
+  if (K.o) f.dist = Math.min(700, f.dist * Math.exp(dt * 1.3)); if (K.i) f.dist = Math.max(3, f.dist * Math.exp(-dt * 1.3));
+  f.t.x = Math.max(-4000, Math.min(4000, f.t.x)); f.t.z = Math.max(-4000, Math.min(4000, f.t.z));
+  f.t.y += (height(f.t.x, f.t.z) + 1 - f.t.y) * Math.min(1, dt * 6);
+  const h = Math.cos(f.pit) * f.dist, w = new THREE.Vector3(f.t.x + Math.sin(f.yaw) * h, f.t.y + Math.sin(f.pit) * f.dist, f.t.z + Math.cos(f.yaw) * h);
+  const gy = height(w.x, w.z) + 1.2; if (w.y < gy) w.y = gy;
+  const q1 = 1 - Math.exp(-dt * 12); R.camPos.lerp(w, q1); R.camLook.lerp(f.t, q1);
+  R.camera.position.copy(R.camPos); R.camera.lookAt(R.camLook);
+}
 let _ho; function HEADON() { return _ho || (_ho = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff4cc, emissiveIntensity: 3.2 })); }
 function camFrame(dt) {
   const S = R.state, mode = S.mode;
+  if (R.free && mode !== 'title') { fcFrame(dt); return; }
   let want, look;
   const carPos = i => R.cars[i] && R.cars[i].obj.position;
   const ang = R.t * .06;
@@ -663,7 +749,7 @@ function camFrame(dt) {
       const gy = height(want.x, want.z) + 2.2; if (want.y < gy) want.y = gy;
     }
   }
-  const k = R.snap ? 1 : 1 - Math.exp(-dt * (mode === 'title' ? .6 : 1.7)); if (R.snap) { R.snap = 0; R.camLook.copy(look); }
+  const k = R.snap ? 1 : 1 - Math.exp(-dt * (mode === 'title' ? .6 : R.t < R.moveUntil ? 2.6 : 1.7)); if (R.snap) { R.snap = 0; R.camLook.copy(look); }
   R.camPos.lerp(want, k); R.camLook.lerp(look, 1 - Math.exp(-dt * 2.6));
   R.camera.position.copy(R.camPos); R.camera.lookAt(R.camLook);
 }
@@ -715,4 +801,4 @@ function thumb(mi, hex, w, h) {
 }
 window.addEventListener('pointerdown', () => { try { audioInit(); } catch (e) { } }, { once: false, passive: true });
 window.addEventListener('keydown', () => { try { audioInit(); } catch (e) { } }, { passive: true });
-window.NJ3D = { sfx, mute: audioMute, muted: audioMuted, mount, setState, unmount, thumb, models: MODELS.length, preload: () => Promise.all(MODELS.filter(m => m.glb).map(loadGLB)) };
+window.NJ3D = { freeCam: fcOn, freeOn: () => !!(R && R.free), sfx, mute: audioMute, muted: audioMuted, mount, setState, unmount, thumb, models: MODELS.length, preload: () => Promise.all(MODELS.filter(m => m.glb).map(loadGLB)) };
