@@ -225,6 +225,32 @@ tent = '<path d="M266 104l26-36 26 36z" fill="#1b1a4b"/><path d="M286 104l6-10 6
 camel = ''
 C["journey"] = wrap(b + dunes + path + shadow(flags, 2, 3) + shadow(tent) + '<circle cx="30" cy="190" r="9" fill="#ffd23f" stroke="#1b1a2e" stroke-width="3"/>' + spark(160, 40, 7) + spark(80, 60, 5))
 
+
+# ---------- إنجاد ----------
+def jeep(c, stuck=False):
+    s = '<ellipse cx="0" cy="2" rx="58" ry="7" fill="#000" opacity=".22"/>'
+    s += '<circle cx="-58" cy="-30" r="10" fill="#26262e" stroke="#111" stroke-width="2"/>'
+    s += '<path d="M-54 -12V-32Q-54 -40 -46 -40H-24L-12 -60H32L44 -40H50Q58 -39 58 -30V-12Z" fill="%s" stroke="#16141c" stroke-width="3" stroke-linejoin="round"/>' % c
+    s += '<path d="M-54 -26H58" stroke="#fff" stroke-width="4" opacity=".35"/>'
+    s += '<path d="M-18 -42L-8 -56H10V-42Z" fill="#bfe3f7" stroke="#16141c" stroke-width="2"/><path d="M14 -42V-56H30L40 -42Z" fill="#bfe3f7" stroke="#16141c" stroke-width="2"/>'
+    s += '<rect x="-16" y="-68" width="50" height="5" rx="2" fill="#2a2830"/><rect x="-12" y="-80" width="12" height="12" rx="2" fill="#d9342b" stroke="#16141c" stroke-width="2"/><rect x="4" y="-77" width="24" height="9" rx="3" fill="#7a5a3a" stroke="#16141c" stroke-width="2"/>'
+    s += '<circle cx="54" cy="-30" r="4" fill="#ffe9a0" stroke="#16141c" stroke-width="1.5"/>'
+    for x in (-30, 32):
+        s += '<circle cx="%d" cy="-12" r="13" fill="#1b1a20"/><circle cx="%d" cy="-12" r="6" fill="#9b9ba6"/>' % (x, x)
+    if stuck:
+        s += '<path d="M-66 2Q-54 -18 -36 -6Q-26 -20 -14 -4Q2 -12 14 -4Q30 -22 46 -6Q58 -16 70 2Z" fill="#f0c27e" stroke="#c48a45" stroke-width="2"/>'
+    return s
+ID = "enjad"
+b = '<defs><linearGradient id="genjad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc0ef"/><stop offset=".6" stop-color="#cfe9f2"/><stop offset="1" stop-color="#f7d79c"/></linearGradient></defs><rect width="320" height="220" fill="url(#genjad)"/>' + \
+    '<circle cx="262" cy="46" r="40" fill="#fff3b0" opacity=".45"/><circle cx="262" cy="46" r="20" fill="#fff8d8"/>'
+dunes = '<path d="M0 104L40 88L80 98L130 74L170 94L220 80L262 96L320 84V130H0Z" fill="#c99d7c" opacity=".8"/>' + \
+    '<path d="M0 124Q70 98 150 120T320 114V220H0Z" fill="#f3c88c"/><path d="M0 160Q90 136 180 158T320 152V220H0Z" fill="#e3a35d"/>'
+road = '<path d="M250 210C200 196 196 160 150 160S90 128 46 110" stroke="#b8803f" stroke-width="20" fill="none" stroke-linecap="round" opacity=".45"/><path d="M250 210C200 196 196 160 150 160S90 128 46 110" stroke="#f6dcae" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M250 210C200 196 196 160 150 160S90 128 46 110" stroke="#c48c50" stroke-width="1.5" fill="none" stroke-dasharray="6 7"/>'
+camp = '<g transform="translate(40 108)"><path d="M-22 0L-8 -22L6 0Z" fill="#fbf4e6" stroke="#5a3a1a" stroke-width="2"/><path d="M14 0V-40" stroke="#3a2a1a" stroke-width="2.5"/><path d="M14 -40H34L29 -34L34 -28H14Z" fill="#d9342b"/></g>'
+cars = '<g transform="translate(222 196) scale(-1.05 1.05)">' + jeep("#2f62d6", True) + '</g>' + '<g transform="translate(132 168) scale(-.72 .72)">' + jeep("#ff8a1f") + '</g>'
+can = '<g transform="translate(272 150) rotate(-12)"><path d="M0 0h20l6 6v24a3 3 0 0 1-3 3H0a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" fill="#d9342b" stroke="#5a1410" stroke-width="2"/><path d="M3 8l16 20M19 8L3 28" stroke="#f08a80" stroke-width="2.5"/></g>'
+C["enjad"] = wrap(b + dunes + road + camp + shadow(cars, 3, 3, .18) + shadow(can) + spark(196, 30, 7) + spark(120, 50, 5))
+
 # ---------- سلّم الخمسة عشر ----------
 ID = "ladder"
 b = bg("#ffb020", "#7c2d12", 150, 40)
