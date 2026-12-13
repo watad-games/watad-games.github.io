@@ -151,9 +151,11 @@ const MODELS = [
   { id: 'gclass', glb: 'enjad-cars/gclass.glb', W: 1.95, r: .43, wx: [-1.33, 1.6], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'prado', glb: 'enjad-cars/prado.glb', W: 1.95, r: 0.38, wx: [-1.3, 1.45], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'tahoe', glb: 'enjad-cars/tahoe.glb', W: 1.9, r: 0.38, wx: [-1.31, 1.45], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'raptor', glb: 'enjad-cars/raptor.glb', W: 1.95, r: 0.355, wx: [-1.37, 1.63], ar: .5, front: 2.4, rear: -2.4 }
+  { id: 'raptor', glb: 'enjad-cars/raptor.glb', W: 1.95, r: 0.355, wx: [-1.37, 1.63], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'yukon', glb: 'enjad-cars/yukon.glb', W: 1.96, r: .45, wx: [-1.45, 1.42], ar: .5, front: 2.4, rear: -2.4 }
 ];
 /* تحميل الموديلات الحقيقية مرة واحدة والاحتفاظ بها */
+let AOT = null, AOM = null;
 const GLB = {};
 function loadGLB(M) {
   if (GLB[M.id]) return GLB[M.id].p;
@@ -358,6 +360,9 @@ function makeCar(mi, hex) {
   if (!G) M.wx.forEach(wx => [1, -1].forEach(sg => { const wh = wheel(r, .3); wh.position.set(wx, r, sg * (W / 2 - .12)); if (sg < 0) wh.rotation.y = Math.PI; car.add(wh); wheels.push(wh); }));
   /* ظل ناعم تحت السيارة */
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.4).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: SHT(), transparent: true, depthWrite: false, opacity: .55 })); sh.position.y = .03; sh.renderOrder = 1; car.add(sh);
+  { /* ظل التلامس تحت السيارة (من صورة الظل) */
+    if (!AOT) { AOT = new THREE.TextureLoader().load('enjad-cars/ao.png'); AOT.colorSpace = THREE.SRGBColorSpace; AOM = new THREE.MeshBasicMaterial({ map: AOT, transparent: true, opacity: .8, depthWrite: false, color: 0x000000, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); }
+    const ao = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.9, (front - rear) * 1.16), AOM); ao.rotation.x = -Math.PI / 2; ao.rotation.z = Math.PI / 2; ao.position.y = .04; ao.renderOrder = 3; car.add(ao); }
   car.userData = { body, wheels, heads, M, front, rear, mounds, ropeG };
   return car;
 }
