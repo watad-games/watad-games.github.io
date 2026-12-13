@@ -152,7 +152,11 @@ const MODELS = [
   { id: 'prado', glb: 'enjad-cars/prado.glb', W: 1.95, r: 0.38, wx: [-1.3, 1.45], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'tahoe', glb: 'enjad-cars/tahoe.glb', W: 1.9, r: 0.38, wx: [-1.31, 1.45], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'raptor', glb: 'enjad-cars/raptor.glb', W: 1.95, r: 0.355, wx: [-1.37, 1.63], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'yukon', glb: 'enjad-cars/yukon.glb', W: 1.96, r: .45, wx: [-1.45, 1.42], ar: .5, front: 2.4, rear: -2.4 }
+  { id: 'yukon', glb: 'enjad-cars/yukon.glb', W: 1.96, r: .45, wx: [-1.45, 1.42], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'suburban', glb: 'enjad-cars/suburban.glb', W: 1.7, r: 0.345, wx: [-1.23, 1.6], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'sierra', glb: 'enjad-cars/sierra.glb', W: 1.64, r: 0.33, wx: [-1.53, 1.6], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'silverado', glb: 'enjad-cars/silverado.glb', W: 1.72, r: 0.36, wx: [-1.44, 1.63], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'defender', glb: 'enjad-cars/defender.glb', W: 1.89, r: 0.39, wx: [-1.3, 1.57], ar: .5, front: 2.4, rear: -2.4 }
 ];
 /* تحميل الموديلات الحقيقية مرة واحدة والاحتفاظ بها */
 let AOT = null, AOM = null;
