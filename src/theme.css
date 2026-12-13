@@ -339,3 +339,52 @@ h2{font-weight:700}
 .hxal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .hxal>div{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:var(--card2)}
 .hxal b{font-size:.85rem}
+/* ===== الألعاب الجديدة على قوالب الموقع (لوحات الكشف) ===== */
+/* أنت وحظك: الأوراق المقلوبة نفس لوحات الكشف */
+.lcgrid{gap:8px}
+.lccard{position:relative;overflow:hidden;border:0!important;border-radius:14px;background:linear-gradient(180deg,var(--pn2),var(--pn))!important;color:var(--pnk)!important;font-family:Lalezar,Readex Pro,sans-serif;font-weight:400;font-size:1.45rem;border-bottom:4px solid rgba(0,0,0,.35)!important;box-shadow:var(--shb);backdrop-filter:none}
+.lccard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 12px,transparent 12px 24px);pointer-events:none}
+.lccard span{position:relative}
+.lccard[disabled]{opacity:1}
+.lccard.can{box-shadow:0 0 0 2px var(--pnk),var(--shb)}
+@media (hover:hover){.lccard.can:hover{filter:brightness(1.15);transform:translateY(-2px)}}
+.lccard.o{font-size:1.3rem;color:#fff!important;border-bottom:4px solid rgba(0,0,0,.3)!important;animation:lkpop .35s ease;box-shadow:none}
+.lccard.o::before{display:none}
+.lccard.o.g{background:linear-gradient(180deg,#22c55e,#15803d)!important}
+.lccard.o.r{background:linear-gradient(180deg,#ef4444,#b91c1c)!important}
+.lccard.o.b{background:linear-gradient(180deg,#374151,#111827)!important}
+.lcleg{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.lcleg:first-of-type{border-top:0}
+.lcleg .lccard{width:46px;flex:none;aspect-ratio:3/4;display:grid;place-items:center;animation:none}
+.lcleg .n{display:flex;flex-direction:column;gap:2px}
+.lcteam{border:2px solid var(--c)!important;background:color-mix(in srgb,var(--c) 18%,var(--card))!important;color:var(--text)!important;font-weight:800}
+.crturn{border-top:4px solid var(--c)!important;box-shadow:0 0 30px -12px var(--c),var(--sh)}
+/* الكلمات المبعثرة: حروف بشكل لوحات الربط */
+.sctile{font-family:Lalezar,Readex Pro,sans-serif;font-weight:400;font-size:2.1rem;border-bottom:4px solid rgba(0,0,0,.25);box-shadow:0 12px 26px -12px var(--k)}
+.sctile.open{animation:lkpop .35s ease both}
+.sctile.open:nth-child(2){animation-delay:.05s}.sctile.open:nth-child(3){animation-delay:.1s}.sctile.open:nth-child(4){animation-delay:.15s}.sctile.open:nth-child(5){animation-delay:.2s}.sctile.open:nth-child(6){animation-delay:.25s}.sctile.open:nth-child(7){animation-delay:.3s}.sctile.open:nth-child(8){animation-delay:.35s}
+/* قوة الذاكرة */
+.mmcell{border-bottom:4px solid rgba(0,0,0,.25);box-shadow:0 12px 24px -14px rgba(0,0,0,.7)}
+/* من المجرم؟ */
+.crcase{border-top:4px solid var(--pnk)}
+.crtt{font-family:Lalezar,Readex Pro,sans-serif;font-weight:400;font-size:1.6rem;margin:8px 0 4px}
+.crscene{border:0;border-radius:18px;box-shadow:var(--shb)}
+.crsn{background:var(--pn);color:var(--pnk);border-radius:999px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.crspot{background:linear-gradient(180deg,var(--pn2),var(--pn));color:var(--pnt);border:2px solid var(--pnk);border-bottom-width:4px;border-radius:14px;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+button.crspot{animation:crp2 1.6s ease-in-out infinite}
+@keyframes crp2{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--pnk) 40%,transparent),0 6px 14px -6px rgba(0,0,0,.6)}}
+.crspot small{color:var(--pnt)}
+.crspot.done{background:var(--card);color:var(--text);border-color:#22c55e;opacity:1}.crspot.done small{color:var(--text)}
+.crspot.empty{background:rgba(255,255,255,.55);border-color:transparent;color:#1b1a2e;opacity:.6}.crspot.empty small{color:#1b1a2e}
+.crspot.pv{border-color:var(--c5)}
+.crs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 48px}
+.crs.open{border-inline-start:6px solid var(--pnk)}
+.crs b{font-weight:800}
+.crs .crl.cvn{position:absolute;top:10px;left:8px;width:34px;height:34px;font-size:1.2rem;border-radius:50%}
+.crs.hit{border:2px solid #22c55e;border-inline-start:6px solid #22c55e;box-shadow:0 0 28px -8px #22c55e}
+.crs.hit .crl.cvn{background:#22c55e;color:#fff}
+.crsay{background:color-mix(in srgb,var(--pnk) 10%,var(--card2));border-inline-start:3px solid var(--pnk);border-radius:10px}
+.crpv{color:var(--c5)}
+.cracc{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;background:var(--card2);padding:10px}
+.crres{border-inline-start:5px solid var(--c);padding-inline-start:10px}
+.crres .n{display:flex;align-items:center;gap:6px}

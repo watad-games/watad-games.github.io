@@ -84,3 +84,13 @@ button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .cover::after,.fdrow .cv::after,.lkw:not(.open)::after{content:"";position:absolute;inset-block:0;left:0;width:10px;background:linear-gradient(135deg,var(--w-ter) 25%,transparent 25%) 0 -5px/10px 10px,linear-gradient(45deg,var(--w-ter) 25%,transparent 25%) 0 -5px/10px 10px,linear-gradient(315deg,var(--w-saf) 25%,transparent 25%) 0 0/10px 10px,linear-gradient(225deg,var(--w-saf) 25%,transparent 25%) 0 0/10px 10px,var(--w-sand)}
 .cover,.fdrow .cv{border-radius:14px 4px 14px 4px!important}
 .cvn{border-radius:12px 3px 12px 3px}
+/* الألعاب الجديدة: زوايا الخيمة وشريط السدو */
+.lccard:not(.o)::after,.crspot:not(.done):not(.empty)::after{content:"";position:absolute;inset-block:0;left:0;width:7px;background:linear-gradient(135deg,var(--w-ter) 25%,transparent 25%) 0 -4px/7px 7px,linear-gradient(45deg,var(--w-ter) 25%,transparent 25%) 0 -4px/7px 7px,linear-gradient(315deg,var(--w-saf) 25%,transparent 25%) 0 0/7px 7px,linear-gradient(225deg,var(--w-saf) 25%,transparent 25%) 0 0/7px 7px,var(--w-sand)}
+.crspot{overflow:hidden;padding-left:12px}
+.lccard,.lcleg .lccard{border-radius:12px 4px 12px 4px}
+.sctile,.mmcell{border-radius:14px 4px 14px 4px}
+.crs,.cracc{border-radius:16px 4px 16px 4px}
+.crspot{border-radius:12px 4px 12px 4px}
+.crs .crl.cvn{border-radius:10px 3px 10px 3px}
+.crsn{border-radius:4px 12px 4px 12px;background:var(--w-sand);color:var(--w-ind);box-shadow:2px 2px 0 var(--w-ind)}
+.crscene{box-shadow:-5px 6px 0 var(--w-ind)}
