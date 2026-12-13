@@ -509,6 +509,9 @@ html[data-occ]:not([data-occ="def"])[data-theme="dark"]{--paper:#070a0d;--card2:
 /* ===== إنجاد بملء الشاشة ===== */
 #nj3d{position:fixed;inset:0;z-index:0;background:#c9a06a}
 #nj3d canvas{display:block}
+#rh3d{position:fixed;inset:0;z-index:0;background:#c9a06a}#rh3d canvas{display:block}
+.rhh .rhic{font-style:normal;font-size:1.9rem;line-height:1;flex:none;width:40px;text-align:center}
+@media (max-width:600px){.rhh .njh-board{inset-inline:6px;width:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:28vh}.rhh .njh-bh{display:none}.rhh .njr{grid-template-columns:16px 1fr auto;grid-template-areas:"e n k";padding:3px 7px;border-radius:9px;border-inline-start-width:4px}.rhh .njr.cur{transform:none}.rhh .njr em{font-size:.95rem}.rhh .njr-n small,.rhh .njr-bar{display:none}.rhh .njr-n b{font-size:.78rem}.rhh .njr-k{display:flex;align-items:baseline;gap:3px}.rhh .njr-k b{font-size:1.05rem}.rhh .njr-k small{font-size:.56rem}}
 .nj3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .nj3lab{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;transition:opacity .3s;font-family:inherit}
 .nj3lab b{background:var(--c);color:#fff;font-size:13px;font-weight:900;padding:3px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);text-shadow:0 1px 2px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.85)}
@@ -2784,7 +2787,8 @@ function rhMap(){var x=G.rh,W=340,cols=7,pts=[];for(var i=0;i<=x.len;i++){var ro
  var at={};G.teams.forEach(function(_,t){var i=x.pos[t]||0,n=at[i]=(at[i]||0)+1,p=pts[i],dx=((n-1)%3)*12-12,dy=-22-Math.floor((n-1)/3)*12;s+='<g transform="translate('+(p[0]+dx)+' '+(p[1]+dy)+')"><circle r="9" fill="'+COL[t%8]+'" stroke="#17121b" stroke-width="2.5"/><text y="4" text-anchor="middle" font-size="10" font-weight="900" fill="#17121b">'+ar(t+1)+'</text></g>';});
  return s+'</svg>';}
 function vRH(){
- var x=G.rh,h=topbar()+'<h1>🐪 رحلة القافلة</h1>';
+ if(rhFSon())return vRHFS();
+ var x=G.rh,h=topbar()+'<h1>🐪 رحلة القافلة</h1>'+(L.rh2d&&!REMOTE&&njGL()&&!window.WOFFILE?'<button class="sm g" data-a="rh3d">🎮 العرض ثلاثي الأبعاد</button>':'');
  if(!x.on||x.pos.length!==G.teams.length){return h+'<p class="muted">سباق على طريق القوافل. كل '+TW()+' بدوره يختار الصعوبة: سهل يقدّمه محطة، متوسط محطتين، صعب ٣ محطات. ⭐ تضاعف الإجابة الجاية، و🚀 دفعة محطتين. أول '+TW()+' يوصل 🏁 يفوز.</p>'+bigBtn("rhgo","🐪 ابدأ الرحلة")+'<div style="height:80px"></div>';}
  h+='<div class="card" style="padding:8px">'+rhMap()+'<div class="chips" style="justify-content:center">'+G.teams.map(function(_,t){return '<span class="chip" style="background:'+COL[t%8]+'">'+ar(t+1)+' · <bdi>'+esc(tname(t))+'</bdi>: '+ar(x.pos[t])+(x.gold[t]?' ⭐':'')+'</span>';}).join('')+'</div></div>';
  if(x.log)h+='<p style="text-align:center;font-weight:900">'+esc(x.log)+'</p>';
@@ -2795,6 +2799,38 @@ function vRH(){
  h+=x.st==="q"?bigBtn("rhrv","👀 اعرض الجواب")+'<button style="width:100%;margin-top:8px" data-a="rhchg">🔁 غيّر السؤال</button>':'<div class="top"><button class="g" style="flex:1;padding:14px" data-a="rhok">✓ صح</button><button style="flex:1;padding:14px" data-a="rhno">✗ خطأ</button></div>';
  return h+'<div style="height:80px"></div>';}
 
+/* رحلة القافلة ثلاثية الأبعاد: جمل لكل فريق يمشي على طريق القوافل لين الواحة (enjad3d.js يحمّلها مع إنجاد) */
+function rhFSon(){return G.v==="rh"&&!REMOTE&&!window.WOFFILE&&njGL()&&!L.rh2d;}
+function rhState(){var x=G.rh,on=x.on&&x.pos&&x.pos.length===G.teams.length;
+ return {mode:!on?"title":x.st==="end"?"end":"race",len:x.len||20,sp:RHS,focus:x.turn||0,win:on?x.win:-1,teams:G.teams.map(function(_,t){return {name:tname(t),col:COL[t%8],pos:on?x.pos[t]:0,gold:!!(on&&x.gold[t])};})};}
+function rhSync(shown){
+ var on=!!shown&&rhFSon(),host=document.getElementById("rh3d");
+ if(!on){if(host)host.style.display="none";if(window.RH3D)RH3D.unmount();return;}
+ document.documentElement.classList.add("njfs");
+ if(!host){host=document.createElement("div");host.id="rh3d";document.body.insertBefore(host,document.body.firstChild);}
+ host.style.display="";
+ if(!window.RH3D){if(window.NJ3D){L.rh2d=true;setTimeout(render,0);return;}if(!NJL){NJL=document.createElement("script");NJL.src="enjad3d.js";NJL.onload=function(){render();};NJL.onerror=function(){njGL.v=false;render();};document.head.appendChild(NJL);}return;}
+ try{RH3D.mount(host);RH3D.setState(rhState());}catch(e){njGL.v=false;render();}}
+function rhWhere(t){var x=G.rh,p=x.pos[t];return p>=x.len?"🏁 في الواحة":p?"المحطة "+ar(p):"البداية";}
+function rhTop(sub){return '<div class="njh-top"><div class="njh-brand"><b>رحلة القافلة</b><span>'+sub+'</span></div><div class="sp"></div>'+(!L.tv&&!REMOTE&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱 تحكم من الجوال</button>':'')+'<button class="njb ghost" data-a="rhmute" title="الصوت">'+(window.RH3D&&RH3D.muted()?'🔇':'🔊')+'</button><button class="njb ghost" data-a="rh2d">🗺️ عرض مبسّط</button><button class="njb ghost" data-a="home">✕ خروج</button></div>';}
+function vRHFS(){
+ var x=G.rh,on=x.on&&x.pos&&x.pos.length===G.teams.length,h='<div class="njh rhh">';
+ if(!window.RH3D)h+='<div class="njh-load"><div class="njspin"></div><b>نجهّز لكم القافلة…</b><span>أول مرة ياخذ ثواني</span></div>';
+ if(!on){
+  h+=rhTop("سباق الجمال إلى الواحة")+'<div class="njh-title"><small>🐪 جمال · آبار وخيام · واحة</small><h1>رحلة القافلة</h1><p>كل '+TW()+' له جمل بلونه على طريق القوافل. جاوبوا عشان تتقدمون محطة محطة، وأول جمل يوصل الواحة يفوز.</p>';
+  h+='<div class="njh-rules">'+[["🐪","كل "+TW()+" بدوره يختار صعوبة السؤال"],["🟢","سهل يقدّمه محطة، متوسط محطتين، صعب ٣ محطات"],["⭐","محطة النجمة: الإجابة الجاية مضاعفة"],["🚀","محطة الدفعة: يتقدم محطتين زيادة"],["🌴","أول جمل يوصل الواحة يفوز ويآخذ ٥ نقاط"]].map(function(r){return '<div><i class="rhic">'+r[0]+'</i><span>'+r[1]+'</span></div>';}).join('')+'</div>';
+  h+='<div class="njh-tlabel">يختار المقدم الصعوبة ويقرأ السؤال، والكل يتابع على الشاشة</div><button class="njb big go" data-a="rhgo">🐪 ابدأ الرحلة</button></div>';
+  return h+'</div>';}
+ h+=rhTop(ar(x.len)+' محطة للواحة');
+ var ord=G.teams.map(function(_,t){return t;}).sort(function(a,b){return x.pos[b]-x.pos[a];});
+ h+='<div class="njh-board"><div class="njh-bh">الترتيب</div>'+ord.map(function(t,i){return '<div class="njr'+(t===x.turn&&x.st!=="end"?' cur':'')+'" style="--c:'+COL[t%8]+';--p:'+COL[t%8]+'"><em>'+ar(i+1)+'</em><div class="njr-n"><b>'+esc(tname(t))+'</b><small><i></i>'+rhWhere(t)+(x.gold[t]?' · ⭐ مضاعفة':'')+'</small><div class="njr-bar"><s style="width:'+(x.pos[t]/x.len*100).toFixed(1)+'%"></s></div></div><div class="njr-k"><b>'+ar(Math.max(0,x.len-x.pos[t]))+'</b><small>باقي</small></div></div>';}).join('')+'</div>';
+ if(x.log)h+='<div class="njh-log">'+esc(x.log)+'</div>';
+ var t=x.turn,c=COL[t%8];
+ if(x.st==="end"){h+='<div class="njh-end"><small>🌴 الواحة</small><h2>'+esc(tname(x.win))+'</h2><p>وصل جملهم الواحة أول · +٥ نقاط</p><div><button class="njb go" data-a="rhgo">🔄 رحلة جديدة</button><button class="njb ghost" data-a="home">خروج</button></div></div>';return h+'</div>';}
+ h+='<div class="njh-bottom" style="--c:'+c+'">';
+ if(x.st==="pick")h+='<div class="njh-turn"><div class="njh-who"><small>الدور على</small><b>'+emb(t)+esc(tname(t))+'</b><span>'+rhWhere(t)+(x.gold[t]?' · ⭐ إجابتهم الجاية مضاعفة':'')+'</span></div><div class="njh-lv"><div class="tvonly">المقدم يختار صعوبة السؤال…</div>'+[[200,"سهل","محطة"],[400,"متوسط","محطتين"],[600,"صعب","٣ محطات"]].map(function(o){return '<button class="njb lv" data-a="rhlv" data-v="'+o[0]+'"><b>'+o[1]+'</b><small>🐪 '+o[2]+(x.gold[t]?' × ٢':'')+'</small></button>';}).join('')+'</div></div>';
+ else{var r=Q(x.q),stp=x.lv===600?3:x.lv===400?2:1;h+='<div class="njh-q"><div class="njh-qh"><b style="color:'+tc(c)+'">'+esc(tname(t))+'</b><span>'+(x.lv===600?'صعب':x.lv===400?'متوسط':'سهل')+'</span><span>🐪 '+ar(x.gold[t]?stp*2:stp)+' '+(stp===1&&!x.gold[t]?'محطة':'محطات')+'</span>'+genTimer()+'</div><h2>'+(r?esc(r[1]):'')+'</h2>'+(x.st==="rev"?'<div class="njh-ans">'+(r?esc(r[2]):'')+'</div>':(r?peekBox(esc(r[2])):''))+'<div class="njh-qa">'+(x.st==="q"?'<button class="njb go" data-a="rhrv">👀 اعرض الجواب</button><button class="njb ghost sm" data-a="rhchg">🔁 غيّر السؤال</button>':'<button class="njb ok" data-a="rhok">✓ صح</button><button class="njb no" data-a="rhno">✗ خطأ</button>')+'</div></div>';}
+ return h+'</div></div>';}
 /* ---------- إنجاد: تحدي البقاء في البر ---------- */
 var NJITEMS=[
  {k:"rope",n:"الواير",p:75,d:"يطلّعك من الغراز، وتبدأ تمشي"},
@@ -3336,6 +3372,7 @@ function more3Act(a,el,v,t){
  var k=G.ka,x;
  if(a==="kan"){k.n=cyc(k.n,[10,15,20,5]);}else if(a==="kat"){k.t=cyc(k.t,[20,30,15,10]);}
  else if(a==="kago"){kaStart();}else if(a==="kachg"){kaSwap();}else if(a==="karv"){if(!k.rev&&k.q)kaReveal();}else if(a==="kanx"){kaNext();}else if(a==="kaset"){k.on=false;}
+ else if(a==="rh2d"){L.rh2d=true;render();return "local";}else if(a==="rh3d"){L.rh2d=false;render();return "local";}else if(a==="rhmute"){if(window.RH3D)RH3D.mute();render();return "local";}
  else if(a==="rhgo"){rhStart();}else if(a==="rhlv"){rhDraw(v);}else if(a==="rhchg"){if(G.rh.st==="q")rhDraw(G.rh.lv);}else if(a==="rhrv"){G.rh.st="rev";}else if(a==="rhok"){rhAns(true);}else if(a==="rhno"){rhAns(false);}
  else if(a==="ldgo"){ldStart(t);}else if(a==="ldnew"){G.ld.on=false;}
  else if(a==="ldsel"){if(G.ld.st==="q"&&G.ld.hide.indexOf(v)<0)G.ld.sel=v;}
@@ -4419,7 +4456,7 @@ function render(){
  if(G.v==="ka"&&G.ka.q&&Date.now()<G.ka.qAt){setTimeout(vReady,200);clearTimeout(window.KAT);window.KAT=setTimeout(render,G.ka.qAt-Date.now()+80);}
 }
 /* ما نعيد بناء الصفحة إذا ما تغير شي (مثل نبضات حضور اللاعبين كل كم ثانية) */
-var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh">')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}if(h===APPH&&app.firstChild)return;APPH=h;var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});app.innerHTML=h;sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
+var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh">')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}try{rhSync(h.indexOf('<div class="njh rhh">')>=0);}catch(e){}if(h===APPH&&app.firstChild)return;APPH=h;var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});app.innerHTML=h;sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
 function renderInner(){
  app.classList.toggle("tv",!!L.tv);a11yApply();
  if(/demo=1/.test(location.hash)){var dgm=(location.hash.match(/[&#]g=(\w+)/)||[])[1],fresh=!G.teams.length;if(fresh){L.nTeams=2;L.names=["الصقور","النمور"];mk();}if(G.grp)grpEnd();G.v="home";if(dgm&&GAMES.some(function(x){return x.id===dgm;})){if(SOLOG.indexOf(dgm)>=0&&!G.indiv)G.indiv=true;try{startGame(dgm);}catch(_){G.v="home";}}saveLocal();try{history.replaceState(null,"",location.pathname+location.search+"#solo");}catch(_){}if(fresh)setTimeout(function(){toast("👋 هذي جلسة تجريبية، اختر أي لعبة وجرّب");},400);}document.documentElement.classList.toggle("tvh",!!L.tv);document.documentElement.setAttribute("data-occ",G.theme||"def");

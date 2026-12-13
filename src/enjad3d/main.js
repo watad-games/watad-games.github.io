@@ -814,3 +814,7 @@ function thumb(mi, hex, w, h) {
 window.addEventListener('pointerdown', () => { try { audioInit(); } catch (e) { } }, { once: false, passive: true });
 window.addEventListener('keydown', () => { try { audioInit(); } catch (e) { } }, { passive: true });
 window.NJ3D = { freeCam: fcOn, freeOn: () => !!(R && R.free), sfx, mute: audioMute, muted: audioMuted, mount, setState, unmount, thumb, models: MODELS.length, preload: () => Promise.all(MODELS.filter(m => m.glb).map(loadGLB)) };
+
+/* رحلة القافلة ثلاثية الأبعاد (caravan.js) تشارك نفس الملف عشان three والصحراء ما يتحمّلون مرتين */
+export { duneH, fbm, hash, sstep, cnv, sandTex, dotTex, signTex, particles };
+import './caravan.js';
