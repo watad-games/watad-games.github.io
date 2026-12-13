@@ -126,6 +126,8 @@ def build():
     shutil.copy(os.path.join(SRC, 'quran.json'), os.path.join(OUT, 'quran.json'))
     if os.path.exists(os.path.join(SRC, 'enjad3d.js')):
         shutil.copy(os.path.join(SRC, 'enjad3d.js'), os.path.join(OUT, 'enjad3d.js'))
+    if os.path.exists(os.path.join(SRC, 'madina3d.js')):
+        shutil.copy(os.path.join(SRC, 'madina3d.js'), os.path.join(OUT, 'madina3d.js'))
     cd = os.path.join(SRC, 'enjad3d', 'cars')
     if os.path.isdir(cd):
         shutil.copytree(cd, os.path.join(OUT, 'enjad-cars'), dirs_exist_ok=True)
