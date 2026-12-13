@@ -1,5 +1,5 @@
 /* يخزن الموقع عشان يفتح بدون إنترنت */
-var C="watad-games-ed24e226bf";
+var C="watad-games-831bf3693e";
 var CORE=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./quran.json","https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return Promise.all(CORE.map(function(u){return c.add(u).catch(function(){});}));}).then(function(){return self.skipWaiting();}));});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});

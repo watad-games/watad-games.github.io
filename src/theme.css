@@ -445,3 +445,37 @@ button.crspot{animation:crp2 1.6s ease-in-out infinite}
 @media (max-width:520px){.lc3t{transform:rotateX(18deg);border-radius:18px}.lc3c,.lc3c b{border-radius:8px!important}.lc3c .bk::before,.lc3c .fr::before{inset:3px;border-radius:5px}}
 .tv .lc3big>.lc3c{width:240px}.tv .lc3c .fr em{font-size:2.6rem}.tv .lc3c .bk span{font-size:2rem}.tv .lc3c .fr small{font-size:1rem}
 @media (prefers-reduced-motion:reduce){.lc3 *,.lc3big *,.lc3fan *{animation:none!important}}
+/* الكلمة الغامضة */
+.mwboards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0}
+.mwb{background:color-mix(in srgb,var(--c) 12%,var(--card));border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:18px;padding:10px 12px;box-shadow:var(--sh);transition:transform .2s,opacity .3s}
+.mwb.att{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent),var(--sh)}
+.mwb.tgt{border-color:var(--c);transform:translateY(-2px)}
+.mwb.out{opacity:.5;filter:grayscale(.6)}
+.mwb.won{opacity:1;filter:none;border-color:var(--c);box-shadow:0 0 40px -6px var(--c),var(--sh);animation:mwglow 1.6s ease-in-out infinite alternate}
+.mwb.big{background:transparent;border:0;box-shadow:none;padding:6px 0}
+.mwbh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.mwbh .emb{width:26px;height:26px}
+.mwrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;direction:rtl}
+.mwt{width:44px;height:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-family:Lalezar,Readex Pro,sans-serif;font-size:1.7rem;line-height:1;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,var(--pn2,#1f2937)),color-mix(in srgb,var(--c) 18%,var(--pn,#111827)));border-bottom:4px solid rgba(0,0,0,.35);color:transparent;position:relative;overflow:hidden}
+.mwt:not(.o)::after{content:"؟";color:color-mix(in srgb,var(--c) 60%,#fff);opacity:.55;font-size:1.3rem}
+.mwt.o{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 92%,#fff),var(--c));color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.mwt.nw{animation:mwflip .7s cubic-bezier(.2,.9,.3,1.3)}
+.mwb.big .mwt{width:58px;height:70px;font-size:2.3rem;border-radius:14px}
+.mwt.mine{color:#fff}.mwt.mine:not(.o){background:color-mix(in srgb,var(--c) 22%,var(--card));color:var(--text)}.mwt.mine:not(.o)::after{content:none}
+.mwkeys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;direction:rtl}
+.mwk{padding:10px 0!important;font-family:Lalezar,Readex Pro,sans-serif;font-size:1.5rem!important;border-radius:12px!important;background:linear-gradient(180deg,var(--pn2,#1f2937),var(--pn,#111827))!important;color:var(--pnk,#fff)!important;border:0!important;border-bottom:3px solid rgba(0,0,0,.35)!important}
+@media (hover:hover){.mwk:hover{filter:brightness(1.2);transform:translateY(-2px)}}
+.mwhint{margin-top:8px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--c) 18%,transparent);font-weight:700;text-align:center}
+.mwhb{display:block;margin:8px auto 0}
+.mwx{background:var(--c)!important;color:#fff!important}
+.mwwhy{text-align:center;font-size:.85rem;margin-top:6px}
+.mwrowt{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:6px 0;border-radius:14px;border-inline-start:5px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.mwrowt .emb{width:26px;height:26px}
+.mwres.ok{background:linear-gradient(135deg,#22c55e,#0f766e);color:#fff}
+.mwres.no{background:linear-gradient(135deg,#475569,#1e293b);color:#fff}
+.mwwin{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));color:#fff}
+.mwwin .emb{width:40px;height:40px;vertical-align:middle;margin-inline-end:6px}
+.mwmine{border-color:color-mix(in srgb,var(--c3) 50%,transparent)}
+@keyframes mwflip{0%{transform:rotateY(90deg) scale(.8)}60%{transform:rotateY(-12deg) scale(1.08)}100%{transform:none}}
+@keyframes mwglow{from{transform:scale(1)}to{transform:scale(1.02)}}
+@media (max-width:520px){.mwt{width:36px;height:44px;font-size:1.4rem}.mwb.big .mwt{width:44px;height:54px;font-size:1.8rem}.mwk{font-size:1.25rem!important;padding:8px 0!important}.mwboards{grid-template-columns:1fr}}
