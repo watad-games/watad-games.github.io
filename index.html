@@ -1149,8 +1149,8 @@ button.crspot{animation:crp2 1.6s ease-in-out infinite}
 @keyframes lc3wave{0%,100%{transform:translateZ(0)}50%{transform:translateZ(9px)}}
 @keyframes lc3flip{0%{transform:translateZ(0) rotateY(0)}30%{transform:translateZ(70px) rotateX(-14deg) rotateY(0)}70%{transform:translateZ(70px) rotateX(-14deg) rotateY(180deg)}100%{transform:translateZ(0) rotateY(180deg)}}
 @keyframes lc3ring{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
-.lc3big{--d:0ms;position:absolute;inset:0;z-index:6;display:grid;place-items:center;perspective:900px;overflow:hidden;border-radius:24px;pointer-events:none}
-.lc3big::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.25));animation:lc3dim .5s ease-out both;animation-delay:calc(.45s + var(--d))}
+.lc3big{--d:0ms;position:absolute;inset:10% 0 0;z-index:6;display:grid;place-items:center;perspective:900px;overflow:hidden;pointer-events:none}
+.lc3big::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.35) 65%,transparent);animation:lc3dim .5s ease-out both;animation-delay:calc(.45s + var(--d))}
 @keyframes lc3dim{from{opacity:0}to{opacity:1}}
 .lc3big>.lc3c{width:min(36vw,190px)}
 .lc3big>.lc3c .fr em{font-size:clamp(2.6rem,11vw,4rem)}
