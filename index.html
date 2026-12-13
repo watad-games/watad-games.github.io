@@ -1117,7 +1117,7 @@ button.crspot{animation:crp2 1.6s ease-in-out infinite}
 .crres{border-inline-start:5px solid var(--c);padding-inline-start:10px}
 .crres .n{display:flex;align-items:center;gap:6px}
 /* ===== أنت وحظك: أوراق ثلاثية الأبعاد على طاولة ===== */
-.lc3{--d:0ms;perspective:1100px;perspective-origin:50% 0%;margin:16px 0 8px}
+.lc3{--d:0ms;position:relative;max-width:600px;perspective:1100px;perspective-origin:50% 0%;margin:-5% auto 8px;padding-top:16px}
 .lc3t{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(7px,1.8vw,14px);padding:clamp(14px,3.4vw,28px);border-radius:24px;transform:rotateX(24deg);transform-origin:50% 100%;transform-style:preserve-3d;
  background:radial-gradient(120% 90% at 50% 30%,color-mix(in srgb,var(--pn2) 85%,#fff 6%),var(--pn) 70%);
  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pnk) 45%,transparent),inset 0 0 0 9px rgba(0,0,0,.18),inset 0 0 0 11px color-mix(in srgb,var(--pnk) 22%,transparent),0 30px 40px -22px rgba(0,0,0,.9)}
@@ -1149,8 +1149,10 @@ button.crspot{animation:crp2 1.6s ease-in-out infinite}
 @keyframes lc3wave{0%,100%{transform:translateZ(0)}50%{transform:translateZ(9px)}}
 @keyframes lc3flip{0%{transform:translateZ(0) rotateY(0)}30%{transform:translateZ(70px) rotateX(-14deg) rotateY(0)}70%{transform:translateZ(70px) rotateX(-14deg) rotateY(180deg)}100%{transform:translateZ(0) rotateY(180deg)}}
 @keyframes lc3ring{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
-.lc3big{--d:0ms;position:relative;display:grid;place-items:center;padding:22px 0 14px;perspective:900px;overflow:hidden;margin:-6px -6px 4px}
-.lc3big>.lc3c{width:min(38vw,170px)}
+.lc3big{--d:0ms;position:absolute;inset:0;z-index:6;display:grid;place-items:center;perspective:900px;overflow:hidden;border-radius:24px;pointer-events:none}
+.lc3big::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.25));animation:lc3dim .5s ease-out both;animation-delay:calc(.45s + var(--d))}
+@keyframes lc3dim{from{opacity:0}to{opacity:1}}
+.lc3big>.lc3c{width:min(36vw,190px)}
 .lc3big>.lc3c .fr em{font-size:clamp(2.6rem,11vw,4rem)}
 .lc3big>.lc3c .fr small{font-size:clamp(.85rem,3.4vw,1.1rem)}
 .lc3big.an>.lc3c .lc3in{animation:lc3show 1.5s cubic-bezier(.2,.8,.25,1.08) both;animation-delay:calc(.55s + var(--d))}
@@ -1171,7 +1173,7 @@ button.crspot{animation:crp2 1.6s ease-in-out infinite}
 @keyframes lc3peek{0%,12%{transform:rotateY(0)}28%,72%{transform:rotateY(180deg)}88%,100%{transform:rotateY(360deg)}}
 .lc3tog{text-align:center;margin:6px 0 10px}.lc3tog button{font-size:.82rem;opacity:.85}
 @media (max-width:520px){.lc3t{transform:rotateX(18deg);border-radius:18px}.lc3c,.lc3c b{border-radius:8px!important}.lc3c .bk::before,.lc3c .fr::before{inset:3px;border-radius:5px}}
-.tv .lc3big>.lc3c{width:240px}.tv .lc3c .fr em{font-size:2.6rem}.tv .lc3c .bk span{font-size:2rem}.tv .lc3c .fr small{font-size:1rem}
+.tv .lc3big>.lc3c{width:250px}.tv .lc3{max-width:820px}.tv .lc3c .fr em{font-size:2.6rem}.tv .lc3c .bk span{font-size:2rem}.tv .lc3c .fr small{font-size:1rem}
 @media (prefers-reduced-motion:reduce){.lc3 *,.lc3big *,.lc3fan *{animation:none!important}}
 /* الكلمة الغامضة */
 .mwboards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0}
@@ -3981,8 +3983,8 @@ function vLC(){var x=G.lc;if(!x.on||!x.cards||!x.cards.length){var h0=topbar()+'
   if(x.st==="q")h+=bigBtn("lcrv","👀 اعرض الجواب")+'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="lcnq">🔁 غيّر السؤال</button>';
   else{h+='<p class="muted">مين جاوب صح؟ يختار ورقة من اللوحة</p><div class="top">'+G.teams.map(function(t,i){return '<button class="sm lcteam" style="--c:'+COL[i%8]+'" data-a="lcwin" data-t="'+i+'">'+emb(i)+esc(tname(i))+'</button>';}).join('')+'</div><button style="width:100%;padding:12px;margin:8px 0" data-a="lcnq">✗ ما أحد جاوب، السؤال التالي</button>';}}
  else if(x.st==="pick")h+='<div class="card crturn" style="--c:'+COL[x.t%8]+';text-align:center"><div class="muted">الدور على</div><b style="font-size:1.3rem;color:'+tc(COL[x.t%8])+'">'+emb(x.t)+esc(tname(x.t))+'</b><div class="muted">يختار ورقة من اللوحة 👇</div></div>';
- else if(x.st==="tgt")h+='<div class="card" style="text-align:center">'+(lc3On()?lc3Big(x):'<div class="win"><span>ورقة حمراء</span><b>−'+ar(x.last.v)+'</b></div>')+'<p class="muted">'+esc(tname(x.t))+' يختار الفريق اللي تنقص منه النقاط:</p><div class="top" style="justify-content:center">'+G.teams.map(function(t,i){return i===x.t?'':'<button class="sm lcteam" style="--c:'+COL[i%8]+'" data-a="lctg" data-t="'+i+'">'+emb(i)+esc(tname(i))+'</button>';}).join('')+'</div></div>';
- else if(x.st==="res"&&x.last)h+=(lc3On()?lc3Big(x):'')+'<div class="win'+(lc3On()?' lc3win':'')+'"><span>'+esc(tname(x.t))+(x.last.k==="g"?' 🟢 ورقة خضراء':x.last.k==="r"?' 🔴 ورقة حمراء':' ⚫ ورقة سوداء')+'</span><b>'+(x.last.k==="r"?'−'+ar(x.last.v)+' على '+esc(tname(x.tg)):lcTxt(x.last))+'</b></div>'+(lcLeft()?bigBtn("lcnq","السؤال التالي ⬅️"):'<p class="muted" style="text-align:center">خلصت أوراق اللوحة 🎉</p>'+bigBtn("lcgo","🍀 لوحة جديدة"));
+ else if(x.st==="tgt")h+='<div class="card" style="text-align:center">'+(lc3On()?'':'<div class="win"><span>ورقة حمراء</span><b>−'+ar(x.last.v)+'</b></div>')+'<p class="muted">'+esc(tname(x.t))+' يختار الفريق اللي تنقص منه النقاط:</p><div class="top" style="justify-content:center">'+G.teams.map(function(t,i){return i===x.t?'':'<button class="sm lcteam" style="--c:'+COL[i%8]+'" data-a="lctg" data-t="'+i+'">'+emb(i)+esc(tname(i))+'</button>';}).join('')+'</div></div>';
+ else if(x.st==="res"&&x.last)h+='<div class="win'+(lc3On()?' lc3win':'')+'"><span>'+esc(tname(x.t))+(x.last.k==="g"?' 🟢 ورقة خضراء':x.last.k==="r"?' 🔴 ورقة حمراء':' ⚫ ورقة سوداء')+'</span><b>'+(x.last.k==="r"?'−'+ar(x.last.v)+' على '+esc(tname(x.tg)):lcTxt(x.last))+'</b></div>'+(lcLeft()?bigBtn("lcnq","السؤال التالي ⬅️"):'<p class="muted" style="text-align:center">خلصت أوراق اللوحة 🎉</p>'+bigBtn("lcgo","🍀 لوحة جديدة"));
  if(lc3On())h+=lc3Grid(x);else h+='<div class="lcgrid">'+x.cards.map(function(c,i){return c.o?'<div class="lccard o '+c.k+'">'+(c.k==="r"?'−'+ar(c.v):c.v>0?'+'+ar(c.v):'−'+ar(-c.v))+'</div>':'<button class="lccard'+(x.st==="pick"?' can':'')+'" data-a="lcpk" data-v="'+i+'" '+(x.st==="pick"?'':'disabled')+'><span>'+ar(i+1)+'</span></button>';}).join('')+'</div>';
  return h+'<p class="muted" style="text-align:center">باقي '+ar(lcLeft())+' ورقة</p>'+lc3Tog()+teamStrip()+'<div style="height:80px"></div>';}
 /* ----- أنت وحظك: الأوراق ثلاثية الأبعاد (بدون مكتبات، تنقلب على طاولة مائلة) ----- */
@@ -3995,7 +3997,7 @@ function lcCap(c){return c.k==="g"?'لكم':c.k==="r"?'على خصم':c.v>0?'ح�
 function lcAge(id,dur){if(!id)return -1;var n=Date.now();if(!LCFX[id])LCFX[id]=n;var e=n-LCFX[id];return e<dur?e:-1;}
 function lc3Face(c,num){return '<i class="lc3in"><b class="bk">'+(num?'<span>'+num+'</span>':'')+'</b><b class="fr">'+(c?'<em>'+lcVal(c)+'</em><small>'+lcCap(c)+'</small>':'')+'</b></i>';}
 function lc3Grid(x){var fl=x.fl&&x.cards[x.fl.i]&&x.cards[x.fl.i].o?x.fl:null,age=fl?lcAge(fl.id,1300):-1,pick=x.st==="pick";
- return '<div class="lc3'+(pick?' pick':'')+'"><div class="lc3t">'+x.cards.map(function(c,i){var an=c.o&&fl&&fl.i===i&&age>=0,cls='lc3c'+(c.o?' o '+c.k:'')+(an?' fl':''),st='--i:'+i+(an?';--d:-'+age+'ms':''),f=lc3Face(c.o?c:null,ar(i+1));
+ return '<div class="lc3'+(pick?' pick':'')+'">'+((x.st==="res"||x.st==="tgt")&&x.last?lc3Big(x):'')+'<div class="lc3t">'+x.cards.map(function(c,i){var an=c.o&&fl&&fl.i===i&&age>=0,cls='lc3c'+(c.o?' o '+c.k:'')+(an?' fl':''),st='--i:'+i+(an?';--d:-'+age+'ms':''),f=lc3Face(c.o?c:null,ar(i+1));
   return c.o?'<div class="'+cls+'" style="'+st+'">'+f+'</div>':'<button class="'+cls+(pick?' can':'')+'" style="'+st+'" data-a="lcpk" data-v="'+i+'" aria-label="ورقة '+ar(i+1)+'"'+(pick?'':' disabled')+'>'+f+'</button>';}).join('')+'</div></div>';}
 function lc3Big(x){var c=x.last;if(!c)return '';var age=x.fl?lcAge(x.fl.id,2600):-1;
  return '<div class="lc3big'+(age>=0?' an':'')+'"'+(age>=0?' style="--d:-'+age+'ms"':'')+'><div class="lc3rays '+c.k+'"></div><div class="lc3c o '+c.k+'">'+lc3Face(c)+'</div></div>';}
