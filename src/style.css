@@ -302,7 +302,7 @@ html[data-occ="tr"]{--paper:#fff1dd;--card2:#ffe0b5;--c1:#b5562b;--pri:#ffb84d}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.feat div{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:10px;display:flex;flex-direction:column;gap:2px}.feat span{font-size:1.6rem}.feat small{opacity:.8}
 .steps{line-height:2;font-weight:700}
 .progbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;background:linear-gradient(90deg,var(--card2),var(--card));padding:6px 10px;margin-bottom:8px;font-weight:900;box-shadow:var(--sh)}
-.plist{line-height:2.1;font-weight:700}.plist button{padding:0 8px!important}
+.plist{line-height:2.1;font-weight:700;list-style-type:arabic-indic}.plist small{white-space:nowrap}.plist button{padding:0 8px!important;margin-inline-start:10px}
 .rxbar{position:sticky;bottom:8px;display:flex;justify-content:center;gap:8px;margin:14px auto 6px;padding:6px;border:1px solid var(--line);border-radius:30px;background:var(--card);box-shadow:var(--sh);width:max-content;max-width:100%;z-index:5}
 .rxbar button{font-size:1.6rem;padding:4px 8px!important;border:none!important;box-shadow:none!important;background:transparent!important}
 .rxbar button:active{transform:scale(1.4)}
