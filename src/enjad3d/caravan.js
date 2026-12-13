@@ -438,6 +438,10 @@ function frame(dt) {
     c.lane += ((c.laneT || 0) - c.lane) * Math.min(1, dt * 2.5); c.along += ((c.alongT || 0) - c.along) * Math.min(1, dt * 2.5);
     const u = frac(c.df, len) + c.along / LEN_ALL, P = pose(u, c.lane);
     const o = c.obj; o.position.set(P.x, P.y, P.z);
+    /* الفائز يكمل من المحطة الأخيرة لين يشرب من البركة */
+    const atPond = S.mode === 'end' && i === S.win && c.df >= len - .01;
+    c.ox = atPond ? Math.min(1, (c.ox || 0) + dt * .45) : 0;
+    if (c.ox > 0) { const e = c.ox * c.ox * (3 - 2 * c.ox), dx = P.x - POND.x, dz = P.z - POND.z, dl = Math.hypot(dx, dz) || 1, tx = POND.x + dx / dl * 10.6, tz = POND.z + dz / dl * 10.6, x = P.x + (tx - P.x) * e, z = P.z + (tz - P.z) * e; o.position.set(x, hgt(x, z), z); if (c.ox < 1) sp = Math.max(sp, .8); }
     const ahead = pose(u + 1.2 / LEN_ALL, c.lane), back = pose(u - 1.2 / LEN_ALL, c.lane);
     let yaw = P.yaw; if (S.mode === 'end' && c.df >= len - .01) yaw = Math.atan2(-(POND.z - P.z), POND.x - P.x);
     const cy = o.rotation.y; let dy = yaw - cy; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2;
@@ -473,8 +477,11 @@ function camFrame(dt, len) {
     const a = t * .06, c = pose(frac(len * .35, len), 0);
     pos.set(c.x + Math.cos(a) * 120, c.y + 70, c.z + Math.sin(a) * 120); look.set(c.x, c.y, c.z - 20); k = 1.2;
   } else if (S.mode === 'end' && !(R.camels[S.win] && R.camels[S.win].df < R.camels[S.win].tf - .02)) {
-    const w = R.camels[S.win] ? R.camels[S.win].obj.position : OASIS, a = t * .25;
-    pos.set(w.x + Math.cos(a) * 16, w.y + 7.5, w.z + Math.sin(a) * 16); look.set(w.x, w.y + 2.2, w.z); k = 1.6;
+    /* الكاميرا من جهة البركة: الماء قدام، والفائز وقوس الواحة وراه */
+    const w = R.camels[S.win] ? R.camels[S.win].obj.position : OASIS, a = Math.atan2(POND.z - w.z, POND.x - w.x) + Math.sin(t * .22) * .6;
+    const po = R.camera.aspect < .8, rr = po ? 17 : 14, hh = po ? 9.5 : 6;
+    pos.set(w.x + Math.cos(a) * rr, w.y + hh, w.z + Math.sin(a) * rr); look.set(w.x, w.y + (po ? -3.2 : 1.2), w.z);
+    const gy = hgt(pos.x, pos.z) + 2; if (pos.y < gy) pos.y = gy; k = 1.6;
   } else {
     const i = S.mode === 'end' ? S.win : R.moving >= 0 ? R.moving : S.focus, c = R.camels[i] || R.camels[0]; if (!c) return;
     const u = frac(c.df, len), P = pose(u, c.lane), fw = P.t, sd = new THREE.Vector3(-fw.z, 0, fw.x), portrait = R.camera.aspect < .8;
