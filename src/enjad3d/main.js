@@ -142,14 +142,16 @@ const MODELS = [
   /* موديلات حقيقية (GLB) يحمّلها اللاعب عند الحاجة: الطول 4.8 م، المقدمة نحو +x */
   { id: 'patrol', glb: 'enjad-cars/patrol.glb', W: 1.85, r: .43, wx: [-1.4, 1.45], ar: .5, front: 2.4, rear: -2.4, wcut: { '@mesh_8': 'alloy' } },
   { id: 'pajero', glb: 'enjad-cars/pajero.glb', mats: { '@mesh_0': 'tire', '@mesh_21': 'alloy' }, cut: { '@mesh_21': [.385, 'tireSide'] }, W: 1.88, r: .44, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'lc', glb: 'enjad-cars/landcruiser.glb', sm: 42, mt: 1, W: 2.0, r: .46, wx: [-1.45, 1.45], ar: .52, front: 2.4, rear: -2.4,
-    mats: {"paint.006":"paint","paint.004":"paint","Material.016":"glass","glass":"head","Material.065":"tire","paint.003":"alloy","paint.001":"trim","paint.002":"tail","paint.005":"chrome","Material.071":"black","Material.013":"chrome","Material.018":"chrome","Material.069":"black","Material.070":"black","Material.076":"black","Material.077":"black"} },
+  { id: 'lc', glb: 'enjad-cars/lc200.glb', W: 1.95, r: 0.42, wx: [-1.27, 1.49], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'fortuner', glb: 'enjad-cars/fortuner.glb', sm: 60, mt: 1, W: 1.9, r: .45, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4,
     mats: {"Material.005":"paint","Material_20.001":"paint","Material_4.001":"trim","glass.003":"glass","Material_8.001":"glass","Aluminum Polished":"alloy","RimMaterial":"alloy","esr cs1 gloss black":"alloy","Car rubber wheel":"tire","paint":"alloy","paint.004":"alloy","glass":"head"} },
   { id: 'hilux', glb: 'enjad-cars/hilux.glb', W: 1.85, r: .4, wx: [-1.4, 1.6], ar: .5, front: 2.55, rear: -2.55 },
   { id: 'fj', glb: 'enjad-cars/fj.glb', W: 1.95, r: .46, wx: [-1.44, 1.49], ar: .5, front: 2.3, rear: -2.3 },
   { id: 'tacoma', glb: 'enjad-cars/tacoma.glb', W: 1.9, r: .4, wx: [-1.38, 1.72], ar: .5, front: 2.5, rear: -2.5 },
-  { id: 'gclass', glb: 'enjad-cars/gclass.glb', W: 1.95, r: .43, wx: [-1.33, 1.6], ar: .5, front: 2.4, rear: -2.4 }
+  { id: 'gclass', glb: 'enjad-cars/gclass.glb', W: 1.95, r: .43, wx: [-1.33, 1.6], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'prado', glb: 'enjad-cars/prado.glb', W: 1.95, r: 0.38, wx: [-1.3, 1.45], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'tahoe', glb: 'enjad-cars/tahoe.glb', W: 1.9, r: 0.38, wx: [-1.31, 1.45], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'raptor', glb: 'enjad-cars/raptor.glb', W: 1.95, r: 0.355, wx: [-1.37, 1.63], ar: .5, front: 2.4, rear: -2.4 }
 ];
 /* تحميل الموديلات الحقيقية مرة واحدة والاحتفاظ بها */
 const GLB = {};
