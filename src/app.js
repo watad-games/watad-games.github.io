@@ -1883,7 +1883,7 @@ function installBtn(){if(!window.WSHIM||isStandaloneApp())return '';return '<but
 function vInstallHelp(){return '<div class="ov" data-a="instx"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">📲 ثبّت الموقع كتطبيق</h2><div class="sp"></div><button class="sm" data-a="instx">إغلاق</button></div>'+(isIOS()?'<ol class="steps"><li>اضغط زر المشاركة <b>⬆️</b> تحت في سفاري</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b></li><li>اضغط <b>«إضافة»</b></li></ol>':'<ol class="steps"><li>افتح قائمة المتصفح <b>⋮</b></li><li>اختر <b>«تثبيت التطبيق»</b> أو «إضافة إلى الشاشة الرئيسية»</li></ol>')+'<p class="muted">بعدها يطلع بأيقونته مثل أي تطبيق، ويفتح بملء الشاشة.</p></div></div>';}
 
 /* ---------- الواجهة التعريفية ---------- */
-function showcase(){var ids=["sj","hex","ka","journey","ladder","qcomplete","ihj","feud","taboo","tf","rank","blitz"];var cards=ids.filter(function(i){return ART[i];}).map(function(i){var g=GAMES.filter(function(x){return x.id===i;})[0];return '<div class="shc"><span class="art">'+ART[i]+'</span><b>'+esc(g?g.name:"")+'</b></div>';}).join('');return '<div class="show"><div class="track">'+cards+cards+'</div></div>';}
+function showcase(){var ids=["sj","hex","ka","journey","ladder","qsurah","ihj","feud","taboo","tf","rank","blitz"];var cards=ids.filter(function(i){return ART[i];}).map(function(i){var g=GAMES.filter(function(x){return x.id===i;})[0];return '<div class="shc"><span class="art">'+ART[i]+'</span><b>'+esc(g?g.name:"")+'</b></div>';}).join('');return '<div class="show"><div class="track">'+cards+cards+'</div></div>';}
 function vLanding(){
  var h='<header class="l3top">'+(BR.logo?'<img src="'+BR.logo+'" alt="">':'')+'<div class="l3wm"><b>'+BR.name+'</b><span>'+esc(BR.tagline||"ألعاب المجالس والجلسات")+'</span></div><div class="sp"></div>'+schemeBtn()+'</header>';
  h+='<section class="l3hero"><div class="l3deco"></div><div class="l3art">'+(ART.sj||'')+(ART.hex||'')+(ART.feud||'')+'</div><div class="l3txt"><span class="l3kick">'+esc(BR.heroKick||"")+'</span><h1>'+esc(BR.hero1||"اجمع ربعك")+'<em>'+esc(BR.hero2||"والباقي علينا")+'</em></h1><p>'+ar(GAMES.length)+' لعبة و'+ar(BANK.length)+' سؤال، من جوال واحد أو من جوالات الكل. بدون حسابات وبدون تطبيقات.</p><div class="l3cta"><button class="l3go" data-a="demo">▶ ابدأ الحين</button><button class="l3room" data-a="mkroom">✨ أنشئ غرفة</button></div><div class="l3join" id="ljoin"><span>🙋 عندك رمز؟</span><input id="jcode" placeholder="رمز الغرفة" maxlength="8" autocomplete="off"><button data-a="join">دخول</button></div></div></section>';
@@ -1895,11 +1895,11 @@ function vLanding(){
  return '<div class="L3">'+h+'</div>';}
 
 /* ---------- السهرة الجاهزة ---------- */
-var PEST={lugha:6,sahaba:6,scramble:6,luck:12,crime:8,memory:8,rank:8,hex:12,sj:15,feud:8,whoami:6,link:6,tf:6,num:6,proverb:5,blitz:6,ka:8,ihj:8,taboo:8,count:6,journey:12,qcomplete:8,qsurah:6,where:6,ladder:10};
+var PEST={fast:10,lugha:6,sahaba:6,scramble:6,luck:12,crime:8,memory:8,rank:8,hex:12,sj:15,feud:8,whoami:6,link:6,tf:6,num:6,proverb:5,blitz:6,ka:8,ihj:8,taboo:8,count:6,journey:12,qcomplete:8,qsurah:6,where:6,ladder:10};
 function progBuild(mins){var phones=players().length>=2,isW=BR.allQuran!==false,pick=function(a){a=a.filter(function(g){return GAMES.some(function(x){return x.id===g;})&&(phones||["tf","ka","ihj"].indexOf(g)<0);});return a[Math.floor(Math.random()*a.length)];};
  var steps=[{g:"lobby"}],used={},tot=0;function add(g){if(!g||used[g])return false;used[g]=1;steps.push({g:g});tot+=PEST[g]||6;return true;}
- add(pick(["whoami","proverb","link","tf"]));
- var pools=[["sj","hex","feud","journey"].concat(phones?["ka"]:[]),["taboo","count","num","ihj"].concat(isW?["qcomplete","qsurah"]:["where"]),["rank","ladder","feud","sj","hex"]],pi=0,guard=0;
+ add(pick(["whoami","fast","link","tf"]));
+ var pools=[["sj","hex","feud","journey"].concat(phones?["ka"]:[]),["taboo","count","num","ihj"].concat(isW?["fast","qsurah"]:["fast","where"]),["rank","ladder","feud","sj","hex"]],pi=0,guard=0;
  while(tot<mins-6&&guard++<30){var pool=pools[pi%pools.length].filter(function(g){return !used[g];});pi++;if(pool.length)add(pool[Math.floor(Math.random()*pool.length)]);}
  add("blitz");steps.push({g:"win"});return {on:false,steps:steps,i:0,mins:mins};}
 function progLabel(s){if(s.g==="lobby")return "🎉 افتتاح";if(s.g==="win")return "🏆 إعلان الفائز";var g=GAMES.filter(function(x){return x.id===s.g;})[0];return g?g.name:s.g;}
@@ -2462,6 +2462,41 @@ function refAct(a,el,v,t){
  else return false;
  return true;}
 
+/* ----- أسرع جواب: أكمل المثل وأكمل الآية والأخطاء اللغوية ومقولات الصحابة والكلمات المبعثرة في مسابقة وحدة ----- */
+var FQK=[["pv","📜","أكمل المثل","pv"],["qc","📖","أكمل الآية","qc"],["lg","✍️","الأخطاء اللغوية","xlg"],["sh","💬","مقولات الصحابة","xsh"],["sc","🔀","الكلمات المبعثرة","xsc"]];
+function fqS(){var x=G.fq;if(!x||!x.on){x=G.fq={on:{pv:1,qc:1,lg:1,sh:1,sc:1},ord:"mix",n:0,cur:"",bag:[]};}return x;}
+function fqInfo(k){for(var i=0;i<FQK.length;i++)if(FQK[i][0]===k)return FQK[i];return null;}
+function fqRev(k){if(k==="pv")return !!G.pv.rev;if(k==="qc")return G.qr.kind==="qc"&&!!G.qr.rev;if(k==="lg")return !!G.lg.rev;if(k==="sh")return !!G.shq.rev;if(k==="sc")return !!G.scw.rev;return true;}
+function fqCount(k){if(k==="pv")return PROV.length;if(k==="lg")return LUGHA.length;if(k==="sh")return SAHABA.length;if(k==="sc")return scPool().length;if(k==="qc"){var l=QC[qSelKey(G.qr.sel)];return l?l.length:-1;}return 0;}
+function fqOn(){var x=fqS();return FQK.map(function(f){return f[0];}).filter(function(k){return x.on[k];});}
+function fqReady(k){if(k!=="qc")return fqCount(k)>0;var l=qList();return !!(l&&l.length);}
+function fqPick(){var x=fqS(),on=fqOn(),ok=on.filter(fqReady);if(!ok.length)ok=on;if(!ok.length)return "";
+ if(ok.length===1)return ok[0];
+ if(x.ord==="turn"){var i=ok.indexOf(x.cur);return ok[(i+1)%ok.length];}
+ x.bag=(x.bag||[]).filter(function(k){return ok.indexOf(k)>=0;});if(!x.bag.length){x.bag=shuf(ok.slice());if(x.bag[x.bag.length-1]===x.cur&&x.bag.length>1){var t=x.bag[0];x.bag[0]=x.bag[x.bag.length-1];x.bag[x.bag.length-1]=t;}}
+ return x.bag.pop();}
+function fqNext(){var x=fqS(),k=fqPick();if(!k)return;
+ if(k==="pv")pvNext();else if(k==="lg")lgNext();else if(k==="sh")shNext();else if(k==="sc")scNext();else if(k==="qc"){if(fqReady("qc"))qPick("qc");else G.qr.cur=null;}
+ x.cur=k;x.n=(x.n||0)+1;G.v=fqInfo(k)[3];window.scrollTo(0,0);}
+function fqBar(){if(G.game!=="fast"||G.v==="fq")return "";var x=fqS(),f=fqInfo(x.cur);return '<div class="card fqbar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;margin:8px 0"><b>⚡ أسرع جواب</b><span class="chip">السؤال '+ar(x.n||1)+'</span>'+(f?'<span class="chip" style="background:var(--c3)">'+f[1]+' '+esc(f[2])+'</span>':'')+'<div class="sp"></div><button class="sm" data-a="fqset">⚙️ الأنواع</button></div>';}
+function vFQ(){var x=fqS(),h=topbar()+'<h1>⚡ أسرع جواب</h1><p class="muted">خمس أنواع أسئلة في مسابقة وحدة. يطلع سؤال، وأول فريق يجاوب صح ياخذ النقطة. اختر الأنواع اللي تبيها، والموقع ينقّل بينها.</p>';
+ if(x.on.qc)qList();
+ h+='<div class="card"><h2>🎯 أنواع الأسئلة</h2>';var tot=0;
+ FQK.forEach(function(f){var n=fqCount(f[0]),on=!!x.on[f[0]];if(on&&n>0)tot+=n;h+='<div class="opt"><span class="n">'+f[1]+' '+esc(f[2])+' <small class="muted">'+(n<0?'(من المقرر)':'('+ar(n)+(f[0]==="qc"?' آية':' سؤال')+')')+'</small></span><button class="sm'+(on?' g':'')+'" data-a="fqt" data-k="'+f[0]+'">'+(on?'✓ داخلة':'مقفلة')+'</button></div>';});
+ h+='<div class="opt"><span class="n">ترتيب الأنواع</span><button class="sm" data-a="fqo">'+(x.ord==="turn"?'🔁 بالدور: نوع ورا نوع':'🔀 خلط عشوائي')+'</button></div><p class="muted" style="margin:6px 0 0">المجموع: '+ar(tot)+' سؤال'+(x.on.qc&&fqCount("qc")<0?' وآيات المقرر':'')+'</p></div>';
+ if(x.on.qc)h+=qSelCard();
+ h+=bigBtn("fqgo",x.n?'▶️ كمّل (السؤال '+ar(x.n+1)+')':'▶️ ابدأ المسابقة');
+ if(x.n)h+='<button style="width:100%;padding:12px" data-a="fqzero">🔄 ابدأ العدّ من السؤال الأول</button>';
+ return h+'<div style="height:80px"></div>';}
+function fqAct(a,el,v,t){if(G.game!=="fast")return false;var x=fqS();
+ if(a==="fqgo"){fqNext();return true;}
+ if(a==="fqset"){G.v="fq";L.award=null;return true;}
+ if(a==="fqzero"){x.n=0;x.cur="";x.bag=[];return true;}
+ if(a==="fqt"){var k=el.dataset.k;if(x.on[k]&&fqOn().length<=1)return true;x.on[k]=x.on[k]?0:1;x.bag=[];return true;}
+ if(a==="fqo"){x.ord=x.ord==="turn"?"mix":"turn";x.bag=[];return true;}
+ var nx={pvn:"pv",lgn:"lg",shn:"sh",scn:"sc",qnext:"qc"}[a];
+ if(nx&&nx===x.cur&&fqRev(nx)){fqNext();return true;}
+ return false;}
 var CE=["📿","📖","👶","⚔️","⚡","🏜️","📜","🌍","🌴","👑","🕋","🌐","🕌"];
 var GAMES=[
  {id:"rank",e:"🏆",name:"لعبة الترتيب",desc:"رتّب العناصر وافتح الأغطية واكسب نقاط كل مركز",tags:["أسئلة","جماعي"]},
@@ -2476,7 +2511,7 @@ var GAMES=[
  {id:"ihj",name:"إنسان حيوان جماد",desc:"حرف واحد وخمس خانات، كل فريق يكتب من جواله",tags:["حروف","جماعي","جوال"]},
  {id:"taboo",name:"ممنوع تقول",desc:"اشرح الكلمة لفريقك بدون الكلمات الممنوعة",tags:["تحدي","جماعي"]},
  {id:"num",name:"أقرب رقم",desc:"قدّروا الرقم من جوالاتكم، والأقرب يكسب",tags:["أسئلة","جوال"]},
- {id:"proverb",name:"أكمل المثل",desc:"بداية مثل عربي مشهور، وأول من يكمله يكسب",tags:["أسئلة","جرس"]},
+ {id:"fast",name:"أسرع جواب",desc:"أكمل المثل، أكمل الآية، الأخطاء اللغوية، مقولات الصحابة والكلمات المبعثرة في مسابقة وحدة، وأول فريق يجاوب ياخذ النقطة",tags:["أسئلة","قرآن","حروف","جرس"]},
  {id:"blitz",name:"جولة البرق",desc:"دقيقة لكل فريق، أكبر عدد إجابات ورا بعض",tags:["أسئلة","تحدي"]},
  {id:"ka",name:"الكل ضد الكل",desc:"كل لاعب يجاوب من جواله، والأسرع والأصح يتصدّر",tags:["أسئلة","جوال","جماعي"]},
  {id:"enjad",name:"إنجاد",desc:"سيارات مغرزة في البر: جاوبوا واجمعوا البنزين والريالات، واشتروا من المتجر لين توصلون نقطة النجاة",tags:["أسئلة","تحدي","جماعي"]},
@@ -2484,12 +2519,8 @@ var GAMES=[
  {id:"ladder",name:"سلّم الخمسة عشر",desc:"متسابق قدام الكل، ١٥ سؤال ووسائل مساعدة",tags:["أسئلة","تحدي"]},
  {id:"ko",name:"بطولة خروج المغلوب",desc:"قرعة ومباريات لين النهائي",tags:["تحدي","جماعي"]},
  {id:"saalu",name:"السعلو وأهل القرية",desc:"بين أهل القرية سعلو متخفّي، اكشفوه قبل لا يقضي عليكم",tags:["جماعي","جوال","تحدي"]},
- {id:"qcomplete",name:"أكمل الآية",desc:"بداية آية من المقرر، وأول من يكملها يكسب",tags:["قرآن","جرس"]},
  {id:"qsurah",name:"من أي سورة؟",desc:"آية من المقرر، وأول من يعرف سورتها",tags:["قرآن","جرس"]},
  {id:"qaround",name:"ما قبلها وما بعدها",desc:"اقرأ الآية اللي بعدها أو اللي قبلها",tags:["قرآن","جرس"]},
- {id:"lugha",name:"الأخطاء اللغوية",desc:"جملة فيها أخطاء إملائية أو لغوية، وأول فريق يصحّحها ياخذ النقطة",tags:["أسئلة","جرس"]},
- {id:"sahaba",name:"مقولات الصحابة",desc:"مقولة مشهورة وأربعة أسماء، مين قائلها؟",tags:["أسئلة","جرس"]},
- {id:"scramble",name:"الكلمات المبعثرة",desc:"حروف مخلوطة، رتّبوها وطلّعوا الكلمة",tags:["حروف","جرس"]},
  {id:"luck",name:"أنت وحظك",desc:"جاوب صح واختر ورقة من اللوحة: نقاط لك أو على خصمك أو عليك",tags:["أسئلة","تحدي","جماعي"]},
  {id:"crime",name:"من المجرم؟",desc:"مسرح جريمة ومشتبهين يكذبون وأدلة مخفية، اكشفوا الفاعل ووش أخذ ووين خبّاه",tags:["تحدي","جماعي","جوال"]},
  {id:"memory",name:"قوة الذاكرة",desc:"صورة تحفظونها خلال ثواني، وبعدين أسئلة عنها",tags:["تحدي","جرس"]}
@@ -2497,7 +2528,7 @@ var GAMES=[
 /* ألعاب لشخص واحد ما تطلع في وضع الفرق، وألعاب لها فئة في سين جيم */
 var SOLOG=["saalu","ladder"],SJG={proverb:"ظ",whoami:"ئ",num:"ء",link:"ؤ",where:"إ"};
 /* ألعاب تحتاج فرق: في الوضع الفردي نقدر نقسّم اللاعبين فرق مؤقتة لها */
-var TEAMG=["lugha","sahaba","scramble","luck","crime","memory","enjad","hex","sj","feud","taboo","blitz","journey","count","rank","link","whoami","proverb","where","num"];
+var TEAMG=["fast","lugha","sahaba","scramble","luck","crime","memory","enjad","hex","sj","feud","taboo","blitz","journey","count","rank","link","whoami","proverb","where","num"];
 var FILTERS=["الكل","قرآن","أسئلة","حروف","استبيان","تحدي","جماعي","جرس","جوال"];
 var KC=BR.kc,COL=BR.col;
 var D="٠١٢٣٤٥٦٧٨٩";
@@ -2649,7 +2680,7 @@ function tvBar(){return evtBanner()+'<div class="tvbar">'+G.teams.map(function(t
 
 function tname(i){var t=G.teams[i];return (t&&t.n||"").trim()||((G.indiv?"اللاعب ":"الفريق ")+ar(i+1));}
 function addPts(i,v){if(!G.teams[i])return;G.teams[i].s+=v;byAdd(i,v);}
-function gv(){return {rank:"hub",where:"wh",hex:"hx",sj:"sj",feud:"fd",whoami:"wm",tf:"tf",link:"lk",count:"ct",ihj:"ih",taboo:"tb",num:"nm",proverb:"pv",blitz:"bl",ka:"ka",journey:"rh",enjad:"nj",ladder:"ld",ko:"ko",qcomplete:"qc",qsurah:"qs",qaround:"qa",saalu:"sa",lugha:"xlg",sahaba:"xsh",scramble:"xsc",luck:"xlc",crime:"xcr",memory:"xmm"}[G.game]||"hub";}
+function gv(){return {rank:"hub",where:"wh",hex:"hx",sj:"sj",feud:"fd",whoami:"wm",tf:"tf",link:"lk",count:"ct",ihj:"ih",taboo:"tb",num:"nm",proverb:"pv",blitz:"bl",ka:"ka",journey:"rh",enjad:"nj",ladder:"ld",ko:"ko",qcomplete:"qc",fast:"fq",qsurah:"qs",qaround:"qa",saalu:"sa",lugha:"xlg",sahaba:"xsh",scramble:"xsc",luck:"xlc",crime:"xcr",memory:"xmm"}[G.game]||"hub";}
 var app=document.getElementById("app");
 var tick=null;
 function focusKey(el){if(!el||!app.contains(el)||!/^(INPUT|TEXTAREA)$/.test(el.tagName))return null;var s=el.tagName.toLowerCase();for(var i=0;i<el.attributes.length;i++){var at=el.attributes[i];if(at.name.indexOf("data-")===0&&at.name!=="data-keep")s+='['+at.name+'="'+String(at.value).replace(/"/g,'\\"')+'"]';}return s===el.tagName.toLowerCase()?null:s;}
@@ -2680,7 +2711,7 @@ function renderInner(){
  else if(v==="xlg")h=vLG();else if(v==="xsh")h=vSH();else if(v==="xsc")h=vSC();else if(v==="xlc")h=vLC();else if(v==="xcr")h=vCR();else if(v==="xmm")h=vMM();
  else if(v==="wm")h=vWM();else if(v==="lk")h=vLK();else if(v==="tf")h=vTF();else if(v==="ct")h=vCT();else if(v==="lobby")h=vLobby();
  else if(v==="ih")h=vIH();else if(v==="tb")h=vTB();else if(v==="nm")h=vNM();else if(v==="pv")h=vPV();else if(v==="bl")h=vBL();
- else if(v==="qc"||v==="qs"||v==="qa")h=vQK(v);
+ else if(v==="qc"||v==="qs"||v==="qa")h=vQK(v);else if(v==="fq")h=vFQ();
  else if(v==="sa")h=vSA();
  else if(v==="ka")h=vKA();else if(v==="rh")h=vRH();else if(v==="nj")h=vNJ();else if(v==="ld")h=vLD();else if(v==="ko")h=vKO();else if(v==="tbk")h=vTBK();
  if(L.myq)h=vMyQ();
@@ -2724,10 +2755,10 @@ function hero(sub){return '<div class="hero">'+logo()+'<h1>'+BR.name+'</h1><p>'+
 function canLand(){return !!(window.WSHIM||(window.WSOLO&&!window.WOFFILE));}
 function startGame(id){swGame(id);G.v=gv();if(G.game==="where"&&G.wh.cur<0)wdraw();if(G.game==="feud"&&G.fd.cur<0)fdNext();if(G.game==="whoami"&&G.wm.cur<0)wmNext();if(G.game==="link"&&G.lk.cur<0)lkNext();if(G.game==="count"&&G.ct.cur<0)ctNext();if(G.game==="num"&&G.nm.cur<0)nmNext();if(G.game==="proverb"&&G.pv.cur<0)pvNext();}
 /* ---------- بطاقات الألعاب (ملصقات) ---------- */
-var GMETA={lugha:["فرق",6,"#0d9488","#134e4a","صحّح الجملة"],sahaba:["فرق",6,"#b45309","#451a03","من القائل؟"],scramble:["فرق",6,"#2563eb","#1e3a8a","رتّب الحروف"],luck:["٢–٦ فرق",12,"#16a34a","#14532d","٣٠ ورقة مقلوبة"],crime:["فرق",15,"#334155","#0f172a","٥١ قضية"],memory:["فرق",8,"#e11d48","#7f1d1d","احفظ الصورة"],enjad:["٢–٨ فرق",25,"#e0892e","#7a3b1c","سيارات ومتجر"],rank:["٢–٦ فرق",8,"#f2a93b","#c2410c","فئات ترتيب مكشوفة"],hex:["٢–٦ فرق",12,"#16a34a","#065f46","شبكة حروف"],sj:["٢–٦ فرق",15,"#e11d48","#7f1d1d","لوحة ٢٠٠·٤٠٠·٦٠٠"],feud:["٢–٤ فرق",8,"#0ea5e9","#1e3a8a","أشهر الإجابات"],where:["فرق",6,"#0f766e","#134e4a","حيوانات القرآن"],whoami:["فرق",6,"#d97706","#78350f","٥ تلميحات"],tf:["حتى ٣٠",6,"#2563eb","#1e293b","بضغطة من الجوال"],link:["فرق",6,"#0891b2","#164e63","٤ كلمات وشي واحد"],count:["فرق",6,"#ea580c","#7c2d12","كم تذكرون؟"],ihj:["فرق",8,"#65a30d","#365314","حرف وخمس خانات"],taboo:["فرق",8,"#dc2626","#450a0a","اشرح بدون الممنوع"],num:["حتى ٣٠",6,"#ca8a04","#713f12","الأقرب يكسب"],proverb:["فرق",5,"#b45309","#451a03","أمثال عربية"],blitz:["فرق",6,"#facc15","#854d0e","دقيقة لكل فريق"],ka:["حتى ٣٠",8,"#06b6d4","#0c4a6e","الأسرع يتصدّر"],journey:["٢–٦ فرق",12,"#a16207","#422006","سباق على الخريطة"],ladder:["متسابق",10,"#f59e0b","#7c2d12","١٥ سؤال"],ko:["٤–١٦",20,"#475569","#0f172a","قرعة لين النهائي"],saalu:["٥–٢٠",20,"#7c2d12","#1c0a04","اكشف المتخفّي"],qcomplete:["فرق",8,"#059669","#022c22","من المقرر"],qsurah:["فرق",6,"#047857","#064e3b","من المقرر"],qaround:["فرق",6,"#10b981","#064e3b","من المقرر"]};
+var GMETA={fast:["فرق",10,"#f59e0b","#7c2d12","٥ أنواع في مسابقة"],lugha:["فرق",6,"#0d9488","#134e4a","صحّح الجملة"],sahaba:["فرق",6,"#b45309","#451a03","من القائل؟"],scramble:["فرق",6,"#2563eb","#1e3a8a","رتّب الحروف"],luck:["٢–٦ فرق",12,"#16a34a","#14532d","٣٠ ورقة مقلوبة"],crime:["فرق",15,"#334155","#0f172a","٥١ قضية"],memory:["فرق",8,"#e11d48","#7f1d1d","احفظ الصورة"],enjad:["٢–٨ فرق",25,"#e0892e","#7a3b1c","سيارات ومتجر"],rank:["٢–٦ فرق",8,"#f2a93b","#c2410c","فئات ترتيب مكشوفة"],hex:["٢–٦ فرق",12,"#16a34a","#065f46","شبكة حروف"],sj:["٢–٦ فرق",15,"#e11d48","#7f1d1d","لوحة ٢٠٠·٤٠٠·٦٠٠"],feud:["٢–٤ فرق",8,"#0ea5e9","#1e3a8a","أشهر الإجابات"],where:["فرق",6,"#0f766e","#134e4a","حيوانات القرآن"],whoami:["فرق",6,"#d97706","#78350f","٥ تلميحات"],tf:["حتى ٣٠",6,"#2563eb","#1e293b","بضغطة من الجوال"],link:["فرق",6,"#0891b2","#164e63","٤ كلمات وشي واحد"],count:["فرق",6,"#ea580c","#7c2d12","كم تذكرون؟"],ihj:["فرق",8,"#65a30d","#365314","حرف وخمس خانات"],taboo:["فرق",8,"#dc2626","#450a0a","اشرح بدون الممنوع"],num:["حتى ٣٠",6,"#ca8a04","#713f12","الأقرب يكسب"],proverb:["فرق",5,"#b45309","#451a03","أمثال عربية"],blitz:["فرق",6,"#facc15","#854d0e","دقيقة لكل فريق"],ka:["حتى ٣٠",8,"#06b6d4","#0c4a6e","الأسرع يتصدّر"],journey:["٢–٦ فرق",12,"#a16207","#422006","سباق على الخريطة"],ladder:["متسابق",10,"#f59e0b","#7c2d12","١٥ سؤال"],ko:["٤–١٦",20,"#475569","#0f172a","قرعة لين النهائي"],saalu:["٥–٢٠",20,"#7c2d12","#1c0a04","اكشف المتخفّي"],qcomplete:["فرق",8,"#059669","#022c22","من المقرر"],qsurah:["فرق",6,"#047857","#064e3b","من المقرر"],qaround:["فرق",6,"#10b981","#064e3b","من المقرر"]};
 var GMODE={"الكل":"🎲","قرآن":"📖","أسئلة":"❓","حروف":"🔤","جوال":"📱","جرس":"🔔","تحدي":"⚡","استبيان":"📊","جماعي":"👥"};
 function gList(){var FEAT="sj";return GAMES.slice().sort(function(x,y){return (y.id===FEAT)-(x.id===FEAT);}).filter(function(g){if(L.filter&&L.filter!=="الكل"&&g.tags.indexOf(L.filter)<0)return false;if(G.teams&&G.teams.length&&!G.indiv&&SOLOG.indexOf(g.id)>=0)return false;return true;});}
-var GBADGE={sj:["🔥","الأكثر لعباً"],hex:["⭐","مميّزة"],ka:["📱","من الجوال"],saalu:["🆕","جديدنا"],enjad:["🆕","جديدنا"],feud:["👑","الأشهر"]};
+var GBADGE={sj:["🔥","الأكثر لعباً"],hex:["⭐","مميّزة"],ka:["📱","من الجوال"],saalu:["🆕","جديدنا"],enjad:["🆕","جديدنا"],fast:["🆕","جديدنا"],feud:["👑","الأشهر"]};
 function posterCard(g,i,act,feat){var m=GMETA[g.id]||["فرق",8,"#19e39b","#065f46",""],bd=GBADGE[g.id];return '<button class="gc'+(feat?' gfeat':'')+'" style="--a:'+m[2]+';--b:'+m[3]+'" data-a="'+act+'" data-id="'+g.id+'"><span class="gccov'+(window.COVER&&COVER[g.id]?' scene':'')+'">'+(window.COVER&&COVER[g.id]?'<img class="gcscene" src="'+COVER[g.id]+'" alt="" loading="lazy" decoding="async" width="480" height="330">':'<span class="gcpat"></span><span class="gcart">'+(ART[g.id]||'')+'</span>')+''+(bd?'<span class="gcbadge">'+bd[0]+' '+bd[1]+'</span>':'')+'<span class="gcwm">'+g.name+'</span></span><span class="gcbody"><span class="gckick">'+esc(m[4])+(SJG[g.id]?' · سين جيم':'')+'</span><small class="gcd">'+g.desc+'</small><span class="gcmeta"><i>👥 '+m[0]+'</i><i>⏱ '+ar(m[1])+' د</i>'+(g.tags.indexOf("جوال")>=0?'<i>📱 جوال</i>':'')+(g.tags.indexOf("جرس")>=0?'<i>🔔 جرس</i>':'')+'</span><span class="gcplay">العب</span></span></button>';}
 function gFilters(){var all=GAMES.filter(function(g){return !(G.teams&&G.teams.length&&!G.indiv&&SOLOG.indexOf(g.id)>=0);});return '<div class="gfil">'+FILTERS.filter(function(f){return f!=="جماعي";}).map(function(f){var on=(L.filter||"الكل")===f,n=f==="الكل"?all.length:all.filter(function(g){return g.tags.indexOf(f)>=0;}).length;if(!n)return '';return '<button class="'+(on?'on':'')+'" data-a="flt" data-f="'+f+'"><span>'+(GMODE[f]||'')+'</span>'+f+'<em>'+ar(n)+'</em></button>';}).join('')+'</div>';}
 function gGrid(act){var gl=gList();return '<div class="ggrid2">'+gl.map(function(g,i){return posterCard(g,i,act,i===0&&(L.filter||"الكل")==="الكل");}).join('')+'</div>';}
@@ -2754,7 +2785,7 @@ function vHome(){
  return h+'<div class="stats"><div><b>'+ar(GAMES.length)+'</b><span class="muted">ألعاب</span></div><div><b>'+ar(BANK.length+CUSTOM.length)+'</b><span class="muted">سؤال في البنك</span></div><div><b>'+ar(CATS.length+FEUD.length)+'</b><span class="muted">فئة واستبيان</span></div></div>'+(newThisWeek()?'<div class="card" style="text-align:center">🆕 <b>جديد هالأسبوع: '+ar(newThisWeek())+' سؤال</b></div>':'')+'<div class="card" style="padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="n" style="flex:1">♻️ الموقع يتجنب الأسئلة اللي انسألت قبل. المستعمل لين الحين: <b>'+ar(seenCount())+'</b></span><button class="sm" data-a="seenreset">'+(L.seenAsk?'متأكد؟ صفّرها':'تصفير')+'</button></div>'+(window.WSOLO?'<p class="muted" style="text-align:center">📴 وضع جهاز واحد بدون إنترنت.'+(location.protocol==="file:"||window.WOFFILE?' للجرس من الجوالات افتح الموقع'+(SITE_URL?': '+SITE_URL.replace(/^https?:\/\//,"").replace(/\/$/,""):' الأونلاين')+'.':' <a href="#" data-a="online">ارجع للغرف الأونلاين</a>')+'</p>':'')+offChip()+'<div style="height:80px"></div>';
 }
 function gBanner(){var id=G.game,g=GAMES.filter(function(x){return x.id===id;})[0];if(!g||!window.COVER||!COVER[id])return "";return '<div class="gban"><img src="'+COVER[id]+'" alt="" decoding="async"><span class="gcwm">'+g.name+'</span></div>';}
-function topbar(){return '<div class="top"><button class="sm" data-a="home">🏠 الألعاب</button>'+pres()+tmCtl()+'<div class="sp"></div><button class="sm" data-a="finish">🏁 إنهاء وإعلان الفائز</button></div>'+koChip()+genTimer()+gBanner();}
+function topbar(){return '<div class="top"><button class="sm" data-a="home">🏠 الألعاب</button>'+pres()+tmCtl()+'<div class="sp"></div><button class="sm" data-a="finish">🏁 إنهاء وإعلان الفائز</button></div>'+koChip()+genTimer()+gBanner()+fqBar();}
 function cnt(ci){return (G.open[ci]||[]).length;}
 function vHub(){
  var h=topbar()+'<h1>🏆 لعبة الترتيب</h1><p class="muted">اختر الفئة اللي تبي تلعبها</p><div class="grid ggrid">';
@@ -3233,6 +3264,7 @@ app.addEventListener("click",function(e){
  else if(a==="pick"){L.myTeam=v;saveLocal();if(ROOM)ROOM.presence({cid:myCid(),team:v,buzz:null,name:L.pname||null}).catch(function(){});render();return;}
  else if(a==="unpick"){if(G.tlock)return;L.myTeam=-1;saveLocal();if(ROOM)ROOM.presence({cid:myCid(),team:null,buzz:null}).catch(function(){});render();return;}
  else if(a==="buzz"){if(ROOM&&G.bz.open)ROOM.presence({cid:myCid(),team:L.myTeam,buzz:G.bz.round}).catch(function(){});if(navigator.vibrate)try{navigator.vibrate(60);}catch(_){}return;}
+ else if(fqAct(a,el,v,t)){}
  else if(a==="game"){startGame(el.dataset.id);}
  else if(a==="back"){G.v=gv();}
  else if(a==="hub"){G.v="hub";L.confirmNew=false;}
