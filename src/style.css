@@ -634,3 +634,22 @@ html[dir=rtl] .njr.cur,.njr.cur{transform:scale(1.02)}
 .njsi-p{font-family:Lalezar,inherit;font-size:1.3rem;color:#ffcf8a}
 @media (max-width:860px){.njh-board{width:min(240px,46vw)}.njr-i,.njr-inv{display:none}.njh-bottom{width:calc(100vw - 110px);min-width:0;left:auto;inset-inline-start:8px;transform:none}.njh-evt{max-width:80vw;top:74px}.njg-panel{width:calc(100vw - 28px)}.njh-log{display:none}}
 html.njfs.tvh{font-size:17px}
+
+/* ألعاب المرجع */
+.sctiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+.sctile{width:54px;height:62px;border-radius:12px;display:grid;place-items:center;font-size:2rem;font-weight:900;background:var(--k);color:var(--on);box-shadow:var(--sh)}
+.tv .sctile{width:86px;height:98px;font-size:3.2rem}
+.lcgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.lccard{aspect-ratio:3/4;border-radius:12px;border:1px solid var(--line);background:var(--c1);color:#fff;font-weight:900;font-size:1.2rem;display:grid;place-items:center;box-shadow:var(--sh);padding:0}
+.lccard[disabled]{opacity:.85;cursor:default}
+.lccard.o{box-shadow:none;font-size:1.1rem}.lccard.o.g{background:#16a34a}.lccard.o.r{background:#dc2626}.lccard.o.b{background:#1f2937}
+.tv .lccard{font-size:2rem}
+.crsus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.crs{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;gap:4px;position:relative}
+.crs b{font-size:1.25rem}.crs small{color:var(--muted,#777);line-height:1.6}
+.crs .crl{position:absolute;top:8px;left:10px;width:28px;height:28px;border-radius:50%;background:var(--c3);color:#17121b;display:grid;place-items:center;font-weight:900}
+.crs.hit{border:3px solid #16a34a}.crs.off{opacity:.45}
+.tv .crs b{font-size:1.8rem}.tv .crs small{font-size:1.2rem}
+.mmgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px auto;max-width:560px}
+.mmcell{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:2.6rem;box-shadow:var(--sh)}
+.tv .mmgrid{max-width:900px}.tv .mmcell{font-size:4.6rem}

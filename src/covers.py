@@ -306,6 +306,48 @@ arr = '<circle cx="262" cy="64" r="26" fill="#fff"/><path d="M262 76V52M252 62l1
       '<circle cx="262" cy="138" r="26" fill="#fff"/><path d="M262 126v24M252 140l10 10 10-10" stroke="#047857" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
 C["qaround"] = wrap(mushaf("qaround", "#34d399", "#064e3b", e3) + shadow(arr) + spark(30, 40, 7))
 
+
+# ---------- ألعاب المرجع ----------
+ID = "lugha"
+b = bg("#14b8a6", "#134e4a", 120, 70)
+paper = rr(50, 40, 200, 120, 12, "#fffdf5") + T(150, 92, "الصلات", 34, "#1b1a2e") + '<path d="M96 100l108-24" stroke="#e63946" stroke-width="7" stroke-linecap="round"/>' + T(150, 142, "الصلاة", 30, "#0f766e")
+pen = '<g transform="rotate(35 262 120)"><rect x="252" y="40" width="20" height="120" rx="6" fill="#ffd23f"/><path d="M252 160h20l-10 24z" fill="#f5c08a"/><path d="M259 176h6l-3 8z" fill="#1b1a2e"/><rect x="252" y="40" width="20" height="16" rx="4" fill="#ff5d73"/></g>'
+C["lugha"] = wrap(b + conf(31, 10) + floor(150, 176, 110) + shadow(paper) + shadow(pen) + spark(30, 30, 7))
+ID = "sahaba"
+b = bg("#f59e0b", "#78350f", 160, 80)
+bub = '<path d="M40 40h240a16 16 0 0 1 16 16v74a16 16 0 0 1-16 16H120l-34 30 6-30H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16z" fill="#fff8e7"/>' + T(160, 88, "«", 40, "#b45309") + '<path d="M80 104h160M100 124h120" stroke="#c9a46b" stroke-width="6" stroke-linecap="round"/>'
+C["sahaba"] = wrap(b + conf(32, 10) + shadow(bub) + spark(292, 26, 7) + spark(24, 190, 6))
+ID = "scramble"
+b = bg("#3b82f6", "#1e3a8a", 160, 90)
+tiles = ''
+for i, (ch, c, r) in enumerate([("ك", "#ff5d73", -8), ("ت", "#ffd23f", 6), ("ا", "#3ddc97", -4), ("ب", "#4cc9f0", 9)]):
+    x = 44 + i*62; y = 70 + (i % 2)*18
+    tiles += '<g transform="rotate(%d %d %d)">' % (r, x+27, y+30) + rr(x, y, 54, 60, 10, c) + T(x+27, y+44, ch, 34, "#1b1a2e") + '</g>'
+C["scramble"] = wrap(b + conf(33, 12) + floor(160, 170, 120) + shadow(tiles) + spark(296, 30, 8))
+ID = "luck"
+b = bg("#22c55e", "#14532d", 150, 80)
+cards = ''
+for i, (c, t) in enumerate([("#16a34a", "+٣"), ("#dc2626", "−٢"), ("#1f2937", "؟"), ("#ffd23f", "؟")]):
+    x = 40 + i*62; rot = [-10, -3, 4, 11][i]
+    cards += '<g transform="rotate(%d %d 110)">' % (rot, x+28) + rr(x, 66, 56, 82, 10, c, 'stroke="#fff" stroke-width="3"') + T(x+28, 118, t, 28, "#fff" if c != "#ffd23f" else "#14532d") + '</g>'
+clover = ''.join('<circle cx="%d" cy="%d" r="13" fill="#bbf7d0"/>' % (276+dx, 52+dy) for dx, dy in [(-10, 0), (10, 0), (0, -10), (0, 10)]) + '<path d="M276 62q4 20-6 34" stroke="#bbf7d0" stroke-width="4" fill="none"/>'
+C["luck"] = wrap(b + conf(34, 10) + floor(150, 170, 120) + shadow(cards) + shadow(clover))
+ID = "crime"
+b = bg("#475569", "#0f172a", 120, 80)
+folder = rr(36, 52, 170, 120, 10, "#e8c07a") + rr(36, 40, 70, 24, 8, "#e8c07a") + rr(52, 72, 138, 84, 6, "#fffdf5") + '<path d="M66 94h80M66 112h110M66 130h60" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>' + T(160, 146, "؟", 30, "#dc2626")
+mag = '<circle cx="246" cy="98" r="34" fill="#bfe3ff" fill-opacity=".55" stroke="#fff" stroke-width="9"/><path d="M270 124l30 32" stroke="#ffd23f" stroke-width="14" stroke-linecap="round"/>'
+prints = ''.join('<ellipse cx="%d" cy="%d" rx="6" ry="9" fill="#94a3b8" opacity=".5" transform="rotate(20 %d %d)"/>' % (x, y, x, y) for x, y in [(230, 190), (252, 176), (274, 194), (296, 180)])
+C["crime"] = wrap(b + prints + floor(130, 182, 100) + shadow(folder) + shadow(mag) + spark(30, 30, 6))
+ID = "memory"
+b = bg("#f43f5e", "#7f1d1d", 160, 80)
+grid = ''
+cols = ["#ffd23f", "#4cc9f0", "#3ddc97", "#fff", "#ff9f1c", "#4cc9f0", "#fff", "#3ddc97", "#ffd23f"]
+for i, c in enumerate(cols):
+    x = 96 + (i % 3)*44; y = 40 + (i//3)*44
+    grid += rr(x, y, 38, 38, 8, c)
+grid += T(162, 115, "؟", 34, "#7f1d1d")
+C["memory"] = wrap(b + conf(36, 10) + floor(160, 186, 90) + shadow(grid) + spark(40, 40, 8) + spark(284, 40, 7))
+
 out = 'var COVER=' + json.dumps(C, ensure_ascii=False) + ';'
 open('/home/claude/work/covers.js', 'w', encoding='utf-8').write(out)
 print(len(C), len(out))

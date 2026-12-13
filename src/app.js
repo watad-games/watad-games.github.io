@@ -731,8 +731,8 @@ function vLobby(){
 
 /* ===== المؤقت العام ===== */
 function secs(at,t){return Math.max(0,Math.round(t*(G.tmul||1))-Math.floor((Date.now()-at)/1000));}
-function tActive(){return (G.v==="sa"&&G.sa.phase==="day"&&G.sa.dt>0&&!(L.presenter&&!L.tv))||genActive()||(G.v==="ka"&&G.ka.q&&!G.ka.rev&&G.ka.t>0&&Date.now()>=G.ka.qAt)||(G.v==="ld"&&G.ld.call&&G.ld.st==="q")||(G.v==="sj"&&G.sj.cur&&G.sj.phase!=="rev"&&sjT()>0)||(G.v==="tf"&&G.tf.on&&G.tf.i>=0&&!G.tf.rev&&G.tf.t>0)||(G.v==="ct"&&G.ct.st==="go"&&G.ct.t>0)||(G.v==="ih"&&G.ih.on&&!G.ih.rev&&G.ih.t>0)||(G.v==="tb"&&G.tb.st==="go"&&G.tb.t>0)||(G.v==="bl"&&G.bl.st==="go"&&G.bl.t>0);}
-function tLeft(){if(G.v==="sa")return secs(G.sa.dayAt,G.sa.dt);if(genActive())return genLeft();if(G.v==="ka")return secs(G.ka.qAt,G.ka.t);if(G.v==="ld"&&G.ld.call)return secs(G.ld.qAt,30);if(G.v==="sj")return sjLeft();if(G.v==="tf")return secs(G.tf.qAt,G.tf.t);if(G.v==="ct")return secs(G.ct.qAt,G.ct.t);if(G.v==="ih")return secs(G.ih.qAt,G.ih.t);if(G.v==="tb")return secs(G.tb.qAt,G.tb.t);if(G.v==="bl")return secs(G.bl.qAt,G.bl.t);return 0;}
+function tActive(){return (G.v==="xmm"&&G.mm.st==="show")||(G.v==="sa"&&G.sa.phase==="day"&&G.sa.dt>0&&!(L.presenter&&!L.tv))||genActive()||(G.v==="ka"&&G.ka.q&&!G.ka.rev&&G.ka.t>0&&Date.now()>=G.ka.qAt)||(G.v==="ld"&&G.ld.call&&G.ld.st==="q")||(G.v==="sj"&&G.sj.cur&&G.sj.phase!=="rev"&&sjT()>0)||(G.v==="tf"&&G.tf.on&&G.tf.i>=0&&!G.tf.rev&&G.tf.t>0)||(G.v==="ct"&&G.ct.st==="go"&&G.ct.t>0)||(G.v==="ih"&&G.ih.on&&!G.ih.rev&&G.ih.t>0)||(G.v==="tb"&&G.tb.st==="go"&&G.tb.t>0)||(G.v==="bl"&&G.bl.st==="go"&&G.bl.t>0);}
+function tLeft(){if(G.v==="xmm"&&G.mm.st==="show")return secs(G.mm.at,G.mm.t);if(G.v==="sa")return secs(G.sa.dayAt,G.sa.dt);if(genActive())return genLeft();if(G.v==="ka")return secs(G.ka.qAt,G.ka.t);if(G.v==="ld"&&G.ld.call)return secs(G.ld.qAt,30);if(G.v==="sj")return sjLeft();if(G.v==="tf")return secs(G.tf.qAt,G.tf.t);if(G.v==="ct")return secs(G.ct.qAt,G.ct.t);if(G.v==="ih")return secs(G.ih.qAt,G.ih.t);if(G.v==="tb")return secs(G.tb.qAt,G.tb.t);if(G.v==="bl")return secs(G.bl.qAt,G.bl.t);return 0;}
 function fmtClock(l){if(l<60)return ar(l);var mm=Math.floor(l/60),ss=l%60;return ar(mm)+":"+ar(ss<10?"0"+ss:ss);}
 function fmtDur(t){if(!t)return "بدون وقت";if(t<60)return ar(t)+" ثانية";var mm=Math.floor(t/60),ss=t%60;return (mm===1?"دقيقة":mm===2?"دقيقتين":ar(mm)+(mm<=10?" دقائق":" دقيقة"))+(ss?" و"+ar(ss)+" ثانية":"");}
 function tmHtml(){var l=tLeft();return '<div class="tl'+(l<=5?' hot':'')+'" id="tm">'+(l>0?fmtClock(l):"انتهى الوقت ⏰")+'</div>';}
@@ -1196,10 +1196,10 @@ function more2Act(a,el,v,t){
  return true;}
 
 /* ===== مؤقت موحّد لكل الألعاب ===== */
-var TMDEF={qcomplete:30,qsurah:30,qaround:30,rank:60,where:30,hex:20,feud:45,whoami:30,link:30,num:30,proverb:20};
+var TMDEF={lugha:45,sahaba:20,scramble:30,crime:60,qcomplete:30,qsurah:30,qaround:30,rank:60,where:30,hex:20,feud:45,whoami:30,link:30,num:30,proverb:20};
 var TMOPT=[0,5,10,15,20,30,45,60,90,120,180,300,600];
 function tmStep(t,d){var st=t<60?5:t<180?15:30;if(d<0&&t<=60&&t>5)st=5;if(d<0&&t>60&&t<=180)st=15;var n=t+d*st;if(!t&&d>0)n=5;return Math.max(5,Math.min(600,n));}
-function gameOfView(){var v=G.v;return {qc:"qcomplete",qs:"qsurah",qa:"qaround",q:"rank",hub:"rank",wh:"where",hx:"hex",fd:"feud",wm:"whoami",lk:"link",nm:"num",pv:"proverb",sj:"sj",tf:"tf",ct:"count",ih:"ihj",tb:"taboo",bl:"blitz"}[v]||"";}
+function gameOfView(){var v=G.v;return {qc:"qcomplete",qs:"qsurah",qa:"qaround",q:"rank",hub:"rank",wh:"where",hx:"hex",fd:"feud",wm:"whoami",lk:"link",nm:"num",pv:"proverb",xlg:"lugha",xsh:"sahaba",xsc:"scramble",xcr:"crime",sj:"sj",tf:"tf",ct:"count",ih:"ihj",tb:"taboo",bl:"blitz"}[v]||"";}
 function tmOwn(g){return {sj:[G.sj,"t"],tf:[G.tf,"t"],count:[G.ct,"t"],ihj:[G.ih,"t"],taboo:[G.tb,"t"],blitz:[G.bl,"t"]}[g]||null;}
 function tmGet(g){var o=tmOwn(g);if(o)return o[0][o[1]]||0;G.tmx=G.tmx||{};return G.tmx[g]!=null?G.tmx[g]:(TMDEF[g]||0);}
 function tmSet(g,v){var o=tmOwn(g);if(o){o[0][o[1]]=v;return;}G.tmx=G.tmx||{};G.tmx[g]=v;G.tmat=Date.now();}
@@ -1213,6 +1213,10 @@ function genKey0(){var v=G.v,x;
  if(v==="lk"){x=G.lk;return x.cur>=0&&!x.rev?"lk:"+x.cur+":"+x.k:"";}
  if(v==="nm"){x=G.nm;return x.round&&!x.rev?"nm:"+x.round:"";}
  if(v==="pv"){x=G.pv;return x.cur>=0&&!x.rev?"pv:"+x.cur:"";}
+ if(v==="xlg"){x=G.lg;return x.cur>=0&&!x.rev?"lg:"+x.cur:"";}
+ if(v==="xsh"){x=G.shq;return x.cur>=0&&!x.rev?"sh:"+x.cur:"";}
+ if(v==="xsc"){x=G.scw;return x.q&&!x.rev?"sc:"+x.q:"";}
+ if(v==="xcr"){x=G.cr;return x.cur>=0&&!x.rev?"cr:"+x.cur+":"+x.k:"";}
  if(v==="qc"||v==="qs"||v==="qa"){x=G.qr;return x.cur&&x.kind===v&&!x.rev?v+":"+x.cur.join(":")+":"+(v==="qc"?0:x.k||0):"";}
  return "";}
 function genActive(){var g=gameOfView();return !tmOwn(g)&&!!G.tmk&&G.tmk===genKey()&&tmGet(g)>0;}
@@ -1890,7 +1894,7 @@ function vLanding(){
  return '<div class="L3">'+h+'</div>';}
 
 /* ---------- السهرة الجاهزة ---------- */
-var PEST={rank:8,hex:12,sj:15,feud:8,whoami:6,link:6,tf:6,num:6,proverb:5,blitz:6,ka:8,ihj:8,taboo:8,count:6,journey:12,qcomplete:8,qsurah:6,where:6,ladder:10};
+var PEST={lugha:6,sahaba:6,scramble:6,luck:12,crime:8,memory:8,rank:8,hex:12,sj:15,feud:8,whoami:6,link:6,tf:6,num:6,proverb:5,blitz:6,ka:8,ihj:8,taboo:8,count:6,journey:12,qcomplete:8,qsurah:6,where:6,ladder:10};
 function progBuild(mins){var phones=players().length>=2,isW=BR.allQuran!==false,pick=function(a){a=a.filter(function(g){return GAMES.some(function(x){return x.id===g;})&&(phones||["tf","ka","ihj"].indexOf(g)<0);});return a[Math.floor(Math.random()*a.length)];};
  var steps=[{g:"lobby"}],used={},tot=0;function add(g){if(!g||used[g])return false;used[g]=1;steps.push({g:g});tot+=PEST[g]||6;return true;}
  add(pick(["whoami","proverb","link","tf"]));
@@ -2169,6 +2173,219 @@ function saAct(a,el,v,t){var x=G.sa,r;
  else return false;
  return true;}
 
+/* ===== ألعاب من المرجع: الأخطاء اللغوية، مقولات الصحابة، الكلمات المبعثرة، أنت وحظك، من المجرم، قوة الذاكرة ===== */
+/* [الجملة بالأخطاء، الجملة الصحيحة، عدد الأخطاء] */
+var LUGHA=[
+["ذهبت الى المدرسه مبكراً","ذهبت إلى المدرسة مبكراً",2],
+["لاكن الطالب لم يحضر الدرس","لكنّ الطالب لم يحضر الدرس",1],
+["هاذا الكتاب مفيد جداً","هذا الكتاب مفيد جداً",1],
+["المؤمنون يدعوا ربهم في كل وقت","المؤمنون يدعون ربهم في كل وقت",1],
+["لم يأتي أخي اليوم","لم يأتِ أخي اليوم",1],
+["قرأت إحدى عشر كتاباً","قرأت أحد عشر كتاباً",1],
+["اشتريت ثلاث كتب جديدة","اشتريت ثلاثة كتب جديدة",1],
+["سافرت الى مكه المكرمه","سافرت إلى مكة المكرمة",3],
+["هذه الشجره عاليه","هذه الشجرة عالية",2],
+["كان الجو جميل","كان الجو جميلاً",1],
+["رأيت أبوك في المسجد","رأيت أباك في المسجد",1],
+["سلمت على اخوك أمس","سلمت على أخيك أمس",1],
+["أنتم لم تكتبو الواجب","أنتم لم تكتبوا الواجب",1],
+["الطلاب ذهبو الى الرحلة","الطلاب ذهبوا إلى الرحلة",2],
+["مشيت مسافه طويله","مشيت مسافة طويلة",2],
+["هو يمشى في الطريق","هو يمشي في الطريق",1],
+["قال الله تعالى في كتابة الكريم","قال الله تعالى في كتابه الكريم",1],
+["كان السؤال صعب","كان السؤال صعباً",1],
+["ان الصدق منجاه","إن الصدق منجاة",2],
+["أكلت التفاحه ثم شربت المائ","أكلت التفاحة ثم شربت الماء",2],
+["إشتريت قلماً جديداً","اشتريت قلماً جديداً",1],
+["إستمع الطالب إلى الدرس","استمع الطالب إلى الدرس",1],
+["هؤلاء الطلاب ممتازين","هؤلاء الطلاب ممتازون",1],
+["المسلمين يصلون الجمعه","المسلمون يصلون الجمعة",2],
+["لن يذهبون إلى السوق","لن يذهبوا إلى السوق",1],
+["يجب علينا أن نحافظ على الصلات","يجب علينا أن نحافظ على الصلاة",1],
+["هذا البيت كبيراً","هذا البيت كبيرٌ",1],
+["الولد يلعبو بالكره","الولد يلعب بالكرة",2],
+["اخذت الكتاب من المكتبه","أخذت الكتاب من المكتبة",2],
+["سأقرأ سورة الكهف يوم الجمعة إنشاء الله","سأقرأ سورة الكهف يوم الجمعة إن شاء الله",1],
+["أعطيت الفقير خمس ريالات","أعطيت الفقير خمسة ريالات",1],
+["حضرت عشرة طالبات","حضرت عشر طالبات",1],
+["إذهب إلى أمك وقبّل يدها","اذهب إلى أمك وقبّل يدها",1],
+["يا أيها الطلاب انتبهو","يا أيها الطلاب انتبهوا",1],
+["هذي هي الحقيقه","هذه هي الحقيقة",2],
+["كلما ذاكرت كلما نجحت","كلما ذاكرت نجحت",1],
+["سوف لن أتأخر عن الموعد","لن أتأخر عن الموعد",1],
+["صلى المسلمين صلاة العيد","صلى المسلمون صلاة العيد",1],
+["شربنا القهوه بعد العشاء","شربنا القهوة بعد العشاء",1],
+["سافر أبي ولم يرجع الا اليوم","سافر أبي ولم يرجع إلا اليوم",1],
+["لم أرى أحداً في الشارع","لم أرَ أحداً في الشارع",1],
+["أبو بكر الصديق اول الخلفاء","أبو بكر الصديق أول الخلفاء",1],
+["قال المعلم: اجلسو في أماكنكم","قال المعلم: اجلسوا في أماكنكم",1],
+["رأيت مسؤلين كثيرين في الاجتماع","رأيت مسؤولين كثيرين في الاجتماع",1],
+["جاء الطلاب الاذكياء الى الفصل","جاء الطلاب الأذكياء إلى الفصل",2],
+["المعلمون يشرحو الدرس بوضوح","المعلمون يشرحون الدرس بوضوح",1],
+["لم يكتب الطالب واجبه لانه مريض","لم يكتب الطالب واجبه لأنه مريض",1],
+["ذهبت مع صديقي إلى البحر وسبحنا فيها","ذهبت مع صديقي إلى البحر وسبحنا فيه",1]
+];
+/* [المقولة، القائل] */
+var SAHABA=[
+["حاسبوا أنفسكم قبل أن تُحاسبوا، وزنوها قبل أن توزنوا","عمر بن الخطاب"],
+["ارتحلت الدنيا مدبرة، وارتحلت الآخرة مقبلة","علي بن أبي طالب"],
+["أطيعوني ما أطعت الله ورسوله، فإذا عصيت الله ورسوله فلا طاعة لي عليكم","أبو بكر الصديق"],
+["من كان يعبد محمداً فإن محمداً قد مات، ومن كان يعبد الله فإن الله حي لا يموت","أبو بكر الصديق"],
+["نحن قوم أعزنا الله بالإسلام، فمهما نطلب العزة بغير ما أعزنا الله به أذلنا الله","عمر بن الخطاب"],
+["متى استعبدتم الناس وقد ولدتهم أمهاتهم أحراراً؟","عمر بن الخطاب"],
+["اتّبعوا ولا تبتدعوا فقد كُفيتم","عبد الله بن مسعود"],
+["العلم خير من المال، العلم يحرسك وأنت تحرس المال","علي بن أبي طالب"],
+["رحم الله امرأً أهدى إليّ عيوبي","عمر بن الخطاب"],
+["لو طهرت قلوبنا ما شبعت من كلام الله","عثمان بن عفان"],
+["إذا أمسيت فلا تنتظر الصباح، وإذا أصبحت فلا تنتظر المساء","عبد الله بن عمر"],
+["أحدٌ أحد","بلال بن رباح"],
+["لا نقول كما قال قوم موسى: اذهب أنت وربك فقاتلا، ولكنا نقاتل عن يمينك وعن شمالك وبين يديك وخلفك","المقداد بن الأسود"],
+["الله ابتعثنا لنخرج من شاء من عبادة العباد إلى عبادة الله","ربعي بن عامر"],
+["لو كان الدين بالرأي لكان أسفل الخف أولى بالمسح من أعلاه","علي بن أبي طالب"],
+["أبقيت لهم الله ورسوله","أبو بكر الصديق"],
+["ما من شيء أحق بطول سجن من لسان","عبد الله بن مسعود"],
+["تعلموا العربية فإنها من دينكم","عمر بن الخطاب"],
+["اجلس بنا نؤمن ساعة","معاذ بن جبل"],
+["نافق حنظلة","حنظلة الأسيدي"],
+["حدّثوا الناس بما يعرفون، أتحبون أن يُكذَّب الله ورسوله؟","علي بن أبي طالب"],
+["إني أعلم أنك حجر لا تضر ولا تنفع، ولولا أني رأيت رسول الله ﷺ يقبّلك ما قبّلتك","عمر بن الخطاب"],
+["خدمت رسول الله ﷺ عشر سنين، فما قال لي: أفٍّ قط","أنس بن مالك"],
+["كان خُلُقه القرآن","عائشة رضي الله عنها"],
+["أبي الإسلام لا أب لي سواه","سلمان الفارسي"],
+["فلا نامت أعين الجبناء","خالد بن الوليد"]
+];
+var SHX=["أبو هريرة","عبد الله بن عباس","أبو ذر الغفاري","سعد بن أبي وقاص","الزبير بن العوام","طلحة بن عبيد الله","عبد الرحمن بن عوف","أبو عبيدة بن الجراح","مصعب بن عمير","عمار بن ياسر"];
+/* قضايا من المجرم: {t عنوان، s القصة، p المشتبهين [اسم، وصف]، c الأدلة، a رقم المجرم، y التفسير} */
+var CRIMES=[
+{t:"مفتاح المخزن",s:"قبل الفجر اختفى مفتاح مخزن المخيم من خيمة المشرفين، وكان معلّق على عمود عالي.",
+ p:[["سالم","طبّاخ المخيم، قصير، كان يجهّز الفطور عند الموقد"],["فهد","مسؤول الحطب، طويل، يلبس شماغ أحمر"],["ناصر","الحارس، طويل، يلبس شماغ أبيض"],["بدر","السائق، طويل، نام في سيارته"]],
+ c:["المفتاح كان معلّق عالي، وما يوصله إلا شخص طويل.","سيارة بدر كانت مقفلة عليه من داخل طول الليل، وما فتحها إلا بعد الفجر.","لقينا خيط أحمر عالق في العمود اللي كان عليه المفتاح.","مكان المفتاح عليه رماد حطب."],
+ a:1,y:"فهد طويل، والخيط الأحمر من شماغه، ورماد الحطب من شغله."},
+{t:"الكأس المكسورة",s:"بعد الدرس لقى المشرف كأس الجائزة مكسورة على الأرض داخل القاعة، وحولها نقاط موية.",
+ p:[["عبدالله","كان يمسح السبورة، ويديه فيها طباشير"],["يوسف","معه قارورة موية، كان يلعب كورة في الساحة"],["خالد","معه قارورة موية، كان يرتّب المصاحف داخل القاعة"],["عمر","صايم اليوم، وما معه موية"]],
+ c:["اللي كانوا في الساحة ما دخلوا القاعة إلا بعد ما انكسرت الكأس.","حول الكأس نقاط موية من قارورة.","ما فيه أي أثر طباشير قرب الكأس.","الكأس كانت على الرف اللي جنب المصاحف."],
+ a:2,y:"خالد الوحيد اللي كان داخل القاعة ومعه موية، وكان يرتّب المصاحف جنب الكأس."},
+{t:"الجوال الضايع",s:"في رحلة البر، أحد الشباب حط جواله يشحن في السيارة، ولما رجع ما لقاه، والشاحن بعد اختفى.",
+ p:[["مشعل","نسي جواله في البيت اليوم"],["ريان","بطارية جواله خلصت من الصبح"],["تركي","كان يشوي اللحم، ويديه فيها فحم"],["ماجد","بطارية جواله ضعيفة، وجواله نفس نوع الجوال الضايع"]],
+ c:["باب السيارة نظيف، ما عليه أي أثر فحم.","اللي أخذه كان محتاج يشحن جواله.","ريان كان نايم في الخيمة وقت ما اختفى الجوال، والكل شافه.","الشاحن اللي اختفى ما يركب إلا على نوع واحد من الجوالات."],
+ a:3,y:"ماجد يحتاج يشحن، والشاحن يركب على نوع جواله، والباقين انحذفوا بالأدلة."},
+{t:"صحن التمر",s:"صحن تمر للضيوف في المجلس، رجع صاحب البيت ولقاه فاضي، والنوى مدفون في تراب الزرع اللي في الحوش.",
+ p:[["سعود","ما ياكل التمر أبد"],["نواف","كان يسقي الزرع في الحوش"],["طلال","كان في المجلس يقرأ كتاب، وأظافره نظيفة"],["زياد","كان في غرفته"]],
+ c:["واحد منهم ما ياكل التمر نهائياً.","غرفة زياد كانت مقفلة عليه، والمفتاح عند أبوه.","اللي دفن النوى أكيد يديه فيها تراب.","اللي دفن النوى كان في الحوش."],
+ a:1,y:"نواف كان في الحوش جنب الزرع، ويديه فيها تراب من السقي."},
+{t:"نتيجة السبورة",s:"نتيجة المسابقة كانت مكتوبة على السبورة، وأحد غيّر رقم فريق وزاده.",
+ p:[["حمد","ما معه إلا قلم أحمر"],["سلطان","يكتب باليسار، معه قلم أزرق، من الفريق الأزرق"],["عادل","يكتب باليمين، معه قلم أزرق"],["منصور","يكتب باليسار، معه قلم أزرق، من الفريق الأخضر"]],
+ c:["الرقم الجديد مكتوب بقلم أزرق.","الخط مائل بطريقة اللي يكتب باليسار.","وقت التغيير كان منصور عند البقالة، والبائع يشهد.","الرقم اللي زاد كان رقم الفريق الأزرق."],
+ a:1,y:"سلطان يكتب باليسار ومعه قلم أزرق، والرقم اللي زاد رقم فريقه."},
+{t:"الدراجة المخفية",s:"دراجة كانت عند باب المسجد واختفت وقت صلاة المغرب، ولقوها بعدين ورا البقالة.",
+ p:[["هشام","ما يعرف يسوق دراجة"],["أنس","صلى في الصف الأول ورا الإمام"],["مازن","جا متأخر للصلاة، وحذاه فيه طين"],["رائد","مسافر مع أهله"]],
+ c:["رائد كان خارج المدينة ذاك اليوم كله.","اللي أخذها ساقها لين البقالة.","الإمام شاف أنس في الصف الأول من أول الصلاة لآخرها.","ورا البقالة فيه طين من موية تسربت."],
+ a:2,y:"مازن ما كان في الصلاة من أولها، وحذاه فيه طين من ورا البقالة."},
+{t:"عصير الثلاجة",s:"في المخيم انفتحت ثلاجة العصيرات بالليل، وخلصت علب البرتقال، وقدام الثلاجة رمل مبلول.",
+ p:[["إبراهيم","ما يشرب برتقال، يحب التفاح بس"],["صالح","كان يسبح في البحر بالليل"],["حسن","كان مناوب حراسة عند البوابة مع المشرف"],["وليد","كان يسبح مع صالح ورجع قبله"]],
+ c:["واحد منهم ما يشرب البرتقال أبد.","حسن ما ترك البوابة طول الليل، والمشرف معه.","الرمل المبلول قدام الثلاجة من واحد طالع من البحر.","الثلاجة انفتحت بعد ما طفّت الأنوار، ووليد رجع ونام قبل تطفي."],
+ a:1,y:"صالح طالع من البحر ورمله مبلول، ورجع بعد ما طفّت الأنوار."}
+];
+/* ----- الأخطاء اللغوية ----- */
+function lgNext(){var x=G.lg;if(!x.deck.length)x.deck=freshDeck(LUGHA.length,function(i){return "g"+hq(LUGHA[i][0]);});x.cur=x.deck.pop();x.rev=false;markSeen("g"+hq(LUGHA[x.cur][0]));}
+function vLG(){var x=G.lg;if(x.cur<0||!LUGHA[x.cur])lgNext();var it=LUGHA[x.cur];
+ var h=topbar()+'<h1>✍️ الأخطاء اللغوية</h1><p class="muted">جملة فيها أخطاء إملائية أو لغوية، وأول فريق يصحّحها كلها ياخذ النقطة</p>';
+ h+='<div class="card" style="text-align:center"><span class="chip" style="background:var(--c3)">فيها '+(it[2]===1?'خطأ واحد':it[2]===2?'خطآن':ar(it[2])+' أخطاء')+'</span><div class="pvtxt">'+esc(it[0])+'</div>'+(x.rev?'<div class="win" style="margin:10px 0 0"><span>الصحيح</span><b style="font-size:1.5rem">'+esc(it[1])+'</b></div>':peekBox(esc(it[1])))+'</div>'+bzStrip();
+ h+=x.rev?bigBtn("aw","⭐ أعطِ نقطة لفريق",1)+'<button style="width:100%;padding:13px" data-a="lgn">التالي ⬅️</button>':bigBtn("lgr","👀 اعرض التصحيح")+'<button style="width:100%;padding:13px" data-a="lgn">🔁 غيّر الجملة</button>';
+ return h+'<div style="height:80px"></div>';}
+/* ----- مقولات الصحابة ----- */
+function shNext(){var x=G.shq;if(!x.deck.length)x.deck=freshDeck(SAHABA.length,function(i){return "h"+hq(SAHABA[i][0]);});x.cur=x.deck.pop();x.rev=false;var it=SAHABA[x.cur];
+ var pool=[];SAHABA.forEach(function(s){if(pool.indexOf(s[1])<0)pool.push(s[1]);});SHX.forEach(function(n){if(pool.indexOf(n)<0)pool.push(n);});
+ pool=shuf(pool.filter(function(n){return n!==it[1];})).slice(0,3);pool.push(it[1]);shuf(pool);x.o=pool;x.c=pool.indexOf(it[1]);markSeen("h"+hq(it[0]));}
+function vSH(){var x=G.shq;if(x.cur<0||!SAHABA[x.cur]||!x.o||x.o.length!==4)shNext();var it=SAHABA[x.cur];
+ var h=topbar()+'<h1>💬 مقولات الصحابة</h1><p class="muted">من قائل هذه المقولة؟ أول فريق يعرف صاحبها ياخذ النقطة</p>';
+ h+='<div class="card" style="text-align:center"><div class="pvtxt">«'+esc(it[0])+'»</div>'+(x.rev?'':peekBox(esc(it[1])))+'</div>'+optTiles(x.o,x.c,{rev:x.rev})+bzStrip();
+ h+=x.rev?bigBtn("aw","⭐ أعطِ نقطة لفريق",1)+'<button style="width:100%;padding:13px" data-a="shn">التالي ⬅️</button>':bigBtn("shr","👀 اعرض القائل")+'<button style="width:100%;padding:13px" data-a="shn">🔁 غيّر المقولة</button>';
+ return h+'<div style="height:80px"></div>';}
+/* ----- الكلمات المبعثرة: من إجابات بنك الأسئلة ----- */
+function scWord(a){a=String(a).replace(/[ً-ْٰـ]/g,"").trim();if(!/^[ء-ي]+$/.test(a))return "";if(a.indexOf("ال")===0&&a.length>=6)a=a.slice(2);return a.length>=4&&a.length<=8?a:"";}
+function scPool(){var u=G.scw.used||{};return allIds().filter(function(id){var r=Q(id);return r&&!u[id]&&!isRiddle(r)&&scWord(r[2]);});}
+function scNext(){var x=G.scw,p=scPool();if(!p.length){x.used={};p=scPool();}if(!p.length){x.q=null;return;}p=preferFresh(p);var id=p[Math.floor(Math.random()*p.length)],r=Q(id),w=scWord(r[2]);
+ x.used=x.used||{};x.used[id]=1;markSeen(qkey(id));x.q=id;x.w=w;var s=w.split(""),k=0;do{shuf(s);k++;}while(s.join("")===w&&k<20);x.s=s;x.hint=false;x.rev=false;}
+function vSC(){var x=G.scw;if(!x.q||!Q(x.q))scNext();var r=Q(x.q);if(!r)return topbar()+'<div class="card">ما فيه كلمات كافية</div>';var pts=x.hint?1:2;
+ var h=topbar()+'<h1>🔀 الكلمات المبعثرة</h1><p class="muted">رتّبوا الحروف وطلّعوا الكلمة، وأول فريق يعرفها ياخذ النقاط</p>';
+ h+='<div class="card" style="text-align:center"><span class="chip">'+esc(CATN[r[0]]||"")+'</span> <span class="chip" style="background:var(--c3)">'+ar(x.s.length)+' حروف</span>'+(x.rev?'':' <span class="chip" style="background:var(--c2)">تستاهل '+ar(pts)+' نقاط</span>');
+ h+='<div class="sctiles">'+(x.rev?x.w.split(""):x.s).map(function(c,i){var k=KC[i%KC.length];return '<span class="sctile" style="--k:'+k[0]+';--on:'+k[1]+'">'+esc(c)+'</span>';}).join('')+'</div>';
+ if(x.hint||x.rev)h+='<p class="muted" style="margin:6px 0">💡 '+esc(r[1])+'</p>';
+ h+=(x.rev?'<div class="win" style="margin:10px 0 0"><b style="font-size:1.6rem">'+esc(x.w)+'</b></div>':peekBox(esc(x.w)))+'</div>'+bzStrip();
+ if(!x.rev)h+=(x.hint?'':'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="sch">💡 تلميح: اعرض السؤال (تنقص النقاط)</button>')+'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="aw" data-v="'+pts+'">✓ أحد عرفها: أعطِ '+ar(pts)+' نقاط</button>'+bigBtn("scr","👀 اعرض الكلمة")+'<button style="width:100%;padding:12px" data-a="scn">🔁 غيّر الكلمة</button>';
+ else h+='<button class="g" style="width:100%;padding:14px" data-a="scn">التالي ⬅️</button>';
+ return h+'<div style="height:80px"></div>';}
+/* ----- أنت وحظك ----- */
+var LCDECK=[["g",1,6],["g",2,5],["g",3,3],["g",5,2],["r",1,4],["r",2,3],["r",3,2],["b",4,2],["b",-2,2],["b",-3,1]];
+function lcBoard(){var a=[];LCDECK.forEach(function(d){for(var i=0;i<d[2];i++)a.push({k:d[0],v:d[1],o:0});});G.lc.cards=shuf(a);G.lc.on=true;G.lc.st="q";G.lc.last=null;lcQ();}
+function lcQ(){var x=G.lc,p=preferFresh(allIds());x.q=p.length?p[Math.floor(Math.random()*p.length)]:null;if(x.q)markSeen(qkey(x.q));x.st="q";x.t=-1;}
+function lcLeft(){return G.lc.cards.filter(function(c){return !c.o;}).length;}
+function lcTxt(c){return c.k==="g"?'+'+ar(c.v)+' لكم':c.k==="r"?'−'+ar(c.v)+' على خصم تختارونه':(c.v>0?'+'+ar(c.v)+' لكم':'−'+ar(-c.v)+' عليكم');}
+function vLC(){var x=G.lc;if(!x.on||!x.cards||!x.cards.length){var h0=topbar()+'<h1>🍀 أنت وحظك</h1><p class="muted">لوحة فيها ٣٠ ورقة مقلوبة. الفريق اللي يجاوب صح يختار ورقة: الخضراء نقاط له، والحمراء ينقّص فيها من فريق ثاني يختاره، والسوداء على نفسه، يا تزيده يا تنقصه.</p>';return h0+bigBtn("lcgo","🍀 ابدأ اللوحة")+'<div style="height:80px"></div>';}
+ var h=topbar()+'<h1>🍀 أنت وحظك</h1>',r=Q(x.q);
+ if(x.st==="q"||x.st==="rev"){h+='<div class="card" style="text-align:center">'+(r?'<span class="chip">'+esc(CATN[r[0]]||"")+'</span><h2 style="font-size:1.5rem;margin:12px 0">'+esc(r[1])+'</h2>':'')+(x.st==="rev"&&r?'<div class="win" style="margin:10px 0 0"><b style="font-size:1.5rem">'+esc(r[2])+'</b></div>':(r?peekBox(esc(r[2])):''))+'</div>'+bzStrip();
+  if(x.st==="q")h+=bigBtn("lcrv","👀 اعرض الجواب")+'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="lcnq">🔁 غيّر السؤال</button>';
+  else{h+='<p class="muted">مين جاوب صح؟ يختار ورقة من اللوحة</p><div class="top">'+G.teams.map(function(t,i){return '<button class="sm" style="background:'+COL[i%8]+';color:'+inkOn(COL[i%8])+'" data-a="lcwin" data-t="'+i+'">✓ '+esc(tname(i))+'</button>';}).join('')+'</div><button style="width:100%;padding:12px;margin:8px 0" data-a="lcnq">✗ ما أحد جاوب، السؤال التالي</button>';}}
+ else if(x.st==="pick")h+='<div class="card" style="text-align:center;border-color:'+COL[x.t%8]+'"><b style="color:'+tc(COL[x.t%8])+'">'+esc(tname(x.t))+'</b> يختار ورقة من اللوحة 👇</div>';
+ else if(x.st==="tgt")h+='<div class="card" style="text-align:center"><div class="win"><span>ورقة حمراء</span><b>−'+ar(x.last.v)+'</b></div><p class="muted">'+esc(tname(x.t))+' يختار الفريق اللي تنقص منه النقاط:</p><div class="top" style="justify-content:center">'+G.teams.map(function(t,i){return i===x.t?'':'<button class="sm" style="background:'+COL[i%8]+';color:'+inkOn(COL[i%8])+'" data-a="lctg" data-t="'+i+'">'+esc(tname(i))+'</button>';}).join('')+'</div></div>';
+ else if(x.st==="res"&&x.last)h+='<div class="win"><span>'+esc(tname(x.t))+(x.last.k==="g"?' 🟢 ورقة خضراء':x.last.k==="r"?' 🔴 ورقة حمراء':' ⚫ ورقة سوداء')+'</span><b>'+(x.last.k==="r"?'−'+ar(x.last.v)+' على '+esc(tname(x.tg)):lcTxt(x.last))+'</b></div>'+(lcLeft()?bigBtn("lcnq","السؤال التالي ⬅️"):'<p class="muted" style="text-align:center">خلصت أوراق اللوحة 🎉</p>'+bigBtn("lcgo","🍀 لوحة جديدة"));
+ h+='<div class="lcgrid">'+x.cards.map(function(c,i){return c.o?'<div class="lccard o '+c.k+'">'+(c.k==="r"?'−'+ar(c.v):c.v>0?'+'+ar(c.v):'−'+ar(-c.v))+'</div>':'<button class="lccard" data-a="lcpk" data-v="'+i+'" '+(x.st==="pick"?'':'disabled')+'>'+ar(i+1)+'</button>';}).join('')+'</div>';
+ return h+'<p class="muted" style="text-align:center">باقي '+ar(lcLeft())+' ورقة</p><div style="height:80px"></div>';}
+/* ----- من المجرم؟ ----- */
+function crNext(){var x=G.cr;if(!x.deck.length)x.deck=freshDeck(CRIMES.length,function(i){return "m"+hq(CRIMES[i].t);});x.cur=x.deck.pop();x.k=1;x.rev=false;markSeen("m"+hq(CRIMES[x.cur].t));}
+function vCR(){var x=G.cr;if(x.cur<0||!CRIMES[x.cur])crNext();var it=CRIMES[x.cur],pts=5-x.k,ab="أبجد";
+ var h=topbar()+'<h1>🔎 من المجرم؟</h1><p class="muted">الأدلة تنكشف وحدة وحدة، وأول فريق يعرف المجرم ياخذ النقاط. كل ما عرفتوه بدري زادت النقاط</p>';
+ h+='<div class="card"><h2 style="margin:0 0 6px">🗂️ قضية: '+esc(it.t)+'</h2><p style="font-size:1.15rem;line-height:1.8;margin:0">'+esc(it.s)+'</p></div>';
+ h+='<div class="crsus">'+it.p.map(function(s,i){var on=x.rev&&i===it.a;return '<div class="crs'+(on?' hit':'')+(x.rev&&i!==it.a?' off':'')+'"><span class="crl">'+ab.charAt(i)+'</span><b>'+esc(s[0])+'</b><small>'+esc(s[1])+'</small></div>';}).join('')+'</div>';
+ h+='<div class="card">'+(x.rev?'':'<span class="chip" style="background:var(--c3)">تستاهل الحين '+ar(pts)+' نقاط</span>')+'<div class="clues">';
+ it.c.forEach(function(c,i){var o=i<x.k||x.rev;h+='<div class="clue'+(o?' open':'')+'"><span class="cn">'+ar(i+1)+'</span><span class="ct">'+(o?esc(c):'🔒 الدليل '+(ORDW[i]||ar(i+1)))+'</span></div>';});
+ h+='</div>'+(x.rev?'<div class="win" style="margin:10px 0 0"><span>المجرم</span><b style="font-size:1.6rem">'+esc(it.p[it.a][0])+'</b></div><p style="margin:8px 0 0">'+esc(it.y)+'</p>':peekBox(esc(it.p[it.a][0])))+'</div>'+bzStrip();
+ if(!x.rev)h+=(x.k<it.c.length?bigBtn("crk","🔍 الدليل التالي"):'')+'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="aw" data-v="'+pts+'">✓ أحد عرفه: أعطِ '+ar(pts)+' نقاط</button><button style="width:100%;padding:12px;margin-bottom:8px" data-a="crr">👀 اكشف المجرم</button><button style="width:100%;padding:12px" data-a="crn">🔁 غيّر القضية</button>';
+ else h+='<button class="g" style="width:100%;padding:14px" data-a="crn">القضية التالية ⬅️</button>';
+ return h+'<div style="height:80px"></div>';}
+/* ----- قوة الذاكرة: صورة تتكوّن عشوائياً وأسئلة عنها ----- */
+var MMI=[["🍎","تفاحة"],["🍌","موزة"],["🍇","عنب"],["🍉","بطيخة"],["🥕","جزرة"],["🌙","هلال"],["⭐","نجمة"],["☀️","شمس"],["🌳","شجرة"],["🌵","صبّارة"],["🚗","سيارة"],["🚲","دراجة"],["✈️","طيارة"],["⛵","قارب"],["🏠","بيت"],["🕌","مسجد"],["📚","كتب"],["✏️","قلم"],["⚽","كورة"],["🔑","مفتاح"],["⏰","منبّه"],["☂️","مظلة"],["🎁","هدية"],["🐪","جمل"],["🐟","سمكة"],["🐎","حصان"],["🦅","صقر"],["🐢","سلحفاة"]];
+var MMC=[["أحمر","#e63946"],["أزرق","#2563eb"],["أخضر","#16a34a"],["أصفر","#facc15"],["برتقالي","#f97316"]];
+var MMPOS=[[0,"فوق على اليمين"],[3,"فوق على اليسار"],[8,"تحت على اليمين"],[11,"تحت على اليسار"]];
+function mmName(i){return MMI[i][0]+' '+MMI[i][1];}
+function mmOpts(ok,others){var o=shuf(others.filter(function(v){return v!==ok;})).slice(0,3);o.push(ok);shuf(o);return o;}
+function mmBuild(){var x=G.mm,ids=shuf(MMI.map(function(_,i){return i;})),pick=ids.slice(0,8),cells=pick.slice();
+ for(var i=0;i<4;i++)cells.push(pick[Math.floor(Math.random()*8)]);shuf(cells);
+ x.cells=cells.map(function(it){return [it,Math.floor(Math.random()*MMC.length)];});
+ var cnt={},col={};cells.forEach(function(it){cnt[it]=(cnt[it]||0)+1;});x.cells.forEach(function(c){col[c[1]]=(col[c[1]]||0)+1;});
+ var absent=ids.slice(8),present=Object.keys(cnt).map(Number),qs=[];
+ var multi=present.filter(function(i){return cnt[i]>1;}),src=multi.length&&Math.random()<.7?multi:present,cit=src[Math.floor(Math.random()*src.length)];
+ var o1=mmOpts(String(cnt[cit]),["1","2","3","4"]);qs.push(["كم مرة ظهرت "+mmName(cit)+" في الصورة؟",o1.map(ar),o1.indexOf(String(cnt[cit]))]);
+ var ab=absent[0],o2=shuf(present.slice()).slice(0,3).map(mmName);o2.push(mmName(ab));shuf(o2);qs.push(["أي واحد من هذول ما كان في الصورة؟",o2,o2.indexOf(mmName(ab))]);
+ var single=present.filter(function(i){return cnt[i]===1;}),si=single[Math.floor(Math.random()*single.length)],ci=x.cells.filter(function(c){return c[0]===si;})[0][1];
+ var o3=mmOpts(MMC[ci][0],MMC.map(function(c){return c[0];}));qs.push(["وش كان لون الخانة اللي فيها "+mmName(si)+"؟",o3,o3.indexOf(MMC[ci][0])]);
+ var ps=MMPOS[Math.floor(Math.random()*4)],pit=x.cells[ps[0]][0],o4=mmOpts(mmName(pit),present.map(mmName));qs.push(["وش اللي كان في الخانة اللي "+ps[1]+"؟",o4,o4.indexOf(mmName(pit))]);
+ var ck=Object.keys(col)[Math.floor(Math.random()*Object.keys(col).length)],cn=String(col[ck]),o5=mmOpts(cn,["0","1","2","3","4","5","6"].filter(function(v){return v!==cn;}).sort(function(a,b){return Math.abs(a-cn)-Math.abs(b-cn);}).slice(0,4));
+ qs.push(["كم خانة كان لونها "+MMC[ck][0]+"؟",o5.map(ar),o5.indexOf(cn)]);
+ x.qs=shuf(qs);x.k=0;x.rev=false;x.st="show";x.at=Date.now();}
+function vMM(){var x=G.mm,h=topbar()+'<h1>🧠 قوة الذاكرة</h1>';
+ if(x.st==="idle"||!x.cells||!x.cells.length){h+='<p class="muted">تطلع صورة فيها ١٢ خانة، تحفظونها خلال الوقت، وبعدين تختفي وتجيكم ٥ أسئلة عنها. أول فريق يجاوب صح ياخذ النقطة.</p><div class="card"><div class="opt"><span class="n">⏱ وقت الحفظ</span><button class="sm" data-a="mmt">'+ar(x.t)+' ثانية</button></div></div>'+bigBtn("mmgo","🧠 اعرض الصورة");return h+'<div style="height:80px"></div>';}
+ if(x.st==="show"){h+='<div class="card" style="text-align:center"><b>احفظوا الصورة!</b>'+tmHtml()+'<div class="mmgrid">'+x.cells.map(function(c){var k=MMC[c[1]];return '<div class="mmcell" style="background:'+k[1]+'">'+MMI[c[0]][0]+'</div>';}).join('')+'</div></div>'+bigBtn("mmhide","🙈 خبّوا الصورة وابدأ الأسئلة");return h+'<div style="height:80px"></div>';}
+ if(x.st==="q"){var q=x.qs[x.k];h+='<div class="muted" style="text-align:center">السؤال '+ar(x.k+1)+' من '+ar(x.qs.length)+'</div><div class="card" style="text-align:center"><h2 style="font-size:1.5rem;margin:8px 0">'+esc(q[0])+'</h2>'+(x.rev?'':peekBox(esc(q[1][q[2]])))+'</div>'+optTiles(q[1],q[2],{rev:x.rev})+bzStrip();
+  if(!x.rev)h+=bigBtn("mmrv","👀 اعرض الجواب");else h+=bigBtn("aw","⭐ أعطِ نقطة لفريق",1)+(x.k+1<x.qs.length?'<button style="width:100%;padding:13px;margin-bottom:8px" data-a="mmnx">السؤال التالي ⬅️</button>':'<button style="width:100%;padding:13px;margin-bottom:8px" data-a="mmend">📷 اعرض الصورة مرة ثانية</button>');
+  return h+'<div style="height:80px"></div>';}
+ h+='<div class="card" style="text-align:center"><b>هذي كانت الصورة</b><div class="mmgrid">'+x.cells.map(function(c){var k=MMC[c[1]];return '<div class="mmcell" style="background:'+k[1]+'">'+MMI[c[0]][0]+'</div>';}).join('')+'</div></div>'+bigBtn("mmgo","🧠 صورة جديدة");
+ return h+'<div style="height:80px"></div>';}
+function refAct(a,el,v,t){
+ if(a==="lgr"){G.lg.rev=true;}else if(a==="lgn"){lgNext();}
+ else if(a==="shr"){G.shq.rev=true;}else if(a==="shn"){shNext();}
+ else if(a==="sch"){G.scw.hint=true;}else if(a==="scr"){G.scw.rev=true;}else if(a==="scn"){scNext();}
+ else if(a==="lcgo"){lcBoard();}else if(a==="lcrv"){if(G.lc.st==="q")G.lc.st="rev";}else if(a==="lcnq"){lcQ();}
+ else if(a==="lcwin"){if(G.lc.st==="rev"){G.lc.t=t;G.lc.st="pick";}}
+ else if(a==="lcpk"){var x=G.lc,c=x.cards[v];if(x.st==="pick"&&c&&!c.o){c.o=1;x.last={k:c.k,v:c.v};if(c.k==="g"||c.k==="b"){addPts(x.t,c.v);x.st="res";if(c.v>0)fxSet("conf");else fxSet("shake");}else{var others=G.teams.map(function(_,i){return i;}).filter(function(i){return i!==x.t;});if(others.length===1){x.tg=others[0];addPts(x.tg,-c.v);x.st="res";fxSet("shake");}else x.st="tgt";}}}
+ else if(a==="lctg"){var y=G.lc;if(y.st==="tgt"&&t!==y.t){y.tg=t;addPts(t,-y.last.v);y.st="res";fxSet("shake");}}
+ else if(a==="crk"){if(G.cr.k<CRIMES[G.cr.cur].c.length)G.cr.k++;}else if(a==="crr"){G.cr.rev=true;}else if(a==="crn"){crNext();}
+ else if(a==="mmt"){G.mm.t=cyc(G.mm.t,[30,45,60,20]);}else if(a==="mmgo"){mmBuild();}else if(a==="mmhide"){G.mm.st="q";G.mm.k=0;G.mm.rev=false;}
+ else if(a==="mmrv"){G.mm.rev=true;}else if(a==="mmnx"){if(G.mm.k+1<G.mm.qs.length){G.mm.k++;G.mm.rev=false;}}else if(a==="mmend"){G.mm.st="end";}
+ else return false;
+ return true;}
+
 var CE=["📿","📖","👶","⚔️","⚡","🏜️","📜","🌍","🌴","👑","🕋","🌐","🕌"];
 var GAMES=[
  {id:"rank",e:"🏆",name:"لعبة الترتيب",desc:"رتّب العناصر وافتح الأغطية واكسب نقاط كل مركز",tags:["أسئلة","جماعي"]},
@@ -2193,12 +2410,18 @@ var GAMES=[
  {id:"saalu",name:"السعلو وأهل القرية",desc:"بين أهل القرية سعلو متخفّي، اكشفوه قبل لا يقضي عليكم",tags:["جماعي","جوال","تحدي"]},
  {id:"qcomplete",name:"أكمل الآية",desc:"بداية آية من المقرر، وأول من يكملها يكسب",tags:["قرآن","جرس"]},
  {id:"qsurah",name:"من أي سورة؟",desc:"آية من المقرر، وأول من يعرف سورتها",tags:["قرآن","جرس"]},
- {id:"qaround",name:"ما قبلها وما بعدها",desc:"اقرأ الآية اللي بعدها أو اللي قبلها",tags:["قرآن","جرس"]}
+ {id:"qaround",name:"ما قبلها وما بعدها",desc:"اقرأ الآية اللي بعدها أو اللي قبلها",tags:["قرآن","جرس"]},
+ {id:"lugha",name:"الأخطاء اللغوية",desc:"جملة فيها أخطاء إملائية أو لغوية، وأول فريق يصحّحها ياخذ النقطة",tags:["أسئلة","جرس"]},
+ {id:"sahaba",name:"مقولات الصحابة",desc:"مقولة مشهورة وأربعة أسماء، مين قائلها؟",tags:["أسئلة","جرس"]},
+ {id:"scramble",name:"الكلمات المبعثرة",desc:"حروف مخلوطة، رتّبوها وطلّعوا الكلمة",tags:["حروف","جرس"]},
+ {id:"luck",name:"أنت وحظك",desc:"جاوب صح واختر ورقة من اللوحة: نقاط لك أو على خصمك أو عليك",tags:["أسئلة","تحدي","جماعي"]},
+ {id:"crime",name:"من المجرم؟",desc:"قضية ومشتبهين وأدلة تنكشف وحدة وحدة، اكشفوا المجرم بدري",tags:["تحدي","جرس"]},
+ {id:"memory",name:"قوة الذاكرة",desc:"صورة تحفظونها خلال ثواني، وبعدين أسئلة عنها",tags:["تحدي","جرس"]}
 ];
 /* ألعاب لشخص واحد ما تطلع في وضع الفرق، وألعاب لها فئة في سين جيم */
 var SOLOG=["saalu","ladder"],SJG={proverb:"ظ",whoami:"ئ",num:"ء",link:"ؤ",where:"إ"};
 /* ألعاب تحتاج فرق: في الوضع الفردي نقدر نقسّم اللاعبين فرق مؤقتة لها */
-var TEAMG=["enjad","hex","sj","feud","taboo","blitz","journey","count","rank","link","whoami","proverb","where","num"];
+var TEAMG=["lugha","sahaba","scramble","luck","crime","memory","enjad","hex","sj","feud","taboo","blitz","journey","count","rank","link","whoami","proverb","where","num"];
 var FILTERS=["الكل","قرآن","أسئلة","حروف","استبيان","تحدي","جماعي","جرس","جوال"];
 var KC=BR.kc,COL=BR.col;
 var D="٠١٢٣٤٥٦٧٨٩";
@@ -2225,6 +2448,7 @@ function freshG(){return {v:"setup",game:"rank",teams:[],players:8,open:{},cat:0
  fd:{deck:[],cur:-1,rev:{},strikes:0,mult:1,a:0,b:1},
  bz:{round:null,open:false},by:{},
  wm:{deck:[],cur:-1,k:1,rev:false},lk:{deck:[],cur:-1,k:1,rev:false},
+ lg:{deck:[],cur:-1,rev:false},shq:{deck:[],cur:-1,o:[],c:0,rev:false},scw:{q:null,w:"",s:[],hint:false,rev:false,used:{}},lc:{on:false,cards:[],q:null,st:"q",t:-1,tg:-1,last:null},cr:{deck:[],cur:-1,k:1,rev:false},mm:{st:"idle",cells:[],qs:[],k:0,rev:false,at:0,t:30},
  tf:{on:false,deck:[],k:0,n:10,t:15,i:-1,round:"",qAt:0,rev:false,res:{},sc:{},done:false},
  ct:{deck:[],cur:-1,st:"bid",claim:0,team:-1,n:0,qAt:0,t:60,to:-1},
  ih:{on:false,L:"",round:"",qAt:0,t:90,rev:false,ans:{},pts:{},done:false,by:{}},
@@ -2349,7 +2573,7 @@ function tvBar(){return evtBanner()+'<div class="tvbar">'+G.teams.map(function(t
 
 function tname(i){var t=G.teams[i];return (t&&t.n||"").trim()||((G.indiv?"اللاعب ":"الفريق ")+ar(i+1));}
 function addPts(i,v){if(!G.teams[i])return;G.teams[i].s+=v;byAdd(i,v);}
-function gv(){return {rank:"hub",where:"wh",hex:"hx",sj:"sj",feud:"fd",whoami:"wm",tf:"tf",link:"lk",count:"ct",ihj:"ih",taboo:"tb",num:"nm",proverb:"pv",blitz:"bl",ka:"ka",journey:"rh",enjad:"nj",ladder:"ld",ko:"ko",qcomplete:"qc",qsurah:"qs",qaround:"qa",saalu:"sa"}[G.game]||"hub";}
+function gv(){return {rank:"hub",where:"wh",hex:"hx",sj:"sj",feud:"fd",whoami:"wm",tf:"tf",link:"lk",count:"ct",ihj:"ih",taboo:"tb",num:"nm",proverb:"pv",blitz:"bl",ka:"ka",journey:"rh",enjad:"nj",ladder:"ld",ko:"ko",qcomplete:"qc",qsurah:"qs",qaround:"qa",saalu:"sa",lugha:"xlg",sahaba:"xsh",scramble:"xsc",luck:"xlc",crime:"xcr",memory:"xmm"}[G.game]||"hub";}
 var app=document.getElementById("app");
 var tick=null;
 function focusKey(el){if(!el||!app.contains(el)||!/^(INPUT|TEXTAREA)$/.test(el.tagName))return null;var s=el.tagName.toLowerCase();for(var i=0;i<el.attributes.length;i++){var at=el.attributes[i];if(at.name.indexOf("data-")===0&&at.name!=="data-keep")s+='['+at.name+'="'+String(at.value).replace(/"/g,'\\"')+'"]';}return s===el.tagName.toLowerCase()?null:s;}
@@ -2377,6 +2601,7 @@ function renderInner(){
  var h="",v=G.v;
  if(v==="setup")h=vSetup();else if(v==="home")h=vHome();else if(v==="hub")h=vHub();else if(v==="q")h=vQ();
  else if(v==="win")h=vWin();else if(v==="wh")h=vWH();else if(v==="hx")h=vHX();else if(v==="sj")h=vSJ();else if(v==="fd")h=vFD();
+ else if(v==="xlg")h=vLG();else if(v==="xsh")h=vSH();else if(v==="xsc")h=vSC();else if(v==="xlc")h=vLC();else if(v==="xcr")h=vCR();else if(v==="xmm")h=vMM();
  else if(v==="wm")h=vWM();else if(v==="lk")h=vLK();else if(v==="tf")h=vTF();else if(v==="ct")h=vCT();else if(v==="lobby")h=vLobby();
  else if(v==="ih")h=vIH();else if(v==="tb")h=vTB();else if(v==="nm")h=vNM();else if(v==="pv")h=vPV();else if(v==="bl")h=vBL();
  else if(v==="qc"||v==="qs"||v==="qa")h=vQK(v);
@@ -2423,7 +2648,7 @@ function hero(sub){return '<div class="hero">'+logo()+'<h1>'+BR.name+'</h1><p>'+
 function canLand(){return !!(window.WSHIM||(window.WSOLO&&!window.WOFFILE));}
 function startGame(id){swGame(id);G.v=gv();if(G.game==="where"&&G.wh.cur<0)wdraw();if(G.game==="feud"&&G.fd.cur<0)fdNext();if(G.game==="whoami"&&G.wm.cur<0)wmNext();if(G.game==="link"&&G.lk.cur<0)lkNext();if(G.game==="count"&&G.ct.cur<0)ctNext();if(G.game==="num"&&G.nm.cur<0)nmNext();if(G.game==="proverb"&&G.pv.cur<0)pvNext();}
 /* ---------- بطاقات الألعاب (ملصقات) ---------- */
-var GMETA={enjad:["٢–٨ فرق",25,"#e0892e","#7a3b1c","سيارات ومتجر"],rank:["٢–٦ فرق",8,"#f2a93b","#c2410c","فئات ترتيب مكشوفة"],hex:["٢–٦ فرق",12,"#16a34a","#065f46","شبكة حروف"],sj:["٢–٦ فرق",15,"#e11d48","#7f1d1d","لوحة ٢٠٠·٤٠٠·٦٠٠"],feud:["٢–٤ فرق",8,"#0ea5e9","#1e3a8a","أشهر الإجابات"],where:["فرق",6,"#0f766e","#134e4a","حيوانات القرآن"],whoami:["فرق",6,"#d97706","#78350f","٥ تلميحات"],tf:["حتى ٣٠",6,"#2563eb","#1e293b","بضغطة من الجوال"],link:["فرق",6,"#0891b2","#164e63","٤ كلمات وشي واحد"],count:["فرق",6,"#ea580c","#7c2d12","كم تذكرون؟"],ihj:["فرق",8,"#65a30d","#365314","حرف وخمس خانات"],taboo:["فرق",8,"#dc2626","#450a0a","اشرح بدون الممنوع"],num:["حتى ٣٠",6,"#ca8a04","#713f12","الأقرب يكسب"],proverb:["فرق",5,"#b45309","#451a03","أمثال عربية"],blitz:["فرق",6,"#facc15","#854d0e","دقيقة لكل فريق"],ka:["حتى ٣٠",8,"#06b6d4","#0c4a6e","الأسرع يتصدّر"],journey:["٢–٦ فرق",12,"#a16207","#422006","سباق على الخريطة"],ladder:["متسابق",10,"#f59e0b","#7c2d12","١٥ سؤال"],ko:["٤–١٦",20,"#475569","#0f172a","قرعة لين النهائي"],saalu:["٥–٢٠",20,"#7c2d12","#1c0a04","اكشف المتخفّي"],qcomplete:["فرق",8,"#059669","#022c22","من المقرر"],qsurah:["فرق",6,"#047857","#064e3b","من المقرر"],qaround:["فرق",6,"#10b981","#064e3b","من المقرر"]};
+var GMETA={lugha:["فرق",6,"#0d9488","#134e4a","صحّح الجملة"],sahaba:["فرق",6,"#b45309","#451a03","من القائل؟"],scramble:["فرق",6,"#2563eb","#1e3a8a","رتّب الحروف"],luck:["٢–٦ فرق",12,"#16a34a","#14532d","٣٠ ورقة مقلوبة"],crime:["فرق",8,"#334155","#0f172a","قضايا وأدلة"],memory:["فرق",8,"#e11d48","#7f1d1d","احفظ الصورة"],enjad:["٢–٨ فرق",25,"#e0892e","#7a3b1c","سيارات ومتجر"],rank:["٢–٦ فرق",8,"#f2a93b","#c2410c","فئات ترتيب مكشوفة"],hex:["٢–٦ فرق",12,"#16a34a","#065f46","شبكة حروف"],sj:["٢–٦ فرق",15,"#e11d48","#7f1d1d","لوحة ٢٠٠·٤٠٠·٦٠٠"],feud:["٢–٤ فرق",8,"#0ea5e9","#1e3a8a","أشهر الإجابات"],where:["فرق",6,"#0f766e","#134e4a","حيوانات القرآن"],whoami:["فرق",6,"#d97706","#78350f","٥ تلميحات"],tf:["حتى ٣٠",6,"#2563eb","#1e293b","بضغطة من الجوال"],link:["فرق",6,"#0891b2","#164e63","٤ كلمات وشي واحد"],count:["فرق",6,"#ea580c","#7c2d12","كم تذكرون؟"],ihj:["فرق",8,"#65a30d","#365314","حرف وخمس خانات"],taboo:["فرق",8,"#dc2626","#450a0a","اشرح بدون الممنوع"],num:["حتى ٣٠",6,"#ca8a04","#713f12","الأقرب يكسب"],proverb:["فرق",5,"#b45309","#451a03","أمثال عربية"],blitz:["فرق",6,"#facc15","#854d0e","دقيقة لكل فريق"],ka:["حتى ٣٠",8,"#06b6d4","#0c4a6e","الأسرع يتصدّر"],journey:["٢–٦ فرق",12,"#a16207","#422006","سباق على الخريطة"],ladder:["متسابق",10,"#f59e0b","#7c2d12","١٥ سؤال"],ko:["٤–١٦",20,"#475569","#0f172a","قرعة لين النهائي"],saalu:["٥–٢٠",20,"#7c2d12","#1c0a04","اكشف المتخفّي"],qcomplete:["فرق",8,"#059669","#022c22","من المقرر"],qsurah:["فرق",6,"#047857","#064e3b","من المقرر"],qaround:["فرق",6,"#10b981","#064e3b","من المقرر"]};
 var GMODE={"الكل":"🎲","قرآن":"📖","أسئلة":"❓","حروف":"🔤","جوال":"📱","جرس":"🔔","تحدي":"⚡","استبيان":"📊","جماعي":"👥"};
 function gList(){var FEAT="sj";return GAMES.slice().sort(function(x,y){return (y.id===FEAT)-(x.id===FEAT);}).filter(function(g){if(L.filter&&L.filter!=="الكل"&&g.tags.indexOf(L.filter)<0)return false;if(G.teams&&G.teams.length&&!G.indiv&&SOLOG.indexOf(g.id)>=0)return false;return true;});}
 var GBADGE={sj:["🔥","الأكثر لعباً"],hex:["⭐","مميّزة"],ka:["📱","من الجوال"],saalu:["🆕","جديدنا"],enjad:["🆕","جديدنا"],feud:["👑","الأشهر"]};
@@ -2980,7 +3205,7 @@ app.addEventListener("click",function(e){
  else if(a==="fdg"){addPts(v,fdBank());fdNext();}
  else if(a==="fdn"){fdNext();}
  else if(a==="aw"){L.award=v;ch=false;}
- else if(a==="give"){psCreditBuzz(t);addPts(t,L.award);L.award=null;if(G.v==="wm")G.wm.rev=true;if(G.v==="lk")G.lk.rev=true;}
+ else if(a==="give"){psCreditBuzz(t);addPts(t,L.award);L.award=null;if(G.v==="wm")G.wm.rev=true;if(G.v==="lk")G.lk.rev=true;if(G.v==="xsc")G.scw.rev=true;if(G.v==="xcr")G.cr.rev=true;}
  else if(a==="closeaward"){L.award=null;ch=false;}
  else if(a==="panel"){L.panel=true;ch=false;}
  else if(a==="closepanel"){L.panel=false;ch=false;}
@@ -2997,7 +3222,7 @@ app.addEventListener("click",function(e){
  else if(a==="toland"){location.hash="";location.reload();return;}
  else if(a==="solo"){location.hash="solo";location.reload();return;}
  else if(a==="online"){e.preventDefault();location.hash="";location.reload();return;}
- else{var mr=moreAct(a,el,v,t);if(!mr)mr=more2Act(a,el,v,t);if(!mr)mr=more3Act(a,el,v,t);if(!mr)mr=quranAct(a,el,v,t);if(!mr)mr=more4Act(a,el,v,t);if(!mr)mr=saAct(a,el,v,t);if(!mr)mr=njAct(a,el,v,t);if(!mr)mr=xAct(a,el,v,t);if(mr==="local")return;if(!mr)ch=false;}
+ else{var mr=moreAct(a,el,v,t);if(!mr)mr=more2Act(a,el,v,t);if(!mr)mr=more3Act(a,el,v,t);if(!mr)mr=quranAct(a,el,v,t);if(!mr)mr=more4Act(a,el,v,t);if(!mr)mr=saAct(a,el,v,t);if(!mr)mr=njAct(a,el,v,t);if(!mr)mr=xAct(a,el,v,t);if(!mr)mr=refAct(a,el,v,t);if(mr==="local")return;if(!mr)ch=false;}
  if(ch){if(PRE&&PRE!==JSON.stringify(G)){UNDO.push(PRE);if(UNDO.length>25)UNDO.shift();}try{tmTouch();}catch(_){}commit();}else saveLocal();
  render();
 });
