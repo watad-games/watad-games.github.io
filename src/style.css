@@ -787,3 +787,7 @@ button.svchip.on{background:#dc2626!important;border-color:#991b1b!important;col
 .sbp{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid currentColor;opacity:.45;font-style:normal}
 .sbp.on{background:currentColor;opacity:1}
 .svme .sbp,.bmwho .sbp{width:13px;height:13px}
+/* المزاد: على قوالب الموقع نفسها */
+.auteams{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.auteams .chips{gap:6px}
+.auteams .chips .sm{flex:1;min-width:0}
