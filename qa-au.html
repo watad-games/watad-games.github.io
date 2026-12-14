@@ -796,72 +796,10 @@ button.svchip.on{background:#dc2626!important;border-color:#991b1b!important;col
 .tv .bmb{width:180px;height:180px}.tv .bmwho b{font-size:3rem}
 @media (max-width:480px){.bmb{width:92px;height:92px}.bmwho b{font-size:1.6rem}.bmto{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.bmb,.bmspark,.svwin .svcrown{animation:none}}
-/* ===== المزاد ===== */
-.auhall{display:grid;gap:10px;margin-bottom:8px}
-.aumode{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.aumode button{display:grid;gap:4px;padding:14px 10px;border-radius:16px;text-align:center;line-height:1.5}
-.aumode button b{font-size:1.15rem}.aumode button small{opacity:.8;font-size:.8rem}
-.aumode button.on{background:var(--pn);color:var(--pnt);border-color:var(--pnk);box-shadow:0 0 0 3px var(--pnk)}
-.aulot{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 14px;padding:18px 18px 14px;border-radius:22px;background:radial-gradient(120% 90% at 85% 0%,var(--pn2),var(--pn) 70%);color:var(--pnt);border:2px solid var(--pnk);box-shadow:0 18px 40px -18px rgba(0,0,0,.55),inset 0 0 0 6px rgba(255,255,255,.04);overflow:hidden;transform-origin:50% -40px}
-.aulot::before{content:"";position:absolute;top:10px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--pn);box-shadow:0 0 0 3px var(--pnk)}
-.aulot::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 48%,transparent 60%);transform:translateX(-120%);pointer-events:none}
-.aulot.an{animation:auSwing 1s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0ms)}
-.aulot.an::after{animation:auShine 1.1s .35s ease-out both}
-.aulotn{grid-column:1/-1;text-align:center;font-size:.85rem;opacity:.85;margin-top:6px}.aulotn b{color:var(--pnk);font-size:1.05rem}
-.aulotart .ca.hd{width:92px;height:92px;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18)}
-.aulotart .ca.hd img{width:100%;height:100%;object-fit:cover}
-.aulotc{display:grid;gap:4px}.aulotc b{font-family:Lalezar,inherit;font-size:1.9rem;line-height:1.15;color:var(--pnt)}.aulotc small{opacity:.85}
-.aulotm{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.25);font-weight:800}
-.aulotm span:last-child{background:var(--pnk);color:var(--pn);padding:2px 12px;border-radius:999px}
-.aubox{width:92px;height:92px;border-radius:18px;display:grid;place-items:center;font-size:3.4rem;background:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 10px,transparent 10px 20px);animation:auWob 1.6s ease-in-out infinite}
-.aulot.box{border-style:dashed}
-.aulot.sm{grid-template-columns:auto 1fr;padding:10px 14px;gap:4px 10px;border-width:1px}
-.aulot.sm::before,.aulot.sm .aulotn{display:none}
-.aulot.sm .aulotart .ca.hd,.aulot.sm .aubox{width:52px;height:52px;border-radius:12px;font-size:2rem}
-.aulot.sm .aulotc b{font-size:1.25rem}.aulot.sm .aulotm{padding-top:6px;font-size:.85rem}
-.auboard{display:grid;gap:8px}
-.autop{display:grid;justify-items:center;gap:2px;padding:14px;border-radius:20px;background:color-mix(in srgb,var(--c,var(--pnk)) 16%,var(--card));border:2px solid var(--c,var(--line));text-align:center}
-.autop span{font-size:.85rem;opacity:.8}.autop b{font-family:Lalezar,inherit;font-size:2.4rem;line-height:1.1}.autop small{font-weight:800}
-.autop.none{--c:var(--line);border-style:dashed}.autop.none b{font-size:1.4rem}
-.aurow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--c)}
-.aurow.lead{background:color-mix(in srgb,var(--c) 20%,var(--card));box-shadow:0 0 0 2px var(--c)}
-.aurow.out{opacity:.45}
-.aurow .n{flex:1;display:grid;min-width:0}.aurow .n b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.aurow .n small{opacity:.75;font-size:.8rem}
-.aubtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.aubtns button{min-width:56px;font-weight:900}.aubtns button[disabled]{opacity:.35}
-.aubtns em{font-style:normal;font-weight:900}.aubtns input{width:110px;text-align:center}
-.aupad{position:relative;display:inline-grid;justify-items:center;flex:0 0 auto;width:40px;height:52px}
-.aupad i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--k);font-weight:900;border:3px solid rgba(255,255,255,.85);box-shadow:0 3px 0 rgba(0,0,0,.35);z-index:1}
-.aupad::after{content:"";position:absolute;top:34px;width:7px;height:18px;border-radius:3px;background:#8a5a2b}
-.aupad.up{animation:auUp .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d,0ms)}
-.autop .aupad{width:56px;height:70px}.autop .aupad i{width:54px;height:54px;font-size:1.2rem}.autop .aupad::after{top:50px;height:22px;width:9px}
-.ausold{position:relative;display:grid;justify-items:center;gap:8px;padding:16px 14px 14px;border-radius:22px;background:color-mix(in srgb,var(--c) 22%,var(--card));border:2px solid var(--c);overflow:hidden;text-align:center}
-.aug{position:absolute;top:8px;inset-inline-end:14px;font-size:2.4rem;transform-origin:80% 80%}
-.ausold.an .aug{animation:auHit 1s ease-out both;animation-delay:var(--d,0ms)}
-.austamp{font-family:Lalezar,inherit;font-size:2.6rem;line-height:1;color:#d7263d;border:4px solid #d7263d;border-radius:12px;padding:6px 18px 2px;transform:rotate(-8deg);background:rgba(255,255,255,.75)}
-.ausold.an .austamp{animation:auStamp .9s .35s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--d,0ms) + 350ms)}
-.ausw{display:flex;align-items:center;gap:10px;text-align:start}.ausw b{font-size:1.25rem;display:block}.ausw small{font-weight:800}
-.aurv{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.aurv span{padding:3px 10px;border-radius:999px;border:1px solid var(--c);background:var(--card);font-size:.85rem}.aurv span.w{background:var(--c);color:#fff;font-weight:900}
-.auout{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.auout span{padding:8px 14px;border-radius:14px;border:2px solid var(--c);background:var(--card);font-weight:800;animation:auPop .6s cubic-bezier(.2,1.5,.4,1) both}
-.auout span.p b{color:#16a34a}.auout span.m b{color:#dc2626}
-.auwal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.auwal div{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c)}
-.auwal div.on{box-shadow:0 0 0 2px var(--c)}
-.auwal b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.auwal em{font-style:normal;font-weight:900;width:100%}
-.aumine{margin:8px auto 4px;display:inline-block;padding:4px 14px;border-radius:999px;background:var(--pn);color:var(--pnt)}.aumine b{color:var(--pnk)}
-.tv .aulotc b{font-size:2.8rem}.tv .autop b{font-size:3.4rem}.tv .austamp{font-size:3.6rem}
-@keyframes auSwing{0%{opacity:0;transform:translateY(-60px) rotate(-9deg)}55%{opacity:1;transform:translateY(4px) rotate(4deg)}78%{transform:rotate(-2deg)}100%{transform:none}}
-@keyframes auShine{to{transform:translateX(120%)}}
-@keyframes auWob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.05)}}
-@keyframes auUp{0%{transform:translateY(14px) rotate(-12deg)}60%{transform:translateY(-8px) rotate(6deg)}100%{transform:translateY(-4px)}}
-@keyframes auHit{0%{transform:rotate(40deg)}30%{transform:rotate(-25deg)}45%{transform:rotate(30deg)}62%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}100%{transform:rotate(0)}}
-@keyframes auStamp{0%{opacity:0;transform:rotate(-8deg) scale(2.6)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
-@keyframes auPop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
-@media (max-width:520px){.aulot{grid-template-columns:auto 1fr;padding:16px 12px 12px}.aulotart .ca.hd,.aubox{width:70px;height:70px}.aulotc b{font-size:1.5rem}.aurow{flex-wrap:wrap}.aurow .n{min-width:120px}.aubtns{width:100%;justify-content:stretch}.aubtns button{flex:1}.aubtns input{flex:1;width:auto}.austamp{font-size:2.1rem}.aumode{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.aulot.an,.aulot.an::after,.aupad.up,.ausold.an .aug,.ausold.an .austamp,.auout span,.aubox{animation:none}}
-
-.aunm{display:inline-block;padding:1px 10px;border-radius:999px;font-weight:800}
+/* المزاد: على قوالب الموقع نفسها */
+.auteams{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.auteams .chips{gap:6px}
+.auteams .chips .sm{flex:1;min-width:0}
 
 /* ===== التصميم الداكن العصري ===== */
 :root{--ink:#04050b;--paper:#070a0d;--card:#0f1519;--card2:#172026;--text:#eef1ff;--muted:#98a0bd;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
@@ -4050,7 +3988,7 @@ function auAct(a,el,v,t){if(a.slice(0,2)!=="au")return false;if(auLocal(a,el,v))
  else if(a==="auans"){if(x.st==="q")x.ans=1;}
  else if(a==="auchg"){if(x.st==="q"&&x.lot){x.ans=0;var lv=x.lot.v,c=x.lot.c,ids=allIds().filter(function(id){var r=Q(id);return r&&id!==x.lot.q&&qEff(id)===lv&&!isRiddle(r)&&!x.used[id]&&String(r[2]).length<=60;}),same=ids.filter(function(id){return Q(id)[0]===c;});ids=preferFresh(same.length?same:ids);var q=ids[Math.floor(Math.random()*ids.length)];if(q){x.used[q]=1;markSeen(qkey(q));x.lot.q=q;x.lot.c=Q(q)[0];}}}
  else if(a==="auok"){if(x.st==="q"){var g=x.price*(x.lot.box?2:1);x.w[x.win]+=g;addPts(x.win,1);qsAdd(x.lot.q,1);x.out={t:x.win,d:g};x.st="rev";fxSet("conf",900);sfx("ok");}}
- else if(a==="auno"){if(x.st==="q"){x.w[x.win]-=x.price;qsAdd(x.lot.q,0);x.out={t:x.win,d:-x.price};x.st=G.teams.length>1?"steal":"rev";fxSet("shake");sfx("no");if(x.st==="steal"&&players().length)bzOpen();}}
+ else if(a==="auno"){if(x.st==="q"){x.w[x.win]-=x.price;qsAdd(x.lot.q,0);x.out={t:x.win,d:-x.price};x.ans=0;x.st=G.teams.length>1?"steal":"rev";fxSet("shake");sfx("no");if(x.st==="steal"&&players().length)bzOpen();}}
  else if(a==="aust"){if(x.st==="steal"&&t!==x.win){var hf=Math.max(10,Math.round(x.price/20)*10);x.w[t]+=hf;addPts(t,1);x.out2={t:t,d:hf};x.st="rev";G.bz={round:null,open:false};fxSet("conf",900);sfx("ok");}}
  else if(a==="aunost"){if(x.st==="steal"){x.st="rev";G.bz={round:null,open:false};}}
  else if(a==="aunx"){if(x.st==="rev")auNext();}
@@ -4058,50 +3996,53 @@ function auAct(a,el,v,t){if(a.slice(0,2)!=="au")return false;if(auLocal(a,el,v))
  else if(a==="aunew"){x.on=false;x.st="setup";x.lot=null;x.w=[];x.wins=[];}
  return true;}
 function auRules(){return [["💰","كل "+TW()+" يبدأ برصيد "+ar(G.au.start||1000)+" ريال"],["🏷️","تطلع قطعة: فئة السؤال وصعوبته بس، والسؤال مخفي"],["🙋","تزايدون عليها، وأعلى عرض يشتري القطعة"],["✅","جواب صح يرجّع لكم المبلغ مرتين: ثمنها وربح بقدره"],["❌","جواب غلط يروح المبلغ، وأول "+TW()+" يجاوب بعدكم ياخذ نصه"],["🎁","أحياناً يطلع صندوق مغلق: فئته مخفية وربحه ضعفين"],["🏆","آخر المزاد أغنى "+TW()+" يفوز بـ٥ نقاط"]];}
-function auLotCard(sm){var x=G.au,l=x.lot;if(!l)return '';var r=Q(l.q),cat=r?r[0]:l.c,box=l.box&&(x.st==="bid"),age=auAge(x.round,900);
- return '<div class="aulot'+(sm?' sm':'')+(l.box?' box':'')+(age>=0?' an':'')+'"'+(age>=0?' style="--d:-'+age+'ms"':'')+'><div class="aulotn">القطعة <b>'+ar(x.k+1)+'</b> من '+ar(x.n||10)+'</div>'+
-  (box?'<div class="aubox"><span>🎁</span></div><div class="aulotc"><b>صندوق مغلق</b><small>الفئة مخفية لين ينباع، والربح ضعفين</small></div>':
-   '<div class="aulotart">'+catArt(cat,"hd")+'</div><div class="aulotc"><b>'+esc(CATN[cat]||"")+'</b>'+(l.box?'<small>🎁 كان صندوق مغلق: الربح ضعفين</small>':'')+'</div>')+
-  '<div class="aulotm"><span>'+auStars(l.v)+' '+auLvN(l.v)+'</span><span>يفتح بـ <b>'+ar(AUOPEN[l.v]||50)+'</b> ريال</span></div></div>';}
-function auWal(){var x=G.au,ord=G.teams.map(function(_,t){return t;}).sort(function(a,b){return x.w[b]-x.w[a];}),best=x.w[ord[0]];
- return '<div class="auwal">'+ord.map(function(t){var me=x.st!=="end"&&x.st!=="bid"&&x.win===t;return '<div class="'+(me?'on':'')+'" style="--c:'+COL[t%8]+'">'+emb(t)+'<b>'+esc(tname(t))+'</b><em>'+(x.w[t]===best&&best>x.w[ord[ord.length-1]]?'👑 ':'')+'💰 '+ar(x.w[t])+'</em></div>';}).join('')+'</div>';}
-function auPaddle(t,txt,up){var c=COL[t%8];return '<span class="aupad'+(up?' up':'')+'" style="--c:'+c+';--k:'+inkOn(c)+'"><i>'+(txt||ar(t+1))+'</i></span>';}
+function auK(cat){var s=0,c=String(cat||"");for(var i=0;i<c.length;i++)s=(s*31+c.charCodeAt(i))%9973;return KC[s%KC.length];}
+function auLotCard(){var x=G.au,l=x.lot;if(!l)return '';var r=Q(l.q),cat=r?r[0]:l.c,hide=l.box&&x.st==="bid",k=hide?["#3b2a1a","#fff"]:auK(cat);
+ return '<div class="card" style="text-align:center"><div><span class="chip">🔨 القطعة '+ar(x.k+1)+' من '+ar(x.n||10)+'</span> <span class="chip" style="background:var(--c3)">'+auStars(l.v)+' '+auLvN(l.v)+'</span>'+(l.box?' <span class="chip gold">🎁 صندوق مغلق، الربح ضعفين</span>':'')+'</div>'+
+  '<div class="sjcol" style="max-width:240px;margin:12px auto 4px"><div class="sjhead" style="background:'+k[0]+';color:'+k[1]+'">'+(hide?'<span style="font-size:2.2rem;display:block">🎁</span><span>صندوق مغلق</span>':catArt(cat,"hd")+'<span>'+esc(catNm(cat))+'</span>')+'</div><div class="sjcells" style="grid-template-columns:1fr"><div class="sjcell" style="text-align:center">'+ar(l.v)+'</div></div></div>'+
+  (hide?'<div class="muted">الفئة مخفية لين ينباع</div>':'')+(x.st==="bid"?'<div class="muted" style="margin-top:4px">المزايدة تفتح بـ<b>'+ar(AUOPEN[l.v]||50)+'</b> ريال</div>':'')+'</div>';}
+function auTeam(t,inner,on){var c=COL[t%8];return '<div class="sjteam'+(on?' turn':'')+'" style="--c:'+c+'"><div class="top" style="margin:0">'+emb(t)+'<b>'+esc(tname(t))+'</b><div class="sp"></div><span class="sjsc">'+ar(G.au.w[t]||0)+'</span></div><div class="muted" style="font-size:.8rem;text-align:end;margin-top:-4px">ريال</div>'+(inner||'')+'</div>';}
+function auWal(on){var x=G.au,ord=G.teams.map(function(_,t){return t;}).sort(function(a,b){return x.w[b]-x.w[a];});
+ return '<div class="auteams">'+ord.map(function(t){return auTeam(t,'',on===t);}).join('')+'</div>';}
 function vAU(){var x=G.au,h=topbar()+'<h1>🔨 المزاد</h1>';
- if(!auOn()){h+='<div class="card"><h2>الفكرة</h2><p>دار مزاد، وكل قطعة فيها سؤال مخفي. تشوفون فئته وصعوبته بس، وتزايدون عليه بريالاتكم. اللي يشتريه يجاوب: صح يربح، وغلط يخسر.</p><ul class="njrules">'+auRules().map(function(r){return '<li><span class="mdri">'+r[0]+'</span>'+r[1]+'</li>';}).join('')+'</ul></div>';
-  h+='<div class="card"><h2>طريقة المزايدة</h2><div class="aumode">'+[["open","📣 علني","الكل يزايد بصوت عالي والمقدم يسجّل"],["phone","🤫 مخفي","كل "+TW()+" يرسل عرضه من الجوال أو يكتبه بورقة، وينكشف مرة وحدة"]].map(function(o){return '<button class="'+((x.mode||"open")===o[0]?'on':'')+'" data-a="aumd" data-k="'+o[0]+'"><b>'+o[1]+'</b><small>'+o[2]+'</small></button>';}).join('')+'</div></div>';
-  h+='<div class="card"><h2>عدد القطع</h2><div class="chips">'+[[6,"قصير ٦ قطع"],[10,"متوسط ١٠ قطع"],[14,"طويل ١٤ قطعة"]].map(function(o){return '<button class="'+((x.n||10)===o[0]?'on':'')+'" data-a="aun" data-v="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div><h2 style="margin-top:14px">رصيد البداية</h2><div class="chips">'+[500,1000,2000].map(function(o){return '<button class="'+((x.start||1000)===o?'on':'')+'" data-a="aus" data-v="'+o+'">'+ar(o)+' ريال</button>';}).join('')+'</div></div>';
+ if(!auOn()){var md=x.mode||"open";h+='<div class="card"><h2>الفكرة</h2><p>دار مزاد، وكل قطعة فيها سؤال مخفي. تشوفون فئته وصعوبته بس، وتزايدون عليه بريالاتكم. اللي يشتريه يجاوب: صح يربح، وغلط يخسر.</p><ul class="njrules">'+auRules().map(function(r){return '<li><span class="mdri">'+r[0]+'</span>'+r[1]+'</li>';}).join('')+'</ul></div>';
+  h+='<div class="card"><h2>📣 طريقة المزايدة</h2><div class="chips">'+[["open","📣 علني"],["phone","🤫 مخفي"]].map(function(o){return '<button class="'+(md===o[0]?'on':'')+'" data-a="aumd" data-k="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div><p class="muted" style="margin:8px 0 0">'+(md==="open"?'الكل يزايد بصوت عالي، والمقدم يسجّل أعلى عرض.':'كل '+TW()+' يرسل عرضه من الجوال أو يكتبه بورقة، وتنكشف العروض مرة وحدة.')+'</p></div>';
+  h+='<div class="card"><h2>🏷️ عدد القطع</h2><div class="chips">'+[[6,"قصير ٦ قطع"],[10,"متوسط ١٠ قطع"],[14,"طويل ١٤ قطعة"]].map(function(o){return '<button class="'+((x.n||10)===o[0]?'on':'')+'" data-a="aun" data-v="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div><h2 style="margin-top:14px">💰 رصيد البداية</h2><div class="chips">'+[500,1000,2000].map(function(o){return '<button class="'+((x.start||1000)===o?'on':'')+'" data-a="aus" data-v="'+o+'">'+ar(o)+' ريال</button>';}).join('')+'</div></div>';
   return h+bigBtn("augo","🔨 افتحوا المزاد")+'<div style="height:80px"></div>';}
- var age=auAge(x.fl,2600);
- if(x.st==="end"){var w=x.wins||[];h+='<div class="auhall"><div class="win"><span>🏆 أغنى '+TW()+' في المزاد</span><b>'+w.map(function(t){return esc(tname(t));}).join(' و')+'</b><span>'+(w.length?auMoney(x.w[w[0]])+'، +٥ نقاط':'')+'</span></div>'+auWal()+'</div>';return h+bigBtn("aunew","🔨 مزاد جديد")+'<div style="height:80px"></div>';}
- h+='<div class="auhall">';
+ if(x.st==="end"){var w=x.wins||[];h+='<div class="win"><span>🏆 أغنى '+TW()+' في المزاد</span><b>'+w.map(function(t){return esc(tname(t));}).join(' و')+'</b><span>'+(w.length?auMoney(x.w[w[0]])+'، ومعها ٥ نقاط':'')+'</span></div>'+auWal(-1);return h+bigBtn("aunew","🔨 مزاد جديد")+'<div style="height:80px"></div>';}
  if(x.st==="bid"){h+=auLotCard();
   if(x.tie)h+='<div class="njevt">⚖️ تعادل بـ'+ar(x.tie.v)+' ريال بين '+x.tie.ts.map(function(t){return esc(tname(t));}).join(' و')+'. زايدوا مرة ثانية، والمزايدة بينكم بس</div>';
   if(x.log)h+='<div class="njlog">'+esc(x.log)+'</div>';
   if(x.mode==="open"){var top=auTop(),la=x.lead;
-   h+='<div class="auboard">'+(la>=0?'<div class="autop" style="--c:'+COL[la%8]+'">'+auPaddle(la,'',true)+'<span>أعلى عرض</span><b>'+ar(top)+' ريال</b><small>'+esc(tname(la))+'</small></div>':'<div class="autop none"><span>بانتظار أول عرض</span><b>يفتح بـ'+ar(auOpen())+' ريال</b></div>')+
-    G.teams.map(function(_,t){var steps=top>0?[top+50,top+100,top+200]:[auOpen(),auOpen()+50,auOpen()+150],cap=auCap(t),me=la===t;
-     return '<div class="aurow'+(me?' lead':'')+'" style="--c:'+COL[t%8]+'">'+auPaddle(t,'',me&&age>=0)+'<span class="n"><b>'+esc(tname(t))+'</b><small>💰 '+ar(x.w[t])+(x.bid[t]?'، عرضه '+ar(x.bid[t]):'')+'</small></span><span class="aubtns">'+(me?'<em>🙋 الأعلى</em>':steps.map(function(s){return '<button class="sm" data-a="aur" data-t="'+t+'" data-v="'+s+'"'+(s>cap?' disabled':'')+'>'+ar(s)+'</button>';}).join(''))+'</span></div>';}).join('')+'</div>';
+   h+=la>=0?'<div class="win"><span>🙋 أعلى عرض</span><b>'+ar(top)+' ريال</b><span style="color:'+tc(COL[la%8])+'">'+esc(tname(la))+'</span></div>':'<p class="muted" style="text-align:center">بانتظار أول عرض: اضغط عرض الفريق اللي رفع يده</p>';
+   h+='<div class="auteams">'+G.teams.map(function(_,t){var steps=top>0?[top+50,top+100,top+200]:[auOpen(),auOpen()+50,auOpen()+150],cap=auCap(t),me=la===t;
+     return auTeam(t,me?'<div class="muted" style="margin-top:6px">🙋 عرضه الأعلى</div>':'<div class="chips" style="margin-top:6px">'+steps.map(function(s){return '<button class="sm" data-a="aur" data-t="'+t+'" data-v="'+s+'"'+(s>cap?' disabled':'')+'>'+ar(s)+'</button>';}).join('')+'</div>',me);}).join('')+'</div>';
    h+=la>=0?bigBtn("ausell","🔨 بيعت على "+esc(tname(la))+" بـ"+ar(top)+" ريال"):'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="aupass">⏭️ ما أحد يبيها، القطعة التالية</button>';}
   else{var s=auSubs(),b=auBids(),got=Object.keys(b).length;
-   h+='<div class="auboard">'+G.teams.map(function(_,t){var out=x.only&&x.only.indexOf(t)<0;return '<div class="aurow'+(out?' out':'')+'" style="--c:'+COL[t%8]+'">'+auPaddle(t)+'<span class="n"><b>'+esc(tname(t))+'</b><small>💰 '+ar(x.w[t])+'، لين '+ar(auCap(t))+'</small></span><span class="aubtns">'+(out?'<small class="muted">برا المزايدة</small>':s[t]?'<span class="chip">🤫 وصل العرض</span>':'<input type="number" inputmode="numeric" class="nmin" data-keep="1" data-aum="'+t+'" value="'+esc(x.man[t]!==undefined?x.man[t]:"")+'" placeholder="العرض">')+'</span></div>';}).join('')+'</div>';
+   h+='<div class="auteams">'+G.teams.map(function(_,t){var out=x.only&&x.only.indexOf(t)<0;return auTeam(t,'<div style="margin-top:6px">'+(out?'<span class="muted">برا المزايدة</span>':s[t]?'<span class="chip">🤫 وصل العرض</span>':'<input type="number" inputmode="numeric" class="nmin" style="width:100%" data-keep="1" data-aum="'+t+'" value="'+esc(x.man[t]!==undefined?x.man[t]:"")+'" placeholder="العرض لين '+ar(auCap(t))+'">')+'</div>');}).join('')+'</div>';
    h+='<p class="muted" style="text-align:center">'+(ROOM?'كل '+TW()+' يرسل عرضه من الجوال، أو اكتبه هنا. ':'اكتبوا العروض بورقة وأدخلها هنا. ')+'وصل '+ar(got)+' من '+ar(x.only?x.only.length:G.teams.length)+'</p>';
    h+=bigBtn("aurv","🔨 اكشف العروض")+'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="aupass">⏭️ عدّ هذي القطعة</button>';}}
- else{var t=x.win,c=COL[t%8],r=Q(x.lot.q);
-  h+='<div class="ausold'+(age>=0?' an':'')+'" style="--c:'+c+(age>=0?';--d:-'+age+'ms':'')+'"><span class="aug">🔨</span><div class="austamp">بيعت!</div><div class="ausw">'+auPaddle(t,'',true)+'<span><b>'+esc(tname(t))+'</b><small>اشتراها بـ'+ar(x.price)+' ريال'+(x.lot.box?'، 🎁 الربح ضعفين':'')+'</small></span></div>'+
-   (x.rv&&x.rv.length>1?'<div class="aurv">'+x.rv.map(function(p,i){return '<span style="--c:'+COL[p[0]%8]+'" class="'+(i?'':'w')+'">'+esc(tname(p[0]))+' <b>'+ar(p[1])+'</b></span>';}).join('')+'</div>':'')+'</div>';
-  h+=auLotCard(true);
-  h+='<div class="card njq" style="--c:'+c+'"><div class="muted"><b class="aunm" style="background:'+c+';color:'+inkOn(c)+'">'+esc(tname(t))+'</b> '+esc(CATN[r?r[0]:""]||"")+'، '+auLvN(x.lot.v)+'</div><h2>'+(r?esc(r[1]):'')+'</h2>'+(x.st==="rev"||x.ans?'<div class="win" style="margin:8px 0 0"><b>'+(r?esc(r[2]):'')+'</b></div>':(r?peekBox(esc(r[2])):''))+'</div>';
-  if(x.st==="q")h+=(x.ans?'':'<button class="g" style="width:100%;padding:15px;font-size:1.1rem;margin-bottom:8px" data-a="auans">👀 اعرض الجواب</button>')+'<div class="top"><button class="g" style="flex:1;padding:14px" data-a="auok">✓ جاوب صح</button><button style="flex:1;padding:14px" data-a="auno">✗ غلط</button></div>'+(x.ans?'':'<button style="width:100%;margin:8px 0" data-a="auchg">🔁 غيّر السؤال</button>');
-  else if(x.st==="steal"){var hf=Math.max(10,Math.round(x.price/20)*10);h+='<div class="njevt">❌ خسر '+esc(tname(t))+' '+ar(x.price)+' ريال. فرصة للباقين: أول '+TW()+' يجاوب صح ياخذ '+ar(hf)+' ريال</div>'+(players().length?bzStrip():'')+'<div class="top" style="justify-content:center">'+G.teams.map(function(_,i){return i===t?'':'<button class="sm lcteam" style="--c:'+COL[i%8]+'" data-a="aust" data-t="'+i+'">'+emb(i)+esc(tname(i))+'</button>';}).join('')+'</div><button style="width:100%;padding:12px;margin:8px 0" data-a="aunost">✗ ما أحد جاوب، اعرض الجواب</button>';}
-  else{var o=x.out,o2=x.out2;h+='<div class="auout">'+(o?'<span class="'+(o.d>0?'p':'m')+'" style="--c:'+COL[o.t%8]+'">'+esc(tname(o.t))+' <b>'+(o.d>0?'+':'')+auMoney(o.d)+'</b></span>':'')+(o2?'<span class="p" style="--c:'+COL[o2.t%8]+'">'+esc(tname(o2.t))+' <b>+'+auMoney(o2.d)+'</b></span>':'')+'</div>';
+ else{var t=x.win,c=COL[t%8],r=Q(x.lot.q),cat=r?r[0]:x.lot.c,g=x.price*(x.lot.box?2:1),hf=Math.max(10,Math.round(x.price/20)*10);
+  h+=auWal(x.st==="rev"?-1:t);
+  if(x.rv&&x.rv.length>1)h+='<div class="chips" style="justify-content:center;margin-bottom:8px">'+x.rv.map(function(p,i){return '<span class="chip"'+(i?'':' style="background:var(--c3)"')+'>'+(i?'':'🔨 ')+esc(tname(p[0]))+' '+ar(p[1])+'</span>';}).join('')+'</div>';
+  h+='<div class="card sjq" style="text-align:center"><div><span class="chip">'+esc(catNm(cat))+'</span> <span class="chip" style="background:var(--c3)">'+auStars(x.lot.v)+' '+auLvN(x.lot.v)+'</span>'+(x.lot.box?' <span class="chip gold">🎁 الربح ضعفين</span>':'')+'</div>';
+  h+='<div class="muted" style="margin-top:8px">'+(x.st==="steal"?'الفرصة الحين لباقي '+TWS()+'، أول من يجاوب':'🔨 اشتراها <b style="color:'+tc(c)+'">'+esc(tname(t))+'</b> بـ'+ar(x.price)+' ريال، ويجاوب')+'</div>';
+  h+='<h2 style="font-size:1.5rem;margin:14px 0">'+(r?esc(r[1]):'')+'</h2>';
+  h+=(x.st==="rev"||x.ans?'<div class="win" style="margin:10px 0 0"><b style="font-size:1.5rem">'+(r?esc(r[2]):'')+'</b></div>':(r?peekBox(esc(r[2])):''))+'</div>';
+  if(x.st==="q"){if(!x.ans)h+='<button class="g" style="width:100%;padding:14px;margin-bottom:8px" data-a="auans">👀 اعرض الجواب</button><button style="width:100%;padding:12px" data-a="auno">⏭️ ما جاوب، يخسر '+ar(x.price)+' ريال</button><button style="width:100%;padding:12px;margin-top:8px" data-a="auchg">🔁 غيّر السؤال</button>';
+   else h+='<p class="muted">جاوب صح؟</p><button class="g" style="width:100%;padding:13px;margin-bottom:8px;background:'+c+';color:'+inkOn(c)+'" data-a="auok">✓ '+esc(tname(t))+' صح، يربح '+ar(g)+' ريال</button><button style="width:100%;padding:12px" data-a="auno">✗ غلط، يخسر '+ar(x.price)+' ريال</button>';}
+  else if(x.st==="steal"){h+=(players().length?bzStrip():'')+'<p class="muted">مين جاوب صح؟ ياخذ '+ar(hf)+' ريال</p>';
+   G.teams.forEach(function(_,i){if(i===t)return;var ci=COL[i%8];h+='<button class="g" style="width:100%;padding:13px;margin-bottom:8px;background:'+ci+';color:'+inkOn(ci)+'" data-a="aust" data-t="'+i+'">✓ '+esc(tname(i))+' +'+ar(hf)+' ريال</button>';});
+   h+='<button style="width:100%;padding:12px" data-a="aunost">✗ ما أحد جاوب، اعرض الجواب</button>';}
+  else{var o=x.out,o2=x.out2;h+='<div class="chips" style="justify-content:center;margin:10px 0">'+(o?'<span class="chip"'+(o.d>0?' style="background:var(--c3)"':'')+'>'+(o.d>0?'✅ ':'❌ ')+esc(tname(o.t))+' '+(o.d>0?'ربح ':'خسر ')+auMoney(Math.abs(o.d))+'</span>':'')+(o2?' <span class="chip" style="background:var(--c3)">✅ '+esc(tname(o2.t))+' ربح '+auMoney(o2.d)+'</span>':'')+'</div>';
    h+=bigBtn("aunx",x.k+1>=(x.n||10)?"🏆 النتيجة النهائية":"القطعة التالية ⬅️");}}
- h+=auWal()+'</div><button class="sm" style="margin-top:6px" data-a="auend">🏁 أنهِ المزاد الحين</button>';
+ h+='<button class="sm" style="margin-top:6px" data-a="auend">🏁 أنهِ المزاد الحين</button>';
  return h+'<div style="height:80px"></div>';}
 /* جوال اللاعب */
 function vPlayerAU(){var x=G.au,l=x.lot,me=L.myTeam;if(!l||me<0||!x.w)return '';var r=Q(l.q),cat=r?r[0]:l.c;
- var h='<div class="card aupl" style="text-align:center"><div class="muted">🔨 المزاد، القطعة '+ar(x.k+1)+' من '+ar(x.n||10)+'</div>'+(l.box?'<div style="font-size:2.4rem">🎁</div><b>صندوق مغلق</b><div class="muted">الفئة مخفية، والربح ضعفين</div>':'<b style="font-size:1.25rem">'+esc(CATN[cat]||"")+'</b>')+'<div class="muted">'+auStars(l.v)+' '+auLvN(l.v)+'، يفتح بـ'+ar(auOpen())+' ريال</div><div class="aumine">💰 رصيدكم <b>'+ar(x.w[me]||0)+'</b> ريال</div>';
+ var h='<div class="card" style="text-align:center"><div><span class="chip">🔨 القطعة '+ar(x.k+1)+' من '+ar(x.n||10)+'</span> <span class="chip" style="background:var(--c3)">'+auStars(l.v)+' '+auLvN(l.v)+'</span></div><h2 style="margin:10px 0 4px">'+(l.box?'🎁 صندوق مغلق':esc(catNm(cat)))+'</h2>'+(l.box?'<div class="muted">الفئة مخفية، والربح ضعفين</div>':'')+'<div class="muted">المزايدة تفتح بـ'+ar(auOpen())+' ريال</div><p>💰 رصيدكم <b>'+ar(x.w[me]||0)+'</b> ريال</p>';
  if(x.only&&x.only.indexOf(me)<0)return h+'<p class="muted">المزايدة الحين بين '+x.only.map(function(t){return esc(tname(t));}).join(' و')+'</p></div>';
- if(x.mode!=="phone"){var la=x.lead;return h+'<p><b>📣 المزاد علني</b><br>ارفعوا أيديكم وقولوا عرضكم بصوت عالي</p>'+(la>=0?'<div class="win"><span>أعلى عرض</span><b>'+ar(auTop())+' ريال</b><span>'+esc(tname(la))+(la===me?' (أنتم) 🙋':'')+'</span></div>':'')+'</div>';}
+ if(x.mode!=="phone"){var la=x.lead;return h+'<p><b>📣 المزاد علني</b><br>ارفعوا أيديكم وقولوا عرضكم بصوت عالي</p>'+(la>=0?'<div class="win"><span>🙋 أعلى عرض</span><b>'+ar(auTop())+' ريال</b><span>'+esc(tname(la))+(la===me?' (أنتم)':'')+'</span></div>':'')+'</div>';}
  var mine=L.aud&&L.aud.r===x.round?L.aud.v:"",cap=auCap(me),o=auOpen(),q=[o,o+100,o+200,Math.max(o,Math.round(cap/2/10)*10),cap].filter(function(v,i,a){return v<=cap&&a.indexOf(v)===i;}).sort(function(a,b){return a-b;});
  h+='<div class="trow"><input type="number" inputmode="numeric" data-keep="1" data-auv="1" style="text-align:center;font-size:1.4rem" value="'+esc(mine)+'" placeholder="عرضكم بالريال"><button class="g" data-a="ausend">أرسل</button></div><div class="chips" style="justify-content:center;margin-top:8px">'+q.map(function(v){return '<button class="sm" data-a="auq" data-v="'+v+'">'+(v===cap&&cap===(x.w[me]||0)?'كل الرصيد ':'')+ar(v)+'</button>';}).join('')+'</div>';
  h+=(L.auSent===x.round?'<p class="muted">🤫 وصل عرضكم'+(L.aud&&L.aud.r===x.round?' ('+ar(L.aud.v)+')':'')+'، تقدرون تغيّرونه قبل الكشف</p>':'<p class="muted">من '+ar(o)+' لين '+ar(cap)+' ريال، وعرضكم مخفي عن الباقين</p>');
@@ -4109,7 +4050,7 @@ function vPlayerAU(){var x=G.au,l=x.lot,me=L.myTeam;if(!l||me<0||!x.w)return '';
 function auPlayerInfo(){var x=G.au,me=L.myTeam;if(!x.w||me<0)return '';
  if(x.st==="end"){var w=(x.wins||[]).indexOf(me)>=0;return '<div class="card" style="text-align:center"><div class="muted">🔨 انتهى المزاد</div><b>'+(w?'🏆 أنتم أغنى '+TW()+'!':'رصيدكم '+ar(x.w[me])+' ريال')+'</b></div>';}
  if(x.win<0)return '';var mine=x.win===me;
- return '<div class="card" style="text-align:center;border-color:'+COL[x.win%8]+'"><div class="muted">🔨 بيعت القطعة '+ar(x.k+1)+'</div><b>'+(mine?'🙋 أنتم اشتريتوها بـ'+ar(x.price)+' ريال! جاوبوا للمقدم':esc(tname(x.win))+' اشتراها بـ'+ar(x.price)+' ريال')+'</b>'+(x.st==="steal"&&!mine?'<div class="muted">غلطوا! اضغطوا الجرس وجاوبوا، والصح ياخذ نص المبلغ</div>':'')+'<div class="aumine">💰 رصيدكم <b>'+ar(x.w[me])+'</b></div></div>';}
+ return '<div class="card" style="text-align:center"><div class="muted">🔨 بيعت القطعة '+ar(x.k+1)+'</div><b>'+(mine?'🙋 أنتم اشتريتوها بـ'+ar(x.price)+' ريال! جاوبوا للمقدم':esc(tname(x.win))+' اشتراها بـ'+ar(x.price)+' ريال')+'</b>'+(x.st==="steal"&&!mine?'<div class="muted">غلطوا! اضغطوا الجرس وجاوبوا، والصح ياخذ نص المبلغ</div>':'')+'<p>💰 رصيدكم <b>'+ar(x.w[me])+'</b> ريال</p></div>';}
 function auLocal(a,el,v){
  if(a==="auq"){var x=G.au;L.aud={r:x.round,v:v};render();return true;}
  if(a==="ausend"){var y=G.au,inp=document.querySelector("[data-auv]"),nv=inp?Math.round(parseFloat(String(inp.value).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}))):NaN;
