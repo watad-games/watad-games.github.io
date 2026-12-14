@@ -490,3 +490,11 @@ button.crspot{animation:crp2 1.6s ease-in-out infinite}
 .l3mode button em{font-style:normal;font-size:.72rem;opacity:.75;font-weight:600}
 .l3mode button.on{background:var(--saf)!important;color:#1b1a2e!important;border-color:var(--saf)!important;box-shadow:0 4px 0 rgba(0,0,0,.35)!important}
 .l3mode button.on em{opacity:.85}
+/* ألعاب الأفراد المقفلة في الوضع الأسري */
+.gc.glocked{cursor:not-allowed}
+.gc.glocked .gccov img,.gc.glocked .gccov .gcart{filter:grayscale(.85) brightness(.55)}
+.gc.glocked .gcplay{background:rgba(120,120,140,.35)!important;color:inherit!important;box-shadow:none!important}
+.gc.glocked:hover{transform:none;filter:none}
+.gclock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(10,10,25,.35);color:#fff;z-index:2;pointer-events:none}
+.gclock b{font-size:2.2rem;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.gclock em{font-style:normal;font-weight:900;font-size:.85rem;background:rgba(0,0,0,.6);padding:3px 12px;border-radius:999px}
