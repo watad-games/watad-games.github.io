@@ -70,8 +70,8 @@ body{background-image:radial-gradient(rgba(244,230,207,.05) 1.2px,transparent 1.
 .bnav{background:var(--w-ind)!important;border:2px solid var(--w-saf)!important;border-radius:18px!important}
 .bnav button{color:rgba(244,230,207,.7)!important}
 .bnav button.on{color:var(--w-saf)!important}
-.bnav .bmid,.bnav .bmid:hover{background:var(--w-saf)!important;color:var(--w-ind)!important;border-radius:16px!important;transform:rotate(45deg);width:54px;height:54px;box-shadow:0 0 0 5px var(--w-ind),4px 4px 0 5px var(--w-ter)!important}
-.bnav .bmid span{transform:rotate(-45deg)}
+.bnav .bmid,.bnav .bmid:hover{background:var(--w-saf)!important;color:var(--w-ind)!important;border-radius:18px 6px 18px 6px!important;transform:none;width:62px;height:62px;margin-top:-30px;box-shadow:0 0 0 5px var(--w-ind),0 6px 0 5px var(--w-ter)!important}
+.bnav .bmid span{transform:none}
 /* بطاقات عامة داخل الموقع */
 .card{border-radius:18px}
 button.g,.btn.g{border-radius:12px 4px 12px 4px}
