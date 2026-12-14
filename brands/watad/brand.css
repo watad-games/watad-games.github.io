@@ -94,3 +94,5 @@ button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .crs .crl.cvn{border-radius:10px 3px 10px 3px}
 .crsn{border-radius:4px 12px 4px 12px;background:var(--w-sand);color:var(--w-ind);box-shadow:2px 2px 0 var(--w-ind)}
 .crscene{box-shadow:-5px 6px 0 var(--w-ind)}
+.l3mode button{border-radius:4px 14px 4px 14px!important;color:var(--w-sand)!important}
+.l3mode button.on{background:var(--w-saf)!important;color:var(--w-ind)!important;border-color:var(--w-saf)!important;box-shadow:3px 3px 0 var(--w-ter)!important}

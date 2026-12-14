@@ -481,3 +481,12 @@ button.crspot{animation:crp2 1.6s ease-in-out infinite}
 @keyframes mwflip{0%{transform:rotateY(90deg) scale(.8)}60%{transform:rotateY(-12deg) scale(1.08)}100%{transform:none}}
 @keyframes mwglow{from{transform:scale(1)}to{transform:scale(1.02)}}
 @media (max-width:520px){.mwt{width:36px;height:44px;font-size:1.4rem}.mwb.big .mwt{width:44px;height:54px;font-size:1.8rem}.mwk{font-size:1.25rem!important;padding:8px 0!important}.mwboards{grid-template-columns:1fr}}
+/* اختيار الوضع في الصفحة الرئيسية: أسري / فردي */
+.l3mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:430px;margin:0 0 14px}
+.l3mode small{grid-column:1/-1;font-weight:800;opacity:.8;font-size:.85rem}
+.l3mode button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 8px!important;min-height:0;background:rgba(255,255,255,.08)!important;color:#fff!important;border:2px solid rgba(255,255,255,.22)!important;box-shadow:none!important;text-align:center}
+.l3mode button span{font-size:1.4rem}
+.l3mode button b{font-size:1.05rem;font-weight:900}
+.l3mode button em{font-style:normal;font-size:.72rem;opacity:.75;font-weight:600}
+.l3mode button.on{background:var(--saf)!important;color:#1b1a2e!important;border-color:var(--saf)!important;box-shadow:0 4px 0 rgba(0,0,0,.35)!important}
+.l3mode button.on em{opacity:.85}
