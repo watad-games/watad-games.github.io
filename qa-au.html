@@ -4042,7 +4042,7 @@ function vAU(){var x=G.au,h=topbar()+'<h1>🔨 المزاد</h1>';
   h+=auWal(x.st==="rev"?-1:t);
   if(x.rv&&x.rv.length>1)h+='<div class="chips" style="justify-content:center;margin-bottom:8px">'+x.rv.map(function(p,i){return '<span class="chip"'+(i?'':' style="background:var(--c3)"')+'>'+(i?'':'🔨 ')+esc(tname(p[0]))+' '+ar(p[1])+'</span>';}).join('')+'</div>';
   h+='<div class="card sjq" style="text-align:center"><div><span class="chip">'+esc(catNm(cat))+'</span> <span class="chip" style="background:var(--c3)">'+auStars(x.lot.v)+' '+auLvN(x.lot.v)+'</span>'+(x.lot.box?' <span class="chip gold">🎁 الربح ضعفين</span>':'')+'</div>';
-  h+='<div class="muted" style="margin-top:8px">'+(x.st==="steal"?'الفرصة الحين لباقي '+TWS()+'، أول من يجاوب':'🔨 اشتراها <b style="color:'+tc(c)+'">'+esc(tname(t))+'</b> بـ'+ar(x.price)+' ريال، ويجاوب')+'</div>';
+  h+='<div class="muted" style="margin-top:8px">'+(x.st==="steal"?'الفرصة الحين لباقي '+TWS()+'، أول من يجاوب':'🔨 اشتراها <b>'+esc(tname(t))+'</b> بـ'+ar(x.price)+' ريال، ويجاوب')+'</div>';
   h+='<h2 style="font-size:1.5rem;margin:14px 0">'+(r?esc(r[1]):'')+'</h2>';
   h+=(x.st==="rev"||x.ans?'<div class="win" style="margin:10px 0 0"><b style="font-size:1.5rem">'+(r?esc(r[2]):'')+'</b></div>':(r?peekBox(esc(r[2])):''))+'</div>';
   if(x.st==="q"){if(!x.ans)h+='<button class="g" style="width:100%;padding:14px;margin-bottom:8px" data-a="auans">👀 اعرض الجواب</button><button style="width:100%;padding:12px" data-a="auno">⏭️ ما جاوب، يخسر '+ar(x.price)+' ريال</button><button style="width:100%;padding:12px;margin-top:8px" data-a="auchg">🔁 غيّر السؤال</button>';
