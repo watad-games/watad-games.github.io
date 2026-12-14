@@ -782,3 +782,8 @@ button.svchip.on{background:#dc2626!important;border-color:#991b1b!important;col
 .tv .bmb{width:180px;height:180px}.tv .bmwho b{font-size:3rem}
 @media (max-width:480px){.bmb{width:92px;height:92px}.bmwho b{font-size:1.6rem}.bmto{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.bmb,.bmspark,.svwin .svcrown{animation:none}}
+/* المحاولات قبل الخروج: نقاط صغيرة */
+.sbps{display:inline-flex;gap:3px;align-items:center;vertical-align:middle}
+.sbp{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid currentColor;opacity:.45;font-style:normal}
+.sbp.on{background:currentColor;opacity:1}
+.svme .sbp,.bmwho .sbp{width:13px;height:13px}
