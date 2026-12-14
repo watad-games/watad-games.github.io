@@ -729,7 +729,7 @@ button.crspot{cursor:pointer;animation:crp 1.6s ease-in-out infinite}
 }
 /* ===== الناجي الأخير + القنبلة الموقوتة ===== */
 .svbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:6px 0 4px;font-weight:800;color:var(--muted);font-size:.92rem}
-.svbar span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.svbar>span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 .svlv.l200{color:#16a34a}.svlv.l400{color:#d97706}.svlv.l600{color:#dc2626}
 .svgrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
 .svchip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--c);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.95rem;transition:opacity .3s,transform .3s}
@@ -770,11 +770,11 @@ button.svchip.on{background:#dc2626!important;border-color:#991b1b!important;col
 .bmto button{display:flex;align-items:center;gap:6px;justify-content:center;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--text);border-radius:14px;padding:12px 8px;font-weight:900;font-size:1rem}
 .bmto .ic{width:24px;height:24px}
 .bmstrip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
-.bmstrip span{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--c);border-radius:999px;padding:4px 10px;background:var(--card);font-size:.88rem}
-.bmstrip span .ic{width:20px;height:20px}
-.bmstrip span em{font-style:normal;font-size:.75rem;letter-spacing:-2px}
-.bmstrip span.hold{background:var(--c);color:#fff;transform:scale(1.08)}
-.bmstrip span.out{opacity:.35;filter:grayscale(1)}
+.bmstrip>span{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--c);border-radius:999px;padding:4px 10px;background:var(--card);font-size:.88rem}
+.bmstrip>span .ic{width:20px;height:20px}
+.bmstrip>span em{font-style:normal;font-size:.75rem;letter-spacing:-2px}
+.bmstrip>span.hold{background:var(--c);color:#fff;transform:scale(1.08)}
+.bmstrip>span.out{opacity:.35;filter:grayscale(1)}
 .bmboom{text-align:center;border-color:#dc2626}
 .bmboom .bmbig{font-size:5.5rem;line-height:1;animation:bmex .6s cubic-bezier(.2,1.6,.4,1) both}
 .bmboom h2{font-size:1.7rem}
