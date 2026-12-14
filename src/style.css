@@ -727,3 +727,58 @@ button.crspot{cursor:pointer;animation:crp 1.6s ease-in-out infinite}
  .crspot i{font-size:1.3rem}
  .crspot small{font-size:.62rem;white-space:normal;line-height:1.25;text-align:center}
 }
+/* ===== الناجي الأخير + القنبلة الموقوتة ===== */
+.svbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:6px 0 4px;font-weight:800;color:var(--muted);font-size:.92rem}
+.svbar span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.svlv.l200{color:#16a34a}.svlv.l400{color:#d97706}.svlv.l600{color:#dc2626}
+.svgrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.svchip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--c);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.95rem;transition:opacity .3s,transform .3s}
+.svchip em{font-style:normal;font-size:.8rem;letter-spacing:-2px}
+.svchip.out{opacity:.38;filter:grayscale(1);border-style:dashed}
+.svchip.out b{text-decoration:line-through}
+button.svchip{cursor:pointer}
+button.svchip.on{background:#dc2626;border-color:#dc2626;color:#fff}
+.svchip.boom{animation:svboom .7s ease both}.svchip.hit{animation:shk .5s ease both;border-color:#dc2626}
+@keyframes svboom{0%{transform:scale(1.25);background:#dc2626;color:#fff}100%{transform:scale(1)}}
+.svteam{border:2px solid var(--c);border-radius:18px;padding:8px 10px;margin:8px 0;background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.svteam.out{opacity:.45}
+.svth{display:flex;align-items:center;gap:8px;font-weight:900}.svth em{margin-inline-start:auto;font-style:normal;color:var(--muted);font-size:.85rem}
+.svth .ic{width:26px;height:26px}
+.svmsg{font-weight:900;font-size:1.15rem;padding:8px 10px;border-radius:12px;margin:4px 0;text-align:center}
+.svmsg.bad{background:color-mix(in srgb,#dc2626 16%,transparent);color:#dc2626}
+.svmsg.warn{background:color-mix(in srgb,#d97706 16%,transparent);color:#d97706}
+.svmsg.good{background:color-mix(in srgb,#16a34a 16%,transparent);color:#16a34a}
+.svwin{text-align:center;padding:22px 14px}
+.svwin .svcrown{font-size:4rem;animation:pulse 1.4s ease-in-out infinite}
+.svwin small{display:block;color:var(--muted);font-weight:800;font-size:1rem}
+.svwin h2{font-size:2.2rem;margin:6px 0}
+.svme{text-align:center;font-size:1.4rem;letter-spacing:2px;margin:6px 0}
+.bmstage{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 10px;flex-wrap:wrap}
+.bmb{--bt:900ms;position:relative;width:120px;height:120px;flex:none;animation:bmthr var(--bt) ease-in-out infinite}
+.bmb svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+.bmb.hot svg circle:nth-of-type(1){fill:#7f1d1d}
+.bmspark{position:absolute;top:10px;right:8px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,#ffd23f 35%,#ff7a1a 60%,transparent 70%);animation:bmsp .18s linear infinite alternate}
+@keyframes bmthr{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
+@keyframes bmsp{from{transform:scale(.7) rotate(0)}to{transform:scale(1.25) rotate(40deg)}}
+.bmwho{text-align:center;min-width:150px}
+.bmwho small{display:block;color:var(--muted);font-weight:800}
+.bmwho b{display:block;font-size:2rem;color:var(--c);line-height:1.2}
+.bmwho em{font-style:normal;font-size:1.1rem}
+.bmmiss{animation:shk .45s ease both;border-color:#dc2626}
+.bmpass h2{text-align:center;color:#16a34a}
+.bmto{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.bmto button{display:flex;align-items:center;gap:6px;justify-content:center;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--text);border-radius:14px;padding:12px 8px;font-weight:900;font-size:1rem}
+.bmto .ic{width:24px;height:24px}
+.bmstrip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.bmstrip span{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--c);border-radius:999px;padding:4px 10px;background:var(--card);font-size:.88rem}
+.bmstrip span .ic{width:20px;height:20px}
+.bmstrip span em{font-style:normal;font-size:.75rem;letter-spacing:-2px}
+.bmstrip span.hold{background:var(--c);color:#fff;transform:scale(1.08)}
+.bmstrip span.out{opacity:.35;filter:grayscale(1)}
+.bmboom{text-align:center;border-color:#dc2626}
+.bmboom .bmbig{font-size:5.5rem;line-height:1;animation:bmex .6s cubic-bezier(.2,1.6,.4,1) both}
+.bmboom h2{font-size:1.7rem}
+@keyframes bmex{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.tv .bmb{width:180px;height:180px}.tv .bmwho b{font-size:3rem}
+@media (max-width:480px){.bmb{width:92px;height:92px}.bmwho b{font-size:1.6rem}.bmto{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.bmb,.bmspark,.svwin .svcrown{animation:none}}
