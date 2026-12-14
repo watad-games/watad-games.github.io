@@ -706,3 +706,24 @@ button.crspot{cursor:pointer;animation:crp 1.6s ease-in-out infinite}
 .mdev{width:330px}.mdevg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mdevg .njb{display:flex;flex-direction:column;gap:2px;padding:10px 6px;font-size:.95rem}.mdevg small{font-size:.66rem;opacity:.8;font-weight:700}
 .mdh .njh-title{max-height:calc(100vh - 96px);overflow:auto;top:calc(50% + 34px);scrollbar-width:none}
 @media (max-width:600px){.mdh .njh-title .njh-rules{display:none}.mdh .njh-title{top:50%;max-height:calc(100vh - 120px)}.mdr .njr-n small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}.mdr .njr-n{min-width:0;overflow:hidden}}
+/* مراجعة الجوال: شريط الألعاب الثلاثية الأبعاد ولوحة البداية */
+.njtx{font-style:normal}
+.njh-brand b{white-space:nowrap}
+.opt.crop{flex-wrap:wrap}.opt.crop .n{flex:1 0 100%}
+@media (max-width:600px){
+ .njtx{display:none}
+ .njh-top .njb{font-size:.9rem;padding:6px 9px}
+ .njh-title,.mdh .njh-title{top:56px;bottom:auto;transform:none;max-height:calc(100% - 66px);overflow-y:auto;scrollbar-width:none;inset-inline-start:4vw;width:92vw;padding:16px 16px 18px}
+ .njh-title h1{font-size:clamp(2.6rem,13vw,3.6rem)}
+}
+.fabs button{white-space:nowrap}.ftx{font-style:normal}
+@media (max-width:480px){.fabs{inset-inline-start:10px;gap:6px}.fabs .ftx{display:none}.fabs button{padding:9px 13px}}
+.crtn{display:flex;align-items:center;gap:6px;font-size:1.05rem;color:var(--text)}
+.tstrip.wrapit{flex-wrap:wrap;overflow:visible;justify-content:center}
+@media (max-width:480px){.tstrip{flex-wrap:wrap;overflow:visible;justify-content:center}.tstrip span{padding:6px 10px}}
+@media (max-width:480px){
+ .crscene{height:290px}
+ .crspot{min-width:0;max-width:27vw;padding:3px 5px}
+ .crspot i{font-size:1.3rem}
+ .crspot small{font-size:.62rem;white-space:normal;line-height:1.25;text-align:center}
+}
