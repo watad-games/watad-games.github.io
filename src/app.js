@@ -641,7 +641,7 @@ function hq(s){var h=5381;s=String(s);for(var i=0;i<s.length;i++)h=((h<<5)+h+s.c
 var SEENK=BR.sp+"seen_"+BR.id,SEEN={},seenT=null;
 try{SEEN=JSON.parse(localStorage.getItem(SEENK)||"{}")||{};}catch(e){SEEN={};}
 function isSeen(k){return !!(SEEN[k]||(typeof G!=="undefined"&&G&&G.sn&&G.sn[k]));}
-function markSeen(k){SEEN[k]=Date.now();try{if(ROOM&&L.mode!=="player"){G.sn=G.sn||{};G.sn[k]=1;var _ks=Object.keys(G.sn);if(_ks.length>700)_ks.slice(0,_ks.length-700).forEach(function(x){delete G.sn[x];});}}catch(e){}clearTimeout(seenT);seenT=setTimeout(seenSave,1500);}
+function markSeen(k){SEEN[k]=Date.now();grpMark(k);try{if(ROOM&&L.mode!=="player"){G.sn=G.sn||{};G.sn[k]=1;var _ks=Object.keys(G.sn);if(_ks.length>700)_ks.slice(0,_ks.length-700).forEach(function(x){delete G.sn[x];});}}catch(e){}clearTimeout(seenT);seenT=setTimeout(seenSave,1500);}
 function seenSave(){try{localStorage.setItem(SEENK,JSON.stringify(SEEN));}catch(e){}if(DB&&CANEDIT)DB.collection("meta").doc("seen").set({k:SEEN}).catch(function(){});}
 function seenMerge(m){if(!m)return;Object.keys(m).forEach(function(k){if(!SEEN[k]||SEEN[k]<m[k])SEEN[k]=m[k];});try{localStorage.setItem(SEENK,JSON.stringify(SEEN));}catch(e){}}
 function seenCount(){return Object.keys(SEEN).length;}
@@ -649,8 +649,15 @@ function seenCount(){return Object.keys(SEEN).length;}
 function freshDeck(n,keyf){var a=[],b=[];for(var i=0;i<n;i++)(isSeen(keyf(i))?b:a).push(i);shuf(a);b.sort(function(x,y){return SEEN[keyf(y)]-SEEN[keyf(x)];});return b.concat(a);}
 var BK=[];function bkey(i){return BK[i]||(BK[i]=hq(BANK[i][1]));}
 function qkey(id){if(id.charAt(0)==="b")return "q"+bkey(+id.slice(1));return "q"+id;}
-function preferFresh(ids){var f=ids.filter(function(id){return !isSeen(qkey(id));});return f.length?f:ids.slice().sort(function(a,b){return (SEEN[qkey(a)]||0)-(SEEN[qkey(b)]||0);}).slice(0,Math.max(1,Math.ceil(ids.length/3)));}
+function preferFresh(ids){var g0=ids.filter(function(id){return !grpUsed(qkey(id));});if(g0.length)ids=g0;var f=ids.filter(function(id){return !isSeen(qkey(id));});return f.length?f:ids.slice().sort(function(a,b){return (SEEN[qkey(a)]||0)-(SEEN[qkey(b)]||0);}).slice(0,Math.max(1,Math.ceil(ids.length/3)));}
 
+/* الأسئلة المتشابهة: ما يطلع منها أكثر من واحد في نفس الجلسة */
+var SGK=BR.sp+"sg_"+BR.id,SG={},GK=null,SGWIN=6*3600*1000;
+try{SG=JSON.parse(sessionStorage.getItem(SGK)||"{}")||{};}catch(e){SG={};}
+function grpOf(k){if(typeof QGRP==="undefined")return 0;if(!GK){GK={};for(var i in QGRP)if(BANK[+i])GK["q"+bkey(+i)]=QGRP[i];}return GK[k]||0;}
+function grpUsed(k){var g=grpOf(k);if(!g)return false;if(SG[g]&&Date.now()-SG[g]<SGWIN)return true;return !!(typeof G!=="undefined"&&G&&G.sg&&G.sg[g]);}
+function grpMark(k){var g=grpOf(k);if(!g)return;SG[g]=Date.now();try{sessionStorage.setItem(SGK,JSON.stringify(SG));}catch(e){}try{if(ROOM&&L.mode!=="player"){G.sg=G.sg||{};G.sg[g]=1;}}catch(e){}}
+function grpUniq(ids){var s={};return ids.filter(function(id){var g=grpOf(qkey(id));if(!g)return true;if(s[g])return false;s[g]=1;return true;});}
 /* ===== تعديل وإخفاء أسئلة البنك ===== */
 var OVRK=BR.sp+"ovr_"+BR.id,OVR={},OVRC={};
 try{OVR=JSON.parse(localStorage.getItem(OVRK)||"{}")||{};}catch(e){OVR={};}
@@ -1257,7 +1264,7 @@ function optTiles(o,c,opt){opt=opt||{};return '<div class="kopts">'+o.map(functi
 /* الألغاز ما تنعرض في الألعاب اللي فيها خيارات */
 function isRiddle(r){return !!r&&(r[0]==="غ"||/^لغز/.test(String(r[1]))||/^ما (الشيء|هو الشيء|الوضع|هو الموضع) (الذي|الوحيد)/.test(String(r[1])));}
 function kaPool(){return allIds().filter(function(id){var r=Q(id);return r&&r[2]&&String(r[2]).length<=34&&!isRiddle(r);});}
-function kaStart(){var k=G.ka,p=preferFresh(kaPool());shuf(p);k.deck=p.slice(0,k.n);k.k=0;k.lb={};k.on=true;k.done=false;kaNext();}
+function kaStart(){var k=G.ka,p=preferFresh(kaPool());shuf(p);k.deck=grpUniq(p).slice(0,k.n);k.k=0;k.lb={};k.on=true;k.done=false;kaNext();}
 function kaSwap(){var k=G.ka;if(!k.on||k.done||k.rev||!k.q)return;var old=k.q,nq;
  if(k.deck.length){nq=k.deck.pop();k.deck.unshift(old);}
  else{var p=kaPool().filter(function(id){return id!==old;});if(!p.length)return;p=preferFresh(p);nq=p[Math.floor(Math.random()*p.length)];}
@@ -1864,7 +1871,7 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function dEnc(c,s){return (c+hq(s).length)%4;}function dDec(x,s){return ((x-hq(s).length)%4+4)%4;}
 var DLY={q:{},a:{},sub:false};
 function dailySub(){if(DLY.sub||!window.WSHIM||!WSHIM.xsub)return;DLY.sub=true;WSHIM.xsub("daily/#",function(topic,v){var p=topic.split("/");var d=p[1];if(!d)return;if(p[2]==="q"){DLY.q[d]=v;}else if(p[2]==="a"&&p[3]){(DLY.a[d]=DLY.a[d]||{})[p[3]]=v;}render();});}
-function dailyPublish(){var n=L.dn||5,ids=preferFresh(kaPool());shuf(ids);var d=today(),qs=ids.slice(0,n).map(function(id){var r=Q(id),oc=optsFor(id);markSeen(qkey(id));return {q:r[1],o:oc.o,x:dEnc(oc.c,r[1])};});WSHIM.xpub("daily/"+d+"/q",{d:d,qs:qs,at:Date.now()},true);DLY.q[d]={d:d,qs:qs};render();}
+function dailyPublish(){var n=L.dn||5,ids=preferFresh(kaPool());shuf(ids);ids=grpUniq(ids);var d=today(),qs=ids.slice(0,n).map(function(id){var r=Q(id),oc=optsFor(id);markSeen(qkey(id));return {q:r[1],o:oc.o,x:dEnc(oc.c,r[1])};});WSHIM.xpub("daily/"+d+"/q",{d:d,qs:qs,at:Date.now()},true);DLY.q[d]={d:d,qs:qs};render();}
 function dScore(d,ans){var q=DLY.q[d];if(!q||!ans||!ans.a)return {c:0,ms:0};var c=0;q.qs.forEach(function(x,i){if(ans.a[i]===dDec(x.x,x.q))c++;});return {c:c,ms:(ans.ms||[]).reduce(function(a,b){return a+(+b||0);},0)};}
 function vDailyHost(){var h='<div class="top"><button class="sm" data-a="home">🏠 الألعاب</button><div class="sp"></div>'+syncChip()+'</div><h1>📅 مسابقة اليوم</h1>';
  if(!window.WSHIM||!WSHIM.xpub)return h+'<div class="card"><p>'+(window.WOFFILE?'مسابقة اليوم تحتاج نت. افتح رابط الموقع وانت متصل.':window.WSOLO?'مسابقة اليوم تحتاج غرفة متصلة. ارجع للبداية واختر «أنشئ غرفة».</p><p>'+landBtn():'مسابقة اليوم تشتغل في رابط الموقع، لأن اللاعبين يدخلونها من بيوتهم بدون حساب.')+'</p></div>';
@@ -2131,7 +2138,7 @@ function momentImg(m,cb){var W=1080,H=1080,c=document.createElement("canvas");c.
 /* ---------- التدريب الفردي ---------- */
 var PRK=BR.sp+"prac_"+BR.id;function prLoad(){try{return JSON.parse(localStorage.getItem(PRK)||"{}")||{};}catch(e){return {};}}function prSave(d){try{localStorage.setItem(PRK,JSON.stringify(d));}catch(e){}}
 function dayKey(t){var d=new Date(t||Date.now());return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();}
-function prStart(){var ids=preferFresh(kaPool());shuf(ids);L.pr={qs:ids.slice(0,10).map(function(id){var o=optsFor(id);return {id:id,o:o.o,c:o.c};}),i:0,sc:0,ok:0,at:Date.now(),sel:-1,t:15};}
+function prStart(){var ids=preferFresh(kaPool());shuf(ids);L.pr={qs:grpUniq(ids).slice(0,10).map(function(id){var o=optsFor(id);return {id:id,o:o.o,c:o.c};}),i:0,sc:0,ok:0,at:Date.now(),sel:-1,t:15};}
 function prAnswer(c){var p=L.pr,q=p.qs[p.i];if(!q||p.sel>=0)return;p.sel=c;var dt=(Date.now()-p.at)/1000,ok=c===q.c;if(ok){p.ok++;p.sc+=Math.round(100+100*Math.max(0,1-dt/(p.t*tmul())));}markSeen(qkey(q.id));qsAdd(q.id,ok);
  setTimeout(function(){if(L.pr!==p)return;p.i++;p.sel=-1;p.at=Date.now();if(p.i>=p.qs.length)prFinish();render();},1100);render();}
 function prFinish(){var d=prLoad(),k=dayKey(),y=dayKey(Date.now()-864e5),p=L.pr;if(d.last!==k){d.streak=d.last===y?(d.streak||0)+1:1;d.last=k;}d.best=Math.max(d.best||0,p.sc);d.games=(d.games||0)+1;prSave(d);p.done=true;p.rec=p.sc>=d.best;}

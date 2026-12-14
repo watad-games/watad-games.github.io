@@ -61,7 +61,13 @@ def questions(br):
     assert len(ids) == len(set(ids)), 'معرّف سؤال مكرر'
     mode = br.get('packMode', 'toggle')
     keep = set(br.get('keepPack', []))
-    bank, wrong = [], {}
+    bank, wrong, grp = [], {}, {}
+    simf = os.path.join(SRC, 'similar.json')
+    sim = {}
+    if os.path.exists(simf):
+        for n, g in enumerate(json.loads(rd(simf)), 1):
+            for i in g:
+                sim[i] = n
     for r in rows:
         if r['id'] in ex:
             continue
@@ -75,12 +81,14 @@ def questions(br):
         assert len(r.get('w', [])) >= 3, ('يحتاج ٣ خيارات خاطئة', r['id'])
         bank.append([r['c'], r['q'], r['a'], r.get('x'), 'w' if p == 'w' else None, r['l'] * 200, 'd' if p == 'd' else None])
         wrong[r['q'] + '‖' + str(r['a']).strip()] = r['w']
-    return cats, bank, wrong
+        if r['id'] in sim:
+            grp[len(bank) - 1] = sim[r['id']]
+    return cats, bank, wrong, grp
 
 
 def build():
     br = json.loads(rd(os.path.join(BRAND, 'brand.json')))
-    cats, bank, wrong = questions(br)
+    cats, bank, wrong, grp = questions(br)
     BR = {k: v for k, v in br.items() if k not in ('css', 'manifest', 'keepPack', 'packMode', 'cache')}
     BR['logo'] = 'data:image/webp;base64,' + b64(os.path.join(BRAND, 'logo.webp'))
     fonts = '\n'.join('@font-face{font-family:"%s";font-style:normal;font-display:swap;font-weight:%d;src:url(data:font/woff2;base64,%s) format("woff2");unicode-range:%s}'
@@ -88,7 +96,7 @@ def build():
     bcss = os.path.join(BRAND, 'brand.css')
     css = '\n'.join([fonts, rd(os.path.join(SRC, 'style.css')), rd(os.path.join(SRC, 'theme.css')), br.get('css', ''), rd(bcss) if os.path.exists(bcss) else ''])
     app = rd(os.path.join(SRC, 'app.js'))
-    data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\n' % (js(cats), js(bank), js(wrong))
+    data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\nvar QGRP=%s;\n' % (js(cats), js(bank), js(wrong), js(grp))
     app = app.replace('/*@@DATA@@*/', data, 1)
     covd = os.path.join(SRC, 'covers')
     covids = sorted(f[:-5] for f in os.listdir(covd) if f.endswith('.webp')) if os.path.isdir(covd) else []
