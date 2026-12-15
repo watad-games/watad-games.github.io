@@ -3415,6 +3415,10 @@ function vQ(){
 }
 /* ===== أين ذُكر ===== */
 function wdraw(){var w=G.wh;if(!w.d.length)w.d=freshDeck(AN.length,function(i){return "a"+hq(AN[i][0]);});w.cur=w.d.pop();w.rev=false;markSeen("a"+hq(AN[w.cur][0]));}
+/* صور الأسئلة والإجابات: تنحمّل بس لما يطلع السؤال */
+function qImg(id){var m=window.QIMG,i=id&&id.charAt(0)==="b"?id.slice(1):null,x=m&&i!==null?m[i]:null;return x?[x[0]?"qimg/"+x[0]:null,x[1]?"qimg/"+x[1]:null]:[null,null];}
+function qImgHtml(u,ans){return '<div class="qimg'+(ans?' qimga':'')+'"><img src="'+u+'" alt="" decoding="async" onerror="this.parentNode.style.display=\'none\'"><a class="qimgsrc" href="qimg/credits.html" target="_blank" rel="noopener">مصدر الصورة</a></div>';}
+function qImgPre(u){try{var im=new Image();im.decoding="async";im.src=u;}catch(e){}}
 function peekBox(txt){return L.presenter?'<div class="peekbox">🔒 للمقدم فقط: <b>'+txt+'</b></div>':'';}
 function vWH(){
  if(G.wh.cur<0)wdraw();
@@ -3617,8 +3621,9 @@ function vSJ(){
   h+='<div class="card sjq" style="text-align:center"><div><span class="chip">'+catNm(cat)+'</span> <span class="chip" style="background:var(--c3)">'+ar(V)+' نقطة</span>'+(c.g?' <span class="chip gold">⭐ سؤال ذهبي ×٢</span>':'')+(c.pit>=0?' <span class="chip" style="background:var(--c1);color:#fff">🕳️ حفرة على '+esc(tname(sjTeam(c.po)))+'</span>':'')+(c.trap>=0?' <span class="chip" style="background:#b3261e;color:#fff">🪤 فخ: إذا ما جاوب ينخصم '+ar(Math.round(V/2))+'</span>':'')+edBtn(c.q)+c.h.map(function(x){var hp=HELPS.filter(function(y){return y[0]===x;})[0];return hp?' <span class="chip">'+hp[1]+' '+hp[2]+'</span>':'';}).join('')+'</div>';
   h+='<div class="muted" style="margin-top:8px">'+(s.phase==="steal"?'الفرصة الحين لباقي الفرق، أول من يجاوب':'يجاوب: <b style="color:'+tc(COL[A%8])+'">'+esc(tname(A))+'</b>')+'</div>';
   h+='<h2 style="font-size:1.5rem;margin:14px 0">'+(b?srcTag(c.q,b)+esc(b[1]):'ما فيه سؤال لهذه الخانة')+'</h2>';
-  if(s.phase!=="rev")h+=(sjT()>0?tmHtml():'')+(b?peekBox(esc(b[2])):'');
-  else h+='<div class="win" style="margin:10px 0 0"><b style="font-size:1.5rem">'+(b?esc(b[2]):'')+'</b></div>';
+  var QI=qImg(c.q);
+  if(s.phase!=="rev"){h+=(QI[0]?qImgHtml(QI[0]):'')+(sjT()>0?tmHtml():'')+(b?peekBox(esc(b[2])):'');if(QI[1])qImgPre(QI[1]);}
+  else h+=(QI[0]&&!QI[1]?qImgHtml(QI[0]):'')+'<div class="win" style="margin:10px 0 0">'+(QI[1]?qImgHtml(QI[1],1):'')+'<b style="font-size:1.5rem">'+(b?esc(b[2]):'')+'</b></div>';
   h+='</div>'+bzStrip();
   if(s.phase==="ans")h+='<button class="g" style="width:100%;padding:14px;margin-bottom:8px" data-a="sjrv">👀 اعرض الجواب</button><button style="width:100%;padding:12px" data-a="sjsteal">⏭️ ما جاوب، الفرصة '+(n===2?'لـ '+esc(tname(sjTeam(1-s.turn))):'لباقي الفرق')+'</button>';
   else if(s.phase==="steal")h+='<button class="g" style="width:100%;padding:14px" data-a="sjrv">👀 اعرض الجواب</button>';

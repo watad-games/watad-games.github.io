@@ -13,6 +13,7 @@
 """
 import base64
 import hashlib
+import html
 import json
 import os
 import shutil
@@ -47,6 +48,36 @@ def js(v):
     return json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
+BANKIDS = []
+
+
+def qimages():
+    """صور الأسئلة والإجابات: src/qimg.json يربط رقم السؤال بصورة للسؤال (q) أو للجواب (a)"""
+    p = os.path.join(SRC, 'qimg.json')
+    if not os.path.exists(p):
+        return {}, {}
+    d = json.loads(rd(p))
+    pos = {qid: i for i, qid in enumerate(BANKIDS)}
+    m = {}
+    for qid, x in d.get('img', {}).items():
+        if qid in pos:
+            for f in (x.get('q'), x.get('a')):
+                assert f is None or os.path.exists(os.path.join(SRC, 'qimg', f)), ('صورة ناقصة', f)
+            m[str(pos[qid])] = [x.get('q'), x.get('a')]
+    return m, d.get('credits', {})
+
+
+def credits_page(title, cr, used):
+    rows = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+        html.escape(c.get('t', f)), html.escape(c.get('by', '')), html.escape(c.get('lic', '')))
+        for f, c in sorted(cr.items()) if f in used)
+    return ('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<title>مصادر الصور - %s</title><style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;padding:16px;line-height:1.6}'
+            'table{border-collapse:collapse;width:100%%;font-size:.9rem}td{border-bottom:1px solid #333;padding:6px;vertical-align:top}</style></head><body>'
+            '<h1>مصادر الصور</h1><p>صور الأسئلة مأخوذة من ويكيميديا كومنز بتراخيص حرة، وبعضها معدّل (قص وتصغير). الأعلام من مكتبة flag-icons (ترخيص MIT).</p>'
+            '<table><tr><td><b>الملف</b></td><td><b>المصوّر</b></td><td><b>الترخيص</b></td></tr>%s</table></body></html>') % (html.escape(title), rows)
+
+
 def questions(br):
     data = json.loads(rd(os.path.join(SRC, 'questions.json')))
     cats, rows = data['cats'], data['q']
@@ -79,6 +110,7 @@ def questions(br):
             p = None
         assert r['c'] in cats and r['l'] in (1, 2, 3) and r['q'] and r['a'], r
         assert len(r.get('w', [])) >= 3, ('يحتاج ٣ خيارات خاطئة', r['id'])
+        BANKIDS.append(r['id'])
         bank.append([r['c'], r['q'], r['a'], r.get('x'), 'w' if p == 'w' else None, r['l'] * 200, 'd' if p == 'd' else None])
         wrong[r['q'] + '‖' + str(r['a']).strip()] = r['w']
         if r['id'] in sim:
@@ -102,12 +134,13 @@ def build():
     covids = sorted(f[:-5] for f in os.listdir(covd) if f.endswith('.webp')) if os.path.isdir(covd) else []
     catd = os.path.join(SRC, 'catimg')
     catids = sorted(f[:-5] for f in os.listdir(catd) if f.endswith('.webp')) if os.path.isdir(catd) else []
+    qimg, qcred = qimages()
     head_extra = os.path.join(BRAND, 'head.html')
     pages = {}
     for name, online in (('index.html', True), ('offline.html', False)):
         covmap = {k: ('covers/%s.webp' % k if online else 'data:image/webp;base64,' + b64(os.path.join(covd, k + '.webp'))) for k in covids}
         catmap = {chr(int(k[1:], 16)): ('catimg/%s.webp' % k if online else 'data:image/webp;base64,' + b64(os.path.join(catd, k + '.webp'))) for k in catids}
-        body = 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var BR=%s;\n' % js(BR) + ('' if online else 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + app.replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
+        body = 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var BR=%s;\n' % js(BR) + ('' if online else 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + app.replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
         meta = ''
         if online:
             meta = (rd(head_extra) if os.path.exists(head_extra) else '') + \
@@ -139,6 +172,14 @@ def build():
     cd = os.path.join(SRC, 'enjad3d', 'cars')
     if os.path.isdir(cd):
         shutil.copytree(cd, os.path.join(OUT, 'enjad-cars'), dirs_exist_ok=True)
+    if qimg:
+        qd = os.path.join(OUT, 'qimg')
+        os.makedirs(qd, exist_ok=True)
+        used = set(f for x in qimg.values() for f in x if f)
+        for f in used:
+            shutil.copy(os.path.join(SRC, 'qimg', f), os.path.join(qd, f))
+        with open(os.path.join(qd, 'credits.html'), 'w', encoding='utf-8') as fh:
+            fh.write(credits_page(br['title'], qcred, used))
     if catids:
         os.makedirs(os.path.join(OUT, 'catimg'), exist_ok=True)
         for k in catids:
