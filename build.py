@@ -128,7 +128,13 @@ def build():
     bcss = os.path.join(BRAND, 'brand.css')
     css = '\n'.join([fonts, rd(os.path.join(SRC, 'style.css')), rd(os.path.join(SRC, 'theme.css')), br.get('css', ''), rd(bcss) if os.path.exists(bcss) else ''])
     app = rd(os.path.join(SRC, 'app.js'))
-    data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\nvar QGRP=%s;\n' % (js(cats), js(bank), js(wrong), js(grp))
+    pos = {qid: i for i, qid in enumerate(BANKIDS)}
+    kf = os.path.join(SRC, 'kids.json')
+    kids = {}
+    if os.path.exists(kf):
+        kd = json.loads(rd(kf))
+        kids = {g: [pos[q] for q in kd.get(g, []) if q in pos] for g in ('w', 'o')}
+    data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\nvar QGRP=%s;\nvar KIDQ=%s;\n' % (js(cats), js(bank), js(wrong), js(grp), js(kids))
     app = app.replace('/*@@DATA@@*/', data, 1)
     covd = os.path.join(SRC, 'covers')
     covids = sorted(f[:-5] for f in os.listdir(covd) if f.endswith('.webp')) if os.path.isdir(covd) else []
