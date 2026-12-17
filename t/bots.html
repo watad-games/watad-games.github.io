@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>تجربة لاعبين</title>
-<style>body{font-family:sans-serif;background:#111;color:#eee;padding:10px}table{border-collapse:collapse;font-size:13px}td{border:1px solid #444;padding:2px 6px}iframe{display:none}input,button{font-size:16px;padding:6px}</style></head><body>
-<h3>تجربة لاعبين وهميين</h3>
+<style>body{font-family:sans-serif;background:#111;color:#eee;padding:10px}table{border-collapse:collapse;font-size:13px}td{border:1px solid #444;padding:2px 6px}#fr iframe{display:none}#host{width:100%;height:620px;border:2px solid #fa0;background:#fff}input,button{font-size:16px;padding:6px}</style></head><body>
+<h3>تجربة لاعبين وهميين</h3><div id="hw"></div>
 <div>رمز الغرفة: <input id="code" dir="ltr" size="10"> العدد: <input id="num" value="25" size="3"> <button id="go">ابدأ</button> <button id="stop">أوقف الكل</button></div>
 <p id="sum"></p><table id="tb"></table><div id="fr"></div>
 <script>
@@ -9,6 +9,7 @@ var q=new URLSearchParams(location.search);if(q.get("r"))document.getElementById
 document.getElementById("go").onclick=function(){var c=document.getElementById("code").value.trim(),n=+document.getElementById("num").value||25,f=document.getElementById("fr");
  for(var i=1;i<=n;i++){var nm="تجربة "+i,el=document.createElement("iframe");el.src="bot.html?broker="+encodeURIComponent(B[i%3])+"#r="+c+"&n="+encodeURIComponent(nm);f.appendChild(el);S[nm]={};}};
 document.getElementById("stop").onclick=function(){document.getElementById("fr").innerHTML="";};
+if(location.hash.indexOf("k=")>0){var hp=new URLSearchParams(location.hash.slice(1));document.getElementById("code").value=hp.get("r");document.getElementById("hw").innerHTML='<iframe id="host" src="../'+location.hash+'"></iframe>';if(q.get("auto"))setTimeout(function(){document.getElementById("go").click();},4000);}
 window.addEventListener("message",function(e){var d=e.data;if(!d||!d.bot)return;S[d.bot]=d;});
 setInterval(function(){var ks=Object.keys(S),on=0,tm=0,ans=0,h="<tr><td>الاسم</td><td>اتصال</td><td>رقمه</td><td>الشاشة</td><td>أجاب</td><td>آخر حالة قبل</td></tr>";
  ks.forEach(function(k){var x=S[k];if(x.s==="on")on++;if(x.team>=0)tm++;ans+=x.n||0;h+="<tr><td>"+k+"</td><td>"+(x.s||"")+"</td><td>"+(x.team>=0?x.team+1:"-")+"</td><td>"+(x.v||"")+"</td><td>"+(x.n||0)+"</td><td>"+(x.g?Math.round((Date.now()-x.g)/1000)+"ث":"-")+"</td></tr>";});
