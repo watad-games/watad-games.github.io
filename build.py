@@ -173,6 +173,8 @@ def build():
     shutil.copy(os.path.join(SRC, 'quran.json'), os.path.join(OUT, 'quran.json'))
     if os.path.exists(os.path.join(SRC, 'enjad3d.js')):
         shutil.copy(os.path.join(SRC, 'enjad3d.js'), os.path.join(OUT, 'enjad3d.js'))
+    if br.get('fb') and os.path.exists(os.path.join(SRC, 'fbsdk.js')):
+        shutil.copy(os.path.join(SRC, 'fbsdk.js'), os.path.join(OUT, 'fbsdk.js'))  # مكتبة فاير بيس للعب الجماعي
     if os.path.exists(os.path.join(SRC, 'madina3d.js')):
         shutil.copy(os.path.join(SRC, 'madina3d.js'), os.path.join(OUT, 'madina3d.js'))
     cd = os.path.join(SRC, 'enjad3d', 'cars')
