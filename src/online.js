@@ -44,7 +44,7 @@
    if(!KEY)return;return SUB.importKey("pkcs8",ub64(KEY),ECDSA,true,["sign"]).then(function(pk){return pubRawOf(pk).then(function(raw){return codeOf(raw).then(function(c){if(c===ROOMC){PRIV=pk;PUBRAW=raw;CAN=true;}});});}).catch(function(){});}));
  /* المفاتيح حسب بداية القناة (الغرفة أو باقات الأسئلة) */
  var KEYS=[];function keyFor(topic){for(var i=0;i<KEYS.length;i++)if(topic.indexOf(KEYS[i].pre)===0)return KEYS[i].aes;return null;}
- function hostTopic(topic){return SEC&&BASE&&(topic===BASE+"live"||topic.indexOf(BASE+"col/")===0);}
+ function hostTopic(topic){return SEC&&BASE&&(topic===BASE+"live"||topic===BASE+"clk"||topic.indexOf(BASE+"col/")===0);}
  READY.then(function(){if(SEC){KEYS.push({pre:BASE,aes:ROOMK});
    sub(BASE+"key",function(_,v){if(HOSTPUB||!v||!v.k)return;var raw;try{raw=ub64(v.k);}catch(e){return;}
     codeOf(raw).then(function(c){if(c!==ROOMC||HOSTPUB)return;return SUB.importKey("raw",raw,ECDSA,false,["verify"]).then(function(k){HOSTPUB=k;hostRes(k);});}).catch(function(){});});
@@ -70,8 +70,9 @@
   c.kick=function(){if(!c.alive){clearTimeout(c.retryT);c.backoff=800;try{if(c.ws&&c.ws.readyState<2)c.ws.close();}catch(e){}c.connect();}};
   c.force=function(){clearTimeout(c.retryT);c.backoff=800;c.alive=false;clearInterval(c.pingT);var o=c.ws;c.ws=null;try{if(o)o.close();}catch(e){}c.connect();};
   return c;}
- function deliver(topic,txt){var val=null;
+ function deliver(topic,txt,ret){var val=null;
   if(txt.length){try{val=JSON.parse(txt);}catch(e){return;}}
+  if(val&&typeof val==="object"&&val._m&&!ret&&!SEENM[val._m])clockSample(topic,val);
   if(val&&typeof val==="object"&&val._m){if(SEENM[val._m])return;SEENM[val._m]=1;SEENQ.push(val._m);if(SEENQ.length>600)delete SEENM[SEENQ.shift()];
    if(val._r){if(LASTT[topic]&&val._t<LASTT[topic])return;LASTT[topic]=val._t;}val=val.d===undefined?null:val.d;}
   handlers.forEach(function(h){if(topic===h.t||(h.t.slice(-1)==="#"&&topic.indexOf(h.t.slice(0,-1))===0))h.f(topic,val);});}
@@ -80,15 +81,15 @@
    Object.keys(subs).forEach(function(tf){rawSub(c,tf);});clearInterval(c.pingT);c.pingT=setInterval(function(){if(c.alive)try{c.ws.send(new Uint8Array([0xC0,0]));}catch(e){}},20000);
    Object.keys(RET).forEach(function(tp){try{c.ws.send(RET[tp]);}catch(e){}});
    var q=queue;queue=[];q.forEach(function(f){f();});}
-  else if(type===3){var tl=(p[0]<<8)|p[1],topic=dec.decode(p.slice(2,2+tl)),off=2+tl;if((t>>1)&3)off+=2;var txt=dec.decode(p.slice(off));
+  else if(type===3){var tl=(p[0]<<8)|p[1],topic=dec.decode(p.slice(2,2+tl)),off=2+tl,ret=t&1;if((t>>1)&3)off+=2;var txt=dec.decode(p.slice(off));
    var aes=keyFor(topic);
-   if(!aes){if(SEC&&BASE&&topic.indexOf(BASE)===0)return;deliver(topic,txt);return;}
+   if(!aes){if(SEC&&BASE&&topic.indexOf(BASE)===0)return;deliver(topic,txt,ret);return;}
    /* مشفّرة: فك بالترتيب لكل قناة، وقنوات المقدم لازم توقيعه */
    if(!txt.length)return;
    CHAIN[topic]=(CHAIN[topic]||Promise.resolve()).then(function(){return unseal(aes,txt).then(function(plain){
-     if(!hostTopic(topic))return deliver(topic,plain);
+     if(!hostTopic(topic))return deliver(topic,plain,ret);
      var env;try{env=JSON.parse(plain);}catch(e){return;}if(!env||typeof env.b!=="string"||!env.s)return;
-     return HOSTP.then(function(k){return SUB.verify(SIGN,k,ub64(env.s),enc.encode(env.b));}).then(function(ok){if(ok)deliver(topic,env.b);});});}).catch(function(){});}
+     return HOSTP.then(function(k){return SUB.verify(SIGN,k,ub64(env.s),enc.encode(env.b));}).then(function(ok){if(ok)deliver(topic,env.b,ret);});});}).catch(function(){});}
  }
  function rawSub(c,tf){var id=pid++;try{c.ws.send(pkt(0x82,[id>>8,id&255].concat(str(tf),[0])));}catch(e){}}
  function sub(tf,f){handlers.push({t:tf,f:f});if(!subs[tf]){subs[tf]=1;CONNS.forEach(function(c){if(c.alive)rawSub(c,tf);});}}
@@ -106,6 +107,16 @@
  var HIDAT=0;document.addEventListener("visibilitychange",function(){if(document.hidden){HIDAT=Date.now();return;}if(HIDAT&&Date.now()-HIDAT>8000)CONNS.forEach(function(c){c.force();});else window.WSHIM.reconnect();});
  window.addEventListener("online",function(){window.WSHIM.reconnect();});
  window.addEventListener("pageshow",function(e){if(e.persisted)window.WSHIM.reconnect();});
+/* --- ساعة المقدم: كل جهاز يحسب فرق ساعته عن ساعة جهاز المقدم، عشان لو ساعة جوال أو لابتوب متقدمة أو متأخرة
+   ما يتأخر السؤال ولا ينقص وقته ولا تنرفض الإجابة. المقدم ينشر نبضة موقّعة كل ٥ ثواني. */
+ var CLKS=[],TOFF=0;
+ function clockSample(topic,val){if(CAN||!BASE||!val._t||String(val._m).indexOf(CID+".")===0)return;
+  if(!(topic===BASE+"clk"||topic===BASE+"live"||topic.indexOf(BASE+"col/")===0))return;
+  var now=Date.now();CLKS.push({s:val._t/1000-now,at:now});CLKS=CLKS.filter(function(x){return now-x.at<120000;}).slice(-24);
+  var m=-Infinity;CLKS.forEach(function(x){if(x.s>m)m=x.s;});TOFF=Math.abs(m)<700?0:Math.round(m);}
+ window.WSHIM.toff=function(){return TOFF;};
+ READY.then(function(){if(SEC&&CAN){setInterval(function(){if(CONNS.some(function(c){return c.alive;}))pub(BASE+"clk",{},false).catch(function(){});},5000);}
+  else sub(BASE+"clk",function(){});});
  /* --- قاعدة بيانات مبسطة --- */
  var cols={};
  function snapDoc(id,v){return {id:id,exists:v!=null,data:function(){return v==null?undefined:JSON.parse(JSON.stringify(v));},metadata:{fromCache:false,hasPendingWrites:false}};}

@@ -96,3 +96,36 @@ button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .crscene{box-shadow:-5px 6px 0 var(--w-ind)}
 .l3mode button{border-radius:4px 14px 4px 14px!important;color:var(--w-sand)!important}
 .l3mode button.on{background:var(--w-saf)!important;color:var(--w-ind)!important;border-color:var(--w-saf)!important;box-shadow:3px 3px 0 var(--w-ter)!important}
+
+/* ===== شاشات اللاعب على الجوال: خيمة السدو ===== */
+.pv .bar{position:relative;background:var(--w-ind);color:var(--w-sand);border-radius:16px 4px 16px 4px;padding:8px 12px;margin-bottom:24px;box-shadow:-4px 5px 0 var(--w-ter)}
+.pv .bar::after{content:"";position:absolute;inset-inline:14px;bottom:-14px;height:8px;background:linear-gradient(135deg,var(--w-ter) 25%,transparent 25%) -4px 0/8px 8px,linear-gradient(225deg,var(--w-ter) 25%,transparent 25%) -4px 0/8px 8px,linear-gradient(315deg,var(--w-ind) 25%,transparent 25%) 0 0/8px 8px,linear-gradient(45deg,var(--w-ind) 25%,transparent 25%) 0 0/8px 8px,var(--w-sand);border-radius:2px}
+.pv .bar b{color:var(--w-saf);text-shadow:2px 2px 0 var(--w-ter)}
+.pv .bar img{filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+.pv .bar .pill{background:var(--w-saf);color:var(--w-ind);border:none;border-radius:4px 10px 4px 10px;font-weight:900;letter-spacing:1px}
+.pv .bar button.sm{background:rgba(244,230,207,.12);color:var(--w-sand);border:1px solid rgba(244,230,207,.3)}
+.pv .pvh{color:var(--text);margin:6px 0 4px}
+.pv .pvh::after{content:"";display:block;width:120px;height:8px;margin:8px auto 0;border-radius:2px;background:linear-gradient(90deg,var(--w-saf) 0 33%,var(--w-ter) 33% 66%,var(--w-teal) 66%)}
+.pv .pvhi{margin-bottom:14px}
+.pv .pvhi a{color:var(--pri);font-weight:800}
+.pv button.g.pickb,.pv button.g.pickb:not(:disabled):hover{position:relative;overflow:hidden;justify-content:flex-start;padding:15px 16px;padding-inline-start:28px;margin-bottom:14px;background:var(--card);color:var(--text);border:none;border-radius:16px 4px 16px 4px;box-shadow:-4px 5px 0 var(--w-ind);filter:none;font-weight:900}
+:root:not([data-theme="light"]) .pv button.g.pickb{box-shadow:-4px 5px 0 #070617,0 0 0 1px var(--line2)}
+.pv button.g.pickb::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:13px;background:var(--tc)}
+.pv button.g.pickb::after{content:"‹";margin-inline-start:auto;font-size:1.7rem;line-height:1;color:var(--pri)}
+.pv button.g.pickb .pkn{text-align:start}
+.pv button.g.pickb:active{transform:translate(-2px,3px);box-shadow:-2px 2px 0 var(--w-ind)}
+.pv .pvname,.pv .pvwait,.pv .pvme{position:relative;overflow:hidden;border:none;border-radius:20px 6px 20px 6px;padding-top:26px;box-shadow:-5px 6px 0 var(--w-ind)}
+:root:not([data-theme="light"]) .pv .pvname,:root:not([data-theme="light"]) .pv .pvwait,:root:not([data-theme="light"]) .pv .pvme{box-shadow:-5px 6px 0 #070617,0 0 0 1px var(--line2)}
+.pv .pvname::before,.pv .pvwait::before{content:"";position:absolute;inset-inline:0;top:0;height:10px;background:linear-gradient(135deg,var(--w-ter) 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(225deg,var(--w-ter) 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(315deg,var(--w-ind) 25%,transparent 25%) 0 0/10px 10px,linear-gradient(45deg,var(--w-ind) 25%,transparent 25%) 0 0/10px 10px,var(--w-sand)}
+.pv .pvme::before{content:"";position:absolute;inset-inline:0;top:0;height:10px;background:var(--tc)}
+.pv .pvname input{border-radius:12px 4px 12px 4px;border:2px solid var(--line2)}
+.pv .buzz{border:6px solid var(--w-ind);background:radial-gradient(circle at 50% 36%,#ffd88a,var(--w-saf) 55%,#c97d16);color:var(--w-ind);box-shadow:0 0 0 6px var(--w-saf),-7px 11px 0 6px var(--w-ter)}
+.pv .buzz:active{transform:translate(-3px,6px);box-shadow:0 0 0 6px var(--w-saf),-3px 4px 0 6px var(--w-ter)}
+.pv .buzz.off{background:var(--card2);color:var(--muted);border:4px dashed var(--line2);box-shadow:none}
+.pv .buzz.done{background:radial-gradient(circle at 50% 36%,#6fd9c6,var(--w-teal) 60%);color:#fff;border-color:var(--w-ind);box-shadow:0 0 0 6px var(--w-sand),-7px 11px 0 6px var(--w-ind)}
+.pv .pvsh{position:relative;padding-inline-start:18px}
+.pv .pvsh::before{content:"";position:absolute;inset-inline-start:0;top:12%;width:8px;height:76%;background:linear-gradient(180deg,var(--w-saf) 0 33%,var(--w-ter) 33% 66%,var(--w-teal) 66%);border-radius:2px}
+.pv .sc{border:none;border-inline-start:12px solid var(--c);border-radius:14px 4px 14px 4px;box-shadow:-3px 4px 0 var(--line2);backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
+.pv .sc .v{color:var(--pri)}
+.pv .card{border-radius:18px 6px 18px 6px}
+.pv .kres{border:none;border-top:10px solid #1d9e6a}.pv .kres.no{border-top-color:var(--w-ter)}

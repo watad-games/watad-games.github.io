@@ -737,8 +737,9 @@ function vLobby(){
 }
 
 /* ===== المؤقت العام ===== */
-function secs(at,t){return Math.max(0,Math.round(t*(G.tmul||1))-Math.floor((Date.now()-at)/1000));}
-function tActive(){return (G.v==="xmm"&&G.mm.st==="show")||(G.v==="sa"&&G.sa.phase==="day"&&G.sa.dt>0&&!(L.presenter&&!L.tv))||genActive()||(G.v==="ka"&&G.ka.q&&!G.ka.rev&&G.ka.t>0&&Date.now()>=G.ka.qAt)||(G.v==="ld"&&G.ld.call&&G.ld.st==="q")||(G.v==="sj"&&G.sj.cur&&G.sj.phase!=="rev"&&sjT()>0)||(G.v==="tf"&&G.tf.on&&G.tf.i>=0&&!G.tf.rev&&G.tf.t>0)||(G.v==="ct"&&G.ct.st==="go"&&G.ct.t>0)||(G.v==="ih"&&G.ih.on&&!G.ih.rev&&G.ih.t>0)||(G.v==="tb"&&G.tb.st==="go"&&G.tb.t>0)||(G.v==="bl"&&G.bl.st==="go"&&G.bl.t>0);}
+function hnow(){var w=window.WSHIM;return Date.now()+((w&&w.toff)?w.toff():0);}
+function secs(at,t){return Math.max(0,Math.round(t*(G.tmul||1))-Math.floor((hnow()-at)/1000));}
+function tActive(){return (G.v==="xmm"&&G.mm.st==="show")||(G.v==="sa"&&G.sa.phase==="day"&&G.sa.dt>0&&!(L.presenter&&!L.tv))||genActive()||(G.v==="ka"&&G.ka.q&&!G.ka.rev&&G.ka.t>0&&hnow()>=G.ka.qAt)||(G.v==="ld"&&G.ld.call&&G.ld.st==="q")||(G.v==="sj"&&G.sj.cur&&G.sj.phase!=="rev"&&sjT()>0)||(G.v==="tf"&&G.tf.on&&G.tf.i>=0&&!G.tf.rev&&G.tf.t>0)||(G.v==="ct"&&G.ct.st==="go"&&G.ct.t>0)||(G.v==="ih"&&G.ih.on&&!G.ih.rev&&G.ih.t>0)||(G.v==="tb"&&G.tb.st==="go"&&G.tb.t>0)||(G.v==="bl"&&G.bl.st==="go"&&G.bl.t>0);}
 function tLeft(){if(G.v==="xmm"&&G.mm.st==="show")return secs(G.mm.at,G.mm.t);if(G.v==="sa")return secs(G.sa.dayAt,G.sa.dt);if(genActive())return genLeft();if(G.v==="ka")return secs(G.ka.qAt,G.ka.t);if(G.v==="ld"&&G.ld.call)return secs(G.ld.qAt,30);if(G.v==="sj")return sjLeft();if(G.v==="tf")return secs(G.tf.qAt,G.tf.t);if(G.v==="ct")return secs(G.ct.qAt,G.ct.t);if(G.v==="ih")return secs(G.ih.qAt,G.ih.t);if(G.v==="tb")return secs(G.tb.qAt,G.tb.t);if(G.v==="bl")return secs(G.bl.qAt,G.bl.t);return 0;}
 function fmtClock(l){if(l<60)return ar(l);var mm=Math.floor(l/60),ss=l%60;return ar(mm)+":"+ar(ss<10?"0"+ss:ss);}
 function fmtDur(t){if(!t)return "بدون وقت";if(t<60)return ar(t)+" ثانية";var mm=Math.floor(t/60),ss=t%60;return (mm===1?"دقيقة":mm===2?"دقيقتين":ar(mm)+(mm<=10?" دقائق":" دقيقة"))+(ss?" و"+ar(ss)+" ثانية":"");}
@@ -1297,7 +1298,7 @@ function vKA(){
  if(k.done){var lb=kaLB();h+='<div class="podium">'+[1,0,2].map(function(i){var x=lb[i];return x?'<div class="pod p'+(i+1)+'"><b>'+esc(x.n)+'</b><span>'+ar(x.s)+'</span><i>'+["🥇","🥈","🥉"][i]+'</i></div>':'';}).join('')+'</div>';
   lb.slice(3,10).forEach(function(x,i){h+='<div class="sc" style="--c:var(--c4)"><span class="rk" style="margin:0">'+ar(i+4)+'</span><span class="n">'+esc(x.n)+'</span><span class="v">'+ar(x.s)+'</span></div>';});
   return h+bigBtn("kaset","🔄 جولة جديدة")+'<div style="height:80px"></div>';}
- var r=Q(k.q),pre=Date.now()<k.qAt;
+ var r=Q(k.q),pre=hnow()<k.qAt;
  h+='<div class="muted" style="text-align:center">السؤال '+ar(k.k)+' من '+ar(k.k+k.deck.length)+'</div><div class="card" style="text-align:center"><h2 style="font-size:1.6rem;margin:8px 0">'+(r?esc(r[1]):'')+'</h2>'+(pre?'<div class="ready" id="kready">استعدوا…</div>':(!k.rev&&k.t?tmHtml():''))+'</div>';
  h+=optTiles(k.opts,k.ci,{rev:k.rev,dist:k.rev?k.res.dist:null});
  if(!k.rev){h+='<p class="muted" style="text-align:center">جاوب: <b>'+ar(kaVotes().length)+'</b> من '+ar(players().length)+'</p>'+bigBtn("karv","👀 اكشف الجواب")+'<button style="width:100%;margin-top:8px" data-a="kachg">🔁 غيّر السؤال</button>';}
@@ -1305,11 +1306,11 @@ function vKA(){
  return h+'<div style="height:80px"></div>';}
 function vPlayerKA(){var k=G.ka;if(k.done){var lb=kaLB(),me=kaMe(),i=lb.map(function(x){return x.n;}).indexOf(me);return '<div class="card" style="text-align:center"><h2>🏁 انتهت الجولة</h2>'+(i>=0?'<div class="ihl">'+ar(i+1)+'</div><div class="muted">مركزك من '+ar(lb.length)+' · '+ar(lb[i].s)+' نقطة</div>':'')+'</div>';}
  if(!k.q)return '';var my=L.kaa&&L.kaa.r===k.round?L.kaa.c:null;
- if(Date.now()<k.qAt)return '<div class="card" style="text-align:center"><h2>استعد… ⏳</h2><p class="muted">السؤال جاي</p></div>';
+ if(hnow()<k.qAt)return '<div class="card" style="text-align:center"><h2>استعد… ⏳</h2><p class="muted">السؤال جاي</p></div>';
  if(k.rev){var nm=kaMe(),me2=k.res.p[nm]||null;var lb3=kaLB(),pos=lb3.map(function(x){return x.n;}).indexOf(nm);
   return '<div class="card kres '+(me2&&me2.ok?'ok':'no')+'" style="text-align:center"><div style="font-size:3rem">'+(me2?(me2.ok?'✅':'❌'):'⏳')+'</div><h2>'+(me2?(me2.ok?'صح! +'+ar(me2.pts):'خطأ'):'ما جاوبت')+'</h2>'+(pos>=0?'<div class="muted">مركزك: '+ar(pos+1)+' من '+ar(lb3.length)+'</div>':'')+'</div>';}
  if(my!==null)return '<div class="card" style="text-align:center"><div style="font-size:3rem;color:'+KCL[my]+'">'+KSH[my]+'</div><h2>وصلت إجابتك</h2><p class="muted">انتظر الكشف</p></div>';
- if(k.t&&Date.now()>k.qAt+Math.round(k.t*(G.tmul||1))*1000+1500)return '<div class="card" style="text-align:center"><div style="font-size:3rem">⏰</div><h2>انتهى الوقت</h2><p class="muted">انتظر السؤال الجاي</p></div>';
+ if(k.t&&hnow()>k.qAt+Math.round(k.t*(G.tmul||1))*1000+1500)return '<div class="card" style="text-align:center"><div style="font-size:3rem">⏰</div><h2>انتهى الوقت</h2><p class="muted">انتظر السؤال الجاي</p></div>';
  var r=Q(k.q);return '<div class="card" style="text-align:center"><b>'+(r?esc(r[1]):'')+'</b></div>'+optTiles(k.opts,-1,{btn:"kaa"});}
 
 /* ---------- رحلة القافلة ---------- */
@@ -1829,7 +1830,7 @@ function studioAfter(){if(L.mode==="player"&&!WATCH)return;
  if(studioOn()&&G.v!==LASTV){if(LASTV){app.classList.remove("enter");void app.offsetWidth;app.classList.add("enter");}LASTV=G.v;}
  var l=G.teams.map(function(t,i){return {i:i,s:t.s};}).sort(function(a,b){return b.s-a.s;});var top=l[0];
  if(top&&top.s>0&&(!l[1]||top.s>l[1].s)){if(LEAD>=0&&LEAD!==top.i){if(studioOn())toast("🔥 "+tname(top.i)+" يتصدّر!");if(CANEDIT&&L.mode==="host"&&!L.tv){var tn=tname(top.i);setTimeout(function(){var n0=(G.moments||[]).length;momentAdd(tn+" قلب النتيجة وتصدّر!","🔥");if((G.moments||[]).length!==n0)commit();},0);}}LEAD=top.i;}}
-function vReady(){var k=G.ka;if(!(G.v==="ka"&&k.q&&Date.now()<k.qAt))return;var el=document.getElementById("kready");if(!el)return;var s=Math.ceil((k.qAt-Date.now())/1000);el.textContent=s>0?ar(s):"";if(s>0)setTimeout(vReady,250);}
+function vReady(){var k=G.ka;if(!(G.v==="ka"&&k.q&&hnow()<k.qAt))return;var el=document.getElementById("kready");if(!el)return;var s=Math.ceil((k.qAt-hnow())/1000);el.textContent=s>0?ar(s):"";if(s>0)setTimeout(vReady,250);}
 
 /* ---------- سرعة الجرس ---------- */
 function bzMs(x){if(!x||!G.bz.at||!x.at)return null;var d=x.at-G.bz.at;return d>0&&d<30000?d:null;}
@@ -1938,7 +1939,7 @@ function more3Act(a,el,v,t){
  else if(a==="dcopy"){try{navigator.clipboard.writeText(WSHIM.links().player+"&d=1");toast("✓ نسخت الرابط");}catch(_){}return "local";}
  else if(a==="dans"){dailyAnswer(v);return "local";}
  else if(a==="daily"){L.daily=true;render();return "local";}
- else if(a==="kaa"){if(ROOM&&G.ka.round&&!G.ka.rev&&!(G.ka.t&&Date.now()>G.ka.qAt+Math.round(G.ka.t*(G.tmul||1))*1000+1500)){L.kaa={r:G.ka.round,c:v};ROOM.presence({cid:myCid(),team:L.myTeam,ka:G.ka.round,kc:v,name:L.pname||null}).catch(function(){});if(navigator.vibrate)try{navigator.vibrate(40);}catch(_){}}render();return "local";}
+ else if(a==="kaa"){if(ROOM&&G.ka.round&&!G.ka.rev&&!(G.ka.t&&hnow()>G.ka.qAt+Math.round(G.ka.t*(G.tmul||1))*1000+1500)){L.kaa={r:G.ka.round,c:v};ROOM.presence({cid:myCid(),team:L.myTeam,ka:G.ka.round,kc:v,name:L.pname||null}).catch(function(){});if(navigator.vibrate)try{navigator.vibrate(40);}catch(_){}}render();return "local";}
  else if(a==="ldv"){if(ROOM){L.lda={r:G.ld.round,c:v};ROOM.presence({cid:myCid(),team:L.myTeam,ld:G.ld.round,lc:v}).catch(function(){});}render();return "local";}
  else if(a==="thpop"){L.thOpen=true;render();return "local";}else if(a==="thx"){L.thOpen=false;render();return "local";}
  else if(a==="studio"){L.studio=!studioOn();try{localStorage.setItem(BR.sp+"studio",L.studio?"1":"0");}catch(_){}render();return "local";}
@@ -2126,7 +2127,7 @@ function floatRx(e){var d=document.createElement("div");d.className="rxf";d.text
 
 /* ---------- مؤثرات بصرية (بدون أصوات) ---------- */
 var FXLAST=0;
-function fxRun(){var f=G.fx;if(!f||!f.at||f.at<=FXLAST)return;var fresh=Date.now()-f.at<6000;FXLAST=f.at;if(!fresh||!studioOn()||(L.mode==="player"&&!WATCH))return;var go=function(){if(f.k==="conf")confetti();else if(f.k==="shake")shake();};if(f.dl&&Date.now()-f.at<f.dl)setTimeout(go,f.dl-(Date.now()-f.at));else go();}
+function fxRun(){var f=G.fx;if(!f||!f.at||f.at<=FXLAST)return;var fresh=hnow()-f.at<6000;FXLAST=f.at;if(!fresh||!studioOn()||(L.mode==="player"&&!WATCH))return;var go=function(){if(f.k==="conf")confetti();else if(f.k==="shake")shake();};if(f.dl&&hnow()-f.at<f.dl)setTimeout(go,f.dl-(hnow()-f.at));else go();}
 function fxSet(k,dl){G.fx={k:k,at:Date.now()};if(dl)G.fx.dl=dl;}
 function confetti(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;var c=document.createElement("canvas");c.className="confetti";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);var x=c.getContext("2d"),P=[],cols=["#d62828","#2a6fdb","#e8a10c","#1d9e6a","#fbc52b","#1f9d74","#2cc9d0"];
  for(var i=0;i<160;i++)P.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.4,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.3});
@@ -2940,7 +2941,7 @@ function vSV(){var x=svS(),h=topbar()+'<h1>🛡️ الناجي الأخير</h1
   h+='<div class="card svwin"><div class="svcrown">🛡️</div><small>'+(w.length>1&&!tm?'الناجين':'الناجي الأخير')+'</small><h2>'+(wn||'—')+'</h2><p class="muted">صمد '+ar(x.rnd)+' '+(x.rnd>10?'سؤال':'أسئلة')+'</p></div>';
   h+='<div class="card"><h2>الترتيب</h2>'+rk.slice(0,12).map(function(o,i){return '<div class="opt"><span class="n">'+(["🥇","🥈","🥉"][i]||ar(i+1))+' '+esc(o.c.n)+(tm?' <small class="muted">'+esc(tname(o.c.tm))+'</small>':'')+'</span><b>'+(o.w?'نجا':'طلع بالسؤال '+ar(o.c.out))+'</b></div>';}).join('')+'</div>';
   return h+bigBtn("svset","🔄 جولة جديدة")+'<div style="height:80px"></div>';}
- var lvl=svLv()[0],pre=x.ph&&Date.now()<x.qAt;
+ var lvl=svLv()[0],pre=x.ph&&hnow()<x.qAt;
  h+='<div class="svbar"><span>السؤال '+ar(x.rnd)+'</span><span class="svlv l'+lvl+'">'+(lvl===200?'سهل':lvl===400?'متوسط':'صعب')+'</span><span>'+(tm?'باقي '+ar(un.length)+' أسر · '+ar(al.length)+' لاعب':'باقي '+ar(al.length)+' من '+ar(x.c.length))+'</span></div>';
  h+='<div class="card" style="text-align:center"><h2 style="font-size:1.6rem;margin:8px 0">'+(r?esc(r[1]):'')+'</h2>'+(pre?'<div class="ready" id="svready">استعدوا…</div>':(x.st==="q"&&x.ph?'<div class="tl" id="svtm">'+fmtClock(secs(x.qAt,x.t))+'</div>':''))+'</div>';
  var rv=x.st==="rev"||x.st==="mark";
@@ -2964,7 +2965,7 @@ function vPlayerSV(){var x=svS();if(!x.c)return '';var me=svFind("p"+myCid());
   return '<div class="card kres '+(ok||rs.saved?'ok':'no')+'" style="text-align:center"><div style="font-size:3rem">'+(o?'❌':l?'⚠️':rs.saved?'😮':'✅')+'</div><h2>'+(o?'طلعت!':l?'نقصت عليك محاولة':rs.saved?'الكل غلط، ما أحد يطلع':'صح! باقي معنا')+'</h2>'+hb+'</div>';}
  if(x.st==="mark")return '<div class="card" style="text-align:center"><h2>⏳ انتظر</h2>'+hb+'</div>';
  if(x.st!=="q"||!x.q)return '';
- if(Date.now()<x.qAt)return '<div class="card" style="text-align:center"><h2>استعد… ⏳</h2><p class="muted">السؤال '+ar(x.rnd)+'</p>'+hb+'</div>';
+ if(hnow()<x.qAt)return '<div class="card" style="text-align:center"><h2>استعد… ⏳</h2><p class="muted">السؤال '+ar(x.rnd)+'</p>'+hb+'</div>';
  var my=L.sva&&L.sva.r===x.round?L.sva.c:null;
  if(my!==null)return '<div class="card" style="text-align:center"><div style="font-size:3rem;color:'+KCL[my]+'">'+KSH[my]+'</div><h2>وصلت إجابتك</h2><p class="muted">انتظر الكشف</p>'+hb+'</div>';
  if(secs(x.qAt,x.t)<=0)return '<div class="card" style="text-align:center"><h2>⏰ انتهى الوقت</h2>'+hb+'</div>';
@@ -2978,7 +2979,7 @@ function bmStart(){var x=bmS();if(G.teams.length<2)return false;x.p=G.teams.map(
 function bmRound(){var x=bmS(),f=BMF[x.cfg.f]||BMF.m;x.rnd++;x.end=Date.now()+Math.round((f[0]+Math.random()*(f[1]-f[0]))*1000);x.st="run";x.boom=null;x.miss=0;x.passes=0;bmQ();}
 function bmQ(){var x=bmS();x.q=sbPick([200,400],x.used);if(x.q){x.used[x.q]=1;markSeen(qkey(x.q));}var oc=optsFor(x.q);x.opts=oc.o;x.ci=oc.c;x.qid="b"+Date.now().toString(36)+Math.random().toString(36).slice(2,4);}
 function bmNextOf(i){var al=bmAlive(),p=bmS().p,k=p.indexOf(i);for(var j=1;j<=p.length;j++){var c=p[(k+j)%p.length];if(al.indexOf(c)>=0&&c!==i)return c;}return i;}
-function bmAns(c){var x=bmS();if(x.st!=="run"||Date.now()>=x.end)return;var ok=c===x.ci;qsAdd(x.q,ok);
+function bmAns(c){var x=bmS();if(x.st!=="run"||hnow()>=x.end)return;var ok=c===x.ci;qsAdd(x.q,ok);
  if(!ok){x.miss=Date.now();x.mpick=c;bmQ();return;}
  x.miss=0;x.passes++;var al=bmAlive();if(al.length<=2){x.holder=bmNextOf(x.holder);bmQ();x.okAt=Date.now();return;}x.st="pass";}
 function bmPass(t){var x=bmS();if(x.st!=="pass"||t===x.holder||bmAlive().indexOf(t)<0)return;x.holder=t;x.st="run";x.okAt=Date.now();bmQ();}
@@ -2986,7 +2987,7 @@ function bmBoom(){var x=bmS();if(x.st!=="run"&&x.st!=="pass")return;var i=x.hold
  bmAlive().forEach(function(j){if(j!==i)addPts(j,1);});
  x.boom={i:i,out:out,at:Date.now()};x.st="boom";fxSet("shake");
  if(bmAlive().length<=1){x.st="end";x.win=bmAlive()[0];if(x.win!==undefined){addPts(x.win,3);fxSet("conf",1200);momentAdd(tname(x.win)+" نجا من القنبلة الموقوتة","💣");}}}
-function bmLeft(){return Math.max(0,(bmS().end||0)-Date.now());}
+function bmLeft(){return Math.max(0,(bmS().end||0)-hnow());}
 function bmRate(ms){return ms>15000?900:ms>7000?560:ms>3000?320:170;}
 function bmBomb(){return '<div class="bmb" id="bmb"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="bmfuse" d="M78 30q10-14 22-10" fill="none" stroke="#c9a46b" stroke-width="5" stroke-linecap="round"/><rect x="66" y="26" width="18" height="14" rx="3" fill="#4b5563" transform="rotate(30 75 33)"/><circle cx="56" cy="68" r="38" fill="#1f2430"/><circle cx="56" cy="68" r="38" fill="url(#bmg)"/><defs><radialGradient id="bmg" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="43" cy="52" r="7" fill="#fff" opacity=".5"/></svg><span class="bmspark"></span></div>';}
 function bmStrip(){var x=bmS();return '<div class="bmstrip">'+x.p.map(function(i){var hh=x.h[i]||0;return '<span class="'+(hh<=0?'out':'')+(i===x.holder&&(x.st==="run"||x.st==="pass")?' hold':'')+'" style="--c:'+COL[i%8]+'">'+emb(i)+'<b>'+esc(tname(i))+'</b><em>'+(hh<=0?'❌':sbHearts(hh,x.max))+'</em></span>';}).join('')+'</div>';}
@@ -3004,7 +3005,7 @@ function vBM(){var x=bmS(),h=topbar()+'<h1>💣 القنبلة الموقوتة<
  if(x.st==="boom"){var b=x.boom||{};
   h+='<div class="card bmboom"><div class="bmbig">💥</div><h2>انفجرت عند <span style="color:'+COL[(b.i||0)%8]+'">'+esc(tname(b.i))+'</span></h2><p>'+(b.out?'❌ طلع من اللعبة':'⚠️ نقصت عليه محاولة، باقي له '+sbTries(x.h[b.i]||0))+'</p><p class="muted">والباقين ياخذون نقطة 👏</p></div>';
   return h+bmStrip()+bigBtn("bmnx","💣 الجولة التالية ("+ar(bmAlive().length)+" باقين)")+'<button style="width:100%;margin-top:8px" data-a="bmend">🏁 أنهِ اللعبة الحين</button><div style="height:80px"></div>';}
- var hd=x.holder,r=Q(x.q),miss=x.miss&&Date.now()-x.miss<2500;
+ var hd=x.holder,r=Q(x.q),miss=x.miss&&hnow()-x.miss<2500;
  h+='<div class="bmstage" style="--c:'+COL[hd%8]+'">'+bmBomb()+'<div class="bmwho"><small>القنبلة عند</small><b>'+esc(tname(hd))+'</b><em>'+sbHearts(x.h[hd]||0,x.max)+'</em></div></div>';
  if(x.st==="pass"){var al=bmAlive().filter(function(i){return i!==hd;});
   h+='<div class="card bmpass"><h2>✅ صح! مرّرها بسرعة لـ</h2><div class="bmto">'+al.map(function(i){return '<button data-a="bmto" data-v="'+i+'" style="--c:'+COL[i%8]+'">'+emb(i)+'<b>'+esc(tname(i))+'</b></button>';}).join('')+'</div><button class="g" style="width:100%;padding:12px;margin-top:8px" data-a="bmto" data-v="'+bmNextOf(hd)+'">⬅️ للي بعده ('+esc(tname(bmNextOf(hd)))+')</button></div>';}
@@ -3018,11 +3019,11 @@ function vPlayerBM(){var x=bmS();if(!x.p)return '';
 /* حركة القنبلة ومؤقت الناجي: تشتغل بعد كل رسم للصفحة */
 var SBTK=null,SBLT=0;
 function sbAfter(){
- if(G.v==="xsv"&&G.sv&&G.sv.st==="q"&&G.sv.ph){var x=G.sv;if(Date.now()<x.qAt){clearTimeout(window.SVRT);window.SVRT=setTimeout(render,x.qAt-Date.now()+80);}}
- var want=(G.v==="xbm"&&G.bm&&(G.bm.st==="run"||G.bm.st==="pass"))||(G.v==="xsv"&&G.sv&&G.sv.st==="q"&&G.sv.ph&&Date.now()>=G.sv.qAt);
+ if(G.v==="xsv"&&G.sv&&G.sv.st==="q"&&G.sv.ph){var x=G.sv;if(hnow()<x.qAt){clearTimeout(window.SVRT);window.SVRT=setTimeout(render,x.qAt-hnow()+80);}}
+ var want=(G.v==="xbm"&&G.bm&&(G.bm.st==="run"||G.bm.st==="pass"))||(G.v==="xsv"&&G.sv&&G.sv.st==="q"&&G.sv.ph&&hnow()>=G.sv.qAt);
  if(!want){if(SBTK){clearInterval(SBTK);SBTK=null;}return;}
  if(!SBTK)SBTK=setInterval(sbTick,120);}
-function sbTick(){var now=Date.now();
+function sbTick(){var now=hnow();
  if(G.v==="xbm"&&G.bm&&(G.bm.st==="run"||G.bm.st==="pass")){var x=G.bm,left=bmLeft(),rt=bmRate(left),el=document.getElementById("bmb");
   if(el){el.style.setProperty("--bt",rt+"ms");el.classList.toggle("hot",left<7000);}
   if(now-SBLT>=rt&&left>0&&L.mode!=="player"){SBLT=now;try{if(L.snd&&AC)tone(left<3000?1500:1150,0.05,"square",0.09);}catch(e){}}
@@ -3309,7 +3310,7 @@ function render(){
  try{studioAfter();}catch(e){}
  try{fxRun();}catch(e){}
  try{sbAfter();}catch(e){}
- if(G.v==="ka"&&G.ka.q&&Date.now()<G.ka.qAt){setTimeout(vReady,200);clearTimeout(window.KAT);window.KAT=setTimeout(render,G.ka.qAt-Date.now()+80);}
+ if(G.v==="ka"&&G.ka.q&&hnow()<G.ka.qAt){setTimeout(vReady,200);clearTimeout(window.KAT);window.KAT=setTimeout(render,G.ka.qAt-hnow()+80);}
 }
 /* ما نعيد بناء الصفحة إذا ما تغير شي (مثل نبضات حضور اللاعبين كل كم ثانية) */
 var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh">')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}try{rhSync(h.indexOf('<div class="njh rhh">')>=0);}catch(e){}if(h===APPH&&app.firstChild)return;APPH=h;var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});app.innerHTML=h;sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
@@ -3320,7 +3321,7 @@ function renderInner(){
  if(WATCH&&(!window.WSHIM||WSHIM.room)){setApp(vWatch());return;}
  if(window.WSHIM&&WSHIM.landing){setApp((L.prac?vPrac():vLanding())+(L.inst?vInstallHelp():""));return;}
  if(L.lbz){setApp(vLB());return;}
- if(L.mode==="player"){setApp(vPlayer()+(ROOM&&L.myTeam>=0&&G.teams.length?rxBar():""));return;}
+ if(L.mode==="player"){setApp('<div class="pv">'+vPlayer()+(ROOM&&L.myTeam>=0&&G.teams.length?rxBar():"")+'</div>');return;}
  if(L.tv)L.presenter=false;
  if(REMOTE){L.tv=false;L.presenter=true;}
  var h="",v=G.v;
@@ -3601,7 +3602,7 @@ function sjChange(){var s=G.sj;if(!s.cur||s.phase==="rev")return;var c=s.board[s
  var q=ids[Math.floor(Math.random()*ids.length)];s.used[q]=1;markSeen(qkey(q));c.q=q;c.h=[];s.qAt=Date.now();}
 function sjVal(c){return c.v*(c.g?2:1);}
 function sjT(){return G.sj.phase==="steal"?G.sj.st:G.sj.t;}
-function sjLeft(){var s=G.sj;return Math.max(0,Math.round(sjT()*(G.tmul||1))-Math.floor((Date.now()-s.qAt)/1000));}
+function sjLeft(){var s=G.sj;return Math.max(0,Math.round(sjT()*(G.tmul||1))-Math.floor((hnow()-s.qAt)/1000));}
 function sjTick(){var el=document.getElementById("tm");if(!el){clearInterval(tick);tick=null;return;}var l=tLeft();el.textContent=l>0?fmtClock(l):"انتهى الوقت ⏰";el.className="tl"+(l<=5?" hot":"");if(l<=0){clearInterval(tick);tick=null;sfx("end");}}
 function sjNorm(){var s=G.sj,n=G.teams.length;if(!s.tm||!s.tm.length)s.tm=G.teams.map(function(_,i){return i;});s.tm=s.tm.filter(function(t){return t<n;});if(s.tm.length<2)s.tm=G.teams.map(function(_,i){return i;}).slice(0,Math.max(2,n));return s.tm;}
 function sjTeam(k){return G.sj.tm[k];}
@@ -3726,15 +3727,15 @@ function xAct(a,el,v,t){
 function vPlayer(){
  var h='<div class="bar">'+(BR.logo?'<img src="'+BR.logo+'" alt="">':icon("pad","ic bari"))+'<b>'+BR.name+'</b>'+(window.WSHIM?'<span class="pill" dir="ltr">'+esc(WSHIM.room)+'</span>'+syncChip():'')+'<div class="sp"></div>'+(CANEDIT&&!L.visitor?'<button class="sm" data-a="tohost">🎛️ وضع المقدم</button>':'')+'</div>';
  if(!ROOM||!DB)return h+'<div class="card" style="text-align:center"><div style="font-size:3rem">📵</div><h2>جرس الجوال غير متاح على هذا الجهاز</h2><p class="muted">'+(window.WSHIM?'تأكد إنك متصل بالإنترنت ثم حدّث الصفحة.':'جرس الجوال يحتاج حساب Claude. البديل: استخدموا «جرس الطاولة» على جهاز واحد للجميع.')+'</p>'+'<button class="g" style="width:100%;padding:14px" data-a="lbon">🔔 جرس الطاولة</button></div>';
- if(!L.pname&&!L.noname)return h+'<div class="card" style="text-align:center"><h2>👋 وش اسمك؟</h2><p class="muted">عشان يطلع اسمك لو صرت نجم الليلة</p><input data-keep="1" data-pname="1" maxlength="24" style="width:100%;text-align:center;font-size:1.2rem;margin-bottom:10px" placeholder="اسمك"><button class="g" style="width:100%;padding:14px" data-a="setname">تم ✓</button><button class="sm" style="margin-top:10px" data-a="noname">تخطي</button></div>';
+ if(!L.pname&&!L.noname)return h+'<div class="card pvname" style="text-align:center"><h2>👋 وش اسمك؟</h2><p class="muted">عشان يطلع اسمك لو صرت نجم الليلة</p><input data-keep="1" data-pname="1" maxlength="24" style="width:100%;text-align:center;font-size:1.2rem;margin-bottom:10px" placeholder="اسمك"><button class="g" style="width:100%;padding:14px" data-a="setname">تم ✓</button><button class="sm" style="margin-top:10px" data-a="noname">تخطي</button></div>';
  if(G.v==="sa"){setTimeout(saInitPlayer,0);return h+vPlayerSA();}
- if(!G.teams.length)return h+'<div class="card" style="text-align:center"><div style="font-size:3rem">⏳</div><h2>بانتظار المقدم يجهز الأفرقة</h2><p class="muted">إذا طوّل الانتظار تأكد إنك فاتح آخر رابط أرسله المقدم</p><button data-a="relink" style="margin-top:8px">🔄 إعادة الاتصال</button></div>';
+ if(!G.teams.length)return h+'<div class="card pvwait" style="text-align:center"><div style="font-size:3rem">⏳</div><h2>بانتظار المقدم يجهز الأفرقة</h2><p class="muted">إذا طوّل الانتظار تأكد إنك فاتح آخر رابط أرسله المقدم</p><button data-a="relink" style="margin-top:8px">🔄 إعادة الاتصال</button></div>';
  if(G.grp&&L.pname){var gi=G.grp.save.map(function(tm){return nkey((tm.n||"").trim());}).indexOf(nkey(L.pname)),gk=-1;if(gi>=0)G.teams.forEach(function(tm,k){if((tm.mem||[]).indexOf(gi)>=0)gk=k;});if(gk>=0&&L.myTeam!==gk){L.myTeam=gk;saveLocal();if(ROOM)ROOM.presence({cid:myCid(),team:gk,buzz:null,name:L.pname}).catch(function(){});}}
  if((L.myTeam<0||L.myTeam>=G.teams.length)&&G.indiv&&L.pname&&!G.grp){var mi=G.teams.map(function(_,i){return nkey(tname(i));}).indexOf(nkey(L.pname));if(mi>=0){L.myTeam=mi;saveLocal();if(ROOM)ROOM.presence({cid:myCid(),team:mi,buzz:null,name:L.pname}).catch(function(){});}}
- if(L.myTeam<0||L.myTeam>=G.teams.length){h+='<h1 style="text-align:center">'+(G.indiv?'اختر اسمك':'اختر فريقك')+'</h1>'+(L.pname?'<p class="muted" style="text-align:center">أهلاً '+esc(L.pname)+' · <a href="#" data-a="rename">تغيير الاسم</a></p>':'');
-  G.teams.forEach(function(t,i){h+='<button class="g pickb" style="width:100%;margin-bottom:10px;padding:16px;font-size:1.2rem;background:'+COL[i%8]+';color:'+inkOn(COL[i%8])+'" data-a="pick" data-v="'+i+'">'+emb(i)+esc(tname(i))+'</button>';});return h;}
+ if(L.myTeam<0||L.myTeam>=G.teams.length){h+='<h1 class="pvh">'+(G.indiv?'اختر اسمك':'اختر فريقك')+'</h1>'+(L.pname?'<p class="muted pvhi">أهلاً '+esc(L.pname)+' · <a href="#" data-a="rename">تغيير الاسم</a></p>':'');
+  G.teams.forEach(function(t,i){h+='<button class="g pickb" style="--tc:'+COL[i%8]+';--ti:'+inkOn(COL[i%8])+'" data-a="pick" data-v="'+i+'">'+emb(i)+'<span class="pkn">'+esc(tname(i))+'</span></button>';});return h;}
  var o=bzList(),meIn=ORD.list.some(function(x){return x.me;}),pos=o.indexOf(L.myTeam);
- h+='<div class="card" style="text-align:center;border-color:'+COL[L.myTeam%8]+'"><div class="muted">'+(G.indiv?'أنت':'فريقك')+'</div>'+emb(L.myTeam,"emb lg")+'<h2 style="color:'+tc(COL[L.myTeam%8])+';font-size:1.6rem;margin:4px 0">'+esc(tname(L.myTeam))+'</h2>'+(G.tlock?'<div class="muted" style="font-size:.85rem">🔒 المقدم ثبّت الأفرقة</div>':'<button class="sm" data-a="unpick">تغيير الفريق</button> ')+'<button class="sm" data-a="ppick">🎨 '+(G.indiv?'لونك وشعارك':'لون وشعار فريقك')+'</button></div>'+ppickSheet();
+ h+='<div class="card pvme" style="text-align:center;border-color:'+COL[L.myTeam%8]+';--tc:'+COL[L.myTeam%8]+'"><div class="muted">'+(G.indiv?'أنت':'فريقك')+'</div>'+emb(L.myTeam,"emb lg")+'<h2 style="color:'+tc(COL[L.myTeam%8])+';font-size:1.6rem;margin:4px 0">'+esc(tname(L.myTeam))+'</h2>'+(G.tlock?'<div class="muted" style="font-size:.85rem">🔒 المقدم ثبّت الأفرقة</div>':'<button class="sm" data-a="unpick">تغيير الفريق</button> ')+'<button class="sm" data-a="ppick">🎨 '+(G.indiv?'لونك وشعارك':'لون وشعار فريقك')+'</button></div>'+ppickSheet();
  if(G.v==="mw"&&G.mw.st==="words")return h+vPlayerMW()+'<div style="height:60px"></div>';
  if(G.v==="mw"&&G.mw.st!=="idle")h+=mwMine();
  if(G.v==="au"&&G.au&&G.au.on&&G.au.st!=="bid")h+=auPlayerInfo();
@@ -3751,7 +3752,7 @@ function vPlayer(){
  else if(!G.bz.open)h+='<div class="buzz off">⏳<small>انتظر المقدم يفتح الجرس</small></div>';
  else if(!meIn)h+='<button class="buzz" data-a="buzz">🔔<small>اضغط!</small></button>';
  else h+='<div class="buzz done">'+(pos===0?'🥇':'✋')+'<small>'+(pos===0?'فريقك الأول!':pos>0?'فريقك رقم '+ar(pos+1):'وصلت ضغطتك')+'</small></div>';
- h+='<h2>النقاط</h2>';
+ h+='<h2 class="pvsh">النقاط</h2>';
  G.teams.map(function(t,i){return {i:i,s:t.s};}).sort(function(a,b){return b.s-a.s;}).forEach(function(x){h+='<div class="sc" style="--c:'+COL[x.i%8]+'"><span class="n">'+esc(tname(x.i))+'</span><span class="v">'+ar(x.s)+'</span></div>';});
  return h;
 }

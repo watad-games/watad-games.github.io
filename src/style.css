@@ -159,7 +159,9 @@ html.tvh{font-size:21px}
 .embb{padding:3px!important;border-radius:12px!important;background:var(--c)!important;line-height:0}
 .embb .ic.emb{margin:0;width:36px;height:36px}
 .trow{align-items:center}
-.pickb{display:flex;align-items:center;justify-content:center;gap:8px}
+.pickb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-bottom:10px;padding:16px;font-size:1.2rem}
+button.g.pickb,button.g.pickb:not(:disabled):hover{background:var(--tc,var(--pri));color:var(--ti,var(--onpri))}
+.pv .pvh,.pv .pvhi{text-align:center}
 .tvbar span{display:inline-flex;align-items:center}
 .tvbar .ic.emb{width:24px;height:24px}
 .clues{display:grid;gap:8px;margin:12px 0;text-align:start}
