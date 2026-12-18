@@ -828,7 +828,7 @@ button.svchip.on{background:#dc2626!important;border-color:#991b1b!important;col
 :root[data-theme="light"]{--ink:#0d1020;--paper:#f3f4fa;--card:#ffffff;--card2:#eef0f8;--text:#141729;--muted:#5b6280;--line:rgba(20,24,48,.1);--line2:rgba(20,24,48,.18);
 --c1:#e11d48;--c2:#f97316;--c3:#f5b400;--c4:#0891b2;--c5:#2563eb;--c6:#2563eb;--c7:#059669;
 --pri:#0e9f6e;--pri2:#0891b2;--onpri:#fff;--acc:#d97706;--sky:#0284c7;--glass:rgba(255,255,255,.75);--glass2:rgba(255,255,255,.9);
---sh:0 14px 34px -20px rgba(30,30,80,.35),inset 0 1px 0 rgba(255,255,255,.6);--shb:0 12px 28px -14px rgba(30,30,80,.35);--tcm:40%;color-scheme:light}
+--sh:0 14px 34px -20px rgba(30,30,80,.35),inset 0 1px 0 rgba(255,255,255,.6);--shb:0 12px 28px -14px rgba(30,30,80,.35);--tcm:72%;--tcx:var(--text);color-scheme:light}
 html[data-occ]:not([data-occ="def"]):not([data-theme="light"]){--paper:#070a0d;--card2:#172026;--pri:#19e39b;--pri2:#0fb8d8;--onpri:#03140e}
 html,body{background:var(--paper)}
 body{font-family:"Readex Pro","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;letter-spacing:0;line-height:1.55;-webkit-font-smoothing:antialiased;
@@ -2590,7 +2590,7 @@ function vTBK(){var tb=G.tbk;if(!tb){G.v="home";return vHome();}var r=Q(tb.id)||
  if(ROOM)h+='<div class="card"><b>🔔 أول من ضغط:</b> '+(o.length?esc(tname(o[0])):'<span class="muted">ما أحد للحين</span>')+'</div>';
  h+='<div class="card"><b>مين جاوب صح؟</b><div class="top" style="margin-top:8px">'+tb.teams.map(function(i){return '<button class="g" style="background:'+COL[i%8]+';color:'+inkOn(COL[i%8])+'" data-a="tbkw" data-v="'+i+'">'+emb(i)+' '+esc(tname(i))+'</button>';}).join('')+'<button class="sm" data-a="tbknx">🔄 سؤال ثاني</button></div><p class="muted" style="font-size:.85rem;margin:6px 0 0">الفائز ياخذ نقطة تكسر التعادل، وبعدها ترجع لتأكيد ختام الجولة.</p></div>';
  return h;}
-function tc(c){return "color-mix(in srgb,"+c+" var(--tcm,100%),#fff)";}
+function tc(c){return "color-mix(in srgb,"+c+" var(--tcm,100%),var(--tcx,#fff))";}
 function fxApply(){var fx={};(G.teams||[]).forEach(function(t,i){var f=colFx(t.col);if(f)fx[(COL[i%COL.length]||"").toLowerCase()]=f;});if(G.v==="setup"||!G.teams.length)(L.cols||[]).forEach(function(c,i){var f=colFx(c);if(f)fx[colHex(c).toLowerCase()]=f;});var ks=Object.keys(fx);if(!ks.length)return;
  document.querySelectorAll("#app [style]").forEach(function(e){if(e.classList.contains("swatch"))return;var st=(e.getAttribute("style")||"").toLowerCase().replace(/\s/g,"");for(var j=0;j<ks.length;j++){var x=ks[j];if(st.indexOf("--c:"+x)>=0||st.indexOf("background:"+x)>=0||st.indexOf("border-color:"+x)>=0){e.classList.add("fx-"+fx[x]);break;}}});}
 function a11y(){try{fxApply();}catch(_){}try{document.querySelectorAll(".rk,.kos,.chip").forEach(function(e){var m=(getComputedStyle(e).backgroundColor||"").match(/\d+(\.\d+)?/g);if(!m||m.length<3||(m.length>3&&+m[3]<0.5))return;var hx="#"+m.slice(0,3).map(function(v){return ("0"+Math.round(+v).toString(16)).slice(-2);}).join("");e.style.color=inkOn(hx);});}catch(_){}var M={bzp:"الجرس",hxc:"خلية",np:"عدد اللاعبين",nt:"عدد الأفرقة",sas:"عدد السعالي"};

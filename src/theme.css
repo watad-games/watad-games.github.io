@@ -10,7 +10,7 @@
 :root[data-theme="light"]{--ink:#0d1020;--paper:#f3f4fa;--card:#ffffff;--card2:#eef0f8;--text:#141729;--muted:#5b6280;--line:rgba(20,24,48,.1);--line2:rgba(20,24,48,.18);
 --c1:#e11d48;--c2:#f97316;--c3:#f5b400;--c4:#0891b2;--c5:#2563eb;--c6:#2563eb;--c7:#059669;
 --pri:#0e9f6e;--pri2:#0891b2;--onpri:#fff;--acc:#d97706;--sky:#0284c7;--glass:rgba(255,255,255,.75);--glass2:rgba(255,255,255,.9);
---sh:0 14px 34px -20px rgba(30,30,80,.35),inset 0 1px 0 rgba(255,255,255,.6);--shb:0 12px 28px -14px rgba(30,30,80,.35);--tcm:40%;color-scheme:light}
+--sh:0 14px 34px -20px rgba(30,30,80,.35),inset 0 1px 0 rgba(255,255,255,.6);--shb:0 12px 28px -14px rgba(30,30,80,.35);--tcm:72%;--tcx:var(--text);color-scheme:light}
 html[data-occ]:not([data-occ="def"]):not([data-theme="light"]){--paper:#070a0d;--card2:#172026;--pri:#19e39b;--pri2:#0fb8d8;--onpri:#03140e}
 html,body{background:var(--paper)}
 body{font-family:"Readex Pro","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;letter-spacing:0;line-height:1.55;-webkit-font-smoothing:antialiased;
