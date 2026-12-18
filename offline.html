@@ -2706,15 +2706,18 @@ function kaPool(){return allIds().filter(function(id){var r=Q(id);return r&&r[2]
 /* مسابقة الطلاب: ثلث الأسئلة من أسئلة وتد والباقي أسئلة عامة سهلة ومنوعة */
 function kidIds(g){var K=(typeof KIDQ!=="undefined"&&KIDQ)||{};return (K[g]||[]).map(function(i){return "b"+i;}).filter(function(id){return !!Q(id);});}
 function kidDeck(n){var w=kidIds("w"),o=kidIds("o");shuf(w);shuf(o);var nw=Math.min(w.length,Math.round(n/3)),d=w.slice(0,nw).concat(o.slice(0,n-nw));if(d.length<n)d=d.concat(w.slice(nw,nw+n-d.length));shuf(d);return d;}
-function kaStart(){var k=G.ka;if(k.kid&&kidIds("o").length){k.deck=kidDeck(k.n);}else{var p=preferFresh(kaPool());shuf(p);k.deck=grpUniq(p).slice(0,k.n);}k.k=0;k.lb={};k.on=true;k.done=false;kaNext();}
+function kaStart(){var k=G.ka;if(k.kid&&kidIds("o").length){k.deck=kidDeck(k.n);}else{var p=preferFresh(kaPool());shuf(p);k.deck=grpUniq(p).slice(0,k.n);}k.k=0;k.lb={};k.nm={};k.on=true;k.done=false;kaNext();}
 function kaSwap(){var k=G.ka;if(!k.on||k.done||k.rev||!k.q)return;var old=k.q,nq;
  if(k.deck.length){nq=k.deck.pop();k.deck.unshift(old);}
  else{var p=(k.kid&&kidIds("o").length?kidIds("w").concat(kidIds("o")):kaPool()).filter(function(id){return id!==old;});if(!p.length)return;p=preferFresh(p);nq=p[Math.floor(Math.random()*p.length)];}
  k.q=nq;var oc=optsFor(nq);k.opts=oc.o;k.ci=oc.c;k.round="k"+Date.now().toString(36);k.qAt=Date.now()+3000;k.res=null;markSeen(qkey(nq));}
 function kaNext(){var k=G.ka;if(!k.deck.length){k.done=true;k.q=null;k.round="";var lb=kaLB();if(lb[0]){fxSet("conf");momentAdd(lb[0].n+" تصدّر الكل ضد الكل بـ "+ar(lb[0].s)+" نقطة","🎮");}return;}k.q=k.deck.pop();var oc=optsFor(k.q);k.opts=oc.o;k.ci=oc.c;k.k++;k.round="k"+Date.now().toString(36);k.qAt=Date.now()+3000;k.rev=false;k.res=null;markSeen(qkey(k.q));}
+/* كل جهاز له اسم خاص في المسابقة، ولو كتب طالبين نفس الاسم يصير الثاني «الاسم ٢» عشان ما تختلط نتايجهم */
+function kaName(p){var k=G.ka,pr=p.presence||{},cid=String(pr.cid||p.peer);k.nm=k.nm||{};if(k.nm[cid])return k.nm[cid];var base=pname(p)||("لاعب "+String(p.peer).slice(-3)),used={};Object.keys(k.nm).forEach(function(c){used[k.nm[c]]=1;});var n=base,i=2;while(used[n]){n=base+" "+ar(i);i++;}k.nm[cid]=n;return n;}
+function kaMe(){var k=G.ka;return (k.nm&&k.nm[myCid()])||L.pname||"";}
 function kaVotes(){return peersAt("ka",G.ka.round).filter(function(p){return typeof p.presence.kc==="number";});}
 function kaReveal(){var k=G.ka,v=kaVotes(),dist=[0,0,0,0],T=(k.t||20)*1000,res={};
- v.forEach(function(p){var c=p.presence.kc,key=pname(p)||("لاعب "+String(p.peer).slice(-3)),ok=c===k.ci;dist[c]=(dist[c]||0)+1;
+ v.forEach(function(p){var c=p.presence.kc,key=kaName(p),ok=c===k.ci;dist[c]=(dist[c]||0)+1;
   var dt=Math.max(0,(p.updatedAt||Date.now())-k.qAt),pts=ok?Math.round(500+500*Math.max(0,1-dt/T)):0;
   k.lb[key]=(k.lb[key]||0)+pts;res[key]={ok:ok,pts:pts,team:p.presence.team};if(ok){psAdd(pname(p),"c");var ps=G.ps[pname(p)];if(ps)ps.k=(ps.k||0)+pts;}});
  var tc={};Object.keys(res).forEach(function(n){if(res[n].ok)tc[res[n].team]=(tc[res[n].team]||0)+1;});Object.keys(tc).forEach(function(t){addPts(+t,tc[t]);});
@@ -2739,10 +2742,10 @@ function vKA(){
  if(!k.rev){h+='<p class="muted" style="text-align:center">جاوب: <b>'+ar(kaVotes().length)+'</b> من '+ar(players().length)+'</p>'+bigBtn("karv","👀 اكشف الجواب")+'<button style="width:100%;margin-top:8px" data-a="kachg">🔁 غيّر السؤال</button>';}
  else{var lb2=kaLB();h+='<div class="card"><h2>🏆 الترتيب</h2>'+lb2.slice(0,5).map(function(x,i){var me=k.res.p[x.n];return '<div class="opt"><span class="n">'+(["🥇","🥈","🥉"][i]||ar(i+1))+' '+esc(x.n)+(me&&me.pts?' <small class="up">+'+ar(me.pts)+'</small>':'')+'</span><b>'+ar(x.s)+'</b></div>';}).join('')+(lb2.length?'':'<p class="muted">ما أحد جاوب</p>')+'</div>'+bigBtn("kanx",k.deck.length?"السؤال التالي ⬅️":"🏁 النتيجة النهائية");}
  return h+'<div style="height:80px"></div>';}
-function vPlayerKA(){var k=G.ka;if(k.done){var lb=kaLB(),me=L.pname||"",i=lb.map(function(x){return x.n;}).indexOf(me);return '<div class="card" style="text-align:center"><h2>🏁 انتهت الجولة</h2>'+(i>=0?'<div class="ihl">'+ar(i+1)+'</div><div class="muted">مركزك من '+ar(lb.length)+' · '+ar(lb[i].s)+' نقطة</div>':'')+'</div>';}
+function vPlayerKA(){var k=G.ka;if(k.done){var lb=kaLB(),me=kaMe(),i=lb.map(function(x){return x.n;}).indexOf(me);return '<div class="card" style="text-align:center"><h2>🏁 انتهت الجولة</h2>'+(i>=0?'<div class="ihl">'+ar(i+1)+'</div><div class="muted">مركزك من '+ar(lb.length)+' · '+ar(lb[i].s)+' نقطة</div>':'')+'</div>';}
  if(!k.q)return '';var my=L.kaa&&L.kaa.r===k.round?L.kaa.c:null;
  if(Date.now()<k.qAt)return '<div class="card" style="text-align:center"><h2>استعد… ⏳</h2><p class="muted">السؤال جاي</p></div>';
- if(k.rev){var nm=L.pname||"",me2=k.res.p[nm]||null;var lb3=kaLB(),pos=lb3.map(function(x){return x.n;}).indexOf(nm);
+ if(k.rev){var nm=kaMe(),me2=k.res.p[nm]||null;var lb3=kaLB(),pos=lb3.map(function(x){return x.n;}).indexOf(nm);
   return '<div class="card kres '+(me2&&me2.ok?'ok':'no')+'" style="text-align:center"><div style="font-size:3rem">'+(me2?(me2.ok?'✅':'❌'):'⏳')+'</div><h2>'+(me2?(me2.ok?'صح! +'+ar(me2.pts):'خطأ'):'ما جاوبت')+'</h2>'+(pos>=0?'<div class="muted">مركزك: '+ar(pos+1)+' من '+ar(lb3.length)+'</div>':'')+'</div>';}
  if(my!==null)return '<div class="card" style="text-align:center"><div style="font-size:3rem;color:'+KCL[my]+'">'+KSH[my]+'</div><h2>وصلت إجابتك</h2><p class="muted">انتظر الكشف</p></div>';
  if(k.t&&Date.now()>k.qAt+Math.round(k.t*(G.tmul||1))*1000+1500)return '<div class="card" style="text-align:center"><div style="font-size:3rem">⏰</div><h2>انتهى الوقت</h2><p class="muted">انتظر السؤال الجاي</p></div>';
@@ -4614,7 +4617,7 @@ function freshG(){return {v:"setup",game:"rank",teams:[],players:8,open:{},cat:0
  pv:{deck:[],cur:-1,rev:false},
  bl:{team:0,st:"idle",q:null,prev:"",n:0,qAt:0,t:60,used:{}},
  ps:{},
- ka:{on:false,n:10,t:20,deck:[],k:0,q:null,opts:[],ci:0,round:"",qAt:0,rev:false,res:null,lb:{},done:false},
+ ka:{on:false,n:10,t:20,deck:[],k:0,q:null,opts:[],ci:0,round:"",qAt:0,rev:false,res:null,lb:{},nm:{},done:false},
  nj:{on:false,goal:300,tm:[]},
  md:{on:false,rounds:12,tm:[]},
  au:{on:false,n:10,start:1000,mode:"open",st:"setup",w:[],lot:null,bid:{},man:{},lead:-1,win:-1,price:0,round:"",used:{},wins:[]},
