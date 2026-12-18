@@ -1251,7 +1251,7 @@ var QKW=["عاصمة","عملة","سورة","نبي","صحاب","غزوة","حي
 function qFeat(q){q=String(q||"");var ws=q.trim().split(/\s+/),w=ws[0]||"";var ks=QKW.filter(function(k){return q.indexOf(k)>=0;});return {w:w,w2:ws.slice(0,2).join(" "),k:ks};}
 function optsFor(id){var r=Q(id);if(!r)return {o:[],c:0};var ans=String(r[2]).trim(),k0=nkey(ans);
  /* الخيارات الخاطئة المكتوبة يدوياً (WRONG) لكل أسئلة البنك؛ الطريقة التلقائية تبقى بس لأسئلة المستخدم (CUSTOM) */
- if(r[4]!=="c"&&typeof WRONG!=="undefined"){var wr=WRONG[r[1]+"\u2016"+ans]||WRONG[r[1]];if(wr){var ws=[],sk={};sk[k0]=1;wr.forEach(function(w){var kk=nkey(w);if(w&&!sk[kk]){sk[kk]=1;ws.push(String(w));}});if(ws.length>=3){var o0=shuf(ws.slice(0,3).concat([ans]));return {o:o0,c:o0.indexOf(ans)};}}}
+ if(r[4]!=="c"&&typeof WRONG!=="undefined"){var b0=id.charAt(0)==="b"?BANK[+id.slice(1)]:null,wr=WRONG[r[1]+"\u2016"+ans]||(b0&&WRONG[b0[1]+"\u2016"+String(b0[2]).trim()])||WRONG[r[1]];if(wr){var ws=[],sk={};sk[k0]=1;wr.forEach(function(w){var kk=nkey(w);if(w&&!sk[kk]){sk[kk]=1;ws.push(String(w));}});if(ws.length>=3){var o0=shuf(ws.slice(0,3).concat([ans]));return {o:o0,c:o0.indexOf(ans)};}}}
  var F0=qFeat(r[1]);var len=ans.length,wc=ans.split(/\s+/).length,num=/^[\d٠-٩]/.test(ans),al=/^ال/.test(ans),seen={};seen[k0]=1;
  var sc=[];allIds().forEach(function(x){var q=Q(x);if(!q||!q[2])return;var a=String(q[2]).trim(),k=nkey(a);if(!a||seen[k]||a.length>40||/[()]/.test(a))return;seen[k]=1;
   var w=a.split(/\s+/).length,s=0,F=qFeat(q[1]);if(q[0]===r[0])s+=2;if(F.w===F0.w)s+=1.5;if(F.w2===F0.w2)s+=3;F0.k.forEach(function(k){if(F.k.indexOf(k)>=0)s+=4;});s+=w===wc?2:Math.abs(w-wc)===1?1:-1;var rt=a.length/Math.max(1,len);if(rt>.65&&rt<1.5)s+=2;if(/^[\d٠-٩]/.test(a)===num)s+=num?4:1;else s-=4;if(/^ال/.test(a)===al)s+=1;s+=Math.random()*1.5;sc.push([s,a]);});
@@ -1276,7 +1276,7 @@ function kaSwap(){var k=G.ka;if(!k.on||k.done||k.rev||!k.q)return;var old=k.q,nq
 function kaNext(){var k=G.ka;if(!k.deck.length){k.done=true;k.q=null;k.round="";var lb=kaLB();if(lb[0]){fxSet("conf");momentAdd(lb[0].n+" تصدّر الكل ضد الكل بـ "+ar(lb[0].s)+" نقطة","🎮");}return;}k.q=k.deck.pop();var oc=optsFor(k.q);k.opts=oc.o;k.ci=oc.c;k.k++;k.round="k"+Date.now().toString(36);k.qAt=Date.now()+3000;k.rev=false;k.res=null;markSeen(qkey(k.q));}
 /* كل جهاز له اسم خاص في المسابقة، ولو كتب طالبين نفس الاسم يصير الثاني «الاسم ٢» عشان ما تختلط نتايجهم */
 function kaName(p){var k=G.ka,pr=p.presence||{},cid=String(pr.cid||p.peer);k.nm=k.nm||{};if(k.nm[cid])return k.nm[cid];var base=pname(p)||("لاعب "+String(p.peer).slice(-3)),used={};Object.keys(k.nm).forEach(function(c){used[k.nm[c]]=1;});var n=base,i=2;while(used[n]){n=base+" "+ar(i);i++;}k.nm[cid]=n;return n;}
-function kaMe(){var k=G.ka;return (k.nm&&k.nm[myCid()])||L.pname||"";}
+function kaMe(){var k=G.ka,c=myCid(),n=L.pname||"";if(k.nm&&k.nm[c])return k.nm[c];if(k.nm)for(var x in k.nm)if(k.nm[x]===n)return "";return n;}
 function kaVotes(){return peersAt("ka",G.ka.round).filter(function(p){return typeof p.presence.kc==="number";});}
 function kaReveal(){var k=G.ka,v=kaVotes(),dist=[0,0,0,0],T=(k.t||20)*1000,res={};
  v.forEach(function(p){var c=p.presence.kc,key=kaName(p),ok=c===k.ci;dist[c]=(dist[c]||0)+1;
