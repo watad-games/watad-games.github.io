@@ -1,99 +1,300 @@
-/* أصوات إنجاد: كلها تتولّد بالكود (بدون ملفات)، محرك ورياح ومطر ورمل وغراز وأصوات واجهة */
-let ctx = null, master = null, muted = false, NB = null, PB = null, amb = null, eng = null, sandN = null, fire = null, lastEnv = '', rainTimer = 0, crTimer = 0;
+/* أصوات إنجاد: كلها تتولّد بالكود وقت التشغيل (بدون ملفات، فتشتغل بدون نت وما تثقّل الموقع).
+   مبنية على طريقة صدور الصوت في الواقع: المكينة نبضات احتراق تطلع من العادم وتتغيّر مع القير،
+   المطر قطرات متفرقة، الرمل حبيبات تضرب الهيكل، الرعد هدير يتدحرج. ما فيها أي موسيقى ولا نغمات متتابعة. */
+let ctx = null, master = null, muted = false;
+let WN = null, PN = null, BN = null, GR = null, TH = null;
+let amb = null, eng = null, tyre = null, wet = null, nite = null, camp = null, horn = null;
+let lastEnv = '', thunderT = 6, crT = 0;
+const REF = 1000; /* دورات الدقيقة اللي انبنى عليها مقطع المكينة */
+const E = { rpm: 780, gear: 0, shift: 0, shiftTo: 0, ev: null, evT: 0 };
 try { muted = localStorage.getItem('njMute') === '1'; } catch (e) { }
-function noiseBuf(pink) {
-  const n = ctx.sampleRate * 3, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); let b0 = 0, b1 = 0, b2 = 0;
-  for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; if (pink) { b0 = .997 * b0 + w * .0555; b1 = .985 * b1 + w * .0507; b2 = .95 * b2 + w * .1; d[i] = (b0 + b1 + b2 + w * .18) * 1.6; } else d[i] = w; }
+const rnd = () => Math.random() * 2 - 1;
+
+/* مقطع يتكرر بدون قطع: يولّد زيادة ويدمج آخره في أوله */
+function loopBuf(sec, gen) {
+  const sr = ctx.sampleRate, n = Math.round(sr * sec), m = Math.round(sr * .06), t = new Float32Array(n + m);
+  gen(t, sr);
+  const b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = i < m ? t[i] * (i / m) + t[n + i] * (1 - i / m) : t[i];
   return b;
 }
-function loopNoise(buf) { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.loopStart = Math.random() * 1.5; s.start(0, s.loopStart); return s; }
+/* مقطع من أحداث متفرقة (قطرات، حبيبات، نبضات) تلتف على طوله فيتكرر بدون قطع */
+function eventBuf(sec, place) {
+  const sr = ctx.sampleRate, n = Math.round(sr * sec), d = new Float32Array(n);
+  place((i, v) => { d[((i % n) + n) % n] += v; }, sr, n);
+  let pk = 0; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(d[i]));
+  const b = ctx.createBuffer(1, n, sr), o = b.getChannelData(0), k = pk > 0 ? .9 / pk : 1;
+  for (let i = 0; i < n; i++) o[i] = d[i] * k;
+  return b;
+}
+function noiseBuf(kind) { /* 0 أبيض، 1 وردي، 2 بني (هدير منخفض) */
+  return loopBuf(4, (d) => {
+    let b0 = 0, b1 = 0, b2 = 0, br = 0;
+    for (let i = 0; i < d.length; i++) {
+      const w = rnd();
+      if (kind === 1) { b0 = .997 * b0 + w * .0555; b1 = .985 * b1 + w * .0507; b2 = .95 * b2 + w * .1; d[i] = (b0 + b1 + b2 + w * .18) * 1.6; }
+      else if (kind === 2) { br = (br + w * .02) / 1.02; d[i] = br * 3.5; }
+      else d[i] = w;
+    }
+  });
+}
+/* المكينة: دورات كاملة لمكينة ثمان سلندر (ثمان نبضات لكل لفتين)، كل نبضة تختلف شوي عن اللي قبلها مثل الواقع */
+function engineBuf() {
+  const cyl = 8, cycles = 12, cyc = 120 / REF, step = cyc / cyl;
+  const bank = [1, .74, 1.12, .68, .97, .8, 1.07, .71];
+  return eventBuf(cyc * cycles, (add, sr) => {
+    let lp = 0;
+    for (let c = 0; c < cycles; c++) for (let k = 0; k < cyl; k++) {
+      const t0 = ((c * cyl + k) + rnd() * .035) * step, a = bank[k] * (1 + .13 * rnd()), i0 = Math.round(t0 * sr), L = Math.round(sr * step * .95);
+      const t1 = .0009 + Math.random() * .0004, t2 = .0026;
+      for (let j = 0; j < L; j++) {
+        const t = j / sr, u = t - .0017;
+        lp += (rnd() - lp) * .3;
+        let v = (t / t1) * Math.exp(1 - t / t1);
+        if (u > 0) v -= .55 * (u / t2) * Math.exp(1 - u / t2);
+        v += lp * .55 * Math.exp(-t / .0045);
+        add(i0 + j, a * v);
+      }
+    }
+  });
+}
+/* حبيبات رمل: آلاف الضربات الصغيرة، تتكتّل مثل الرمل اللي يطير من الكفر */
+function grainBuf() {
+  return eventBuf(3, (add, sr, n) => {
+    const sec = n / sr; let clump = .5;
+    for (let s = 0; s < sec * 60; s++) {
+      clump = Math.min(1, Math.max(.15, clump + rnd() * .35));
+      const cnt = Math.round(2600 / 60 * clump * 1.6);
+      for (let g = 0; g < cnt; g++) {
+        const i0 = Math.round((s / 60 + Math.random() / 60) * sr), a = Math.pow(Math.random(), 1.7) * (.4 + clump), L = Math.round(sr * (.0003 + Math.random() * .0013));
+        let prev = 0;
+        for (let j = 0; j < L; j++) { const w = rnd() * Math.exp(-j / (L * .35)); add(i0 + j, a * (w - prev)); prev = w; }
+      }
+    }
+  });
+}
+/* مطر: قطرات على الرمل وعلى صاج السيارة، وبعضها يطق على موية */
+function rainBuf() {
+  return eventBuf(5, (add, sr, n) => {
+    const N = Math.round(n / sr * 1150);
+    for (let e = 0; e < N; e++) {
+      const i0 = Math.floor(Math.random() * n), a = Math.pow(Math.random(), 2.3), r = Math.random();
+      if (r < .7) { /* نقرة قطرة */
+        const L = Math.round(sr * (.0004 + Math.random() * .0014)), dk = Math.exp(-1 / (L * .3)); let prev = 0, en = a;
+        for (let j = 0; j < L; j++) { const w = rnd() * en; add(i0 + j, w - prev); prev = w; en *= dk; }
+      } else { /* قطرة على الصاج، أو تطق على موية (فقاعة يرتفع صوتها)، أو قطرة ثقيلة قريبة */
+        const kind = r < .93 ? 0 : r < .985 ? 1 : 2;
+        const f = kind === 0 ? 1700 + Math.random() * 4300 : kind === 1 ? 1100 + Math.random() * 2300 : 320 + Math.random() * 500;
+        const dec = kind === 0 ? .0015 + Math.random() * .005 : kind === 1 ? .005 + Math.random() * .012 : .006 + Math.random() * .01;
+        const A = kind === 2 ? .5 + Math.random() * .5 : a * (kind ? .45 : .55), L = Math.round(sr * dec * 5), dk = Math.exp(-1 / (sr * dec)), glide = kind === 1 ? Math.pow(1.12, 1 / (sr * dec)) : 1;
+        let w = 6.2832 * f / sr, c = Math.cos(w), sn = Math.sin(w), x = 0, y = 1, en = A, cl = kind === 2 ? 1 : 0, prev = 0;
+        for (let j = 0; j < L; j++) {
+          let v = x * en;
+          if (cl > .01) { const q = rnd() * cl; v = .6 * v + .5 * (q - prev); prev = q; cl *= .97; }
+          add(i0 + j, v);
+          const nx = x * c + y * sn; y = y * c - x * sn; x = nx; en *= dk;
+          if (glide !== 1 && (j & 15) === 0) { w *= Math.pow(glide, 16); c = Math.cos(w); sn = Math.sin(w); }
+        }
+      }
+    }
+  });
+}
+/* صراصير الليل: كل صرصور يصفّر نبضات قصيرة متقطعة بطبقة مختلفة */
+function cricketBuf() {
+  const bugs = [{ f: 4420, per: .75, np: 3, a: .5 }, { f: 4870, per: .6, np: 4, a: .32 }, { f: 5230, per: 1, np: 3, a: .22 }];
+  return eventBuf(6, (add, sr) => {
+    bugs.forEach(b => {
+      const off = Math.random() * b.per, chirps = Math.round(6 / b.per);
+      for (let c = 0; c < chirps; c++) {
+        const ca = b.a * (.75 + Math.random() * .25), t0 = off + c * b.per;
+        for (let p = 0; p < b.np; p++) {
+          const s0 = Math.round((t0 + p * .029) * sr), L = Math.round(sr * .017);
+          for (let j = 0; j < L; j++) { const x = j / L, t = j / sr, en = Math.pow(Math.sin(Math.PI * x), 2), f = b.f * (1 - .025 * x); add(s0 + j, ca * en * (Math.sin(6.2832 * f * t) + .14 * Math.sin(12.566 * f * t))); }
+        }
+      }
+    });
+  });
+}
+/* رعد: هدير منخفض من عدة دفعات تتدحرج، والقريب يبدأ بفرقعة */
+function thunderBuf(dist) {
+  const sr = ctx.sampleRate, dur = 5 + dist * 3, n = Math.round(sr * dur), d = new Float32Array(n), B = 64;
+  const lumps = []; let t = .05 + dist * .5; const k = 4 + Math.floor(Math.random() * 4);
+  for (let i = 0; i < k; i++) { lumps.push([t, .04 + Math.random() * (i ? .3 : .12), .5 + Math.random() * 1.5, i ? .35 + Math.random() * .75 : 1]); t += .2 + Math.random() * .9 * (1 + dist); }
+  const fc = 330 - dist * 200, al = 1 - Math.exp(-6.2832 * fc / sr), crack = dist < .35, cl = Math.round(sr * .5);
+  const envAt = s => { let en = 0; for (const [t0, at, dc, A] of lumps) { const u = s - t0; if (u > 0) en += A * (u < at ? u / at : Math.exp(-(u - at) / dc)); } return en * Math.min(1, (dur - s) / 1.2); };
+  let br = 0, l1 = 0, l2 = 0, prev = 0, e0 = envAt(0);
+  for (let i0 = 0; i0 < n; i0 += B) {
+    const e1 = envAt((i0 + B) / sr), de = (e1 - e0) / B; let en = e0;
+    for (let i = i0; i < i0 + B && i < n; i++) {
+      const w = rnd(); br = (br + w * .02) / 1.02; l1 += (br * 3.5 - l1) * al; l2 += (l1 - l2) * al;
+      let v = l2 * en * 2.2; en += de;
+      if (crack && i < cl) { const s = i / sr, hw = w - prev; v += hw * .55 * Math.exp(-s / .045) + (s > .09 ? hw * .25 * Math.exp(-(s - .09) / .03) : 0); }
+      prev = w; d[i] = v;
+    }
+    e0 = e1;
+  }
+  let pk = 0; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(d[i]));
+  const b = ctx.createBuffer(1, n, sr), o = b.getChannelData(0); for (let i = 0; i < n; i++) o[i] = d[i] * (.9 / (pk || 1));
+  return b;
+}
+function loopSrc(buf, rate) { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; if (rate) s.playbackRate.value = rate; s.start(0, Math.random() * buf.duration * .9); return s; }
 function chain(src, nodes, out) { let p = src; nodes.forEach(n => { p.connect(n); p = n; }); p.connect(out || master); return p; }
 function mkGain(v) { const g = ctx.createGain(); g.gain.value = v; return g; }
-function filt(type, f, q) { const x = ctx.createBiquadFilter(); x.type = type; x.frequency.value = f; if (q != null) x.Q.value = q; return x; }
+function filt(type, f, q, gain) { const x = ctx.createBiquadFilter(); x.type = type; x.frequency.value = f; if (q != null) x.Q.value = q; if (gain != null) x.gain.value = gain; return x; }
+function lfo(freq, depth, param) { const o = ctx.createOscillator(); o.frequency.value = freq; const g = mkGain(depth); o.connect(g); g.connect(param); o.start(); return o; }
+function shaper(k) { const s = ctx.createWaveShaper(), c = new Float32Array(512); for (let i = 0; i < 512; i++) { const x = i / 256 - 1; c[i] = Math.tanh(x * k) / Math.tanh(k); } s.curve = c; return s; }
+
 export function audioInit() {
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   ctx = new AC(); master = ctx.createGain(); master.gain.value = muted ? 0 : .9;
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; master.connect(comp); comp.connect(ctx.destination);
-  NB = noiseBuf(false); PB = noiseBuf(true);
-  /* رياح */
-  const wg = mkGain(.0), wsrc = loopNoise(PB), wf = filt('bandpass', 420, .5), lfo = ctx.createOscillator(), lg = mkGain(120); lfo.frequency.value = .11; lfo.connect(lg); lg.connect(wf.frequency); lfo.start();
-  chain(wsrc, [wf, wg]);
-  /* مطر */
-  const rg = mkGain(0), rs = loopNoise(NB); chain(rs, [filt('highpass', 1400), filt('lowpass', 9500), rg]);
-  const rg2 = mkGain(0), rs2 = loopNoise(PB); chain(rs2, [filt('lowpass', 700), rg2]);
-  /* صراصير الليل */
-  const cg = mkGain(0); const co = ctx.createOscillator(); co.type = 'sine'; co.frequency.value = 4300; const cm = ctx.createGain(); cm.gain.value = 0; const cl = ctx.createOscillator(); cl.type = 'square'; cl.frequency.value = 9; const clg = mkGain(.5); cl.connect(clg); clg.connect(cm.gain); co.connect(cm); cm.connect(cg); cg.connect(master); co.start(); cl.start();
-  /* محرك */
-  const eg = mkGain(0), ef = filt('lowpass', 500, 1.2);
-  const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), o3 = ctx.createOscillator(); o1.type = 'sawtooth'; o2.type = 'sawtooth'; o3.type = 'sine';
-  const sh = ctx.createWaveShaper(); const cv = new Float32Array(256); for (let i = 0; i < 256; i++) { const x = i / 128 - 1; cv[i] = Math.tanh(x * 2.2); } sh.curve = cv;
-  const m1 = mkGain(.5), m2 = mkGain(.4), m3 = mkGain(.7); o1.connect(m1); o2.connect(m2); o3.connect(m3); m1.connect(sh); m2.connect(sh); m3.connect(sh); sh.connect(ef); ef.connect(eg); eg.connect(master);
-  o1.start(); o2.start(); o3.start();
-  /* صفير ناقل الحركة وقت الدوران */
-  const wh = ctx.createOscillator(); wh.type = 'sine'; wh.frequency.value = 800; const whg = mkGain(0); wh.connect(whg); whg.connect(master); wh.start();
-  /* رمل متطاير */
-  const sg = mkGain(0), ss = loopNoise(NB), sf = filt('bandpass', 1500, .7); chain(ss, [sf, sg]);
-  /* نار */
-  const fg = mkGain(0); fg.connect(master);
-  amb = { wg, wf, rg, rg2, cg, cm }; eng = { eg, ef, o1, o2, o3, whg, wh }; sandN = { sg, sf }; fire = { fg };
+  WN = noiseBuf(0); PN = noiseBuf(1); BN = noiseBuf(2); GR = grainBuf();
+  /* رياح البر: هبّات تزيد وتخف */
+  const wg = mkGain(0), gust = mkGain(1), wf = filt('bandpass', 380, .6);
+  lfo(.07, 160, wf.frequency); lfo(.093, .3, gust.gain); lfo(.21, .18, gust.gain);
+  chain(loopSrc(PN), [wf, gust, wg]);
+  const whs = filt('bandpass', 1650, 7), whg = mkGain(.06); lfo(.05, 260, whs.frequency); chain(loopSrc(WN), [whs, whg], gust);
+  amb = { wg };
+  /* المكينة: نبضات احتراق ← تشويه خفيف ← رنين العادم ← تنعيم حسب الدعسة */
+  const es = loopSrc(engineBuf(), .78), drive = mkGain(1), sh = shaper(2.4), hp = filt('highpass', 32, .7), p1 = filt('peaking', 105, 1.1, 8), p2 = filt('peaking', 330, 2, 4), p3 = filt('peaking', 760, 1.4, 3), elp = filt('lowpass', 600, .8), eg = mkGain(0);
+  chain(es, [drive, sh, hp, p1, p2, p3, elp, eg]);
+  const roar = filt('bandpass', 650, .8), rg = mkGain(0); chain(loopSrc(PN), [roar, rg]);
+  eng = { es, drive, elp, eg, rg, roar };
+  /* الكفرات على الرمل: دحرجة منخفضة وقرقشة، وعند الغراز رمل يتطاير */
+  const rollG = mkGain(0); chain(loopSrc(BN), [filt('lowpass', 240, .7), rollG]);
+  const crG = mkGain(0); chain(loopSrc(GR, .8), [filt('highpass', 1500), filt('lowpass', 6500), crG]);
+  const sprG = mkGain(0); chain(loopSrc(GR), [filt('bandpass', 2400, .5), sprG]);
+  const digG = mkGain(0), dig = mkGain(1); lfo(6.5, .45, dig.gain); chain(loopSrc(BN), [filt('lowpass', 190, .9), dig, digG]);
+  tyre = { rollG, crG, sprG, digG };
+  /* نار المخيم: هدير هادي */
+  const fg = mkGain(0); chain(loopSrc(BN), [filt('lowpass', 420, .7), fg]);
+  camp = { fg };
+  /* بوري السيارة */
+  const hin = mkGain(1); chain(hin, [shaper(3), filt('bandpass', 1500, .7), filt('peaking', 2900, 2, 5)]);
+  horn = { hin };
   if (ctx.state === 'suspended') ctx.resume();
   document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
 }
+/* المطر وصوت الليل يتجهّزون أول ما يحتاجهم المشهد عشان ما يثقّلون بداية اللعبة */
+function ensureRain() {
+  if (wet) return wet;
+  const rg = mkGain(0); chain(loopSrc(rainBuf()), [filt('highpass', 380), filt('lowpass', 9000), rg]);
+  const rg2 = mkGain(0); chain(loopSrc(PN), [filt('highpass', 110), filt('lowpass', 1000, .6), rg2]);
+  const rg3 = mkGain(0); chain(loopSrc(WN), [filt('highpass', 2500), filt('lowpass', 7000), rg3]);
+  TH = []; [.15, .5, .85].forEach((x, i) => setTimeout(() => { TH[i] = thunderBuf(x); }, 400 + i * 900));
+  return wet = { rg, rg2, rg3 };
+}
+function ensureNight() {
+  if (nite) return nite;
+  const cg = mkGain(0); chain(loopSrc(cricketBuf()), [filt('highpass', 3000), cg]);
+  return nite = { cg };
+}
 export function audioMute(v) { muted = v == null ? !muted : !!v; try { localStorage.setItem('njMute', muted ? '1' : '0'); } catch (e) { } if (ctx) master.gain.setTargetAtTime(muted ? 0 : .9, ctx.currentTime, .05); return muted; }
 export function audioMuted() { return muted; }
-function tw(p, v, t, k) { p.setTargetAtTime(v, ctx.currentTime, k || .25); }
+function tw(p, v, k) { p.setTargetAtTime(v, ctx.currentTime, k || .25); }
+function envG(g, t, v, a, dur, r) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.setValueAtTime(v, t + Math.max(a, dur - r)); g.gain.linearRampToValueAtTime(0, t + dur); }
 function tone(freq, dur, type, v, when, slideTo) {
   const t = ctx.currentTime + (when || 0), o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t); if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .05);
 }
-function burst(dur, v, fType, fHz, q, when, sweepTo) {
-  const t = ctx.currentTime + (when || 0), s = ctx.createBufferSource(); s.buffer = NB; const f = filt(fType, fHz, q), g = ctx.createGain();
+function burst(dur, v, fType, fHz, q, when, sweepTo, buf) {
+  const t = ctx.currentTime + (when || 0), s = ctx.createBufferSource(); s.buffer = buf || WN; const f = filt(fType, fHz, q), g = ctx.createGain();
   if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t + dur);
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + Math.min(.03, dur / 3)); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * 2); s.stop(t + dur + .05);
 }
+/* ضربة على معدن أو زجاج: ترددات غير متناسقة تخفت بسرعة (مثل ضربة ملعقة على كاسة) */
+function strike(fs, decs, amps, v, when) {
+  const t = ctx.currentTime + (when || 0);
+  fs.forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * amps[i], t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + decs[i]); o.connect(g); g.connect(master); o.start(t); o.stop(t + decs[i] + .05); });
+}
+function honk(when, dur, lo, hi, v) {
+  const t = ctx.currentTime + when, g = ctx.createGain(); envG(g, t, v, .012, dur, .04); g.connect(horn.hin);
+  [lo, hi].forEach(f => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f * .97, t); o.frequency.linearRampToValueAtTime(f, t + .03); o.connect(g); o.start(t); o.stop(t + dur + .05); });
+}
+function playBuf(buf, v, rate, fType, fHz) {
+  const s = ctx.createBufferSource(), g = mkGain(v); s.buffer = buf; s.playbackRate.value = rate || 1;
+  if (fType) { const f = filt(fType, fHz, .7); s.connect(f); f.connect(g); } else s.connect(g);
+  g.connect(master); s.start();
+}
+/* أحداث المكينة: ترجع الدورات والدعسة لكل لحظة، وتنتهي لما ترجع null */
+const EV = {
+  start: t => t < .95 ? { rpm: 190 + 25 * Math.sin(t * 40), thr: .3, vol: .13, k: 12 } : t < 1.3 ? { rpm: 1750, thr: .9, vol: .2, k: 9 } : t < 2.6 ? { rpm: 860, thr: .1, vol: .1, k: 2.2 } : null,
+  stuck: t => t < 1.5 ? { rpm: 3300 + 900 * Math.abs(Math.sin(t * 4.2)), thr: 1, vol: .2, spray: 1, k: 5 } : t < 2.3 ? { rpm: 950, thr: .15, vol: .1, spray: .25, k: 3 } : null,
+  free: t => t < .9 ? { rpm: 4300, thr: 1, vol: .21, spray: 1, k: 6 } : t < 1.4 ? { rpm: 2500, thr: .6, vol: .16, k: 6 } : null,
+  win: t => { const b = [[.3, 3300, 1], [.6, 1100, 0], [.9, 3700, 1], [1.25, 1000, 0], [1.6, 4000, 1], [2.6, 880, .05]]; for (const [e, r, th] of b) if (t < e) return { rpm: r, thr: th, vol: th > .5 ? .2 : .1, k: th > .5 ? 7 : 4 }; return null; }
+};
+function startEv(n) { E.ev = EV[n]; E.evT = 0; }
 export function sfx(name) {
   if (!ctx || muted) return;
   switch (name) {
-    case 'tick': tone(900, .05, 'triangle', .12); tone(1300, .04, 'triangle', .07, .02); break;
-    case 'ok': [523, 659, 784, 1046].forEach((f, i) => tone(f, .35, 'triangle', .18, i * .09)); tone(2093, .5, 'sine', .06, .3); break;
-    case 'bad': tone(190, .38, 'sawtooth', .16, 0, 90); tone(140, .42, 'square', .08, .05, 70); break;
-    case 'buy': tone(1568, .12, 'square', .08); tone(2093, .3, 'square', .08, .09); burst(.06, .07, 'highpass', 5000, 1, 0); burst(.05, .06, 'highpass', 6000, 1, .1); break;
-    case 'deny': tone(260, .12, 'square', .1); tone(200, .2, 'square', .1, .13); break;
-    case 'start': { /* تشغيل المحرك */
-      const t = ctx.currentTime; for (let i = 0; i < 4; i++) burst(.13, .2, 'lowpass', 600, 1, i * .17); tone(60, 1.1, 'sawtooth', .14, .6, 110); burst(.7, .12, 'lowpass', 300, .7, .6); break; }
-    case 'stuck': { /* غراز: ثقل ورمل وأنين */
-      burst(1.1, .28, 'lowpass', 900, .7, 0, 150); tone(95, .9, 'sawtooth', .14, 0, 38); tone(52, 1.2, 'sine', .22, .05, 30); burst(.5, .12, 'bandpass', 2500, 1, .1); break; }
-    case 'free': burst(.9, .22, 'bandpass', 700, .8, 0, 2600); tone(70, .6, 'sawtooth', .12, 0, 160); burst(.35, .18, 'lowpass', 500, 1, .35); break;
-    case 'fuel': for (let i = 0; i < 5; i++) burst(.09, .13, 'bandpass', 700 + i * 80, 2, i * .11); break;
-    case 'night': tone(340, .45, 'sine', .08, 0, 300); tone(300, .6, 'sine', .08, .55, 250); break;
-    case 'rainstart': burst(1.6, .2, 'bandpass', 800, .5, 0, 3500); break;
-    case 'thunder': burst(3.2, .32, 'lowpass', 200, .5, 0, 60); burst(2.2, .2, 'lowpass', 90, .5, .3); break;
-    case 'win': [392, 523, 659, 784, 1046].forEach((f, i) => { tone(f, .5, 'triangle', .2, i * .13); tone(f / 2, .6, 'sine', .1, i * .13); }); [523, 659, 784, 1046].forEach(f => tone(f, 1.4, 'triangle', .1, .75)); break;
-    case 'horn': tone(392, .5, 'sawtooth', .1); tone(494, .5, 'sawtooth', .08); break;
+    case 'tick': burst(.025, .16, 'bandpass', 3200, 1.4); tone(1900, .03, 'sine', .05); break;
+    case 'ok': strike([1580, 4361, 8532], [.9, .45, .2], [1, .35, .12], .13); burst(.05, .05, 'highpass', 6000, .7); break;
+    case 'bad': tone(150, .34, 'sawtooth', .13, 0, 85); burst(.3, .08, 'lowpass', 400, .7); break;
+    case 'buy': strike([2870, 4410, 6080], [.28, .2, .12], [1, .55, .3], .08); strike([3260, 5020, 6930], [.24, .17, .1], [1, .5, .3], .07, .075); burst(.04, .06, 'highpass', 5000, 1, .07); break;
+    case 'deny': tone(170, .14, 'sine', .28, 0, 110); burst(.08, .12, 'lowpass', 700, .8); tone(160, .14, 'sine', .22, .14, 105); burst(.08, .1, 'lowpass', 650, .8, .14); break;
+    case 'start': { /* دينمو التشغيل يدوّر ثم تشتغل المكينة */
+      const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), f = filt('bandpass', 1100, 1.2); o.type = 'sawtooth'; o.frequency.setValueAtTime(120, t); o.frequency.linearRampToValueAtTime(175, t + .3); o.frequency.setValueAtTime(175, t + .85);
+      envG(g, t, .05, .05, .95, .08); o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + 1);
+      burst(.04, .2, 'bandpass', 2200, 1.5); startEv('start'); break; }
+    case 'stuck': /* السيارة تغوص: خبطة ثقيلة ورمل ينهال والمكينة تتعب */
+      burst(.45, .35, 'lowpass', 160, .9, 0, 70, BN); burst(1.2, .14, 'bandpass', 1800, .6, .05, 700, GR); startEv('stuck'); break;
+    case 'free': burst(.25, .2, 'lowpass', 220, .8, .5, 120, BN); startEv('free'); break;
+    case 'fuel': { /* سكب بنزين من جالون: قرقرة متقطعة */
+      burst(1.5, .07, 'bandpass', 900, .7, .05); let t = .05;
+      for (let i = 0; i < 8; i++) { const f0 = 160 + Math.random() * 120; tone(f0, .07, 'sine', .16, t, f0 * 2.3); burst(.04, .05, 'lowpass', 1400, .8, t); t += .12 + Math.random() * .1; }
+      break; }
+    case 'night': /* بومة تكوكي من بعيد */
+      [[0, .42], [.75, .3], [1.12, .55]].forEach(([w, d]) => { tone(318, d, 'sine', .07, w + .5, 292); burst(d, .025, 'bandpass', 320, 5, w + .5); }); break;
+    case 'rainstart': burst(2.2, .12, 'bandpass', 500, .6, 0, 1200, PN); break;
+    case 'thunder': { ensureRain(); let i = Math.floor(Math.random() * 3); if (!TH[i]) i = TH.findIndex(x => x); if (i < 0) { i = 1; TH[1] = thunderBuf(.5); } playBuf(TH[i], .75 - i * .15, .88 + Math.random() * .22, 'lowpass', i ? 900 : 6000); break; }
+    case 'win': honk(0, .16, 415, 498, .07); honk(.24, .16, 415, 498, .07); honk(.48, .7, 415, 498, .07); honk(.35, .5, 372, 447, .05); startEv('win'); break;
+    case 'horn': honk(0, .45, 415, 498, .07); break;
   }
+}
+/* حساب دورات المكينة: قيرات تطلع وتنزل وقت المشي، تفحيط وقت الغراز، وسلانسيه وقت الوقوف */
+function engineTarget(dt, s) {
+  if (E.ev) { E.evT += dt; const r = E.ev(E.evT); if (r) return r; E.ev = null; }
+  if (s.spinning) { E.gear = 0; const w = Math.sin(s.t * 2.3) * .55 + Math.sin(s.t * 5.3 + 1) * .3; return { rpm: 3900 + 700 * w, thr: .8 + .2 * Math.sin(s.t * 3.7), vol: .2, spray: 1, k: 5 }; }
+  if (s.moving) {
+    if (E.gear === 0) { E.gear = 1; E.shift = 0; }
+    if (E.shift > 0) { E.shift -= dt; return { rpm: E.shiftTo, thr: .1, vol: .12, roll: 1, k: 9 }; }
+    const top = [0, 3300, 3150, 2950][E.gear] || 0;
+    if (top && E.rpm >= top - 40) { E.shiftTo = E.rpm * [0, .56, .64, .7][E.gear]; E.gear++; E.shift = .3; return { rpm: E.shiftTo, thr: .1, vol: .12, roll: 1, k: 9 }; }
+    if (E.gear >= 4) { const h = Math.sin(s.t * .55) * .6 + Math.sin(s.t * 1.4) * .4; return { rpm: 2450 + 320 * h, thr: .55 + .3 * h, vol: .16, roll: 1, k: 2 }; }
+    return { rpm: top, thr: .9, vol: .17, roll: 1, lin: [0, 1750, 1050, 650][E.gear] };
+  }
+  E.gear = 0;
+  return { rpm: 790 + 25 * Math.sin(s.t * 1.7), thr: .08, vol: s.mode === 'race' ? .07 : 0, k: 1.8 };
 }
 /* كل إطار: يضبط الأصوات الدائمة حسب المشهد */
 export function audioFrame(dt, s) {
   if (!ctx || ctx.state !== 'running') return;
+  dt = Math.min(dt, .1);
   const env = s.env, now = ctx.currentTime;
   if (env !== lastEnv) { if (lastEnv === 'day' && env === 'night') sfx('night'); if (env === 'rain' && lastEnv !== 'rain') sfx('rainstart'); lastEnv = env; }
-  const m = muted ? 0 : 1;
-  tw(amb.wg.gain, (env === 'night' ? .1 : env === 'rain' ? .14 : .07) * (s.title ? .6 : 1), 0, .6);
-  tw(amb.rg.gain, env === 'rain' ? .1 : 0, 0, .8); tw(amb.rg2.gain, env === 'rain' ? .14 : 0, 0, .8);
-  tw(amb.cg.gain, env === 'night' ? .012 : 0, 0, 1.2);
-  amb.cm.gain.value = 0;
+  /* رياح */
+  tw(amb.wg.gain, (env === 'night' ? .07 : env === 'rain' ? .12 : .06) * (s.title ? .7 : 1), .8);
+  /* مطر */
+  if (env === 'rain' || wet) { const w = ensureRain(), on = env === 'rain' ? 1 : 0; tw(w.rg.gain, .22 * on, 1); tw(w.rg2.gain, .09 * on, 1.2); tw(w.rg3.gain, .015 * on, 1); }
+  /* صراصير الليل */
+  if (env === 'night' || nite) { const n = ensureNight(); tw(n.cg.gain, env === 'night' ? .045 : 0, 1.5); }
   /* رعد عشوائي مع المطر */
-  if (env === 'rain') { rainTimer -= dt; if (rainTimer < 0) { rainTimer = 12 + Math.random() * 16; sfx('thunder'); } }
-  /* المحرك */
-  const go = s.moving ? 1 : 0, spin = s.spinning ? 1 : 0, idle = (s.mode === 'race' && !s.moving) ? .06 : 0;
-  const tt = s.t, gear = .5 + .38 * Math.abs(Math.sin(tt * .42)), rpm = spin ? 1 : go ? gear : .22;
-  const base = 34 + rpm * 88;
-  [eng.o1, eng.o2].forEach((o, i) => o.frequency.setTargetAtTime(base * (i ? 1.01 : 1), now, .08)); eng.o3.frequency.setTargetAtTime(base * .5, now, .08);
-  eng.ef.frequency.setTargetAtTime(260 + rpm * 900, now, .1);
-  tw(eng.eg.gain, go || spin ? (spin ? .2 : .15 + .05 * rpm) : idle, 0, .18);
-  tw(eng.whg.gain, spin ? .018 : 0, 0, .12); eng.wh.frequency.setTargetAtTime(600 + rpm * 1100, now, .1);
-  tw(sandN.sg.gain, spin ? .14 : go ? .035 : 0, 0, .12); sandN.sf.frequency.setTargetAtTime(spin ? 1900 : 1200, now, .1);
-  /* طقطقة النار قرب المخيم */
-  crTimer -= dt; if (crTimer < 0) { crTimer = .04 + Math.random() * .2; if (s.campNear > 0 && env !== 'rain') { const k = s.campNear; const t = now, src = ctx.createBufferSource(); src.buffer = NB; const f = filt('bandpass', 1800 + Math.random() * 3500, 3), g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05 * k * Math.random(), t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .03 + Math.random() * .05); src.connect(f); f.connect(g); g.connect(master); src.start(t, Math.random() * 2); src.stop(t + .12); } }
+  if (env === 'rain') { thunderT -= dt; if (thunderT < 0) { thunderT = 10 + Math.random() * 18; sfx('thunder'); } } else thunderT = 3 + Math.random() * 4;
+  /* المكينة */
+  const g = engineTarget(dt, s);
+  if (g.lin) E.rpm = Math.min(g.rpm, E.rpm + g.lin * dt); else E.rpm += (g.rpm - E.rpm) * (1 - Math.exp(-dt * (g.k || 3)));
+  const rpm = E.rpm, thr = g.thr;
+  eng.es.playbackRate.setTargetAtTime(Math.max(.15, rpm / REF), now, .04);
+  eng.drive.gain.setTargetAtTime(.7 + thr * 1.6, now, .08);
+  eng.elp.frequency.setTargetAtTime(Math.min(5500, 850 + thr * 1500 + Math.max(0, rpm - 750) * .5), now, .08);
+  tw(eng.eg.gain, g.vol, .15);
+  tw(eng.rg.gain, g.vol ? thr * Math.min(1, rpm / 4000) * .05 : 0, .12); eng.roar.frequency.setTargetAtTime(500 + rpm * .12, now, .1);
+  /* الكفرات والرمل */
+  const spray = g.spray || 0, roll = g.roll ? 1 : 0;
+  tw(tyre.sprG.gain, spray * .17, .1); tw(tyre.digG.gain, spray * .14, .12);
+  tw(tyre.rollG.gain, roll * .07, .3); tw(tyre.crG.gain, roll * .025, .3);
+  /* نار المخيم: هدير وطقطقة */
+  tw(camp.fg.gain, s.campNear > 0 && env !== 'rain' ? .035 * s.campNear : 0, .5);
+  crT -= dt; if (crT < 0) { crT = .04 + Math.random() * .2; if (s.campNear > 0 && env !== 'rain') { const k = s.campNear, t = now, src = ctx.createBufferSource(); src.buffer = WN; const f = filt('bandpass', 1800 + Math.random() * 3500, 3), gg = ctx.createGain(); gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(.05 * k * Math.random(), t + .004); gg.gain.exponentialRampToValueAtTime(.0001, t + .03 + Math.random() * .05); src.connect(f); f.connect(gg); gg.connect(master); src.start(t, Math.random() * 2); src.stop(t + .12); } }
 }
