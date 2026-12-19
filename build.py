@@ -179,7 +179,7 @@ def build():
                        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
                        '<title>%s</title>\n'
                        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-                       '<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">\n%s'
+                       '<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">\n%s'
                        '<style>%s</style>\n</head>\n<body>\n<div class="wrap" id="app"></div>\n<script>\n%s</script>\n</body>\n</html>\n'
                        ) % (br['title'], meta, css, body)
     os.makedirs(OUT, exist_ok=True)
