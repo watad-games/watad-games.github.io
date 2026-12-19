@@ -43,7 +43,7 @@ export function sfx(name) {
   if (!ctx || muted) return;
   switch (name) {
     case 'tick': tone(900, .05, 'triangle', .1); break;
-    case 'ok': tone(880, .25, 'sine', .16); tone(1320, .32, 'sine', .1, .07); break;
+    case 'ok': tone(1580, .9, 'sine', .13); tone(4361, .45, 'sine', .045); tone(8532, .2, 'sine', .016); break;
     case 'bad': tone(180, .35, 'sawtooth', .13, 0, 95); break;
     case 'coin': for (let i = 0; i < 5; i++) { const w = i * .07 + Math.random() * .03; tone(2100 + Math.random() * 900, .16, 'triangle', .07, w); tone(4200 + Math.random() * 600, .08, 'sine', .03, w); } break;
     case 'build': for (let i = 0; i < 4; i++) thud(i * .17, .3 - i * .04); burst(1.1, .16, 'lowpass', 500, .6, .6, 120, true); break;
