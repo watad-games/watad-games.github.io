@@ -1265,7 +1265,7 @@ function optTiles(o,c,opt){opt=opt||{};return '<div class="kopts">'+o.map(functi
 /* الألغاز ما تنعرض في الألعاب اللي فيها خيارات */
 function isRiddle(r){return !!r&&(r[0]==="غ"||/^لغز/.test(String(r[1]))||/^ما (الشيء|هو الشيء|الوضع|هو الموضع) (الذي|الوحيد)/.test(String(r[1])));}
 function kaPool(){return allIds().filter(function(id){var r=Q(id);return r&&r[2]&&String(r[2]).length<=34&&!isRiddle(r);});}
-/* مسابقة الطلاب: ثلث الأسئلة من أسئلة وتد والباقي أسئلة عامة سهلة ومنوعة */
+/* مسابقة الطلاب: ثلث الأسئلة من الباقة الخاصة والباقي أسئلة عامة سهلة ومنوعة */
 function kidIds(g){var K=(typeof KIDQ!=="undefined"&&KIDQ)||{};return (K[g]||[]).map(function(i){return "b"+i;}).filter(function(id){return !!Q(id);});}
 function kidDeck(n){var w=kidIds("w"),o=kidIds("o");shuf(w);shuf(o);var nw=Math.min(w.length,Math.round(n/3)),d=w.slice(0,nw).concat(o.slice(0,n-nw));if(d.length<n)d=d.concat(w.slice(nw,nw+n-d.length));shuf(d);return d;}
 function kaStart(){var k=G.ka;if(k.kid&&kidIds("o").length){k.deck=kidDeck(k.n);}else{var p=preferFresh(kaPool());shuf(p);k.deck=grpUniq(p).slice(0,k.n);}k.k=0;k.lb={};k.nm={};k.on=true;k.done=false;kaNext();}
