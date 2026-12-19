@@ -142,11 +142,35 @@ def build():
     catids = sorted(f[:-5] for f in os.listdir(catd) if f.endswith('.webp')) if os.path.isdir(catd) else []
     qimg, qcred = qimages()
     head_extra = os.path.join(BRAND, 'head.html')
+    # ملفات تبقى مخزنة في الجهاز بين التحديثات (للعب بدون نت)، وكل ملف ببصمته عشان لو تغيّر يتحدّث
+    assets = {}
+
+    def fh(path):
+        return hashlib.sha1(rd(path, 'rb')).hexdigest()[:10]
+    for name in ('enjad3d.js', 'madina3d.js'):
+        if os.path.exists(os.path.join(SRC, name)):
+            assets[name] = fh(os.path.join(SRC, name))
+    if br.get('fb') and os.path.exists(os.path.join(SRC, 'fbsdk.js')):
+        assets['fbsdk.js'] = fh(os.path.join(SRC, 'fbsdk.js'))
+    for k in covids:
+        assets['covers/%s.webp' % k] = fh(os.path.join(covd, k + '.webp'))
+    for k in catids:
+        assets['catimg/%s.webp' % k] = fh(os.path.join(catd, k + '.webp'))
+    for f in sorted(set(f for x in qimg.values() for f in x if f)):
+        assets['qimg/' + f] = fh(os.path.join(SRC, 'qimg', f))
+    carsd = os.path.join(SRC, 'enjad3d', 'cars')
+    if os.path.isdir(carsd):
+        for f in sorted(os.listdir(carsd)):
+            if os.path.isfile(os.path.join(carsd, f)):
+                assets['enjad-cars/' + f] = fh(os.path.join(carsd, f))
+    must = [n for n in ('enjad3d.js', 'madina3d.js') if n in assets]
+    offa = {'v': hashlib.sha1(json.dumps(assets, sort_keys=True).encode()).hexdigest()[:10], 'a': sorted(assets),
+            'c': '%s-assets' % br.get('cache', br['id'])}
     pages = {}
     for name, online in (('index.html', True), ('offline.html', False)):
         covmap = {k: ('covers/%s.webp' % k if online else 'data:image/webp;base64,' + b64(os.path.join(covd, k + '.webp'))) for k in covids}
         catmap = {chr(int(k[1:], 16)): ('catimg/%s.webp' % k if online else 'data:image/webp;base64,' + b64(os.path.join(catd, k + '.webp'))) for k in catids}
-        body = 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var BR=%s;\n' % js(BR) + ('' if online else 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + app.replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
+        body = ('var OFFA=%s;\n' % js(offa) if online else '') + 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var BR=%s;\n' % js(BR) + ('' if online else 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + app.replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
         meta = ''
         if online:
             meta = (rd(head_extra) if os.path.exists(head_extra) else '') + \
@@ -164,7 +188,8 @@ def build():
             f.write(html)
     ver = hashlib.sha1(pages['index.html'].encode()).hexdigest()[:10]
     with open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8') as f:
-        f.write(rd(os.path.join(SRC, 'sw.js')).replace('__CACHE__', '%s-%s' % (br.get('cache', br['id']), ver)))
+        f.write(rd(os.path.join(SRC, 'sw.js')).replace('__CACHE__', '%s-%s' % (br.get('cache', br['id']), ver))
+                .replace('__ACACHE__', offa['c']).replace('__ASSETS__', js(assets)).replace('__MUST__', js(must)))
     man = dict(br.get('manifest', {}), start_url='./', scope='./', display='standalone', dir='rtl', lang='ar',
                background_color='#070a0d', theme_color='#070a0d',
                icons=[{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'}])
