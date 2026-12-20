@@ -1580,7 +1580,7 @@ function rhState(){var x=G.rh,on=x.on&&x.pos&&x.pos.length===G.teams.length;
  return {mode:!on?"title":x.st==="end"?"end":"race",len:x.len||20,sp:RHS,focus:x.turn||0,win:on?x.win:-1,teams:G.teams.map(function(_,t){return {name:tname(t),col:COL[t%8],pos:on?x.pos[t]:0,gold:!!(on&&x.gold[t])};})};}
 function rhSync(shown){
  var on=!!shown&&rhFSon(),host=document.getElementById("rh3d");
- if(!on){if(host)host.style.display="none";if(window.RH3D)RH3D.unmount();return;}
+ if(!on){if(host)host.style.display="none";if(window.RH3D)RH3D.unmount();g3Sync();return;}
  document.documentElement.classList.add("njfs");
  if(!host){host=document.createElement("div");host.id="rh3d";document.body.insertBefore(host,document.body.firstChild);}
  host.style.display="";
@@ -1778,6 +1778,10 @@ function njShop(){var x=G.nj,t=x.shop,m=x.tm[t];if(t<0||!m)return '';
   h+='<div class="njit'+(own?' own':'')+'"><div class="njim">'+njIcon(i.k,64)+'</div><b>'+i.n+'</b><small>'+i.d+'</small><div class="njpr">'+(own?'✓ عندهم':ar(i.p)+' ريال')+'</div>'+(own?'':'<button class="'+(can?'g':'')+'" data-a="njbuy" data-k="'+i.k+'" '+(can?'':'disabled')+'>'+(can?'اشترِ':'الريالات ما تكفي')+'</button>')+'</div>';});
  return h+'</div></div></div>';}
 /* ===== إنجاد بملء الشاشة: عالم ثلاثي الأبعاد + واجهة ألعاب ===== */
+/* أصوات الألعاب ثلاثية الأبعاد (إنجاد، القافلة، مدينة الأسرة): تسكت لما تطلع من اللعبة وترجع لما تدخلها */
+var G3A=[];(function(){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{var W=class extends C{constructor(o){super(o);G3A.push(this);}};if(window.AudioContext)window.AudioContext=W;else window.webkitAudioContext=W;var r0=C.prototype.resume;C.prototype.resume=function(){if(G3A.indexOf(this)>=0&&this!==AC&&!g3On())return Promise.resolve();return r0.apply(this,arguments);};}catch(e){}})();
+function g3On(){return [].some.call(document.querySelectorAll("#nj3d,#md3d,#rh3d"),function(h){return h.style.display!=="none";});}
+function g3Sync(){var on=g3On();G3A.forEach(function(c){if(c===AC)return;try{if(!on&&c.state==="running")c.suspend();else if(on&&c.state==="suspended"&&!document.hidden)c.resume();}catch(e){}});}
 var NJL=null,NJTH={};
 function njGL(){if(njGL.v==null){try{var c=document.createElement("canvas");njGL.v=!!(c.getContext("webgl2")||c.getContext("webgl"));}catch(e){njGL.v=false;}}return njGL.v;}
 function njFSon(){return G.v==="nj"&&!REMOTE&&!window.WOFFILE&&njGL()&&!L.nj2d;}
@@ -1788,7 +1792,7 @@ function njState(){var x=G.nj,on=x.on&&x.tm&&x.tm.length===G.teams.length;
  return st;}
 function njSync(shown){
  var on=!!shown&&njFSon(),host=document.getElementById("nj3d");document.documentElement.classList.toggle("njfs",on);
- if(!on){if(host)host.style.display="none";if(window.NJ3D)NJ3D.unmount();return;}
+ if(!on){if(host)host.style.display="none";if(window.NJ3D)NJ3D.unmount();g3Sync();return;}
  if(!host){host=document.createElement("div");host.id="nj3d";document.body.insertBefore(host,document.body.firstChild);}
  host.style.display="";
  if(!window.NJ3D){if(!NJL){NJL=document.createElement("script");NJL.src="enjad3d.js";NJL.onload=function(){render();};NJL.onerror=function(){njGL.v=false;render();};document.head.appendChild(NJL);}return;}
@@ -1948,7 +1952,7 @@ function mdState(){var x=G.md,on=mdOn();
  return st;}
 function mdSync(shown){
  var on=!!shown&&mdFSon(),host=document.getElementById("md3d");if(on)document.documentElement.classList.add("njfs");
- if(!on){if(host)host.style.display="none";if(window.MD3D)MD3D.unmount();return;}
+ if(!on){if(host)host.style.display="none";if(window.MD3D)MD3D.unmount();g3Sync();return;}
  if(!host){host=document.createElement("div");host.id="md3d";document.body.insertBefore(host,document.body.firstChild);}
  host.style.display="";
  if(!window.MD3D){if(!MDL){MDL=document.createElement("script");MDL.src="madina3d.js";MDL.onload=function(){APPH=null;render();};MDL.onerror=function(){L.md2d=true;render();};document.head.appendChild(MDL);}return;}
@@ -3780,7 +3784,7 @@ function fxTilt(ev){if(ev.pointerType!=="mouse")return;var c=ev.target.closest&&
 function fxBg(){if(document.getElementById("fxbg"))return;var d=document.createElement("div");d.id="fxbg";d.setAttribute("aria-hidden","true");d.innerHTML="<i></i><i></i><i></i>";document.body.insertBefore(d,document.body.firstChild);document.documentElement.classList.add("fxon");}
 if(FX.on){try{fxBg();}catch(_){}document.addEventListener("pointermove",fxTilt,{passive:true});document.addEventListener("pointerleave",function(){if(FXT)FXT.classList.remove("fxtilt");FXT=null;});}
 document.addEventListener("pointerdown",fxRipple,{passive:true});
-var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh">')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}try{rhSync(h.indexOf('<div class="njh rhh">')>=0);}catch(e){}if(h===APPH&&app.firstChild)return;APPH=h;var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});try{fxPre();}catch(_){}app.innerHTML=h;try{fxPost();}catch(_){}sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
+var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh">')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}try{rhSync(h.indexOf('<div class="njh rhh">')>=0);}catch(e){}try{g3Sync();}catch(e){}if(h===APPH&&app.firstChild)return;APPH=h;var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});try{fxPre();}catch(_){}app.innerHTML=h;try{fxPost();}catch(_){}sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
 function renderInner(){
  app.classList.toggle("tv",!!L.tv);a11yApply();
  if(/demo=1/.test(location.hash)){var dgm=(location.hash.match(/[&#]g=(\w+)/)||[])[1],hmI=hmGet()==="ind",fresh=!G.teams.length||hmI!==!!G.indiv;if(fresh){G.indiv=hmI;if(hmI){L.nTeams=4;L.names=["","","",""];}else{L.nTeams=2;L.names=["الصقور","النمور"];}L.embs=[];L.cols=null;G.players=G.players||8;mk();}if(G.grp)grpEnd();G.v=(fresh&&hmI&&!dgm)?"setup":"home";if(dgm&&GAMES.some(function(x){return x.id===dgm;})){if(SOLOG.indexOf(dgm)>=0&&!G.indiv)G.indiv=true;try{startGame(dgm);}catch(_){G.v="home";}}saveLocal();try{history.replaceState(null,"",location.pathname+location.search+"#solo");}catch(_){}if(fresh)setTimeout(function(){toast("👋 هذي جلسة تجريبية، اختر أي لعبة وجرّب");},400);}document.documentElement.classList.toggle("tvh",!!L.tv);document.documentElement.setAttribute("data-occ",G.theme||"def");
