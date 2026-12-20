@@ -18,6 +18,7 @@ import json
 import os
 import shutil
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
@@ -122,6 +123,7 @@ def build():
     br = json.loads(rd(os.path.join(BRAND, 'brand.json')))
     cats, bank, wrong, grp = questions(br)
     BR = {k: v for k, v in br.items() if k not in ('css', 'manifest', 'keepPack', 'packMode', 'cache')}
+    BR['built'] = time.strftime('%Y-%m-%d %H:%M', time.gmtime(time.time() + 3 * 3600))
     BR['logo'] = 'data:image/webp;base64,' + b64(os.path.join(BRAND, 'logo.webp'))
     fonts = '\n'.join('@font-face{font-family:"%s";font-style:normal;font-display:swap;font-weight:%d;src:url(data:font/woff2;base64,%s) format("woff2");unicode-range:%s}'
                       % (fam, w, b64(os.path.join(SRC, 'fonts', f + '.woff2')), rng) for fam, w, f, rng in FONTS)
@@ -134,7 +136,7 @@ def build():
     if os.path.exists(kf):
         kd = json.loads(rd(kf))
         kids = {g: [pos[q] for q in kd.get(g, []) if q in pos] for g in ('w', 'o')}
-    data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\nvar QGRP=%s;\nvar KIDQ=%s;\n' % (js(cats), js(bank), js(wrong), js(grp), js(kids))
+    data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\nvar QGRP=%s;\nvar KIDQ=%s;\nvar QIDS=%s;\n' % (js(cats), js(bank), js(wrong), js(grp), js(kids), js(BANKIDS))
     app = app.replace('/*@@DATA@@*/', data, 1)
     covd = os.path.join(SRC, 'covers')
     covids = sorted(f[:-5] for f in os.listdir(covd) if f.endswith('.webp')) if os.path.isdir(covd) else []
