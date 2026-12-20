@@ -587,30 +587,34 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .sc.pvmeRow{outline:3px solid var(--ct,var(--c1));outline-offset:-1px}
 .pv .sc:not([style]){border-inline-start-color:var(--c1)}
 /* قوة الذاكرة: بطاقات تنقلب */
-.mmgrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px auto;max-width:720px;perspective:1100px}
-.mmgrid2.mmsm{max-width:440px;gap:8px}
-.tv .mmgrid2{max-width:1100px;gap:18px}.tv .mmgrid2.mmsm{max-width:620px}
-.mmcard{aspect-ratio:1/1.08;position:relative}
+.mmgrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(4px,1.2vw,12px);margin:14px auto;max-width:720px;perspective:1100px}
+.mmgrid2.mmsm{gap:clamp(3px,.8vw,8px)}
+.tv .mmgrid2{max-width:1500px!important;gap:16px}.tv .mmgrid2.mmsm{max-width:900px!important}
+.mmcard{aspect-ratio:1/1.08;position:relative;container-type:inline-size}
 .mmin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s;transform:rotateY(0)}
 .mmcard.on .mmin{transform:rotateY(180deg)}
-.mmbk,.mmfc{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;overflow:hidden}
+.mmbk,.mmfc{position:absolute;inset:0;border-radius:clamp(6px,10cqi,16px);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;overflow:hidden}
 .mmfc{transform:rotateY(180deg)}
-.mmart{width:84%;height:84%;display:block;margin-bottom:6%}
+.mmemo{font-size:52cqi;line-height:1;margin-bottom:8%;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.mmart{width:84%;height:84%;display:block;margin-bottom:6%;overflow:visible;filter:drop-shadow(0 2px 0 rgba(0,0,0,.1)) drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+.mmart :is(path,rect,circle,ellipse):not(.sd):not([stroke]){stroke:rgba(20,12,8,.28);stroke-width:1.6;stroke-linejoin:round}
+.mmn .mmart :is(path,rect,circle,ellipse):not(.sd):not([stroke]){stroke:rgba(0,0,0,.45)}
+.mmemo{filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
 .mmfi .mmin{animation:mmfi .6s cubic-bezier(.3,1.4,.5,1) var(--d) both}
 .mmfo .mmin{animation:mmfo .55s ease-in var(--d) both}
 @keyframes mmfi{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
 @keyframes mmfo{from{transform:rotateY(180deg)}to{transform:rotateY(0)}}
 /* وتد: ظهر السدو */
-.mmw .mmbk{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2224%22%3E%3Crect%20width%3D%2228%22%20height%3D%2224%22%20fill%3D%22%239e1b22%22/%3E%3Cpath%20d%3D%22M0%2024L7%2010L14%2024Z%22%20fill%3D%22%23f3e6cf%22/%3E%3Cpath%20d%3D%22M14%2024L21%2010L28%2024Z%22%20fill%3D%22%231b1410%22/%3E%3Cpath%20d%3D%22M0%200L7%208L14%200Z%22%20fill%3D%22%231b1410%22/%3E%3Cpath%20d%3D%22M14%200L21%208L28%200Z%22%20fill%3D%22%23f3e6cf%22/%3E%3C/svg%3E");background-size:28px 24px;border:5px solid #f3e6cf;box-shadow:0 0 0 2px #1b1410,0 10px 22px -10px rgba(0,0,0,.6)}
-.mmw .mmbk span{width:46%;aspect-ratio:1;display:grid;place-items:center;background:#f3e6cf;color:#9e1b22;border-radius:12px;transform:rotate(45deg);font-family:Lalezar,Readex Pro,sans-serif;font-size:clamp(1.7rem,6vw,3rem);box-shadow:0 0 0 3px #1b1410}
+.mmw .mmbk{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2224%22%3E%3Crect%20width%3D%2228%22%20height%3D%2224%22%20fill%3D%22%239e1b22%22/%3E%3Cpath%20d%3D%22M0%2024L7%2010L14%2024Z%22%20fill%3D%22%23f3e6cf%22/%3E%3Cpath%20d%3D%22M14%2024L21%2010L28%2024Z%22%20fill%3D%22%231b1410%22/%3E%3Cpath%20d%3D%22M0%200L7%208L14%200Z%22%20fill%3D%22%231b1410%22/%3E%3Cpath%20d%3D%22M14%200L21%208L28%200Z%22%20fill%3D%22%23f3e6cf%22/%3E%3C/svg%3E");background-size:28px 24px;border:clamp(2px,3.5cqi,5px) solid #f3e6cf;box-shadow:0 0 0 2px #1b1410,0 10px 22px -10px rgba(0,0,0,.6)}
+.mmw .mmbk span{width:46%;aspect-ratio:1;display:grid;place-items:center;background:#f3e6cf;color:#9e1b22;border-radius:12px;transform:rotate(45deg);font-family:Lalezar,Readex Pro,sans-serif;font-size:32cqi;box-shadow:0 0 0 2px #1b1410}
 .mmbk span i{font-style:normal;line-height:1}.mmw .mmbk span i{transform:rotate(-45deg)}
-.mmw .mmfc{background:radial-gradient(circle at 50% 40%,#fffaf0,#f1dfc2);border:5px solid #f3e6cf;box-shadow:inset 0 0 0 2px #9e1b22,0 0 0 2px #1b1410,0 10px 22px -10px rgba(0,0,0,.6)}
-.mmw .mmfc::before{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2224%22%3E%3Crect%20width%3D%2228%22%20height%3D%2224%22%20fill%3D%22%239e1b22%22/%3E%3Cpath%20d%3D%22M0%2024L7%2010L14%2024Z%22%20fill%3D%22%23f3e6cf%22/%3E%3Cpath%20d%3D%22M14%2024L21%2010L28%2024Z%22%20fill%3D%22%231b1410%22/%3E%3Cpath%20d%3D%22M0%200L7%208L14%200Z%22%20fill%3D%22%231b1410%22/%3E%3Cpath%20d%3D%22M14%200L21%208L28%200Z%22%20fill%3D%22%23f3e6cf%22/%3E%3C/svg%3E");background-size:14px 12px}
+.mmw .mmfc{background:radial-gradient(circle at 50% 40%,#fffaf0,#f1dfc2);border:clamp(2px,3.5cqi,5px) solid #f3e6cf;box-shadow:inset 0 0 0 2px #9e1b22,0 0 0 2px #1b1410,0 10px 22px -10px rgba(0,0,0,.6)}
+.mmw .mmfc::before{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(4px,8cqi,12px);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2224%22%3E%3Crect%20width%3D%2228%22%20height%3D%2224%22%20fill%3D%22%239e1b22%22/%3E%3Cpath%20d%3D%22M0%2024L7%2010L14%2024Z%22%20fill%3D%22%23f3e6cf%22/%3E%3Cpath%20d%3D%22M14%2024L21%2010L28%2024Z%22%20fill%3D%22%231b1410%22/%3E%3Cpath%20d%3D%22M0%200L7%208L14%200Z%22%20fill%3D%22%231b1410%22/%3E%3Cpath%20d%3D%22M14%200L21%208L28%200Z%22%20fill%3D%22%23f3e6cf%22/%3E%3C/svg%3E");background-size:14px 12px}
 /* ندّ: ظهر الحلبة */
 .mmn .mmbk{background:repeating-linear-gradient(135deg,#0b0c0d 0 14px,#16191c 14px 28px);border:2px solid #c8ff2e;border-radius:6px}
-.mmn .mmbk span{width:48%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#c8ff2e;color:#0b0c0d;font-family:Lalezar,Readex Pro,sans-serif;font-size:clamp(1.7rem,6vw,3rem);box-shadow:0 0 24px -4px #c8ff2e}
+.mmn .mmbk span{width:48%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#c8ff2e;color:#0b0c0d;font-family:Lalezar,Readex Pro,sans-serif;font-size:32cqi;box-shadow:0 0 24px -4px #c8ff2e}
 .mmn .mmfc{background:radial-gradient(circle at 50% 30%,#2a3036,#111316 70%);border:2px solid #c8ff2e;border-radius:6px}
-.mmn .mmbk::after,.mmn .mmfc::after{content:"";position:absolute;top:0;left:0;border-top:22px solid #c8ff2e;border-right:22px solid transparent}
+.mmn .mmbk::after,.mmn .mmfc::after{content:"";position:absolute;top:0;left:0;border-top:14cqi solid #c8ff2e;border-right:14cqi solid transparent}
 .mmn .mmfc::before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#ff5a1f,#c8ff2e)}
 .mmcard.hl .mmfc{animation:mmglow 1.2s ease-in-out infinite alternate}
 .mmw .mmcard.hl{filter:drop-shadow(0 0 12px #ffc531)}
