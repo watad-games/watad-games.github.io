@@ -655,9 +655,6 @@ html.njfs.tvh{font-size:17px}
 .crs .crl{position:absolute;top:8px;left:10px;width:28px;height:28px;border-radius:50%;background:var(--c3);color:#17121b;display:grid;place-items:center;font-weight:900}
 .crs.hit{border:3px solid #16a34a}.crs.off{opacity:.45}
 .tv .crs b{font-size:1.8rem}.tv .crs small{font-size:1.2rem}
-.mmgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px auto;max-width:560px}
-.mmcell{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:2.6rem;box-shadow:var(--sh)}
-.tv .mmgrid{max-width:900px}.tv .mmcell{font-size:4.6rem}
 
 .crstory{font-size:1.1rem;line-height:1.9;margin:0}
 .crscene{position:relative;height:250px;border-radius:16px;margin:10px 0;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden}
