@@ -797,7 +797,7 @@ var OVRK=BR.sp+"ovr_"+BR.id,OVR={},OVRC={};
 try{OVR=JSON.parse(localStorage.getItem(OVRK)||"{}")||{};}catch(e){OVR={};}
 function ovrOf(i){var k=bkey(i);return OVR[k]||EOVR[k]||null;}
 function ovrApply(i,b){var o=ovrOf(i);if(!o||!(o.q||o.a||o.l||o.c))return b;if(OVRC[i])return OVRC[i];var a=o.a||b[2];return (OVRC[i]=[o.c&&CATN[o.c]?o.c:b[0],o.q||b[1],a,a!==b[2]?(b[3]==="-"?"-":undefined):b[3],b[4],[200,400,600].indexOf(+o.l)>=0?+o.l:b[5],b[6]]);}
-function isHidden(i){if(ADEAD[i])return true;var o=ovrOf(i);if(o&&o.h)return true;var r=BANK[i];if(r&&typeof G!=="undefined"&&G){if(r[4]==="w")return !G.wonly||!!(G.wx&&G.wx[i]);if(G.wonly)return true;}return false;}
+function isHidden(i){if(ADEAD[i])return true;var o=ovrOf(i);if(o&&o.h)return true;if(ECATH[(o?ovrApply(i,BANK[i]):BANK[i])[0]])return true;var r=BANK[i];if(r&&typeof G!=="undefined"&&G){if(r[4]==="w")return !G.wonly||!!(G.wx&&G.wx[i]);if(G.wonly)return true;}return false;}
 function hasWpk(){return BANK.some(function(r){return r[4]==="w";});}
 function wpkCount(){var n=0,on=0;BANK.forEach(function(r,i){if(r[4]==="w"){n++;if(!(G.wx&&G.wx[i]))on++;}});CUSTOM.forEach(function(c){if(c.w){n++;on++;}});return {n:n,on:on};}
 function wpkBox(){if(!hasWpk())return "";var on=!!G.wonly,c=wpkCount();return '<div class="card wpk'+(on?' on':'')+'"><div class="top" style="align-items:center;margin:0"><b>📦 أسئلة '+esc(BR.name)+'</b><span class="muted" style="font-size:.85rem">'+ar(c.on)+(c.on!==c.n?' من '+ar(c.n):'')+' سؤال</span><div class="sp"></div>'+(CANEDIT?'<button class="sm" data-a="wsel">🗂️ اختر الأسئلة</button>':'')+'<button class="sm'+(on?" g":"")+'" data-a="wpk">'+(on?"✅ مفعّلة":"⬜ مقفلة")+'</button></div><p class="muted" style="margin:6px 0 0;font-size:.85rem">'+(on?"كل ألعاب الأسئلة الحين من أسئلة "+esc(BR.name)+" فقط، وفئات سين جيم هي فئاتها. ألعاب مثل الترتيب والقرآن تبقى عادية.":"فعّلها وتصير الأسئلة من أسئلة "+esc(BR.name)+" فقط.")+'</p></div>';}
@@ -812,7 +812,7 @@ function ovrSet(k,val){if(val)OVR[k]=val;else delete OVR[k];ovrLocal();
    PUB: التعديلات المنشورة للكل. DRAFT: تعديلات وضع المطور اللي ما انتشرت بعد (تظهر بس في جهاز المطور).
    ovr: تعديل/إخفاء سؤال بمفتاحه، add: أسئلة جديدة، games: إخفاء لعبة أو تغيير اسمها ووصفها. */
 var PUBK=BR.sp+"pub_"+BR.id,DRK=BR.sp+"draft_"+BR.id,PUB={},DRAFT={},EOVR={},EADD={},ADEAD={},GAMES0=null;
-function eNorm(x){x=x&&typeof x==="object"?x:{};return {v:x.v||0,ovr:x.ovr&&typeof x.ovr==="object"?x.ovr:{},add:Array.isArray(x.add)?x.add:[],games:x.games&&typeof x.games==="object"?x.games:{}};}
+function eNorm(x){x=x&&typeof x==="object"?x:{};return {v:x.v||0,ovr:x.ovr&&typeof x.ovr==="object"?x.ovr:{},add:Array.isArray(x.add)?x.add:[],games:x.games&&typeof x.games==="object"?x.games:{},cats:x.cats&&typeof x.cats==="object"&&!Array.isArray(x.cats)?x.cats:{},order:Array.isArray(x.order)?x.order:null,flagDone:x.flagDone&&typeof x.flagDone==="object"&&!Array.isArray(x.flagDone)?x.flagDone:{},notice:typeof x.notice==="string"?x.notice:undefined};}
 try{PUB=eNorm(JSON.parse(localStorage.getItem(PUBK)||"null"));}catch(e){PUB=eNorm(null);}
 if(typeof PUBE!=="undefined"&&PUBE&&(PUBE.v||0)>PUB.v)PUB=eNorm(PUBE);
 try{DRAFT=eNorm(JSON.parse(localStorage.getItem(DRK)||"null"));}catch(e){DRAFT=eNorm(null);}
@@ -820,17 +820,23 @@ try{DRAFT=eNorm(JSON.parse(localStorage.getItem(DRK)||"null"));}catch(e){DRAFT=e
 function eMerge(base,d){var o=eNorm(JSON.parse(JSON.stringify(base)));
  Object.keys(d.ovr).forEach(function(k){if(d.ovr[k])o.ovr[k]=d.ovr[k];else delete o.ovr[k];});
  Object.keys(d.games).forEach(function(k){if(d.games[k])o.games[k]=d.games[k];else delete o.games[k];});
+ Object.keys(d.cats).forEach(function(k){if(d.cats[k])o.cats[k]=d.cats[k];else delete o.cats[k];});
+ Object.keys(d.flagDone).forEach(function(k){o.flagDone[k]=d.flagDone[k];});if(d.order)o.order=d.order;if(d.notice!==undefined)o.notice=d.notice||undefined;
  d.add.forEach(function(x){var j=-1;o.add.forEach(function(y,n){if(y.id===x.id)j=n;});if(x.del){if(j>=0)o.add.splice(j,1);}else if(j>=0)o.add[j]=x;else o.add.push(x);});
  return o;}
-function eDraftN(){return Object.keys(DRAFT.ovr).length+DRAFT.add.length+Object.keys(DRAFT.games).length;}
+function eDraftN(){return Object.keys(DRAFT.ovr).length+DRAFT.add.length+Object.keys(DRAFT.games).length+Object.keys(DRAFT.cats).length+Object.keys(DRAFT.flagDone).length+(DRAFT.order?1:0)+(DRAFT.notice!==undefined?1:0);}
 function eSave(){try{localStorage.setItem(PUBK,JSON.stringify(PUB));localStorage.setItem(DRK,JSON.stringify(DRAFT));}catch(e){}}
-function eApply(){var E=devOn()?eMerge(PUB,DRAFT):PUB;EOVR=E.ovr;OVRC={};LMAP=null;
+var ECATH={},ETRY={},TMDEF0=null,ENOTE="",EFLD={};
+function eApply(){var E=devOn()?eMerge(PUB,DRAFT):PUB;EOVR=E.ovr;OVRC={};LMAP=null;ENOTE=E.notice||"";EFLD=E.flagDone||{};ECATH={};Object.keys(E.cats||{}).forEach(function(k){if(E.cats[k]&&E.cats[k].h)ECATH[k]=1;});
+ if(typeof TMDEF!=="undefined"){if(!TMDEF0)TMDEF0=Object.assign({},TMDEF);Object.keys(TMDEF0).forEach(function(k){var o=E.games[k];TMDEF[k]=o&&+o.tm>0?+o.tm:TMDEF0[k];});}
+ ETRY={};Object.keys(E.games).forEach(function(k){if(E.games[k]&&+E.games[k].tr>0)ETRY[k]=+E.games[k].tr;});
  var live={};E.add.forEach(function(x){if(!x||!x.id||!x.q||!x.a||!CATN[x.c])return;live[x.id]=1;var l=[200,400,600].indexOf(+x.l)>=0?+x.l:400,row=[x.c,String(x.q),String(x.a),undefined,null,l,null],i=EADD[x.id];
   if(i==null){i=BANK.length;BANK.push(row);EADD[x.id]=i;}else BANK[i]=row;BK[i]=undefined;delete ADEAD[i];
   if(Array.isArray(x.w)&&x.w.length>=3&&typeof WRONG!=="undefined")WRONG[row[1]+"\u2016"+row[2].trim()]=x.w.slice(0,3).map(String);});
  Object.keys(EADD).forEach(function(id){if(!live[id])ADEAD[EADD[id]]=1;});
  if(typeof GAMES!=="undefined"){if(!GAMES0)GAMES0=GAMES.map(function(g){return {g:g,name:g.name,desc:g.desc};});
-  GAMES.length=0;GAMES0.forEach(function(s){var o=E.games[s.g.id]||{};s.g.name=o.name||s.name;s.g.desc=o.desc||s.desc;if(!o.h)GAMES.push(s.g);});}}
+  GAMES.length=0;GAMES0.forEach(function(s){var o=E.games[s.g.id]||{};s.g.name=o.name||s.name;s.g.desc=o.desc||s.desc;if(!o.h)GAMES.push(s.g);});
+  if(E.order&&E.order.length){var po={};E.order.forEach(function(id,n){po[id]=n;});var base={};GAMES0.forEach(function(s,n){base[s.g.id]=n;});GAMES.sort(function(a,b){var x=po[a.id]!=null?po[a.id]:1000+base[a.id],y=po[b.id]!=null?po[b.id]:1000+base[b.id];return x-y;});}}}
 function eFetch(){if(location.protocol==="file:"||window.WOFFILE||!window.fetch)return;
  fetch("edits.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||(j.v||0)<=PUB.v)return;PUB=eNorm(j);eSave();eApply();render();}).catch(function(){});}
 function vEdit(){
@@ -900,7 +906,7 @@ function flagAct(a,el){
  if(a==="flagpick"){L.flag.i=+el.dataset.v;render();return "local";}
  if(a==="flagr"){L.flag.r=el.dataset.f;render();return "local";}
  if(a==="flagsave"){var f=L.flag,x=RV[f.i];if(!f.r&&!(f.n||"").trim()){toast("اختر وش الملاحظة أو اكتبها");return "local";}
-  if(x){FL=FL.filter(function(y){return y.k!==x.k;});FL.push({k:x.k,q:x.q,a:x.a,id:x.id,g:x.g,r:f.r||"غير ذلك",n:(f.n||"").trim().slice(0,300),t:Date.now()});if(FL.length>300)FL.splice(0,FL.length-300);flSave();}
+  if(x){FL=FL.filter(function(y){return y.k!==x.k;});FL.push({k:x.k,q:x.q,a:x.a,id:x.id,g:x.g,r:f.r||"غير ذلك",n:(f.n||"").trim().slice(0,300),t:Date.now()});if(FL.length>300)FL.splice(0,FL.length-300);flSave();try{flagCloud(FL[FL.length-1]);}catch(_){}}
   L.flag=null;render();toast("✓ انحفظت الملاحظة، تلقاها في صفحة «أسئلتي»");return "local";}
  if(a==="flagdone"){FL=FL.filter(function(y){return y.k!==el.dataset.k;});flSave();render();return "local";}
  if(a==="flagshare"){var txt=flagText();try{if(navigator.share)navigator.share({text:txt}).catch(function(){});else{navigator.clipboard.writeText(txt).then(function(){toast("✓ نسخت القائمة، الصقها في الواتس");},function(){});}}catch(_){}return "local";}
@@ -2317,7 +2323,7 @@ function vInstallHelp(){return '<div class="ov" data-a="instx"><div class="sheet
 function showcase(){var ids=["sj","hex","ka","journey","ladder","qsurah","ihj","feud","taboo","tf","rank","blitz"];var cards=ids.filter(function(i){return ART[i];}).map(function(i){var g=GAMES.filter(function(x){return x.id===i;})[0];return '<div class="shc"><span class="art">'+ART[i]+'</span><b>'+esc(g?g.name:"")+'</b></div>';}).join('');return '<div class="show"><div class="track">'+cards+cards+'</div></div>';}
 function vLanding(){
  HM_LAND=true;
- var h='<header class="l3top">'+(BR.logo?'<img src="'+BR.logo+'" alt="" data-a="devtap">':'')+'<div class="l3wm"><b>'+BR.name+'</b><span>'+esc(BR.tagline||"ألعاب المجالس والجلسات")+'</span></div><div class="sp"></div>'+schemeBtn()+'</header>';
+ var h='<header class="l3top">'+(BR.logo?'<img src="'+BR.logo+'" alt="" data-a="devtap">':'')+'<div class="l3wm"><b>'+BR.name+'</b><span>'+esc(BR.tagline||"ألعاب المجالس والجلسات")+'</span></div><div class="sp"></div>'+schemeBtn()+'</header>'+noticeBox();
  h+='<section class="l3hero"><div class="l3deco"></div><div class="l3art">'+(ART.sj||'')+(ART.hex||'')+(ART.feud||'')+'</div><div class="l3txt"><span class="l3kick">'+esc(BR.heroKick||"")+'</span><h1>'+esc(BR.hero1||"اجمع ربعك")+'<em>'+esc(BR.hero2||"والباقي علينا")+'</em></h1><p>'+ar(gAvail())+' لعبة و'+ar(BANK.length)+' سؤال، من جوال واحد أو من جوالات الكل. بدون حسابات وبدون تطبيقات.</p><div class="l3mode"><small>كيف تلعبون؟</small><button class="'+(hmGet()==="fam"?'on':'')+'" data-a="hm" data-v="fam"><span>👥</span><b>أسري</b><em>فرق وعوائل يتنافسون</em></button><button class="'+(hmGet()==="ind"?'on':'')+'" data-a="hm" data-v="ind"><span>🙋</span><b>فردي</b><em>كل واحد يلعب لنفسه</em></button></div><div class="l3cta"><button class="l3go" data-a="demo">▶ ابدأ الحين</button><button class="l3room" data-a="mkroom">✨ أنشئ غرفة</button></div><div class="l3join" id="ljoin"><span>🙋 عندك رمز؟</span><input id="jcode" placeholder="رمز الغرفة" maxlength="8" autocomplete="off"><button data-a="join">دخول</button></div></div></section>';
  h+='<div class="l3stats"><div><b>'+ar(gAvail())+'</b><span>لعبة</span></div><div><b>'+ar(BANK.length)+'</b><span>سؤال</span></div><div><b>٥٠</b><span>لاعب بنفس الوقت</span></div><div><b>٠</b><span>ريال، مجاني</span></div></div>';
  h+='<div class="l3sec"><h2>اختر لعبتك</h2><span>'+ar(gAvail())+' تجربة، كل وحدة بطابعها</span></div>'+gFilters()+gGrid("lgame");
@@ -2422,7 +2428,30 @@ function devStats(){var lv={200:0,400:0,600:0},pk=0,cats={},hid=0;BANK.forEach(f
 function dn(t){return String(t).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();}
 function devFind(s){s=(s||"").trim();if(s.length<2)return [];var k=dn(s),out=[];
  for(var i=0;i<BANK.length&&out.length<40;i++){if(ADEAD[i])continue;var q=ovrApply(i,BANK[i]),id=(typeof QIDS!=="undefined"&&QIDS[i])||dAddId(i)||"";if(id.toLowerCase()===k||dn(q[1]).indexOf(k)>=0||dn(q[2]).indexOf(k)>=0)out.push(i);}return out;}
-function dTabs(){var n=eDraftN();return '<div class="top" style="flex-wrap:wrap;gap:6px;margin:0 0 10px">'+[["gen","📊 عام"],["q","❓ الأسئلة"],["g","🎮 الألعاب"],["pub","📤 النشر"+(n?" ("+ar(n)+")":"")]].map(function(t){return '<button class="sm'+((L.dTab||"gen")===t[0]?' g':'')+'" data-a="dv_dtab" data-k="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>';}
+function noticeBox(){return ENOTE?'<div class="card" style="border:2px solid var(--c2,#ff8a1f);text-align:center;white-space:pre-wrap">📢 '+esc(ENOTE)+'</div>':'';}
+function visId(){try{var id=localStorage.getItem(BR.sp+"vid");if(!id){id=Math.random().toString(36).slice(2,12);localStorage.setItem(BR.sp+"vid",id);}return id;}catch(e){return "x";}}
+function fbUrl(){return BR.fb?BR.fb.replace(/\/$/,""):"";}
+/* الملاحظات 🚩: كل ملاحظة تنرسل (لو فيه نت) عشان صاحب الموقع يشوف أكثر الأسئلة اللي عليها ملاحظات */
+function flagCloud(x){if(location.protocol==="file:"||window.WOFFILE||!BR.fb||!window.fetch||!x||!x.k)return;try{
+ var d=JSON.stringify({q:String(x.q||"").slice(0,200),a:String(x.a||"").slice(0,120),id:x.id||"",r:x.r||"",n:String(x.n||"").slice(0,200),g:x.g||""});
+ fetch(fbUrl()+"/t/"+encodeURIComponent("flag%2F"+String(x.k).replace(/[.$#\[\]\/%]/g,"_")+"%2F"+visId())+".json",{method:"PUT",body:JSON.stringify({d:d,t:{".sv":"timestamp"}})}).catch(function(){});}catch(e){}}
+function flLoad(){if(!BR.fb||!window.fetch){L.fls={err:"ما يشتغل هنا"};render();return;}L.fls={busy:true};render();var q=function(s){return encodeURIComponent(JSON.stringify(s));};
+ fetch(fbUrl()+"/t.json?orderBy="+q("$key")+"&startAt="+q("flag%2F")+"&endAt="+q("flag%2F\uf8ff"),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+  var by={};Object.keys(j||{}).forEach(function(k){var m=k.split("%2F"),v=j[k],d;if(m.length<3||!v)return;try{d=JSON.parse(v.d);}catch(_){return;}var g=by[m[1]]=by[m[1]]||{k:m[1],q:d.q,a:d.a,id:d.id,n:0,t:0,rs:{},notes:[]};
+   if(EFLD[m[1]]&&(v.t||0)<=EFLD[m[1]])return;g.n++;g.t=Math.max(g.t,v.t||0);if(d.r)g.rs[d.r]=(g.rs[d.r]||0)+1;if(d.n)g.notes.push(d.n);});
+  L.fls={list:Object.keys(by).map(function(k){return by[k];}).filter(function(g){return g.n>0;}).sort(function(a,b){return b.n-a.n||b.t-a.t;})};render();}).catch(function(){L.fls={err:"ما قدرت أجيب الملاحظات، تأكد من النت"};render();});}
+function vDevFl(){var f=L.fls,x='<p class="muted">الأسئلة اللي ضغط عليها الناس «🚩 سؤال فيه ملاحظة»، الأكثر أول. تنجمع من كل الأجهزة اللي فيها نت.</p><button class="sm g" data-a="dv_flload">🔄 '+(f?'حدّث':'اعرض الملاحظات')+'</button>';
+ if(location.protocol==="file:"||window.WOFFILE)return '<p class="muted">الملاحظات تطلع في النسخة الأونلاين بس.</p>';
+ if(!f)return x;if(f.busy)return x+'<p class="muted">⏳ جاري التحميل…</p>';if(f.err)return x+'<p class="muted">'+esc(f.err)+'</p>';
+ if(!f.list.length)return x+'<p class="muted">ما فيه ملاحظات جديدة 👍</p>';
+ return x+'<div data-keepscroll="devf" style="max-height:52vh;overflow:auto;margin-top:8px">'+f.list.map(function(g,n){var bi=g.id&&g.id.charAt(0)==="b"?+g.id.slice(1):-1;return '<div class="opt" style="display:block"><div><b>🚩 '+ar(g.n)+'</b> · '+Object.keys(g.rs).map(function(r){return esc(r)+(g.rs[r]>1?' ('+ar(g.rs[r])+')':'');}).join("، ")+'</div><div><b>'+esc(g.q)+'</b></div><div>✅ '+esc(g.a)+'</div>'+(g.notes.length?'<div class="muted">'+g.notes.slice(0,5).map(function(t){return '💬 '+esc(t);}).join("<br>")+'</div>':'')+'<div class="top" style="gap:6px;margin:6px 0 0">'+(bi>=0&&BANK[bi]&&!dLocked(bi)?'<button class="sm" data-a="dv_dedit" data-v="'+bi+'">✏️ عدّل</button><button class="sm" data-a="dv_dhide" data-v="'+bi+'">'+(dHidden(bi)?'↩️ رجّعه':'🙈 أخفِه')+'</button>':'')+'<button class="sm" data-a="dv_fldone" data-v="'+n+'">✓ خلصت منه</button></div></div>';}).join("")+'</div>';}
+function vDevCat(){var cnt={},E=eMerge(PUB,DRAFT);BANK.forEach(function(_,i){if(ADEAD[i])return;var c=ovrApply(i,BANK[i])[0];cnt[c]=(cnt[c]||0)+1;});
+ return '<p class="muted">الفئة المخفية ما يطلع منها ولا سؤال في أي لعبة، وتقدر ترجعها أي وقت.</p><div data-keepscroll="devc" style="max-height:52vh;overflow:auto">'+Object.keys(CATN).filter(function(k){return cnt[k];}).map(function(k){var h=E.cats[k]&&E.cats[k].h;return '<div class="opt" style="'+(h?'opacity:.55':'')+'"><span class="n"><b>'+esc(CATN[k])+'</b> <small class="muted">('+ar(cnt[k])+' سؤال)</small>'+(h?' · <b>مخفية</b>':'')+'</span><button class="sm" data-a="dv_cbrowse" data-k="'+esc(k)+'">📋</button><button class="sm" data-a="dv_chide" data-k="'+esc(k)+'">'+(h?'↩️ أظهرها':'🙈 أخفِها')+'</button></div>';}).join("")+'</div>';}
+function dList(){var f=L.dF||{},out=[];for(var i=0;i<BANK.length;i++){if(ADEAD[i])continue;var q=ovrApply(i,BANK[i]);if(f.c&&q[0]!==f.c)continue;if(f.l&&q[5]!==+f.l)continue;
+  if(f.s==="h"&&!dHidden(i))continue;if(f.s==="e"&&!(EOVR[bkey(i)]&&(EOVR[bkey(i)].q||EOVR[bkey(i)].a||EOVR[bkey(i)].w||EOVR[bkey(i)].l||EOVR[bkey(i)].c)))continue;if(f.s==="n"&&!dAddId(i))continue;out.push(i);}return out;}
+function dFilters(){var f=L.dF||{},sel=function(k,opts){return '<select data-df="'+k+'" style="flex:1;min-width:0">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(f[k]||"")===String(o[0])?' selected':'')+'>'+esc(o[1])+'</option>';}).join("")+'</select>';};
+ return '<div class="top" style="gap:6px;margin:0 0 8px;flex-wrap:wrap">'+sel("c",[["","كل الفئات"]].concat(Object.keys(CATN).map(function(k){return [k,CATN[k]];})))+sel("l",[["","كل الصعوبات"],[200,"٢٠٠"],[400,"٤٠٠"],[600,"٦٠٠"]])+sel("s",[["","الكل"],["e","المعدّلة"],["h","المخفية"],["n","المضافة"]])+'</div>';}
+function dTabs(){var n=eDraftN();return '<div class="top" style="flex-wrap:wrap;gap:6px;margin:0 0 10px">'+[["gen","📊 عام"],["q","❓ الأسئلة"],["cat","📁 الفئات"],["g","🎮 الألعاب"],["fl","🚩 الملاحظات"],["pub","📤 النشر"+(n?" ("+ar(n)+")":"")]].map(function(t){return '<button class="sm'+((L.dTab||"gen")===t[0]?' g':'')+'" data-a="dv_dtab" data-k="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>';}
 function dCatSel(c){return '<select data-de="c" style="width:100%">'+Object.keys(CATN).map(function(k){return '<option value="'+esc(k)+'"'+(k===c?' selected':'')+'>'+esc(CATN[k])+'</option>';}).join("")+'</select>';}
 function vDevEdit(){var e=L.dE,f=function(k,ph,v){return '<input data-de="'+k+'" data-keep="1" placeholder="'+ph+'" value="'+esc(v||"")+'" style="width:100%;margin:4px 0">';};
  return '<h3 style="margin:4px 0 8px">'+(e.i<0?'➕ سؤال جديد':'✏️ تعديل السؤال')+'</h3>'
@@ -2437,11 +2466,13 @@ function dQRow(i){var q=ovrApply(i,BANK[i]),hid=dHidden(i),add=dAddId(i),lk=dLoc
 function vDevQ(){if(L.dE)return vDevEdit();
  var res=devFind(L.devQ),x='<div class="top" style="gap:6px;margin:0 0 8px"><input id="devq" data-devq="1" data-keep="1" placeholder="دوّر بكلمة من السؤال أو الجواب، أو رقم السؤال" value="'+esc(L.devQ||"")+'" style="flex:1;min-width:0"><button class="sm g" data-a="dv_dnew">➕ سؤال جديد</button></div>';
  if(L.devQ&&L.devQ.trim().length>=2)x+='<p class="muted" style="margin:6px 0">'+(res.length?(res.length>=40?'أول ٤٠ نتيجة':ar(res.length)+' نتيجة'):'ما لقيت شي')+'</p>';
- else{var mine=Object.keys(EADD).map(function(id){return EADD[id];}).filter(function(i){return !ADEAD[i];});x+='<p class="muted">اكتب كلمة عشان تلقى السؤال، وبعدها تقدر تعدّله أو تخفيه. السؤال المخفي ما يطلع في أي لعبة، وتقدر ترجعه أي وقت.</p>'+(mine.length?'<h3 style="margin:8px 0 4px">أسئلتك المضافة ('+ar(mine.length)+')</h3>':'');res=mine;}
+ else{var all=dList(),np=(L.dP||1)*50;x+=dFilters()+'<p class="muted" style="margin:4px 0">'+ar(all.length)+' سؤال · السؤال المخفي ما يطلع في أي لعبة، وتقدر ترجعه أي وقت.</p>';res=all.slice(0,np);
+  return x+'<div data-keepscroll="devr" style="max-height:48vh;overflow:auto">'+res.map(dQRow).join("")+(all.length>np?'<button style="width:100%;margin:6px 0" data-a="dv_more">عرض ٥٠ زيادة (باقي '+ar(all.length-np)+')</button>':'')+'</div>';}
  return x+'<div data-keepscroll="devr" style="max-height:48vh;overflow:auto">'+res.map(dQRow).join("")+'</div>';}
-function vDevG(){if(L.dG){var g=L.dG;return '<h3 style="margin:4px 0 8px">✏️ '+esc(g.orig)+'</h3><input data-dg="name" data-keep="1" placeholder="اسم اللعبة" value="'+esc(g.name)+'" style="width:100%;margin:4px 0"><textarea data-dg="desc" data-keep="1" rows="2" placeholder="وصف اللعبة" style="width:100%">'+esc(g.desc)+'</textarea><div class="top" style="gap:6px;margin-top:8px"><button class="sm g" data-a="dv_dgsave">💾 احفظ</button><button class="sm" data-a="dv_dgcancel">رجوع</button><button class="sm" data-a="dv_dgorig">↩️ الاسم الأصلي</button></div>';}
+function vDevG(){if(L.dG){var g=L.dG;return '<h3 style="margin:4px 0 8px">✏️ '+esc(g.orig)+'</h3><input data-dg="name" data-keep="1" placeholder="اسم اللعبة" value="'+esc(g.name)+'" style="width:100%;margin:4px 0"><textarea data-dg="desc" data-keep="1" rows="2" placeholder="وصف اللعبة" style="width:100%">'+esc(g.desc)+'</textarea>'+(TMDEF0&&TMDEF0[g.id]!=null?'<div class="opt"><span class="n">⏱ وقت المؤقت الافتراضي (ثانية)</span><select data-dg="tm">'+[0,10,15,20,30,45,60,90,120].map(function(n){return '<option value="'+n+'"'+(+g.tm===n?' selected':'')+'>'+(n?ar(n):'الأصلي ('+ar(TMDEF0[g.id])+')')+'</option>';}).join("")+'</select></div>':'')+(g.id==="surv"||g.id==="bomb"?'<div class="opt"><span class="n">🎯 المحاولات قبل الخروج (افتراضي)</span><select data-dg="tr">'+[0,1,2,3].map(function(n){return '<option value="'+n+'"'+(+g.tr===n?' selected':'')+'>'+(n?sbTries(n):'الأصلي (محاولة وحدة)')+'</option>';}).join("")+'</select></div>':'')+'<div class="top" style="gap:6px;margin-top:8px"><button class="sm g" data-a="dv_dgsave">💾 احفظ</button><button class="sm" data-a="dv_dgcancel">رجوع</button><button class="sm" data-a="dv_dgorig">↩️ الاسم الأصلي</button></div>';}
  if(!GAMES0)eApply();var E=eMerge(PUB,DRAFT);
- return '<p class="muted">اللعبة المخفية ما تطلع لأحد في قائمة الألعاب، وتقدر ترجعها أي وقت.</p><div data-keepscroll="devg" style="max-height:52vh;overflow:auto">'+GAMES0.map(function(s,n){var o=E.games[s.g.id]||{};return '<div class="opt" style="'+(o.h?'opacity:.55':'')+'"><span class="n">'+s.g.e+' <b>'+esc(s.g.name)+'</b>'+(o.name?' <small class="muted">(أصلها: '+esc(s.name)+')</small>':'')+(o.h?' · <b>مخفية</b>':'')+'</span><button class="sm" data-a="dv_dgedit" data-v="'+n+'">✏️</button><button class="sm" data-a="dv_dghide" data-v="'+n+'">'+(o.h?'↩️ أظهرها':'🙈 أخفِها')+'</button><button class="sm" data-a="lgame" data-id="'+esc(s.g.id)+'">▶</button></div>';}).join("")+'</div>';}
+ var ord=dOrder();return '<p class="muted">اللعبة المخفية ما تطلع لأحد في قائمة الألعاب، وتقدر ترجعها أي وقت. الأسهم تغيّر ترتيبها في الصفحة الرئيسية.</p>'+(E.order?'<button class="sm" data-a="dv_gord0">↩️ رجّع الترتيب الأصلي</button>':'')+'<div data-keepscroll="devg" style="max-height:52vh;overflow:auto">'+ord.map(function(id){var n=GAMES0.map(function(s){return s.g.id;}).indexOf(id);return [GAMES0[n],n];}).map(function(sn){var s=sn[0],n=sn[1];var o=E.games[s.g.id]||{};return '<div class="opt" style="'+(o.h?'opacity:.55':'')+'"><span class="n">'+s.g.e+' <b>'+esc(s.g.name)+'</b>'+(o.name?' <small class="muted">(أصلها: '+esc(s.name)+')</small>':'')+(o.h?' · <b>مخفية</b>':'')+'</span><button class="sm" data-a="dv_gmv" data-v="'+n+'" data-k="-1" title="فوق">⬆️</button><button class="sm" data-a="dv_gmv" data-v="'+n+'" data-k="1" title="تحت">⬇️</button><button class="sm" data-a="dv_dgedit" data-v="'+n+'">✏️</button><button class="sm" data-a="dv_dghide" data-v="'+n+'">'+(o.h?'↩️ أظهرها':'🙈 أخفِها')+'</button><button class="sm" data-a="lgame" data-id="'+esc(s.g.id)+'">▶</button></div>';}).join("")+'</div>';}
+function dOrder(){if(!GAMES0)eApply();var E=eMerge(PUB,DRAFT),ids=GAMES0.map(function(s){return s.g.id;});if(!E.order)return ids;var o=E.order.filter(function(id){return ids.indexOf(id)>=0;});ids.forEach(function(id){if(o.indexOf(id)<0)o.push(id);});return o;}
 function dKeyIdx(k){for(var i=0;i<BANK.length;i++)if(bkey(i)===k)return i;return -1;}
 function vDevPub(){var n=eDraftN(),tok=dTok(),reps=BR.pubRepos||[],x='';
  x+='<p class="muted">التعديلات تظهر في جهازك أول، وما تظهر لأحد ثاني إلا بعد ما تنشرها.'+(reps.length>1?' النشر من هنا يوصل للموقعين.':'')+'</p>';
@@ -2449,7 +2480,11 @@ function vDevPub(){var n=eDraftN(),tok=dTok(),reps=BR.pubRepos||[],x='';
  else{x+='<h3 style="margin:8px 0 4px">التعديلات اللي ما انتشرت ('+ar(n)+')</h3><div style="max-height:30vh;overflow:auto">';
   Object.keys(DRAFT.ovr).forEach(function(k){var i=dKeyIdx(k),o=DRAFT.ovr[k];x+='<div class="opt"><span class="n">'+(o?(o.h?'🙈 إخفاء':'✏️ تعديل'):'↩️ رجوع للأصل')+': '+esc(i>=0?ovrApply(i,BANK[i])[1]:k).slice(0,90)+'</span><button class="sm" data-a="dv_dundo" data-k="o:'+esc(k)+'">إلغاء</button></div>';});
   DRAFT.add.forEach(function(a){x+='<div class="opt"><span class="n">'+(a.del?'🗑️ حذف سؤال مضاف':'➕ سؤال')+': '+esc(String(a.q||(function(){var i=EADD[a.id];return i!=null?BANK[i][1]:a.id;})()).slice(0,90))+'</span><button class="sm" data-a="dv_dundo" data-k="a:'+esc(a.id)+'">إلغاء</button></div>';});
-  Object.keys(DRAFT.games).forEach(function(id){var o=DRAFT.games[id];x+='<div class="opt"><span class="n">🎮 '+esc((GAMES0||[]).filter(function(s){return s.g.id===id;}).map(function(s){return s.name;})[0]||id)+': '+(!o?'رجوع للأصل':o.h?'إخفاء':'تغيير الاسم أو الوصف')+'</span><button class="sm" data-a="dv_dundo" data-k="g:'+esc(id)+'">إلغاء</button></div>';});
+  Object.keys(DRAFT.games).forEach(function(id){var o=DRAFT.games[id];x+='<div class="opt"><span class="n">🎮 '+esc((GAMES0||[]).filter(function(s){return s.g.id===id;}).map(function(s){return s.name;})[0]||id)+': '+(!o?'رجوع للأصل':o.h?'إخفاء':'تعديل (الاسم أو الوصف أو الإعدادات)')+'</span><button class="sm" data-a="dv_dundo" data-k="g:'+esc(id)+'">إلغاء</button></div>';});
+  Object.keys(DRAFT.cats).forEach(function(k){var o=DRAFT.cats[k];x+='<div class="opt"><span class="n">📁 '+esc(CATN[k]||k)+': '+(o&&o.h?'إخفاء الفئة':'إظهار الفئة')+'</span><button class="sm" data-a="dv_dundo" data-k="c:'+esc(k)+'">إلغاء</button></div>';});
+  if(DRAFT.order)x+='<div class="opt"><span class="n">🔀 ترتيب الألعاب</span><button class="sm" data-a="dv_dundo" data-k="r:x">إلغاء</button></div>';
+  if(DRAFT.notice!==undefined)x+='<div class="opt"><span class="n">📢 '+(DRAFT.notice?'إعلان: '+esc(DRAFT.notice.slice(0,60)):'شيل الإعلان')+'</span><button class="sm" data-a="dv_dundo" data-k="n:x">إلغاء</button></div>';
+  Object.keys(DRAFT.flagDone).forEach(function(k){x+='<div class="opt"><span class="n">🚩 تم التعامل مع ملاحظة</span><button class="sm" data-a="dv_dundo" data-k="f:'+esc(k)+'">إلغاء</button></div>';});
   x+='</div>';
   x+='<div class="top" style="gap:6px;flex-wrap:wrap;margin-top:10px">'+(tok&&reps.length?'<button class="sm g" data-a="dv_dpub"'+(L.dBusy?' disabled':'')+'>'+(L.dBusy?'⏳ جاري النشر…':'📤 انشر للكل الحين')+'</button>':'')+'<button class="sm'+(tok?'':' g')+'" data-a="dv_dcopy">📋 انسخ التعديلات وأرسلها لـClaude</button></div>';}
  if(L.dMsg)x+='<p style="margin:8px 0">'+esc(L.dMsg)+'</p>';
@@ -2462,12 +2497,13 @@ function vDevGen(){var st=devStats(),sc=0;try{sc=seenCount();}catch(_){}
  x+='<div class="opt"><span class="n">أسئلة ٢٠٠: <b>'+ar(st.lv[200]||0)+'</b> · أسئلة ٤٠٠: <b>'+ar(st.lv[400]||0)+'</b> · أسئلة ٦٠٠: <b>'+ar(st.lv[600]||0)+'</b>'+(st.hid?' · مخفية: <b>'+ar(st.hid)+'</b>':'')+'</span></div>';
  x+='<div class="opt"><span class="n">الموقع: <b>'+esc(BR.name)+'</b>'+(st.pk?' · ملف '+esc(BR.name)+': <b>'+ar(st.pk)+'</b> سؤال':'')+' · المستعمل في هالجهاز: <b>'+ar(sc)+'</b></span></div>';
  x+='<div class="opt"><span class="n">آخر تحديث للموقع: <b dir="ltr">'+esc(BR.built||"-")+'</b> · '+(location.protocol==="file:"||window.WOFFILE?'نسخة بدون نت':'نسخة أونلاين')+'</span></div>';
+ var nt=DRAFT.notice!==undefined?DRAFT.notice:(PUB.notice||"");x+='<h3 style="margin:14px 0 6px">📢 إعلان للكل</h3><p class="muted" style="margin:0 0 4px">يطلع فوق في الصفحة الرئيسية لكل اللي يفتحون الموقع.</p><textarea data-dn="1" data-keep="1" rows="2" maxlength="300" placeholder="مثلاً: مسابقة الحلقة الخميس بعد العشاء" style="width:100%">'+esc(L.dN!=null?L.dN:nt)+'</textarea><div class="top" style="gap:6px;margin-top:6px"><button class="sm g" data-a="dv_nsave">💾 احفظ الإعلان</button>'+(nt?'<button class="sm" data-a="dv_nclear">🗑️ شيل الإعلان</button>':'')+'</div>';
  x+='<h3 style="margin:14px 0 6px">⚙️ أدوات</h3><div class="top" style="flex-wrap:wrap;gap:6px">'+(location.protocol!=="file:"&&!window.WOFFILE?'<button class="sm" data-a="devfresh">🔄 حمّل آخر نسخة من الموقع</button>':'')+'<button class="sm" data-a="devlock">🔒 اقفل وضع المطور في هالجهاز</button></div>';
  return x+vDevVis();}
 function vDev(){
  var x='<div class="ov" data-a="devx"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">🛠️ وضع المطور</h2><div class="sp"></div><button class="sm" data-a="devx">إغلاق</button></div>';
  if(!devOn()){return x+'<p class="muted">هذا القسم خاص بصاحب الموقع. اكتب الرمز السري:</p><div class="top" style="gap:8px"><input id="devpin" data-devpin="1" type="password" inputmode="numeric" autocomplete="off" placeholder="الرمز" style="flex:1;min-width:0"><button class="sm g" data-a="devgo">فتح</button></div>'+(L.devErr?'<p style="color:#e5484d">'+esc(L.devErr)+'</p>':'')+'</div></div>';}
- var t=L.dTab||"gen";x+=dTabs()+(t==="q"?vDevQ():t==="g"?vDevG():t==="pub"?vDevPub():vDevGen());
+ var t=L.dTab||"gen";x+=dTabs()+(t==="q"?vDevQ():t==="cat"?vDevCat():t==="fl"?vDevFl():t==="g"?vDevG():t==="pub"?vDevPub():vDevGen());
  return x+'</div></div>';}
 function b64u(s){return btoa(unescape(encodeURIComponent(s)));}
 function ub64(s){return decodeURIComponent(escape(atob(String(s).replace(/\s/g,""))));}
@@ -2509,18 +2545,27 @@ function devAct(a,el,v,t){
  if(a==="dv_dorig"){var k2=bkey(L.dE.i),c2=EOVR[k2]||{};dSetOvr(k2,c2.h?{h:1}:null);L.dE=null;render();return "local";}
  if(a==="dv_dhide"){var k3=bkey(v),c3=Object.assign({},EOVR[k3]||{});if(c3.h)delete c3.h;else c3.h=1;dSetOvr(k3,c3);render();return "local";}
  if(a==="dv_ddel"){if(L.dDel!==v){L.dDel=v;render();return "local";}L.dDel=null;var id4=dAddId(v),j4=-1;DRAFT.add.forEach(function(y,n){if(y.id===id4)j4=n;});var inPub=PUB.add.some(function(y){return y.id===id4;});if(inPub){var rec4={id:id4,del:1};if(j4>=0)DRAFT.add[j4]=rec4;else DRAFT.add.push(rec4);}else if(j4>=0)DRAFT.add.splice(j4,1);eSave();eApply();render();return "local";}
- if(a==="dv_dgedit"){var s=GAMES0[v];L.dG={n:v,id:s.g.id,orig:s.name,name:s.g.name,desc:s.g.desc||""};render();return "local";}
+ if(a==="dv_dgedit"){var s=GAMES0[v];var og=eMerge(PUB,DRAFT).games[s.g.id]||{};L.dG={n:v,id:s.g.id,orig:s.name,name:s.g.name,desc:s.g.desc||"",tm:og.tm||0,tr:og.tr||0};render();return "local";}
  if(a==="dv_dgcancel"){L.dG=null;render();return "local";}
- if(a==="dv_dgsave"||a==="dv_dgorig"){var g=L.dG,s2=GAMES0[g.n],E=eMerge(PUB,DRAFT),o2=Object.assign({},E.games[g.id]||{});delete o2.name;delete o2.desc;
-  if(a==="dv_dgsave"){var nm=String(g.name||"").trim().slice(0,40),ds=String(g.desc||"").trim().slice(0,160);if(nm&&nm!==s2.name)o2.name=nm;if(ds&&ds!==s2.desc)o2.desc=ds;}
+ if(a==="dv_dgsave"||a==="dv_dgorig"){var g=L.dG,s2=GAMES0[g.n],E=eMerge(PUB,DRAFT),o2=Object.assign({},E.games[g.id]||{});delete o2.name;delete o2.desc;delete o2.tm;delete o2.tr;
+  if(a==="dv_dgsave"){var nm=String(g.name||"").trim().slice(0,40),ds=String(g.desc||"").trim().slice(0,160);if(nm&&nm!==s2.name)o2.name=nm;if(ds&&ds!==s2.desc)o2.desc=ds;if(+g.tm>0)o2.tm=+g.tm;if(+g.tr>0)o2.tr=+g.tr;}
   dSetGame(g.id,o2);L.dG=null;render();return "local";}
  if(a==="dv_dghide"){var s3=GAMES0[v],o3=Object.assign({},eMerge(PUB,DRAFT).games[s3.g.id]||{});if(o3.h)delete o3.h;else o3.h=1;dSetGame(s3.g.id,o3);render();return "local";}
- if(a==="dv_dundo"){var kk=el.dataset.k,ty=kk.slice(0,2),id5=kk.slice(2);if(ty==="o:")delete DRAFT.ovr[id5];else if(ty==="g:")delete DRAFT.games[id5];else DRAFT.add=DRAFT.add.filter(function(y){return y.id!==id5;});eSave();eApply();render();return "local";}
+ if(a==="dv_dundo"){var kk=el.dataset.k,ty=kk.slice(0,2),id5=kk.slice(2);if(ty==="o:")delete DRAFT.ovr[id5];else if(ty==="g:")delete DRAFT.games[id5];else if(ty==="c:")delete DRAFT.cats[id5];else if(ty==="f:")delete DRAFT.flagDone[id5];else if(ty==="r:")DRAFT.order=null;else if(ty==="n:")delete DRAFT.notice;else DRAFT.add=DRAFT.add.filter(function(y){return y.id!==id5;});eSave();eApply();render();return "local";}
  if(a==="dv_dcopy"){var txt="تعديلات وضع المطور ("+BR.name+"):\n"+JSON.stringify(DRAFT);var done=function(){L.dMsg="✅ نسخت التعديلات. الصقها لـClaude في المحادثة وهو ينشرها في الموقعين.";render();};try{navigator.clipboard.writeText(txt).then(done,function(){prompt("انسخ النص:",txt);});}catch(_){prompt("انسخ النص:",txt);}return "local";}
  if(a==="dv_dtok"){var ti=document.getElementById("dtok"),tv=(ti&&ti.value||"").trim();if(tv){try{localStorage.setItem(BR.sp+"ghk",tv);}catch(_){}toast("🔑 انحفظ المفتاح في هالجهاز");}render();return "local";}
  if(a==="dv_dtokx"){try{localStorage.removeItem(BR.sp+"ghk");}catch(_){}render();return "local";}
  if(a==="dv_dpub"){if(!L.dBusy)dPublish();return "local";}
  if(a==="dv_dvis"){visLoad(v||7);return "local";}
+ if(a==="dv_more"){L.dP=(L.dP||1)+1;render();return "local";}
+ if(a==="dv_cbrowse"){L.dTab="q";L.devQ="";L.dF={c:el.dataset.k};L.dP=1;render();return "local";}
+ if(a==="dv_chide"){var ck=el.dataset.k,cE=eMerge(PUB,DRAFT).cats[ck],hh=!(cE&&cE.h),pubH=!!(PUB.cats[ck]&&PUB.cats[ck].h);if(hh===pubH)delete DRAFT.cats[ck];else DRAFT.cats[ck]=hh?{h:1}:null;eSave();eApply();render();return "local";}
+ if(a==="dv_gmv"){var ord=dOrder(),gid=GAMES0[v].g.id,p0=ord.indexOf(gid),p1=p0+(+el.dataset.k);if(p1<0||p1>=ord.length)return "local";ord.splice(p0,1);ord.splice(p1,0,gid);DRAFT.order=ord;eSave();eApply();render();return "local";}
+ if(a==="dv_gord0"){DRAFT.order=GAMES0.map(function(s){return s.g.id;});eSave();eApply();render();return "local";}
+ if(a==="dv_nsave"){var tx=String(L.dN!=null?L.dN:(DRAFT.notice!==undefined?DRAFT.notice:(PUB.notice||""))).trim().slice(0,300);if(tx===(PUB.notice||""))delete DRAFT.notice;else DRAFT.notice=tx;L.dN=null;eSave();eApply();toast("💾 انحفظ الإعلان (في جهازك، انشره من «النشر»)");render();return "local";}
+ if(a==="dv_nclear"){if(PUB.notice)DRAFT.notice="";else delete DRAFT.notice;L.dN=null;eSave();eApply();render();return "local";}
+ if(a==="dv_flload"){flLoad();return "local";}
+ if(a==="dv_fldone"){var fg=L.fls&&L.fls.list&&L.fls.list[v];if(fg){DRAFT.flagDone[fg.k]=Date.now();eSave();eApply();L.fls.list.splice(v,1);}render();return "local";}
  return false;}
 /* ---------- عداد الزيارات: كل جهاز يسجّل مفتاح واحد لكل يوم فيه عدد مرات فتحه للموقع (بدون أي معلومات شخصية) ---------- */
 function visDay(off){var d=new Date(Date.now()+3*3600*1000-(off||0)*86400000);return d.toISOString().slice(0,10).replace(/-/g,"");}
@@ -3263,7 +3308,7 @@ function sbPick(lvs,used){var p=kaPool().filter(function(id){return !used[id];})
 function sbCyc(v,a){var i=a.indexOf(v);return a[(i+1)%a.length];}
 
 /* ---------- الناجي الأخير ---------- */
-function svS(){var x=G.sv;if(!x||!x.cfg)x=G.sv={cfg:{t:20,h:1,how:"auto"},st:"idle"};return x;}
+function svS(){var x=G.sv;if(!x||!x.cfg)x=G.sv={cfg:{t:20,h:ETRY.surv||1,how:"auto"},st:"idle"};return x;}
 function svKey(p){var pr=p.presence||{};return "p"+String(pr.cid||p.peer||pname(p));}
 function svCanPh(){return players().length>=2;}
 function svPh(){var x=svS();return x.cfg.how==="ph"||(x.cfg.how!=="hs"&&svCanPh());}
@@ -3353,7 +3398,7 @@ function vPlayerSV(){var x=svS();if(!x.c)return '';var me=svFind("p"+myCid());
 
 /* ---------- القنبلة الموقوتة ---------- */
 var BMF={s:[15,30,"قصير"],m:[25,45,"متوسط"],l:[40,70,"طويل"]};
-function bmS(){var x=G.bm;if(!x||!x.cfg)x=G.bm={cfg:{h:1,f:"m"},st:"idle"};return x;}
+function bmS(){var x=G.bm;if(!x||!x.cfg)x=G.bm={cfg:{h:ETRY.bomb||1,f:"m"},st:"idle"};return x;}
 function bmAlive(){var x=bmS();return (x.p||[]).filter(function(i){return (x.h[i]||0)>0;});}
 function bmStart(){var x=bmS();if(G.teams.length<2)return false;x.p=G.teams.map(function(_,i){return i;});x.h={};x.p.forEach(function(i){x.h[i]=x.cfg.h;});x.max=x.cfg.h;x.ord=[];x.used={};x.rnd=0;x.win=null;x.holder=x.p[Math.floor(Math.random()*x.p.length)];bmRound();return true;}
 function bmRound(){var x=bmS(),f=BMF[x.cfg.f]||BMF.m;x.rnd++;x.end=Date.now()+Math.round((f[0]+Math.random()*(f[1]-f[0]))*1000);x.st="run";x.boom=null;x.miss=0;x.passes=0;bmQ();}
@@ -3776,7 +3821,7 @@ function teamStrip(){if(!G.teams.length)return '';return '<div class="tstrip">'+
 function sadu(){return '<div class="sadu"></div>';}
 function landBtn(){return canLand()?'<button class="sm" data-a="toland">⬅️ رجوع للبداية</button>':'';}
 function vSetup(){
-var ind=!!G.indiv,h='<div class="top">'+landBtn()+'<div class="sp"></div>'+schemeBtn()+'</div>'+(window.WSHIM&&CANEDIT?'<div class="bzstrip live"><span>غرفتك: <b dir="ltr">'+esc(WSHIM.room)+'</b></span><div class="sp"></div><button class="sm" data-a="share">🔗 روابط اللاعبين والشاشة</button></div>':'')+hero("جهّز الجلسة وابدأ");
+var ind=!!G.indiv,h='<div class="top">'+landBtn()+'<div class="sp"></div>'+schemeBtn()+'</div>'+(window.WSHIM&&CANEDIT?'<div class="bzstrip live"><span>غرفتك: <b dir="ltr">'+esc(WSHIM.room)+'</b></span><div class="sp"></div><button class="sm" data-a="share">🔗 روابط اللاعبين والشاشة</button></div>':'')+hero("جهّز الجلسة وابدأ")+noticeBox();
  h+='<div class="card"><h2>🎮 طريقة اللعب</h2><div class="modes"><button class="'+(ind?'':'on')+'" data-a="indiv" data-v="0"><span>👥</span><b>فرق</b><small>كل مجموعة فريق</small></button><button class="'+(ind?'on':'')+'" data-a="indiv" data-v="1"><span>🙋</span><b>فردي</b><small>كل شخص يلعب لنفسه</small></button></div></div>';
  h+='<div class="card"><h2>'+(ind?'🙋 عدد اللاعبين':'👥 عدد الأفرقة')+'</h2><div class="step"><button data-a="nt" data-v="-1">−</button><b>'+ar(L.nTeams)+'</b><button data-a="nt" data-v="1">+</button><span class="muted">من ٢ إلى '+(ind?'٥٠':'٨')+'</span></div>';
  if(!ind)h+='<h2 style="margin-top:14px">🙋 عدد اللاعبين كلهم</h2><div class="step"><button data-a="np" data-v="-1">−</button><b>'+ar(G.players)+'</b><button data-a="np" data-v="1">+</button><span class="muted">'+ar(Math.max(1,Math.round(G.players/L.nTeams)))+' لاعبين تقريباً بكل فريق</span></div>';
@@ -3787,7 +3832,7 @@ var ind=!!G.indiv,h='<div class="top">'+landBtn()+'<div class="sp"></div>'+schem
 }
 function vHome(){
  var h='<div class="lhead">'+(BR.logo?'<img src="'+BR.logo+'" alt="" data-a="devtap">':'')+'<div class="lwm"><b>'+BR.name+'</b><span>'+(G.teams.length?ar(G.teams.length)+(G.indiv?' لاعبين':' فرق')+' جاهزة':'جهّز الفرق وابدأ')+'</span></div>'+syncChip()+'<div class="sp"></div>'+(window.WSHIM&&CANEDIT?'<button class="sm g" data-a="share">🔗 '+esc(WSHIM.room)+'</button>':'')+'<button class="sm" data-a="setup">👥 الفرق</button></div>'+teamStrip();
- h+=evtBanner()+'<div class="top">'+landBtn()+'<button class="sm g" data-a="prog">🎬 السهرة الجاهزة</button>'+(!REMOTE?'<button class="sm" data-a="tvon">📺 شاشة العرض</button>':'')+(!REMOTE?'<button class="sm g" data-a="rmt">📱 تحكم من الجوال</button>':'')+'<button class="sm'+(L.snd?' g':'')+'" data-a="snd" title="الصوت" aria-label="الصوت">'+(L.snd?'🔊':'🔇')+'</button><button class="sm'+(L.more?' g':'')+'" data-a="moremenu">☰ المزيد</button></div>';
+ h+=noticeBox()+evtBanner()+'<div class="top">'+landBtn()+'<button class="sm g" data-a="prog">🎬 السهرة الجاهزة</button>'+(!REMOTE?'<button class="sm" data-a="tvon">📺 شاشة العرض</button>':'')+(!REMOTE?'<button class="sm g" data-a="rmt">📱 تحكم من الجوال</button>':'')+'<button class="sm'+(L.snd?' g':'')+'" data-a="snd" title="الصوت" aria-label="الصوت">'+(L.snd?'🔊':'🔇')+'</button><button class="sm'+(L.more?' g':'')+'" data-a="moremenu">☰ المزيد</button></div>';
  if(L.more)h+='<div class="card moremenu">'+schemeBtn()+pres()+'<button class="sm" data-a="lobby">🖥️ شاشة الانتظار</button><button class="sm" data-a="hist">📜 السجل</button><button class="sm" data-a="league">🏆 الدوري</button><button class="sm'+(L.tts?' g':'')+'" data-a="ttson" title="الجهاز يقرأ السؤال بصوت">'+(L.tts?'🗣️ القراءة شغّالة':'🗣️ قراءة الأسئلة')+'</button><button class="sm" data-a="lbon">🔔 جرس الطاولة</button><button class="sm" data-a="print">🖨️ بطاقات للطباعة</button><button class="sm" data-a="thpop">🎨 ثيم المناسبة</button><button class="sm'+(studioOn()?' g':'')+'" data-a="studio">🎬 الاستوديو '+(studioOn()?'شغّال':'مقفل')+'</button><button class="sm" data-a="daily">📅 مسابقة اليوم</button><button class="sm" data-a="a11">👓 الوضوح</button><button class="sm" data-a="prac">🎯 تدرّب لحالك</button>'+installBtn()+(devOn()?'<button class="sm" data-a="dev">🛠️ وضع المطور</button>':'')+(CANEDIT?'<button class="sm" data-a="myq">📝 أسئلتي'+(CUSTOM.length?' ('+ar(CUSTOM.length)+')':'')+(FL.length?' · 🚩'+ar(FL.length):'')+'</button>':'')+(ROOM?'<button class="sm" data-a="toplayer">📱 هذا الجهاز للاعب</button>':'')+'</div>';h+=roundBox(false);
  if(ROOM&&G.teams.length)h+='<div class="card" style="padding:10px 14px"><b>🔔 الجرس من الجوال</b><div class="muted">اللاعبين يفتحون نفس الرابط من جوالاتهم ويختارون فريقهم. المتصلين الحين: '+ar(players().length)+'</div>'+'<div class="top" style="margin:6px 0 0;flex-wrap:wrap;gap:6px">'+(!G.indiv?'<button class="sm g" data-a="tasgx">👥 حدّد أفرقة اللاعبين</button>':'')+(players().length>=2&&G.teams.length>=2&&!G.indiv?'<button class="sm" data-a="shuf">🔀 وزّع عشوائي بالتساوي</button>':'')+'</div></div>'+tasgSheet();
  if(L.tv){h+='<div class="card tvwait"><b>📱 اختاروا اللعبة من جوال التحكم</b><span class="muted">أول ما تبدأ اللعبة تظهر هنا</span></div>';return h;}
@@ -4217,6 +4262,8 @@ app.addEventListener("input",function(e){var el=e.target;
  if(el.dataset.devq){L.devQ=el.value;render();return;}
  if(el.dataset.de&&L.dE){var dk=el.dataset.de;if(dk.charAt(0)==="w")L.dE.w[+dk.slice(1)]=el.value;else L.dE[dk]=el.value;return;}
  if(el.dataset.dg&&L.dG){L.dG[el.dataset.dg]=el.value;return;}
+ if(el.dataset.dn){L.dN=el.value;return;}
+ if(el.dataset.df){L.dF=L.dF||{};L.dF[el.dataset.df]=el.value;L.dP=1;render();return;}
  if(el.dataset.n!==undefined)L.names[+el.dataset.n]=el.value;
  if(el.dataset.tn!==undefined){G.teams[+el.dataset.tn].n=el.value;saveLocal();}
  if(el.dataset.qf&&el.type!=="checkbox"&&el.tagName!=="SELECT"){L.qf[el.dataset.qf]=el.value;L.qmsg="";}
