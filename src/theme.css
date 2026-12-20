@@ -509,6 +509,15 @@ button.crspot{animation:crp2 1.6s ease-in-out infinite}
 .gclock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(10,10,25,.35);color:#fff;z-index:2;pointer-events:none}
 .gclock b{font-size:2.2rem;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
 .gclock em{font-style:normal;font-weight:900;font-size:.85rem;background:rgba(0,0,0,.6);padding:3px 12px;border-radius:999px}
+/* ===== بطاقات الألعاب: الاسم تحت الصورة، والصورة نظيفة ===== */
+.gc .gctl{display:block;font-family:Lalezar,"Readex Pro",sans-serif;font-weight:400;font-size:1.35rem;line-height:1.15;color:var(--text);margin:0 0 1px}
+.gc.gfeat .gctl{font-size:1.75rem}
+.gc .gccov .gcwm{display:none}
+/* قفل «للأفراد فقط» علامة صغيرة في زاوية الصورة */
+.gc .gclock{inset:auto;bottom:10px;transition:opacity .2s;inset-inline-end:8px;flex-direction:row;gap:5px;background:rgba(0,0,0,.72);padding:4px 10px 4px 8px;border-radius:999px;z-index:4;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.gc .gclock b{font-size:.9rem;filter:none}
+.gc .gclock em{font-size:.72rem;background:none;padding:0}
+
 /* ===== حركة وتفاعل ===== */
 @media (prefers-reduced-motion:no-preference){
 html.fxon body{background-color:transparent}
