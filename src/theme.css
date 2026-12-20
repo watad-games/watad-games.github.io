@@ -509,3 +509,69 @@ button.crspot{animation:crp2 1.6s ease-in-out infinite}
 .gclock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(10,10,25,.35);color:#fff;z-index:2;pointer-events:none}
 .gclock b{font-size:2.2rem;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
 .gclock em{font-style:normal;font-weight:900;font-size:.85rem;background:rgba(0,0,0,.6);padding:3px 12px;border-radius:999px}
+/* ===== حركة وتفاعل ===== */
+@media (prefers-reduced-motion:no-preference){
+html.fxon body{background-color:transparent}
+#fxbg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#fxbg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.16;will-change:transform}
+#fxbg i:nth-child(1){background:radial-gradient(circle,var(--pri) 0,transparent 62%);top:-30vmax;inset-inline-start:-25vmax;animation:fxdrift1 26s ease-in-out infinite alternate}
+#fxbg i:nth-child(2){background:radial-gradient(circle,var(--c4) 0,transparent 62%);bottom:-35vmax;inset-inline-end:-25vmax;animation:fxdrift2 32s ease-in-out infinite alternate}
+#fxbg i:nth-child(3){background:radial-gradient(circle,var(--c1) 0,transparent 62%);top:30%;left:30%;width:50vmax;height:50vmax;opacity:.1;animation:fxdrift3 38s ease-in-out infinite alternate}
+@keyframes fxdrift1{to{transform:translate(18vmax,22vmax) scale(1.15)}}
+@keyframes fxdrift2{to{transform:translate(-20vmax,-16vmax) scale(1.1)}}
+@keyframes fxdrift3{0%{transform:translate(-10vmax,-10vmax)}to{transform:translate(12vmax,8vmax) scale(1.2)}}
+.tv #fxbg i{opacity:.1}
+/* دخول الشاشة */
+.fxin{animation:fxin .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--fxi,0)*55ms)}
+.fxin2{animation:fxin2 .5s cubic-bezier(.2,.9,.25,1.25) both;animation-delay:calc(120ms + var(--fxi,0)*45ms)}
+@keyframes fxin{from{opacity:0;transform:translateY(18px)}}
+@keyframes fxin2{from{opacity:0;transform:translateY(22px) scale(.92)}}
+/* عناصر جديدة تظهر: جواب، خيارات، نافذة */
+.fxnew{animation:fxnew .45s cubic-bezier(.2,.9,.3,1.35) both;animation-delay:calc(var(--fxi,0)*50ms)}
+.ov.fxnew,.ov:has(.sheet.fxnew){animation:fxfade .25s ease both}
+.sheet.fxnew{animation:fxsheet .38s cubic-bezier(.2,.9,.25,1) both}
+.tv .sheet.fxnew{animation:fxnew .4s cubic-bezier(.2,.9,.3,1.3) both}
+.win.fxnew{animation:fxwin .6s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes fxnew{from{opacity:0;transform:scale(.85) translateY(10px)}}
+@keyframes fxfade{from{opacity:0}}
+@keyframes fxsheet{from{transform:translateY(100%)}}
+@keyframes fxwin{0%{opacity:0;transform:scale(.6) rotate(-2deg)}60%{opacity:1;transform:scale(1.05) rotate(.5deg)}}
+/* الأزرار: ترتفع وتلمع */
+@media (hover:hover){
+button:not(:disabled),.gc{transition:transform .15s ease,translate .18s ease,scale .18s ease,background .2s,border-color .2s,box-shadow .25s,filter .2s}
+button:not(:disabled):hover{translate:0 -2px;filter:brightness(1.08)}
+button.g:not(:disabled):hover{box-shadow:var(--glow),0 0 26px -4px color-mix(in srgb,var(--pri) 70%,transparent)}
+}
+button:not(:disabled):active{scale:.95;translate:0 0}
+button.g:not(:disabled):not(.sm){background-size:200% 100%;position:relative;overflow:hidden}
+button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:fxshine 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes fxshine{0%,70%{left:-60%}100%{left:130%}}
+.fxrip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:3}
+.fxrip i{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:fxrip .6s ease-out forwards}
+@keyframes fxrip{to{transform:scale(1);opacity:0}}
+/* القوالب تميل مع الماوس */
+.gc,.cat{transform-style:preserve-3d}
+.gc.fxtilt,.cat.fxtilt{transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-5px) scale(1.015)!important;transition:transform .08s linear,box-shadow .25s!important;box-shadow:0 26px 50px -22px color-mix(in srgb,var(--k,var(--pri)) 80%,transparent)}
+.gc.fxtilt::after,.cat.fxtilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 45%)}
+.gc,.cat{position:relative}
+/* النقاط تقفز */
+.fxup{animation:fxup .6s cubic-bezier(.2,.9,.3,1.5)}
+.fxdn{animation:fxdn .5s ease}
+@keyframes fxup{30%{transform:scale(1.55);color:var(--c7);text-shadow:0 0 18px var(--c7)}}
+@keyframes fxdn{20%,60%{transform:translateX(-5px);color:var(--c1)}40%,80%{transform:translateX(5px)}}
+.fxrowup{animation:fxrowup .9s ease}
+.fxrowdn{animation:fxrowdn .7s ease}
+@keyframes fxrowup{25%{box-shadow:0 0 0 2px var(--c7),0 0 30px -4px var(--c7)}}
+@keyframes fxrowdn{25%{box-shadow:0 0 0 2px var(--c1),0 0 26px -6px var(--c1)}}
+.fxfly{position:fixed;z-index:9999;pointer-events:none;font-weight:900;font-size:1.6rem;transform:translate(-50%,0);margin-top:-28px;animation:fxfly 1.05s cubic-bezier(.2,.8,.3,1) forwards;text-shadow:0 2px 10px rgba(0,0,0,.5);direction:ltr;unicode-bidi:isolate}
+.fxfly.fxup{color:var(--c7)}.fxfly.fxdn{color:var(--c1)}
+@keyframes fxfly{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}20%{opacity:1;transform:translate(-50%,-14px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}
+/* وميض أطراف الشاشة للصح والخطأ */
+#fxflash{position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0}
+#fxflash.ok{animation:fxflash .9s ease;box-shadow:inset 0 0 90px 10px color-mix(in srgb,var(--c7) 55%,transparent)}
+#fxflash.no{animation:fxflash .8s ease;box-shadow:inset 0 0 90px 10px color-mix(in srgb,var(--c1) 50%,transparent)}
+@keyframes fxflash{20%{opacity:1}}
+/* الشعار يتفاعل */
+.lhead img,.bar img{transition:transform .3s cubic-bezier(.2,.9,.3,1.5)}
+.lhead img:hover,.bar img:hover{transform:rotate(-8deg) scale(1.12)}
+}
