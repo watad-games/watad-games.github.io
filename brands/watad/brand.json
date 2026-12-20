@@ -66,5 +66,9 @@
  "heroKick": "🏕️ من المجلس للمخيّم",
  "hero1": "سهرتكم تبي لها",
  "hero2": "وتد!",
- "fb": "https://watad-games-default-rtdb.europe-west1.firebasedatabase.app"
+ "fb": "https://watad-games-default-rtdb.europe-west1.firebasedatabase.app",
+ "pubRepos": [
+  "watad-games/watad-games.github.io",
+  "nidd-games/nidd-games.github.io"
+ ]
 }
