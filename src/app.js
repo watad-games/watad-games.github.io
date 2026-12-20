@@ -1541,7 +1541,7 @@ function vPlayerKA(){var k=G.ka;if(k.done){var lb=kaLB(),me=kaMe(),i=lb.map(func
  if(!k.q)return '';var my=L.kaa&&L.kaa.r===k.round?L.kaa.c:null;
  if(hnow()<k.qAt)return '<div class="card" style="text-align:center"><h2>استعد… ⏳</h2><p class="muted">السؤال جاي</p></div>';
  if(k.rev){var nm=kaMe(),me2=k.res.p[nm]||null;var lb3=kaLB(),pos=lb3.map(function(x){return x.n;}).indexOf(nm);
-  return '<div class="card kres '+(me2&&me2.ok?'ok':'no')+'" style="text-align:center"><div style="font-size:3rem">'+(me2?(me2.ok?'✅':'❌'):'⏳')+'</div><h2>'+(me2?(me2.ok?'صح! +'+ar(me2.pts):'خطأ'):'ما جاوبت')+'</h2>'+(pos>=0?'<div class="muted">مركزك: '+ar(pos+1)+' من '+ar(lb3.length)+'</div>':'')+'</div>';}
+  return '<div class="card kres '+(me2&&me2.ok?'ok':'no')+'" style="text-align:center"><div style="font-size:3rem">'+(me2?(me2.ok?'✅':'❌'):'⏳')+'</div><h2>'+(me2?(me2.ok?'صح! +'+ar(me2.pts):'خطأ'):'ما جاوبت')+'</h2>'+(pos>=0?'<div class="muted">مركزك: '+ar(pos+1)+' من '+ar(lb3.length)+'، ومجموعك '+ar(lb3[pos].s)+' نقطة</div>':'')+'</div>';}
  if(my!==null)return '<div class="card" style="text-align:center"><div style="font-size:3rem;color:'+KCL[my]+'">'+KSH[my]+'</div><h2>وصلت إجابتك</h2><p class="muted">انتظر الكشف</p></div>';
  if(k.t&&hnow()>k.qAt+Math.round(k.t*(G.tmul||1))*1000+1500)return '<div class="card" style="text-align:center"><div style="font-size:3rem">⏰</div><h2>انتهى الوقت</h2><p class="muted">انتظر السؤال الجاي</p></div>';
  var r=Q(k.q);return '<div class="card" style="text-align:center"><b>'+(r?esc(r[1]):'')+'</b></div>'+optTiles(k.opts,-1,{btn:"kaa"});}
@@ -4227,10 +4227,8 @@ function vPlayer(){
  else if(!G.bz.open)h+='<div class="buzz off">⏳<small>انتظر المقدم يفتح الجرس</small></div>';
  else if(!meIn)h+='<button class="buzz" data-a="buzz">🔔<small>اضغط!</small></button>';
  else h+='<div class="buzz done">'+(pos===0?'🥇':'✋')+'<small>'+(pos===0?'فريقك الأول!':pos>0?'فريقك رقم '+ar(pos+1):'وصلت ضغطتك')+'</small></div>';
- var srt=G.teams.map(function(t,i){return {i:i,s:t.s};}).sort(function(a,b){return b.s-a.s;}),mp=1+srt.filter(function(x){return x.s>(G.teams[L.myTeam].s||0);}).length;
- h+='<h2 class="pvsh">'+(G.indiv?'الترتيب':'ترتيب الفرق')+'</h2><p class="muted" style="text-align:center;margin:0 0 6px">'+(G.indiv?'مركزك ':'مركز فريقك ')+ar(mp)+' من '+ar(G.teams.length)+'</p>';
- srt.forEach(function(x,j){var mine=x.i===L.myTeam;h+='<div class="sc'+(mine?' pvmeRow':'')+'" style="--c:'+COL[x.i%8]+'"><span class="n">'+ar(1+srt.filter(function(y){return y.s>x.s;}).length)+'. '+esc(tname(x.i))+(mine?(G.indiv?' (أنت)':' (فريقك)'):'')+'</span><span class="v">'+ar(x.s)+'</span></div>';});
- h+=pvRank()+pvLogCard();
+ h+=pvBoard();
+ h+=(G.v==="ka"&&G.ka.on?'':pvRank())+pvLogCard();
  return h;
 }
 /* ===== جوال المتسابق: السؤال الحالي، قوائم الترتيب وفيود، «إجاباتي» والترتيب ===== */
@@ -4256,6 +4254,25 @@ function pvFeud(){var f=G.fd,q=FEUD[f.cur],h='<div class="card pvq"><div class="
  h+='<div class="pvlist">';q[1].forEach(function(a,i){var o=f.rev[i];h+='<div class="pvli'+(o?' on':'')+'"><span class="no">'+ar(i+1)+'</span><span class="a">'+(o?'<b>'+a[0]+'</b>':'<span class="muted">؟</span>')+'</span><span class="p">'+(o?ar(a[1]):'')+'</span></div>';});
  return h+'</div><div class="muted" style="text-align:center;margin-top:6px">رصيد الجولة: <b>'+ar(fdBank())+'</b></div></div>';}
 
+/* لوحة النقاط على الجوال: نفس الأرقام اللي تطلع للمقدم في كل لعبة */
+function pvScoreSrc(){var v=G.v,n=G.teams.length,tm=function(f,u){var r=[];for(var i=0;i<n;i++){var x=f(i);if(x!==null&&x!==undefined)r.push({i:i,n:tname(i),s:x});}return {rows:r,u:u};};
+ try{
+ if(v==="ka"&&G.ka.on){var me=kaMe();return {title:'🎮 ترتيب الكل ضد الكل',me:'p',rows:kaLB().map(function(x){return {n:x.n,s:x.s,mine:!!me&&x.n===me};}),u:'نقطة'};}
+ if(v==="au"&&G.au.on&&G.au.w&&G.au.w.length){var a=tm(function(i){return G.au.w[i];},'ريال');a.title='💰 أرصدة المزاد';return a;}
+ if(v==="nj"&&G.nj.on&&G.nj.tm&&G.nj.tm.length===n){var b=tm(function(i){return Math.round(G.nj.tm[i].km||0);},'كم');b.title='🚙 المسافة المقطوعة';return b;}
+ if(v==="md"&&G.md.on&&G.md.tm&&G.md.tm.length===n){var c=tm(function(i){return mdVal(i);},'نقطة');c.title='🏰 قيمة المدن';return c;}
+ if(v==="rh"&&G.rh.on&&G.rh.pos&&G.rh.pos.length){var d=tm(function(i){var p=G.rh.pos[i];return typeof p==="number"?p:null;},'خطوة');d.title='🐪 مسيرة القافلة';return d;}
+ if(v==="sj"&&G.sj.on&&G.sj.tm&&G.sj.sc&&G.sj.sc.length===G.sj.tm.length){var r=G.sj.tm.map(function(ti,k){return {i:ti,n:tname(ti),s:G.sj.sc[k]};});return {title:'❓ نقاط سين جيم',rows:r,u:'نقطة'};}
+ }catch(e){}
+ var g=tm(function(i){return G.teams[i].s||0;},'');g.title=G.indiv?'الترتيب':'ترتيب الفرق';return g;}
+function pvBoard(){var src=pvScoreSrc(),rows=src.rows.slice().sort(function(a,b){return b.s-a.s;}),h='';
+ rows.forEach(function(x){if(x.mine===undefined)x.mine=x.i===L.myTeam;x.rk=1+rows.filter(function(y){return y.s>x.s;}).length;});
+ var mi=rows.filter(function(x){return x.mine;})[0];
+ h+='<h2 class="pvsh">'+src.title+'</h2>'+(mi?'<p class="muted" style="text-align:center;margin:0 0 6px">'+(src.me==="p"||G.indiv?'مركزك ':'مركز فريقك ')+ar(mi.rk)+' من '+ar(rows.length)+(src.u?'، والرصيد '+ar(mi.s)+' '+src.u:'')+'</p>':'');
+ if(!rows.length)h+='<p class="muted" style="text-align:center">النتائج تطلع بعد أول سؤال</p>';
+ rows.forEach(function(x,j){if(src.me==="p"&&j>=8&&!x.mine)return;h+='<div class="sc'+(x.mine?' pvmeRow':'')+'"'+(x.i!==undefined?' style="--c:'+COL[x.i%8]+'"':'')+'><span class="n">'+ar(x.rk)+'. '+esc(x.n)+(x.mine?(src.me==="p"||G.indiv?' (أنت)':' (فريقك)'):'')+'</span><span class="v">'+ar(x.s)+(src.u?'<small style="font-size:.8rem"> '+src.u+'</small>':'')+'</span></div>';});
+ if(src.me==="p"&&!G.indiv){var t2=G.teams.map(function(t,i){return {i:i,s:t.s||0};}).sort(function(a,b){return b.s-a.s;});h+='<h2 class="pvsh">نقاط الفرق</h2>'+t2.map(function(x){return '<div class="sc'+(x.i===L.myTeam?' pvmeRow':'')+'" style="--c:'+COL[x.i%8]+'"><span class="n">'+esc(tname(x.i))+(x.i===L.myTeam?' (فريقك)':'')+'</span><span class="v">'+ar(x.s)+'</span></div>';}).join('');}
+ return h;}
 /* «إجاباتي»: سجل على جهاز اللاعب نفسه لكل سؤال انكشف وهو موجود */
 var PVLK=null;
 function pvLogKey(){return SK+"_mylog";}
@@ -4297,7 +4314,7 @@ function pvLogCard(){var g=pvLogGet(),e=g.e;if(!e.length)return '';var ok=e.filt
 function pvRank(){var h='',ps=G.ps||{},me=nkey(L.pname||""),arr=Object.keys(ps).map(function(n){return {n:n,c:ps[n].c||0};}).filter(function(x){return x.c>0;}).sort(function(a,b){return b.c-a.c;});
  if(G.indiv||arr.length<2)return '';
  var i=-1;arr.forEach(function(x,j){if(me&&nkey(x.n)===me)i=j;});
- h+='<h2 class="pvsh">🏅 ترتيب اللاعبين</h2>'+(i>=0?'<p class="muted" style="text-align:center;margin:0 0 6px">مركزك '+ar(i+1)+' من '+ar(arr.length)+'</p>':'');
+ h+='<h2 class="pvsh">🏅 ترتيب اللاعبين بعدد الإجابات الصحيحة</h2>'+(i>=0?'<p class="muted" style="text-align:center;margin:0 0 6px">مركزك '+ar(i+1)+' من '+ar(arr.length)+'</p>':'');
  arr.forEach(function(x,j){if(j>=5&&j!==i)return;h+='<div class="sc'+(j===i?' pvmeRow':'')+'"><span class="n">'+ar(j+1)+'. '+esc(x.n)+(j===i?' (أنت)':'')+'</span><span class="v">'+ar(x.c)+' ✓</span></div>';});
  return h;}
 
