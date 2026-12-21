@@ -50,6 +50,7 @@ def js(v):
 
 
 BANKIDS = []
+NOMC = {}
 
 
 def qimages():
@@ -116,6 +117,8 @@ def questions(br):
         wrong[r['q'] + '‖' + str(r['a']).strip()] = r['w']
         if r['id'] in sim:
             grp[len(bank) - 1] = sim[r['id']]
+        if r.get('nomc'):
+            NOMC[len(bank) - 1] = 1
     return cats, bank, wrong, grp
 
 
@@ -136,7 +139,7 @@ def build():
     if os.path.exists(kf):
         kd = json.loads(rd(kf))
         kids = {g: [pos[q] for q in kd.get(g, []) if q in pos] for g in ('w', 'o')}
-    data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\nvar QGRP=%s;\nvar KIDQ=%s;\nvar QIDS=%s;\n' % (js(cats), js(bank), js(wrong), js(grp), js(kids), js(BANKIDS))
+    data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\nvar QGRP=%s;\nvar NOMC=%s;\nvar KIDQ=%s;\nvar QIDS=%s;\n' % (js(cats), js(bank), js(wrong), js(grp), js(NOMC), js(kids), js(BANKIDS))
     app = app.replace('/*@@DATA@@*/', data, 1)
     covd = os.path.join(SRC, 'covers')
     covids = sorted(f[:-5] for f in os.listdir(covd) if f.endswith('.webp')) if os.path.isdir(covd) else []

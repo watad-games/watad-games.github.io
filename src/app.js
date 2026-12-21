@@ -1482,7 +1482,7 @@ function TWS(){return G.indiv?"اللاعبين":"الفرق";}
 /* ---------- خيارات متعددة من البنك ---------- */
 var QKW=["عاصمة","عملة","سورة","نبي","صحاب","غزوة","حيوان","طائر","حشرة","كوكب","دولة","مدينة","نهر","بحر","جبل","قارة","صلاة","شهر","لون","عضو","خليفة","ملك","معركة","لغة","عنصر","غاز","عظم","جهاز","فاكهة","نبات","محيط","جزيرة","صحراء","زوج","ابن","بنت","أم ","أبو","عام","سنة","قرن","حضارة","إمبراطورية","مخترع","اخترع","شاعر","كتاب","مؤلف","مسجد","قبيلة","عالم","طبيب","رحّالة","مستكشف","ميناء","برج","قلعة","وادي","منطقة","محافظة","معدن","فيتامين","كيلو","متر"];
 function qFeat(q){q=String(q||"");var ws=q.trim().split(/\s+/),w=ws[0]||"";var ks=QKW.filter(function(k){return q.indexOf(k)>=0;});return {w:w,w2:ws.slice(0,2).join(" "),k:ks};}
-function optsFor(id){var r=Q(id);if(!r)return {o:[],c:0};var ans=String(r[2]).trim(),k0=nkey(ans);
+function optsFor(id){var r=Q(id);if(!r||noMC(id))return {o:[],c:0};var ans=String(r[2]).trim(),k0=nkey(ans);
  /* الخيارات الخاطئة المكتوبة يدوياً (WRONG) لكل أسئلة البنك؛ الطريقة التلقائية تبقى بس لأسئلة المستخدم (CUSTOM) */
  if(r[4]!=="c"&&typeof WRONG!=="undefined"){var b0=id.charAt(0)==="b"?BANK[+id.slice(1)]:null,wr=(b0&&(ovrOf(+id.slice(1))||{}).w)||WRONG[r[1]+"\u2016"+ans]||(b0&&WRONG[b0[1]+"\u2016"+String(b0[2]).trim()])||WRONG[r[1]];if(wr){var ws=[],sk={};sk[k0]=1;wr.forEach(function(w){var kk=nkey(w);if(w&&!sk[kk]){sk[kk]=1;ws.push(String(w));}});if(ws.length>=3){var o0=shuf(ws.slice(0,3).concat([ans]));return {o:o0,c:o0.indexOf(ans)};}}}
  var F0=qFeat(r[1]);var len=ans.length,wc=ans.split(/\s+/).length,num=/^[\d٠-٩]/.test(ans),al=/^ال/.test(ans),seen={};seen[k0]=1;
@@ -1497,7 +1497,8 @@ function optTiles(o,c,opt){opt=opt||{};return '<div class="kopts">'+o.map(functi
 /* ---------- الكل ضد الكل ---------- */
 /* الألغاز ما تنعرض في الألعاب اللي فيها خيارات */
 function isRiddle(r){return !!r&&(r[0]==="غ"||/^لغز/.test(String(r[1]))||/^ما (الشيء|هو الشيء|الوضع|هو الموضع) (الذي|الوحيد)/.test(String(r[1])));}
-function kaPool(){return allIds().filter(function(id){var r=Q(id);return r&&r[2]&&String(r[2]).length<=34&&!isRiddle(r);});}
+function noMC(id){return typeof NOMC!=="undefined"&&String(id).charAt(0)==="b"&&!!NOMC[+String(id).slice(1)];}
+function kaPool(){return allIds().filter(function(id){var r=Q(id);return r&&r[2]&&String(r[2]).length<=34&&!isRiddle(r)&&!noMC(id);});}
 /* مسابقة الطلاب: ثلث الأسئلة من الباقة الخاصة والباقي أسئلة عامة سهلة ومنوعة */
 function kidIds(g){var K=(typeof KIDQ!=="undefined"&&KIDQ)||{};return (K[g]||[]).map(function(i){return "b"+i;}).filter(function(id){return !!Q(id);});}
 function kidDeck(n){var w=kidIds("w"),o=kidIds("o");shuf(w);shuf(o);var nw=Math.min(w.length,Math.round(n/3)),d=w.slice(0,nw).concat(o.slice(0,n-nw));if(d.length<n)d=d.concat(w.slice(nw,nw+n-d.length));shuf(d);return d;}
