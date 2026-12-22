@@ -24,13 +24,37 @@ function duneH(x, z) {
   return big + prof * 24 * mask + fbm(x * .035, z * .035, 2) * .55 - 24;
 }
 
-/* نفود إنجاد: كثبان duneH ومعها عروق رمل أعلى بقمم حادة (القافلة تبقى على duneH) */
+/* النفود: كثبان duneH ومعها عروق رمل أعلى بقمم حادة (إنجاد والقافلة) */
 const WIND = [.864, .503];
 function nafud(x, z) {
   const a = x * WIND[0] + z * WIND[1], b = -x * WIND[1] + z * WIND[0], sv = a * .0105 + fbm(x * .006 + 11, z * .006 + 2, 3) * 2.6 + Math.sin(b * .011) * .8, f = sv - Math.floor(sv);
   const prof = f < .72 ? Math.pow(f / .72, 1.5) : Math.pow(1 - (f - .72) / .28, 1.15), m = sstep(.42, .7, fbm(x * .0034 + 21, z * .0034 + 9, 3));
   return duneH(x, z) + prof * 17 * m;
 }
+
+/* رمل النفود: وجه الانهيار أنعم وأغمق، حبيبات تلمع قريب من الكاميرا، وخيوط رمل تزحف مع الريح */
+function nafudShader(mat, SU) {
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, SU);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP=position;vWN=normal;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vWP;varying vec3 vWN;uniform float uT,uWind,uGl;
+float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float n21(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+float sDist=length(vWP-cameraPosition),slip=smoothstep(.93,.85,normalize(vWN).y);
+vec2 wq=vec2(dot(vWP.xz,vec2(${WIND[0]},${WIND[1]})),dot(vWP.xz,vec2(${-WIND[1]},${WIND[0]})));
+diffuseColor.rgb*=mix(vec3(1.),vec3(.96,.88,.8),slip);
+diffuseColor.rgb*=.94+.12*n21(vWP.xz*.8)*smoothstep(160.,20.,sDist)+.05*h21(floor(vWP.xz*28.))*smoothstep(16.,4.,sDist);
+float snake=smoothstep(.6,.88,n21(vec2(wq.x*.16-uT*1.5,wq.y*1.1+n21(wq*.12+uT*.12)*3.)))*n21(vec2(wq.x*.03-uT*.35,wq.y*.05));
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.72,.46),snake*.28*uWind*smoothstep(110.,12.,sDist)*(1.-slip));`)
+      .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replace('vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;', `vec3 mapN=texture2D(normalMap,vNormalMapUv).xyz*2.-1.;vec3 mapB=texture2D(normalMap,vNormalMapUv.yx*.137+.31).xyz*2.-1.;
+mapN.xy=(mapN.xy*mix(.45,1.15,n21(vWP.xz*.07))+mapB.xy*.8)*(1.-slip*.85)*mix(1.,.3,smoothstep(18.,170.,sDist));`))
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+if(sDist<30.){vec2 gc=floor(vWP.xz*24.);float gh=h21(gc);if(gh>.965){float gp=sin(gh*917.+dot(normalize(cameraPosition-vWP),vec3(h21(gc+7.),h21(gc+13.),h21(gc+19.))-.5)*70.);totalEmissiveRadiance+=vec3(1.,.86,.62)*smoothstep(.93,1.,gp)*.9*uGl*smoothstep(30.,8.,sDist);}}`);
+  };
+}
+function smoothIco(d) { const e = new THREE.IcosahedronGeometry(1, d); e.deleteAttribute('normal'); e.deleteAttribute('uv'); return mergeVertices(e); }
 
 /* ========== المسار ========== */
 const CTRL = [[400, 250], [330, 262], [250, 230], [190, 160], [200, 80], [140, 10], [40, -20], [-50, 10], [-130, -30], [-170, -110], [-240, -165], [-320, -205], [-390, -240]];
@@ -474,27 +498,8 @@ function buildWorld(scene) {
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const st = sandTex();
   const terrain = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .97, metalness: 0, normalMap: st, normalScale: new THREE.Vector2(.85, .85), envMapIntensity: .45 }));
-  /* رمل النفود: وجه الانهيار أنعم وأغمق، حبيبات تلمع قريب من الكاميرا، وخيوط رمل تزحف مع الريح */
   const SU = { uT: { value: 0 }, uWind: { value: 1 }, uGl: { value: 1 } };
-  terrain.material.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, SU);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP=position;vWN=normal;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vWP;varying vec3 vWN;uniform float uT,uWind,uGl;
-float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float n21(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}`)
-      .replace('#include <color_fragment>', `#include <color_fragment>
-float sDist=length(vWP-cameraPosition),slip=smoothstep(.93,.85,normalize(vWN).y);
-vec2 wq=vec2(dot(vWP.xz,vec2(${WIND[0]},${WIND[1]})),dot(vWP.xz,vec2(${-WIND[1]},${WIND[0]})));
-diffuseColor.rgb*=mix(vec3(1.),vec3(.96,.88,.8),slip);
-diffuseColor.rgb*=.94+.12*n21(vWP.xz*.8)*smoothstep(160.,20.,sDist)+.05*h21(floor(vWP.xz*28.))*smoothstep(16.,4.,sDist);
-float snake=smoothstep(.6,.88,n21(vec2(wq.x*.16-uT*1.5,wq.y*1.1+n21(wq*.12+uT*.12)*3.)))*n21(vec2(wq.x*.03-uT*.35,wq.y*.05));
-diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.72,.46),snake*.28*uWind*smoothstep(110.,12.,sDist)*(1.-slip));`)
-      .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replace('vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;', `vec3 mapN=texture2D(normalMap,vNormalMapUv).xyz*2.-1.;vec3 mapB=texture2D(normalMap,vNormalMapUv.yx*.137+.31).xyz*2.-1.;
-mapN.xy=(mapN.xy*mix(.45,1.15,n21(vWP.xz*.07))+mapB.xy*.8)*(1.-slip*.85)*mix(1.,.3,smoothstep(18.,170.,sDist));`))
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-if(sDist<30.){vec2 gc=floor(vWP.xz*24.);float gh=h21(gc);if(gh>.965){float gp=sin(gh*917.+dot(normalize(cameraPosition-vWP),vec3(h21(gc+7.),h21(gc+13.),h21(gc+19.))-.5)*70.);totalEmissiveRadiance+=vec3(1.,.86,.62)*smoothstep(.93,1.,gp)*.9*uGl*smoothstep(30.,8.,sDist);}}`);
-  };
+  nafudShader(terrain.material, SU);
   terrain.receiveShadow = true; terrain.castShadow = true; scene.add(terrain);
   /* آثار الكفرات على الطريق */
   const strip = (off, half, op) => {
@@ -1014,5 +1019,5 @@ window.addEventListener('keydown', () => { try { audioInit(); } catch (e) { } },
 window.NJ3D = { freeCam: fcOn, freeOn: () => !!(R && R.free), sfx, mute: audioMute, muted: audioMuted, mount, setState, unmount, thumb, models: MODELS.length, preload: () => Promise.all(MODELS.filter(m => m.glb).map(loadGLB)) };
 
 /* رحلة القافلة ثلاثية الأبعاد (caravan.js) تشارك نفس الملف عشان three والصحراء ما يتحمّلون مرتين */
-export { duneH, fbm, hash, sstep, cnv, sandTex, dotTex, signTex, particles };
+export { duneH, fbm, hash, sstep, cnv, sandTex, dotTex, signTex, particles, nafud, nafudShader, smoothIco, WIND, saduBand, bannerTex, woolTex };
 import './caravan.js';

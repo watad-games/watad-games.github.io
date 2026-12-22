@@ -1549,30 +1549,85 @@ function vPlayerKA(){var k=G.ka;if(k.done){var lb=kaLB(),me=kaMe(),i=lb.map(func
 
 /* ---------- رحلة القافلة ---------- */
 var RHS={4:"gold",7:"boost",11:"gold",14:"boost",17:"gold"};
-function rhStart(){var x=G.rh;x.on=true;x.len=20;x.pos=G.teams.map(function(){return 0;});x.turn=0;x.st="pick";x.q=null;x.gold={};x.win=-1;x.log="";}
+/* إضافات القافلة: الأسواق والبضاعة، محطات المفاجأة، والطريقين. المقدم يقدر يطفّي أي وحدة قبل البداية */
+var RHOPT=[["trade","🧺","تجارة القوافل","كل جمل يشيل ٣ حمول، والأسواق أسعارها تتغير"],["sur","❓","مفاجآت الطريق","بئر، صرّة دراهم، سؤال زيادة، أو عاصفة"],["fork","🏜️","طريق الكثبان","الصح يزيد محطة، والخطأ يرجّع محطة"]];
+var RHG=[{i:"🌴",n:"تمر",p:[15,20,25],d:"سعره ثابت تقريبًا"},{i:"🌶️",n:"بهارات",p:[5,10,40,50],d:"يا رخيص يا غالي"},{i:"🧵",n:"قماش",p:[10,20,30,35],d:"وسط بينهم"}];
+var RHM=[5,10,15],RHQ=[3,8,12,16,18],RHLOAD=3,RHSKIN=20,RHOASIS=20;
+var RHSUR=[["well",3,"🪣","لقت بئر: ارتوى الجمل وتقدّم محطة"],["gold",3,"💰","لقت صرّة: ٢٠ درهم"],["more",3,"💬","معها سؤال زيادة بنفس الدور"],["storm",3,"🌪️","ضيّعتها عاصفة: رجعت محطة"]];
+function rhOpt(k){var o=G.rh.opt;return !o||o[k]!==false;}
+function rhSp(){var o=Object.assign({},RHS);if(rhOpt("trade"))RHM.forEach(function(i){o[i]="mkt";});if(rhOpt("sur"))RHQ.forEach(function(i){o[i]="sur";});return o;}
+/* بيانات كل فريق: البضاعة g، الحمول l، الدراهم c، القربة w، الطريق rt، الأسواق اللي مرّها mk */
+function rhTm(t){var x=G.rh;if(!x.tm||x.tm.length!==G.teams.length)x.tm=G.teams.map(function(_,k){return {g:k%3,l:RHLOAD,c:0,w:0,rt:0,mk:[]};});return x.tm[t];}
+function rhStart(){var x=G.rh;x.on=true;x.len=20;x.pos=G.teams.map(function(){return 0;});x.turn=0;x.st="pick";x.q=null;x.gold={};x.win=-1;x.log="";x.evt="";x.again=0;x.mq=[];x.tr=[];x.tm=null;rhTm(0);
+ x.pr=RHM.map(function(){return RHG.map(function(g){return g.p[Math.floor(Math.random()*g.p.length)];});});}
+function rhNote(t,k,i,txt){var x=G.rh,m=rhTm(t);m.fx={n:((m.fx&&m.fx.n)||0)+1,k:k,i:i};x.evt=(x.evt?x.evt+" · ":"")+i+" "+tname(t)+" "+txt;}
+function rhSur(t){var x=G.rh,m=rhTm(t),w=0,p,u;RHSUR.forEach(function(q){w+=q[1];});p=Math.random()*w;
+ for(var i=0;i<RHSUR.length;i++){u=RHSUR[i];p-=u[1];if(p<0)break;}
+ if(u[0]==="well")x.pos[t]++;else if(u[0]==="more")x.again=1;
+ else if(u[0]==="gold"){if(rhOpt("trade"))m.c+=20;else{x.gold[t]=1;rhNote(t,"gold","⭐","لقت نجمة: إجابتها الجاية مضاعفة");return;}}
+ else if(m.w){m.w=0;rhNote(t,"skin","💧","جتها عاصفة وحمتها القربة");return;}else x.pos[t]=Math.max(0,x.pos[t]-1);
+ rhNote(t,u[0],u[2],u[3]);}
+/* الأسواق اللي مرّها الفريق بهالحركة، كل سوق مرة وحدة */
+function rhMkts(t,from){var x=G.rh,m=rhTm(t);if(!rhOpt("trade"))return;
+ RHM.forEach(function(s,k){if(s>from&&s<=x.pos[t]&&m.mk.indexOf(k)<0){m.mk.push(k);if(m.l>0||(!m.w&&m.c>=RHSKIN))x.mq.push(k);}});}
+function rhPrice(k,t){var x=G.rh;return x.pr&&x.pr[k]?x.pr[k][rhTm(t).g]:20;}
+function rhNext(){var x=G.rh,t=x.turn,m=rhTm(t);
+ if(x.mq&&x.mq.length){x.st="mkt";return;}
+ if(x.pos[t]>=x.len){rhWin(t);return;}
+ x.st="pick";x.q=null;if(x.again){x.again=0;return;}x.turn=(t+1)%G.teams.length;}
+function rhWin(t){var x=G.rh,m=rhTm(t),mx=0;x.win=t;x.st="end";x.q=null;addPts(t,5);x.log="";x.evt="";x.tr=[];
+ if(rhOpt("trade")){m.c+=m.l*RHOASIS;m.l=0;x.tm.forEach(function(o){mx=Math.max(mx,o.c);});
+  if(mx>0)x.tm.forEach(function(o,k){if(o.c===mx){x.tr.push(k);addPts(k,3);}});}
+ fxSet("conf");momentAdd(tname(t)+" وصل أول في رحلة القافلة","🐪");}
+function rhMkt(a,v){var x=G.rh,t=x.turn,m=rhTm(t),k=x.mq[0],n;if(x.st!=="mkt"||k==null)return;
+ if(a==="rhsell"){n=Math.min(m.l,v===9?m.l:1);if(n){m.l-=n;m.c+=n*rhPrice(k,t);m.fx={n:((m.fx&&m.fx.n)||0)+1,k:"sell",i:"💰"};}}
+ else if(a==="rhskin"){if(!m.w&&m.c>=RHSKIN){m.c-=RHSKIN;m.w=1;m.fx={n:((m.fx&&m.fx.n)||0)+1,k:"skin",i:"💧"};}}
+ if(a==="rhmkd"||(!m.l&&(m.w||m.c<RHSKIN))){x.mq.shift();rhNext();}}
 function rhDraw(lv){var x=G.rh,ids=allIds().filter(function(id){return qEff(id)===lv;});ids=preferFresh(ids);x.q=ids[Math.floor(Math.random()*ids.length)]||null;x.lv=lv;x.st="q";if(x.q)markSeen(qkey(x.q),x.q);}
-function rhAns(ok){var x=G.rh,t=x.turn,steps=x.lv===600?3:x.lv===400?2:1;qsAdd(x.q,ok);x.log="";
- if(ok){if(x.gold[t]){steps*=2;x.gold[t]=0;x.log="⭐ مضاعفة! ";}x.pos[t]=Math.min(x.len,x.pos[t]+steps);addPts(t,steps);x.log+=tname(t)+" تقدّم "+ar(steps)+" محطات";
-  var sp=RHS[x.pos[t]];if(sp==="boost"&&x.pos[t]<x.len){x.pos[t]=Math.min(x.len,x.pos[t]+2);x.log+=" · 🚀 دفعة +٢";}else if(sp==="gold"){x.gold[t]=1;x.log+=" · ⭐ إجابته الجاية مضاعفة";}
-  if(x.pos[t]>=x.len){x.win=t;x.st="end";addPts(t,5);x.log="";fxSet("conf");momentAdd(tname(t)+" وصل أول في رحلة القافلة","🐪");return;}}
- else fxSet("shake");
- if(!ok)x.log=tname(t)+" ما تقدّم";
- x.st="pick";x.q=null;x.turn=(t+1)%G.teams.length;}
-function rhMap(){var x=G.rh,W=340,cols=7,pts=[];for(var i=0;i<=x.len;i++){var row=Math.floor(i/cols),c=i%cols,cx=row%2?(cols-1-c):c;pts.push([22+cx*49,26+row*54]);}
+function rhAns(ok){var x=G.rh,t=x.turn,m=rhTm(t),cut=rhOpt("fork")&&m.rt===1,from=x.pos[t],steps=x.lv===600?3:x.lv===400?2:1,sp;if(x.st!=="rev")return;qsAdd(x.q,ok);x.log="";x.evt="";x.mq=[];x.again=0;
+ if(ok){if(x.gold[t]){steps*=2;x.gold[t]=0;x.log="⭐ مضاعفة! ";}if(cut)steps++;
+  x.pos[t]=Math.min(x.len,from+steps);addPts(t,steps);x.log+=tname(t)+" تقدّم "+(steps===1?"محطة":steps===2?"محطتين":ar(steps)+" محطات");
+  sp=rhSp()[x.pos[t]];if(sp==="boost"){x.pos[t]=Math.min(x.len,x.pos[t]+2);x.log+=" · 🚀 دفعة +٢";}else if(sp==="gold"){x.gold[t]=1;x.log+=" · ⭐ إجابته الجاية مضاعفة";}else if(sp==="sur")rhSur(t);
+  rhMkts(t,from);}
+ else{fxSet("shake");x.log=tname(t)+" ما تقدّم";
+  if(cut&&from>0){if(m.w){m.w=0;rhNote(t,"skin","💧","تاهت بالكثبان وأنقذتها القربة");}else{x.pos[t]=from-1;rhNote(t,"storm","🏜️","تاهت بالكثبان: رجعت محطة");}}}
+ rhNext();}
+function rhMap(){var x=G.rh,W=340,cols=7,pts=[],SP=rhSp();for(var i=0;i<=x.len;i++){var row=Math.floor(i/cols),c=i%cols,cx=row%2?(cols-1-c):c;pts.push([22+cx*49,26+row*54]);}
  var path=pts.map(function(p,i){return (i?'L':'M')+p[0]+' '+p[1];}).join(' '),H=26+Math.floor(x.len/cols)*54+30;
- var s='<svg class="rhmap" viewBox="0 0 '+W+' '+H+'"><path d="'+path+'" fill="none" stroke="#c98a4b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="#ffe9b8" stroke-width="3" stroke-dasharray="6 7"/>';
- pts.forEach(function(p,i){var sp=RHS[i],end=i===0||i===x.len;s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(end?15:11)+'" fill="'+(end?'#1f9d74':sp==="gold"?'#fbc52b':sp==="boost"?'#2cc9d0':'#fff')+'" stroke="#17121b" stroke-width="2.5"/><text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle" font-size="'+(end||sp?11:9)+'" font-weight="900" fill="#17121b">'+(i===0?'🐪':i===x.len?'🏁':sp==="gold"?'⭐':sp==="boost"?'🚀':ar(i))+'</text>';});
+ var s='<svg class="rhmap" viewBox="0 -10 '+W+' '+(H+10)+'"><path d="'+path+'" fill="none" stroke="#c98a4b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="#ffe9b8" stroke-width="3" stroke-dasharray="6 7"/>';
+ pts.forEach(function(p,i){var sp=SP[i],end=i===0||i===x.len;s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(end?15:11)+'" fill="'+(end?'#1f9d74':sp==="gold"?'#fbc52b':sp==="boost"?'#2cc9d0':sp==="mkt"?'#f08a5b':sp==="sur"?'#c9b6f5':'#fff')+'" stroke="#17121b" stroke-width="2.5"/><text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle" font-size="'+(end||sp?11:9)+'" font-weight="900" fill="#17121b">'+(i===0?'🐪':i===x.len?'🏁':sp==="gold"?'⭐':sp==="boost"?'🚀':sp==="mkt"?'🧺':sp==="sur"?'؟':ar(i))+'</text>';});
  var at={};G.teams.forEach(function(_,t){var i=x.pos[t]||0,n=at[i]=(at[i]||0)+1,p=pts[i],dx=((n-1)%3)*12-12,dy=-22-Math.floor((n-1)/3)*12;s+='<g transform="translate('+(p[0]+dx)+' '+(p[1]+dy)+')"><circle r="9" fill="'+COL[t%8]+'" stroke="#17121b" stroke-width="2.5"/><text y="4" text-anchor="middle" font-size="10" font-weight="900" fill="#17121b">'+ar(t+1)+'</text></g>';});
  return s+'</svg>';}
+/* أدوات مشتركة بين الشاشة الكاملة والعرض المبسّط والجوال */
+function rhBag(t){var m=rhTm(t);return rhOpt("trade")?RHG[m.g].i+ar(m.l)+'\u00a0\u00a0💰'+ar(m.c)+(m.w?'\u00a0\u00a0💧':''):'';}
+function rhActs(b){var x=G.rh,t=x.turn,m=rhTm(t),h='';
+ if(rhOpt("trade")&&!x.pos[t]&&m.l===RHLOAD&&!m.c)h+='<span class="njseg rhgs"><small>بضاعتكم:</small>'+RHG.map(function(g,i){return '<button class="'+b+(m.g===i?' on':'')+'" data-a="rhgood" data-v="'+i+'" title="'+g.d+'">'+g.i+' '+g.n+'</button>';}).join('')+'</span>';
+ if(rhOpt("fork"))h+='<span class="njseg"><button class="'+b+(m.rt===1?'':' on')+'" data-a="rhrt" data-v="0">🌴 طريق الآبار</button><button class="'+b+(m.rt===1?' on':'')+'" data-a="rhrt" data-v="1" title="الصح يزيد محطة، والخطأ يرجّع محطة">🏜️ الكثبان: +١ أو −١</button></span>';
+ return h?'<div class="njacts">'+h+'</div>':'';}
+function rhMktH(b,go){var x=G.rh,t=x.turn,m=rhTm(t),k=x.mq[0]||0,p=rhPrice(k,t),g=RHG[m.g];
+ return '<div class="rhmk"><div class="rhmk-p"><i>'+g.i+'</i><span>سعر حمل ال'+g.n+' هنا<b>'+ar(p)+' درهم</b></span></div><p>'+(m.l?'معكم '+(m.l===1?'حمل واحد':m.l===2?'حملين':ar(m.l)+' حمول')+(m.c?' و'+ar(m.c)+' درهم':'')+'. '+(k<2?'يمكن السوق الجاي أغلى أو أرخص':'هذا آخر سوق قبل الواحة'):'بعتوا بضاعتكم، ومعكم '+ar(m.c)+' درهم')+'</p><div class="njacts">'+
+  (m.l?'<button class="'+b+'" data-a="rhsell" data-v="1">بيعوا حمل بـ'+ar(p)+'</button>'+(m.l>1?'<button class="'+b+'" data-a="rhsell" data-v="9">بيعوا الكل بـ'+ar(p*m.l)+'</button>':''):'')+
+  (m.w?'<span class="njchip">💧 معكم قربة</span>':m.c>=RHSKIN?'<button class="'+b+'" data-a="rhskin" title="تحميكم من عاصفة أو رجعة وحدة">💧 قربة ماء بـ'+ar(RHSKIN)+'</button>':'')+
+  '<button class="'+go+'" data-a="rhmkd">كمّلوا الطريق ←</button></div></div>';}
+function rhEndH(){var x=G.rh,l=x.tr||[];return l.length?'<div class="rhtr">💰 أربح تاجر: <b>'+l.map(function(t){return esc(tname(t));}).join(' و')+'</b> بـ'+ar(rhTm(l[0]).c)+' درهم، ولهم +٣ نقاط</div>':'';}
+function rhBar(){var x=G.rh,SP=rhSp(),h='<div class="njmap rhm"><div class="njmap-l"><em style="--x:0%">🏜️</em>',at={};
+ for(var k=1;k<x.len;k++){var s=SP[k];h+='<u class="'+(s||'')+'" style="--x:'+(k/x.len*100)+'%"><b>'+(s==="gold"?'⭐':s==="boost"?'🚀':s==="mkt"?'🧺':s==="sur"?'؟':'')+'</b></u>';}
+ h+='<em style="--x:100%">🌴</em>';
+ G.teams.forEach(function(_,t){var p=x.pos[t],n=at[p]=(at[p]||0)+1;h+='<i class="'+(t===x.turn&&x.st!=="end"?'cur':'')+'" style="--x:'+(p/x.len*100)+'%;--n:'+(n-1)+';--c:'+COL[t%8]+'" title="'+esc(tname(t))+'"></i>';});
+ return h+'</div></div>';}
+function rhOptH(big){return big?'<div class="njopts">'+RHOPT.map(function(o,i){var on=rhOpt(o[0]);return '<button class="njopt'+(on?' on':'')+'" aria-pressed="'+on+'" data-a="rhopt" data-v="'+i+'"><i>'+o[1]+'</i><span><b>'+o[2]+'</b><small>'+o[3]+'</small></span><em>'+(on?'✓':'')+'</em></button>';}).join('')+'</div>'
+ :'<div class="card"><h2>إضافات اللعب</h2><div class="chips">'+RHOPT.map(function(o,i){return '<button class="'+(rhOpt(o[0])?'on':'')+'" data-a="rhopt" data-v="'+i+'" title="'+o[3]+'">'+o[1]+' '+o[2]+'</button>';}).join('')+'</div></div>';}
 function vRH(){
  if(rhFSon())return vRHFS();
  var x=G.rh,h=topbar()+'<h1>🐪 رحلة القافلة</h1>'+(L.rh2d&&!REMOTE&&njGL()&&!window.WOFFILE?'<button class="sm g" data-a="rh3d">🎮 العرض ثلاثي الأبعاد</button>':'');
- if(!x.on||x.pos.length!==G.teams.length){return h+'<p class="muted">سباق على طريق القوافل. كل '+TW()+' بدوره يختار الصعوبة: سهل يقدّمه محطة، متوسط محطتين، صعب ٣ محطات. ⭐ تضاعف الإجابة الجاية، و🚀 دفعة محطتين. أول '+TW()+' يوصل 🏁 يفوز.</p>'+bigBtn("rhgo","🐪 ابدأ الرحلة")+'<div style="height:80px"></div>';}
- h+='<div class="card" style="padding:8px">'+rhMap()+'<div class="chips" style="justify-content:center">'+G.teams.map(function(_,t){return '<span class="chip" style="background:'+COL[t%8]+'">'+ar(t+1)+' · <bdi>'+esc(tname(t))+'</bdi>: '+ar(x.pos[t])+(x.gold[t]?' ⭐':'')+'</span>';}).join('')+'</div></div>';
+ if(!x.on||x.pos.length!==G.teams.length){return h+'<p class="muted">سباق على طريق القوافل. كل '+TW()+' بدوره يختار الصعوبة: سهل يقدّمه محطة، متوسط محطتين، صعب ٣ محطات. ⭐ تضاعف الإجابة الجاية، و🚀 دفعة محطتين. أول '+TW()+' يوصل 🏁 يفوز.</p>'+rhOptH()+bigBtn("rhgo","🐪 ابدأ الرحلة")+'<div style="height:80px"></div>';}
+ h+='<div class="card" style="padding:8px">'+rhMap()+'<div class="chips" style="justify-content:center">'+G.teams.map(function(_,t){return '<span class="chip" style="background:'+COL[t%8]+'">'+ar(t+1)+' · <bdi>'+esc(tname(t))+'</bdi>: '+ar(x.pos[t])+(x.gold[t]?' ⭐':'')+(rhBag(t)?'\u00a0\u00a0 '+rhBag(t):'')+'</span>';}).join('')+'</div></div>';
+ if(x.evt)h+='<div class="card" style="text-align:center;font-weight:900">'+esc(x.evt)+'</div>';
  if(x.log)h+='<p style="text-align:center;font-weight:900">'+esc(x.log)+'</p>';
- if(x.st==="end")return h+'<div class="win"><span>🏁 وصل أول</span><b>'+esc(tname(x.win))+'</b><span>+٥ نقاط</span></div>'+bigBtn("rhgo","🔄 رحلة جديدة")+'<div style="height:80px"></div>';
+ if(x.st==="end")return h+'<div class="win"><span>🏁 وصل أول</span><b>'+esc(tname(x.win))+'</b><span>+٥ نقاط</span></div>'+rhEndH()+bigBtn("rhgo","🔄 رحلة جديدة")+'<div style="height:80px"></div>';
  var t=x.turn;
- if(x.st==="pick")return h+'<div class="card" style="text-align:center"><div class="muted">الدور على</div><h2 style="color:'+tc(COL[t%8])+'">'+emb(t)+esc(tname(t))+'</h2><p class="muted">اختر الصعوبة:</p><div class="top" style="justify-content:center"><button class="g" data-a="rhlv" data-v="200">سهل · محطة</button><button class="g" data-a="rhlv" data-v="400">متوسط · ٢</button><button class="g" data-a="rhlv" data-v="600">صعب · ٣</button></div></div><div style="height:80px"></div>';
+ if(x.st==="pick")return h+'<div class="card" style="text-align:center"><div class="muted">الدور على</div><h2 style="color:'+tc(COL[t%8])+'">'+emb(t)+esc(tname(t))+'</h2><p class="muted">اختر الصعوبة:</p><div class="top" style="justify-content:center"><button class="g" data-a="rhlv" data-v="200">سهل · محطة</button><button class="g" data-a="rhlv" data-v="400">متوسط · ٢</button><button class="g" data-a="rhlv" data-v="600">صعب · ٣</button></div>'+rhActs("sm")+'</div><div style="height:80px"></div>';
+ if(x.st==="mkt")return h+'<div class="card" style="text-align:center"><div class="muted">🧺 السوق</div><h2 style="color:'+tc(COL[t%8])+'">'+emb(t)+esc(tname(t))+'</h2>'+rhMktH("","g")+'</div><div style="height:80px"></div>';
  var r=Q(x.q);h+='<div class="card" style="text-align:center"><div class="muted"><b style="color:'+tc(COL[t%8])+'">'+esc(tname(t))+'</b> · '+(x.lv===600?'صعب':x.lv===400?'متوسط':'سهل')+'</div>'+genTimer()+'<h2 style="font-size:1.5rem">'+(r?esc(r[1]):'')+'</h2>'+qPicH(x.q,x.st==="rev")+''+(x.st==="rev"?'<div class="win" style="margin:8px 0 0"><b>'+(r?esc(r[2]):'')+'</b></div>':(r?peekBox(esc(r[2])):''))+'</div>';
  h+=x.st==="q"?bigBtn("rhrv","👀 اعرض الجواب")+'<button style="width:100%;margin-top:8px" data-a="rhchg">🔁 غيّر السؤال</button>':'<div class="top"><button class="g" style="flex:1;padding:14px" data-a="rhok">✓ صح</button><button style="flex:1;padding:14px" data-a="rhno">✗ خطأ</button></div>';
  return h+'<div style="height:80px"></div>';}
@@ -1580,7 +1635,7 @@ function vRH(){
 /* رحلة القافلة ثلاثية الأبعاد: جمل لكل فريق يمشي على طريق القوافل لين الواحة (enjad3d.js يحمّلها مع إنجاد) */
 function rhFSon(){return G.v==="rh"&&!REMOTE&&!window.WOFFILE&&njGL()&&!L.rh2d;}
 function rhState(){var x=G.rh,on=x.on&&x.pos&&x.pos.length===G.teams.length;
- return {mode:!on?"title":x.st==="end"?"end":"race",len:x.len||20,sp:RHS,focus:x.turn||0,win:on?x.win:-1,teams:G.teams.map(function(_,t){return {name:tname(t),col:COL[t%8],pos:on?x.pos[t]:0,gold:!!(on&&x.gold[t])};})};}
+ return {mode:!on?"title":x.st==="end"?"end":"race",len:x.len||20,sp:rhSp(),fork:rhOpt("fork"),trade:rhOpt("trade"),mkt:x.st==="mkt",focus:x.turn||0,win:on?x.win:-1,teams:G.teams.map(function(_,t){return {name:tname(t),col:COL[t%8],pos:!on?0:x.st==="mkt"&&t===x.turn?RHM[x.mq[0]]:x.pos[t],gold:!!(on&&x.gold[t]),g:on?rhTm(t).g:t%3,l:rhOpt("trade")?(on?rhTm(t).l:RHLOAD):0,cut:on&&rhOpt("fork")&&rhTm(t).rt===1,fx:on&&rhTm(t).fx&&(x.st!=="mkt"||/sell|skin/.test(rhTm(t).fx.k))?rhTm(t).fx:null};})};}
 function rhSync(shown){
  var on=!!shown&&rhFSon(),host=document.getElementById("rh3d");
  if(!on){if(host)host.style.display="none";if(window.RH3D)RH3D.unmount();g3Sync();return;}
@@ -1596,18 +1651,20 @@ function vRHFS(){
  if(!window.RH3D)h+='<div class="njh-load"><div class="njspin"></div><b>نجهّز لكم القافلة…</b><span>أول مرة ياخذ ثواني</span></div>';
  if(!on){
   h+=rhTop("سباق الجمال إلى الواحة")+'<div class="njh-title"><small>🐪 جمال · آبار وخيام · واحة</small><h1>رحلة القافلة</h1><p>كل '+TW()+' له جمل بلونه على طريق القوافل. جاوبوا عشان تتقدمون محطة محطة، وأول جمل يوصل الواحة يفوز.</p>';
-  h+='<div class="njh-rules">'+[["🐪","كل "+TW()+" بدوره يختار صعوبة السؤال"],["🟢","سهل يقدّمه محطة، متوسط محطتين، صعب ٣ محطات"],["⭐","محطة النجمة: الإجابة الجاية مضاعفة"],["🚀","محطة الدفعة: يتقدم محطتين زيادة"],["🌴","أول جمل يوصل الواحة يفوز ويآخذ ٥ نقاط"]].map(function(r){return '<div><i class="rhic">'+r[0]+'</i><span>'+r[1]+'</span></div>';}).join('')+'</div>';
+  h+='<div class="njh-rules">'+[["🟢","سهل محطة، متوسط محطتين، صعب ٣ محطات"],["⭐","النجمة: الإجابة الجاية مضاعفة"],["🚀","الدفعة: محطتين زيادة"],["🌴","أول واصل للواحة يفوز وله ٥ نقاط"]].map(function(r){return '<div><i class="rhic">'+r[0]+'</i><span>'+r[1]+'</span></div>';}).join('')+'</div>'+rhOptH(1);
   h+='<div class="njh-tlabel">يختار المقدم الصعوبة ويقرأ السؤال، والكل يتابع على الشاشة</div><button class="njb big go" data-a="rhgo">🐪 ابدأ الرحلة</button></div>';
   return h+'</div>';}
- h+=rhTop(ar(x.len)+' محطة للواحة');
+ h+=rhTop(ar(x.len)+' محطة للواحة')+rhBar();
  var ord=G.teams.map(function(_,t){return t;}).sort(function(a,b){return x.pos[b]-x.pos[a];});
- h+='<div class="njh-board"><div class="njh-bh">الترتيب</div>'+ord.map(function(t,i){return '<div class="njr'+(t===x.turn&&x.st!=="end"?' cur':'')+'" style="--c:'+COL[t%8]+';--p:'+COL[t%8]+'"><em>'+ar(i+1)+'</em><div class="njr-n"><b>'+esc(tname(t))+'</b><small><i></i>'+rhWhere(t)+(x.gold[t]?' · ⭐ مضاعفة':'')+'</small><div class="njr-bar"><s style="width:'+(x.pos[t]/x.len*100).toFixed(1)+'%"></s></div></div><div class="njr-k"><b>'+ar(Math.max(0,x.len-x.pos[t]))+'</b><small>باقي</small></div></div>';}).join('')+'</div>';
- if(x.log)h+='<div class="njh-log">'+esc(x.log)+'</div>';
+ h+='<div class="njh-board"><div class="njh-bh">الترتيب</div>'+ord.map(function(t,i){return '<div class="njr'+(t===x.turn&&x.st!=="end"?' cur':'')+'" style="--c:'+COL[t%8]+';--p:'+COL[t%8]+'"><em>'+ar(i+1)+'</em><div class="njr-n"><b>'+esc(tname(t))+'</b><small><i></i>'+(rhBag(t)||rhWhere(t))+(x.gold[t]?' · ⭐':'')+'</small><div class="njr-bar"><s style="width:'+(x.pos[t]/x.len*100).toFixed(1)+'%"></s></div></div><div class="njr-k"><b>'+ar(Math.max(0,x.len-x.pos[t]))+'</b><small>باقي</small></div></div>';}).join('')+'</div>';
+ if(x.evt)h+='<div class="njh-evt" key="'+esc(x.evt).length+'" style="--rows:'+Math.ceil(G.teams.length/2)+'">'+esc(x.evt)+'</div>';
+ else if(x.log)h+='<div class="njh-log">'+esc(x.log)+'</div>';
  var t=x.turn,c=COL[t%8];
- if(x.st==="end"){h+='<div class="njh-end"><small>🌴 الواحة</small><h2>'+esc(tname(x.win))+'</h2><p>وصل جملهم الواحة أول · +٥ نقاط</p><div><button class="njb go" data-a="rhgo">🔄 رحلة جديدة</button><button class="njb ghost" data-a="home">خروج</button></div></div>';return h+'</div>';}
+ if(x.st==="end"){h+='<div class="njh-end"><small>🌴 الواحة</small><h2>'+esc(tname(x.win))+'</h2><p>وصل جملهم الواحة أول، ولهم +٥ نقاط</p>'+rhEndH()+'<div><button class="njb go" data-a="rhgo">🔄 رحلة جديدة</button><button class="njb ghost" data-a="home">خروج</button></div></div>';return h+'</div>';}
  h+='<div class="njh-bottom" style="--c:'+c+'">';
- if(x.st==="pick")h+='<div class="njh-turn"><div class="njh-who"><small>الدور على</small><b>'+emb(t)+esc(tname(t))+'</b><span>'+rhWhere(t)+(x.gold[t]?' · ⭐ إجابتهم الجاية مضاعفة':'')+'</span></div><div class="njh-lv"><div class="tvonly">المقدم يختار صعوبة السؤال…</div>'+[[200,"سهل","محطة"],[400,"متوسط","محطتين"],[600,"صعب","٣ محطات"]].map(function(o){return '<button class="njb lv" data-a="rhlv" data-v="'+o[0]+'"><b>'+o[1]+'</b><small>🐪 '+o[2]+(x.gold[t]?' × ٢':'')+'</small></button>';}).join('')+'</div></div>';
- else{var r=Q(x.q),stp=x.lv===600?3:x.lv===400?2:1;h+='<div class="njh-q"><div class="njh-qh"><b style="color:'+tc(c)+'">'+esc(tname(t))+'</b><span>'+(x.lv===600?'صعب':x.lv===400?'متوسط':'سهل')+'</span><span>🐪 '+ar(x.gold[t]?stp*2:stp)+' '+(stp===1&&!x.gold[t]?'محطة':'محطات')+'</span>'+genTimer()+'</div><h2>'+(r?esc(r[1]):'')+'</h2>'+qPicH(x.q,x.st==="rev")+''+(x.st==="rev"?'<div class="njh-ans">'+(r?esc(r[2]):'')+'</div>':(r?peekBox(esc(r[2])):''))+'<div class="njh-qa">'+(x.st==="q"?'<button class="njb go" data-a="rhrv">👀 اعرض الجواب</button><button class="njb ghost sm" data-a="rhchg">🔁 غيّر السؤال</button>':'<button class="njb ok" data-a="rhok">✓ صح</button><button class="njb no" data-a="rhno">✗ خطأ</button>')+'</div></div>';}
+ if(x.st==="pick")h+='<div class="njh-turn"><div class="njh-who"><small>الدور على</small><b>'+emb(t)+esc(tname(t))+'</b><span>'+rhWhere(t)+(rhBag(t)?'\u00a0\u00a0 '+rhBag(t):'')+(x.gold[t]?' · ⭐ مضاعفة':'')+'</span></div><div class="njh-lv"><div class="tvonly">المقدم يختار صعوبة السؤال…</div>'+[[200,"سهل","محطة"],[400,"متوسط","محطتين"],[600,"صعب","٣ محطات"]].map(function(o){return '<button class="njb lv" data-a="rhlv" data-v="'+o[0]+'"><b>'+o[1]+'</b><small>🐪 '+o[2]+(x.gold[t]?' × ٢':'')+(rhOpt("fork")&&rhTm(t).rt===1?' +١':'')+'</small></button>';}).join('')+'</div>'+rhActs("njb sm")+'</div>';
+ else if(x.st==="mkt")h+='<div class="njh-turn"><div class="njh-who"><small>🧺 السوق</small><b>'+emb(t)+esc(tname(t))+'</b><span>'+rhBag(t)+'</span></div>'+rhMktH("njb sm","njb go sm")+'</div>';
+ else{var r=Q(x.q),stp=x.lv===600?3:x.lv===400?2:1;h+='<div class="njh-q"><div class="njh-qh"><b style="color:'+tc(c)+'">'+esc(tname(t))+'</b><span>'+(x.lv===600?'صعب':x.lv===400?'متوسط':'سهل')+'</span><span>🐪 '+ar((x.gold[t]?stp*2:stp)+(rhOpt("fork")&&rhTm(t).rt===1?1:0))+' '+(stp===1&&!x.gold[t]&&!(rhOpt("fork")&&rhTm(t).rt===1)?'محطة':'محطات')+'</span>'+genTimer()+'</div><h2>'+(r?esc(r[1]):'')+'</h2>'+qPicH(x.q,x.st==="rev")+''+(x.st==="rev"?'<div class="njh-ans">'+(r?esc(r[2]):'')+'</div>':(r?peekBox(esc(r[2])):''))+'<div class="njh-qa">'+(x.st==="q"?'<button class="njb go" data-a="rhrv">👀 اعرض الجواب</button><button class="njb ghost sm" data-a="rhchg">🔁 غيّر السؤال</button>':'<button class="njb ok" data-a="rhok">✓ صح</button><button class="njb no" data-a="rhno">✗ خطأ</button>')+'</div></div>';}
  return h+'</div></div>';}
 /* ---------- إنجاد: تحدي البقاء في البر ---------- */
 var NJITEMS=[
@@ -2209,7 +2266,7 @@ function more3Act(a,el,v,t){
  if(a==="kan"){k.n=cyc(k.n,[10,15,20,25,30,5]);}else if(a==="kat"){k.t=cyc(k.t,[20,30,15,10]);}else if(a==="kak"){k.kid=!k.kid;if(k.kid&&k.n<30)k.n=30;}
  else if(a==="kago"){kaStart();}else if(a==="kachg"){kaSwap();}else if(a==="karv"){if(!k.rev&&k.q)kaReveal();}else if(a==="kanx"){kaNext();}else if(a==="kaset"){k.on=false;}
  else if(a==="rh2d"){L.rh2d=true;render();return "local";}else if(a==="rh3d"){L.rh2d=false;render();return "local";}else if(a==="rhmute"){if(window.RH3D)RH3D.mute();render();return "local";}
- else if(a==="rhgo"){rhStart();}else if(a==="rhlv"){rhDraw(v);}else if(a==="rhchg"){if(G.rh.st==="q")rhDraw(G.rh.lv);}else if(a==="rhrv"){G.rh.st="rev";}else if(a==="rhok"){rhAns(true);}else if(a==="rhno"){rhAns(false);}
+ else if(a==="rhgo"){rhStart();}else if(a==="rhlv"){rhDraw(v);}else if(a==="rhchg"){if(G.rh.st==="q")rhDraw(G.rh.lv);}else if(a==="rhrv"){G.rh.st="rev";}else if(a==="rhok"){rhAns(true);}else if(a==="rhno"){rhAns(false);}else if(a==="rhopt"){var ro=RHOPT[v][0],rp=Object.assign({},G.rh.opt||{});rp[ro]=!rhOpt(ro);G.rh.opt=rp;}else if(a==="rhrt"){rhTm(G.rh.turn).rt=v;}else if(a==="rhgood"){var rm=rhTm(G.rh.turn);if(!G.rh.pos[G.rh.turn]&&rm.l===RHLOAD)rm.g=v;}else if(a==="rhsell"||a==="rhskin"||a==="rhmkd"){rhMkt(a,v);}
  else if(a==="ldgo"){ldStart(t);}else if(a==="ldnew"){G.ld.on=false;}
  else if(a==="ldsel"){if(G.ld.st==="q"&&G.ld.hide.indexOf(v)<0)G.ld.sel=v;}
  else if(a==="ldok"){x=G.ld;if(x.sel>=0){x.st="rev";qsAdd(x.q,x.sel===x.ci);}}

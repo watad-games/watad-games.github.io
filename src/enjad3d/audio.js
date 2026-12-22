@@ -278,6 +278,8 @@ export function sfx(name) {
     case 'rainstart': burst(2.2, .12, 'bandpass', 500, .6, 0, 1200, PN); break;
     case 'thunder': { ensureRain(); let i = Math.floor(Math.random() * 3); if (!TH[i]) i = TH.findIndex(x => x); if (i < 0) { i = 1; TH[1] = thunderBuf(.5); } playBuf(TH[i], .75 - i * .15, .88 + Math.random() * .22, 'lowpass', i ? 900 : 6000); break; }
     case 'win': honk(0, .16, 415, 498, .07); honk(.24, .16, 415, 498, .07); honk(.48, .7, 415, 498, .07); honk(.35, .5, 372, 447, .05); startEv('win'); break;
+    case 'pad': /* خف الجمل على الرمل، ومعه أنين خفيف من جلد الشداد */
+      burst(.1, .5, 'lowpass', 240, .8, 0, 110, BN); burst(.13, .6, 'bandpass', 1900 + Math.random() * 700, .7, .015, 1100, GR); if (Math.random() < .3) burst(.09, .12, 'bandpass', 430 + Math.random() * 160, 12, .05, 520); break;
     case 'horn': honk(0, .45, 415, 498, .07); break;
   }
 }
@@ -295,6 +297,21 @@ function engineTarget(dt, s) {
   }
   E.gear = 0;
   return { rpm: 790 + 25 * Math.sin(s.t * 1.7), thr: .08, vol: s.mode === 'race' ? .07 : 0, k: 1.8 };
+}
+/* أصوات القافلة: ريح ورمل، وماء ونخيل قريب الواحة، بدون مكينة */
+let oas = null;
+export function caravanFrame(dt, s) {
+  if (!ctx || ctx.state !== 'running') return;
+  E.ev = null; [eng.eg, eng.rg, tyre.rollG, tyre.crG, tyre.sprG, tyre.digG, camp.fg].forEach(g => tw(g.gain, 0, .1));
+  if (wet) [wet.rg, wet.rg2, wet.rg3].forEach(g => tw(g.gain, 0, .3)); if (nite) tw(nite.cg.gain, 0, .3);
+  const sto = s.storm || 0, o = s.oasis || 0;
+  tw(amb.wg.gain, .075 * (1 - o * .5) + sto * .1, .8); tw(amb.hg.gain, .016 * (1 - o) + sto * .03, .6); tw(amb.sg.gain, sto * .26, .4); tw(amb.sgr.gain, sto * .06, .4);
+  if (o > 0 && !oas) {
+    const lap = mkGain(0), m1 = mkGain(.6), f1 = filt('bandpass', 620, .8); lfo(.37, .35, m1.gain); lfo(.23, .25, m1.gain); lfo(.31, 180, f1.frequency); chain(loopSrc(PN), [f1, m1, lap]);
+    const lf = mkGain(0), m2 = mkGain(.55); lfo(.17, .3, m2.gain); lfo(.41, .2, m2.gain); chain(loopSrc(GR, .7), [filt('highpass', 2600), filt('lowpass', 8000), m2, lf]);
+    oas = { lap, lf, t: 0 };
+  }
+  if (oas) { tw(oas.lap.gain, o * .16, .6); tw(oas.lf.gain, o * .09, .6); oas.t -= dt; if (oas.t < 0) { oas.t = .3 + Math.random() * 1.6; if (o > .2) drip(0, .02 * o); } }
 }
 /* كل إطار: يضبط الأصوات الدائمة حسب المشهد */
 export function audioFrame(dt, s) {
