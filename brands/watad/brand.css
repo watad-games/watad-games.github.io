@@ -129,3 +129,22 @@ button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .pv .sc .v{color:var(--pri)}
 .pv .card{border-radius:18px 6px 18px 6px}
 .pv .kres{border:none;border-top:10px solid #1d9e6a}.pv .kres.no{border-top-color:var(--w-ter)}
+
+/* لوحة سين جيم: أروقة منسوجة تتدلى من سقف الخيمة */
+.sjx .sjcol{--k:#c8432b;--on:#fffaf0;background:var(--k);border:0;border-radius:0 0 14px 14px;box-shadow:-5px 6px 0 var(--w-ind);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root:not([data-theme="light"]) .sjx .sjcol{box-shadow:-5px 6px 0 #070617}
+.sjx .sjcol:nth-child(6n+1){--k:#b93c26!important}.sjx .sjcol:nth-child(6n+2){--k:#1f7a6d!important}.sjx .sjcol:nth-child(6n+3){--k:#a35c10!important}.sjx .sjcol:nth-child(6n+4){--k:#34329a!important}.sjx .sjcol:nth-child(6n+5){--k:#8f1d1d!important}.sjx .sjcol:nth-child(6n){--k:#17655a!important}
+.sjx .sjcol{--on:#fffaf0!important}
+.sjx .sjcell:not(.done){border:0;color:var(--w-ind);background:#fffaf0;box-shadow:inset 0 -5px 0 #e3cfa9}
+.sjx .sjcell.l1:not(.done){background:#f7dca6;box-shadow:inset 0 -5px 0 #d8ae62}
+.sjx .sjcell.l2:not(.done){background:var(--w-saf);box-shadow:inset 0 -5px 0 #b86f12}
+.sjx .sjcell.done{background:rgba(0,0,0,.18);border:0;color:#fffaf0aa}
+@media (min-width:900px) and (min-height:560px){
+.wide .sjx .sjboard{position:relative;padding-top:clamp(40px,8vh,84px)}
+.wide .sjx .sjboard::before{content:"";position:absolute;z-index:2;top:0;inset-inline:calc(-1*clamp(14px,2vw,34px));height:clamp(52px,10vh,104px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 104' preserveAspectRatio='none'%3E%3Cpath d='M544 0H577L100 80Q50 128 0 80z' fill='%2315132f'/%3E%3Cpath d='M576 0H609L200 80Q150 128 100 80z' fill='%238f1d1d'/%3E%3Cpath d='M608 0H641L300 80Q250 128 200 80z' fill='%23f4e6cf'/%3E%3Cpath d='M640 0H673L400 80Q350 128 300 80z' fill='%238f1d1d'/%3E%3Cpath d='M672 0H705L500 80Q450 128 400 80z' fill='%2315132f'/%3E%3Cpath d='M704 0H737L600 80Q550 128 500 80z' fill='%238f1d1d'/%3E%3Cpath d='M736 0H769L700 80Q650 128 600 80z' fill='%23f4e6cf'/%3E%3Cpath d='M768 0H801L800 80Q750 128 700 80z' fill='%238f1d1d'/%3E%3Cpath d='M800 0H833L900 80Q850 128 800 80z' fill='%238f1d1d'/%3E%3Cpath d='M832 0H865L1000 80Q950 128 900 80z' fill='%23f4e6cf'/%3E%3Cpath d='M864 0H897L1100 80Q1050 128 1000 80z' fill='%238f1d1d'/%3E%3Cpath d='M896 0H929L1200 80Q1150 128 1100 80z' fill='%2315132f'/%3E%3Cpath d='M928 0H961L1300 80Q1250 128 1200 80z' fill='%238f1d1d'/%3E%3Cpath d='M960 0H993L1400 80Q1350 128 1300 80z' fill='%23f4e6cf'/%3E%3Cpath d='M992 0H1025L1500 80Q1450 128 1400 80z' fill='%238f1d1d'/%3E%3Cpath d='M1024 0H1057L1600 80Q1550 128 1500 80z' fill='%2315132f'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 6px 7px rgba(0,0,0,.35));pointer-events:none}
+.wide .sjx .ca.hd.im{border-radius:10px;width:calc(100% - 2*clamp(6px,.7vw,12px));margin:clamp(18px,3vh,30px) auto 6px}
+.tv.wide .sjx .ca.hd.im{width:calc(100% - 2*clamp(6px,.7vw,12px))!important}
+.wide .sjx .sjteam{background:var(--card);border:0;border-inline-start:9px solid var(--c);border-radius:14px}
+.wide .sjx .sjteam.turn{outline:5px solid var(--w-saf);outline-offset:0;background:var(--w-ind);color:#fffaf0;--ct:#fffaf0;--text:#fffaf0;--card2:#38367c;--line2:#ffffff33}
+.wide .sjx .sjteam.turn .hp{background:#38367c;color:#fffaf0}
+}

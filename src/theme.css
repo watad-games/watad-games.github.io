@@ -652,3 +652,41 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .mmwv{transform-box:fill-box;transform-origin:0 50%;animation:mmwv 1.4s ease-in-out infinite alternate}
 @keyframes mmwv{to{transform:skewY(-4deg) scaleX(.94)}}
 @media (prefers-reduced-motion:reduce){.mmgrid2 *,.mmring *{animation:none!important;transition:none!important}}
+
+/* ===== لوحة سين جيم: تملأ الشاشة العريضة بدون نزول ===== */
+.hpt{font-style:normal}
+.sjx .sjboard{grid-template-columns:repeat(var(--m),1fr)}
+.sjx .sjhead{background:var(--k);color:var(--on)}
+.sjx .sjcell.done{opacity:1}
+.sjwon{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;background:#fffaf0;box-shadow:0 0 0 3px var(--c)}
+.sjwon .ic{width:1.35em;height:1.35em}
+@media (min-width:900px) and (min-height:560px){
+.wrap.wide{max-width:none;min-height:calc(100vh - 28px);min-height:calc(100dvh - 28px);display:flex;flex-direction:column;padding:12px clamp(14px,2vw,34px)}
+.wide .sjx{flex:1;display:flex;flex-direction:column;position:relative}
+.wide .sjx>.top{margin-bottom:10px}
+.wide .sjx .sjboard{flex:1;grid-template-columns:repeat(var(--n),minmax(0,380px));justify-content:center;gap:clamp(8px,1.1vw,20px)}
+.wide .sjx .sjcol{display:flex;flex-direction:column}
+.wide .sjx .sjhead{font-family:Lalezar,Readex Pro,sans-serif;font-weight:400;font-size:clamp(1.05rem,1.75vw,2rem);line-height:1.25;border:0;padding:0 0 6px}
+.wide .sjx .ca.hd.im{max-width:none;width:100%;aspect-ratio:auto;height:clamp(64px,14vh,150px);border-radius:0;box-shadow:none;margin:0 0 6px}
+.wide .sjx .ca.hd.im img{width:100%;height:100%;object-fit:cover}
+.wide .sjx .sjcells{flex:1;gap:clamp(5px,.6vw,10px);padding:clamp(6px,.7vw,12px);grid-auto-rows:minmax(44px,1fr)}
+.wide .sjx .sjcell{font-family:Lalezar,Readex Pro,sans-serif;font-weight:400;font-size:clamp(1.4rem,2.6vw,3rem);line-height:1;padding:4px 2px;display:flex;align-items:center;justify-content:center}
+.wide .sjx .sjcell.done{font-size:clamp(1rem,1.7vw,1.9rem)}
+.wide .sjx .sjteams{order:5;margin:12px 0 0;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(6px,1vw,18px)}
+.wide .sjx .sjteam{padding:6px 14px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.wide .sjx .sjteam>.top{flex:1 1 100%;flex-wrap:nowrap;font-size:clamp(1rem,1.35vw,1.5rem);min-width:0}
+.wide .sjx .sjteam>.top b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wide .sjx .sjsc{font-family:Lalezar,Readex Pro,sans-serif;font-weight:400;font-size:clamp(1.4rem,2.3vw,2.5rem);line-height:1.1}
+.wide .sjx .helps{flex-direction:row;margin:0;flex:1;gap:4px;min-width:0}
+.wide .sjx .helps .hp{flex:1 1 auto;padding:4px 3px;font-size:.72rem;border-radius:9px;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wide .sjx .sjteam>.muted,.wide .sjx .sjnow,.wide .sjx .sjpad,.wide .sjx.many .hpt{display:none}
+.tv.wide .sjx .ca.hd.im{width:100%!important;height:clamp(64px,14vh,150px)!important}
+.wide .sjx.few .ca.hd.im{height:clamp(110px,24vh,240px)!important}
+.wide .sjx.many .sjteam{padding:6px 9px 7px}
+.wide .sjx.many .sjteam>.top{font-size:clamp(.8rem,1.05vw,1.2rem);gap:4px}
+.wide .sjx.many .sjteam .ic{width:24px;height:24px;margin:0}
+.wide .sjx.many .sjsc{font-size:clamp(1rem,1.5vw,1.7rem)}
+.tv.wide .sjx .sjnow{display:block;order:6;margin:8px 0 0;font-size:1.3rem}
+.wide .fabs{top:12px;bottom:auto;inset-inline-start:auto;inset-inline-end:calc(clamp(14px,2vw,34px) + 130px)}
+}
+@media (min-width:900px) and (max-width:1360px){.wide .hpt{display:none}}
