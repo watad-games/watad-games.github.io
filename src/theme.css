@@ -1173,3 +1173,42 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .gx .ladder div.safe:not(.cur){box-shadow:inset 0 0 0 3px var(--c3)}
 .gxh{position:relative;z-index:3}
 .gx .ladder div:not(.cur){background:var(--card)}
+/* خلية الحروف: قطع بارزة على بساط منسوج */
+.hexsvg{overflow:visible}
+.hxl{font-family:Lalezar,"Readex Pro",sans-serif}
+.hexsvg .tp{transition:transform .16s ease}
+@media (hover:hover){.hexsvg:not(.prev) .hxcell:not(.own):not(.cur):hover .tp{transform:translateY(-2.5px)}}
+.hxcell:not(.own):active .tp{transform:translateY(2px)}
+.hxcell.own,.hexsvg.prev .hxcell{cursor:default}
+.hxcell.cur .tp{animation:hxbob 1s ease-in-out infinite alternate}
+.hxcell.fresh .tp{animation:hxdrop .6s cubic-bezier(.2,1.5,.4,1) both;transform-box:fill-box;transform-origin:center}
+.hxcell.win .tp{animation:hxwin .5s cubic-bezier(.2,1.6,.4,1) calc(var(--i)*.14s + .3s) both;transform-box:fill-box;transform-origin:center}
+.hxpath{stroke-dasharray:100;animation:hxline 1.5s ease-out .3s both;filter:drop-shadow(0 0 4px #ffc45c);opacity:.85;pointer-events:none}
+@keyframes hxbob{to{transform:translateY(-2.5px)}}
+@keyframes hxdrop{from{transform:translateY(-16px) scale(1.35);opacity:0}}
+@keyframes hxwin{50%{transform:scale(1.18)}}
+@keyframes hxline{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.hexsvg *{animation:none!important;transition:none!important}}
+.gx.v-hx .gxa>.card{background:none!important;box-shadow:none!important;border:0;padding:0!important}
+.v-hx .gxa svg{max-width:640px;margin:0 auto;display:block;filter:drop-shadow(0 12px 0 rgba(0,0,0,.3))}
+.v-hx .gxbig{justify-content:flex-start;gap:14px;background:var(--c);color:var(--ci);border-radius:14px;padding:10px 18px;line-height:1.1}
+.v-hx .gxbig small{display:block;text-align:start;font-family:"Readex Pro",sans-serif;font-size:.85rem;font-weight:600;color:inherit;opacity:.85}
+.v-hx .gxbig .ic{width:46px;height:46px;margin:0;padding:6px;border-radius:12px;background:#fffaf0;box-sizing:border-box}
+.v-hx .gxcells{grid-template-columns:1fr;gap:7px;margin:12px 0}
+.v-hx .gxcells small{font-size:.85em;color:var(--muted);font-weight:600}
+.v-hx .gxcells i{min-width:1.6em;text-align:center;border-radius:8px;background:#f2a93b;color:#1b1a4b;padding:3px 6px 0}
+.v-hx .hxov .word{display:grid;place-items:center;width:76px;height:84px;padding-top:6px;box-sizing:border-box;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(#ffd777,#f2a93b);color:#1b1a4b!important;font-family:Lalezar,"Readex Pro",sans-serif;font-weight:400}
+@media (min-width:900px) and (min-height:560px){
+.v-hx .gxa{width:min(60%,calc((100dvh - 206px)*1.13))}
+.v-hx .gxa svg{max-width:none;max-height:calc(100dvh - 232px)}
+.v-hx .gxa>.card{align-items:start}
+.wide .gx.v-hx.many .hxov .sheet{padding:34px 24px 30px;gap:8px}.v-hx.many .hxov .word{width:72px;height:80px;font-size:3rem!important}
+.v-hx .gxbig .ic{width:64px;height:64px}
+.v-hx .gxcells div{font-size:1.2rem}
+.v-hx .hxov .word{width:96px;height:106px;font-size:4rem!important}
+}
+@media (min-width:900px) and (min-height:560px){.wide .gx.v-hx.many .hxov .sheet{padding:26px 24px 24px;gap:5px}.wide .gx.v-hx.many .hxov .word{width:60px;height:66px;font-size:2.4rem!important}}
+.v-hx .hxov .sheet:has(.sjans) p.muted{display:none}
+@media (min-width:900px) and (min-height:560px){.wide .gx.v-hx.many .hxov .sheet{padding:32px 24px 34px}}
+@media (min-width:900px) and (min-height:560px){.wide .gx.v-hx .hxov .sheet{padding-inline:36px}.wide .gx.v-hx.many .hxov .sheet{padding:48px 24px 50px;gap:7px}}
+@media (min-width:900px) and (max-width:1180px) and (min-height:560px){.wide .gx.v-hx.many .hxov .sheet{padding:44px 14px 46px}.gx.v-hx.many .hxov .gaws{font-size:.8em}}
