@@ -24,12 +24,20 @@ function duneH(x, z) {
   return big + prof * 24 * mask + fbm(x * .035, z * .035, 2) * .55 - 24;
 }
 
+/* نفود إنجاد: كثبان duneH ومعها عروق رمل أعلى بقمم حادة (القافلة تبقى على duneH) */
+const WIND = [.864, .503];
+function nafud(x, z) {
+  const a = x * WIND[0] + z * WIND[1], b = -x * WIND[1] + z * WIND[0], sv = a * .0105 + fbm(x * .006 + 11, z * .006 + 2, 3) * 2.6 + Math.sin(b * .011) * .8, f = sv - Math.floor(sv);
+  const prof = f < .72 ? Math.pow(f / .72, 1.5) : Math.pow(1 - (f - .72) / .28, 1.15), m = sstep(.42, .7, fbm(x * .0034 + 21, z * .0034 + 9, 3));
+  return duneH(x, z) + prof * 17 * m;
+}
+
 /* ========== المسار ========== */
 const CTRL = [[400, 250], [330, 262], [250, 230], [190, 160], [200, 80], [140, 10], [40, -20], [-50, 10], [-130, -30], [-170, -110], [-240, -165], [-320, -205], [-390, -240]];
 const curve = new THREE.CatmullRomCurve3(CTRL.map(p => new THREE.Vector3(p[0], 0, p[1])), false, 'centripetal');
 const NS = 700, TP = [], TY = [], TT = [];
 for (let i = 0; i <= NS; i++) { const p = curve.getPointAt(i / NS); TP.push(p); TT.push(curve.getTangentAt(i / NS)); }
-(() => { const raw = TP.map(p => duneH(p.x, p.z)); for (let i = 0; i <= NS; i++) { let s = 0, n = 0; for (let k = -40; k <= 40; k++) { const j = Math.min(NS, Math.max(0, i + k)); s += raw[j]; n++; } TY.push(s / n + .2); } })();
+(() => { const raw = TP.map(p => nafud(p.x, p.z)); for (let i = 0; i <= NS; i++) { let s = 0, n = 0; for (let k = -40; k <= 40; k++) { const j = Math.min(NS, Math.max(0, i + k)); s += raw[j]; n++; } TY.push(s / n + .2); } })();
 const PIT = (() => { const p = TP[0], t = TT[0]; return new THREE.Vector3(p.x + t.x * -26 + t.z * 6, 0, p.z + t.z * -26 - t.x * 6); })();
 const CAMP = TP[NS].clone(), CTR = TP[NS].clone().addScaledVector(TT[NS], 18); /* CTR: نص المخيم */
 /* شبكة للبحث السريع عن أقرب نقطة على المسار */
@@ -37,7 +45,7 @@ const GRID = new Map(), GC = 24;
 TP.forEach((p, i) => { const k = Math.floor(p.x / GC) + ',' + Math.floor(p.z / GC); if (!GRID.has(k)) GRID.set(k, []); GRID.get(k).push(i); });
 function nearTrack(x, z) { const cx = Math.floor(x / GC), cz = Math.floor(z / GC); let bd = 1e9, bi = -1; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const l = GRID.get((cx + a) + ',' + (cz + b)); if (!l) continue; for (const i of l) { const d = (TP[i].x - x) ** 2 + (TP[i].z - z) ** 2; if (d < bd) { bd = d; bi = i; } } } return [Math.sqrt(bd), bi]; }
 function height(x, z) {
-  let h = duneH(x, z);
+  let h = nafud(x, z);
   const [d, i] = nearTrack(x, z);
   if (i >= 0) { const w = sstep(17, 5, d); h = h * (1 - w) + (TY[i] - d * d * .002) * w; }
   const dp = Math.hypot(x - PIT.x, z - PIT.z), base = TY[0];
@@ -255,8 +263,30 @@ function skinGLB(root, hex, M) {
     }
   });
 }
+/* نفصل الكفرات الأربع من الموديل عشان تدور وتلف: أي مثلث كله داخل أسطوانة الكفر يتبعها */
+function splitWheels(inst, M) {
+  inst.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(inst.matrixWorld).invert(), meshes = [], out = []; inst.traverse(o => { if (o.isMesh) meshes.push(o); });
+  const cen = []; M.wx.forEach(wx => [1, -1].forEach(sg => cen.push([wx, sg]))); const R1 = M.r * 1.09;
+  cen.forEach(([wx, sg]) => { const st = new THREE.Group(), sp = new THREE.Group(); st.position.set(wx, M.r, 0); st.add(sp); out.push({ st, sp, front: wx > 0, sg }); });
+  meshes.forEach(o => {
+    const g = o.geometry, m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+    if (!g.userData.wh) {
+      const p = g.attributes.position, ix = g.index ? g.index.array : null, n = ix ? ix.length : p.count, side = new Int8Array(p.count), v = new THREE.Vector3();
+      for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m); side[i] = -1; for (let k = 0; k < 4; k++) if (v.z * cen[k][1] > M.W / 2 - .46 && Math.hypot(v.x - cen[k][0], v.y - M.r) < R1) { side[i] = k; break; } }
+      const grs = g.groups.length ? g.groups : [{ start: 0, count: n, materialIndex: 0 }], L = [0, 1, 2, 3, 4].map(() => ({ ix: [], gr: [] }));
+      grs.forEach(q => { const s0 = L.map(l => l.ix.length); for (let t = q.start; t < Math.min(n, q.start + q.count); t += 3) { const a = ix ? ix[t] : t, b = ix ? ix[t + 1] : t + 1, c = ix ? ix[t + 2] : t + 2, k = side[a]; L[k >= 0 && side[b] === k && side[c] === k ? k + 1 : 0].ix.push(a, b, c); } L.forEach((l, i) => { if (l.ix.length > s0[i]) l.gr.push([s0[i], l.ix.length - s0[i], q.materialIndex]); }); });
+      g.userData.wh = L.map(l => { if (!l.ix.length) return null; const q = new THREE.BufferGeometry(); Object.keys(g.attributes).forEach(k => q.setAttribute(k, g.attributes[k])); q.setIndex(l.ix); if (g.groups.length) l.gr.forEach(a => q.addGroup(...a)); return q; });
+    }
+    const W4 = g.userData.wh; if (!W4.slice(1).some(Boolean)) return;
+    for (let k = 0; k < 4; k++) if (W4[k + 1]) { const w = new THREE.Mesh(W4[k + 1], o.material); w.castShadow = o.castShadow; w.matrixAutoUpdate = false; w.matrix.makeTranslation(-cen[k][0], -M.r, 0).multiply(m); out[k].sp.add(w); }
+    if (W4[0]) o.geometry = W4[0]; else o.visible = false;
+  });
+  out.forEach(w => { /* محور اللف عند نص الكفر مو نص السيارة */ w.st.position.z = w.sg * (M.W / 2 - .15); w.sp.children.forEach(c => { c.matrix.premultiply(new THREE.Matrix4().makeTranslation(0, 0, -w.st.position.z)); }); });
+  return out;
+}
 function attachGLB(body, M, hex) {
-  const put = () => { const e = GLB[M.id]; if (!e || !e.scene) return; const inst = e.scene.clone(true); skinGLB(inst, hex, M); body.add(inst); };
+  const put = () => { const e = GLB[M.id]; if (!e || !e.scene) return; const inst = e.scene.clone(true); skinGLB(inst, hex, M); const gw = splitWheels(inst, M); body.add(inst); gw.forEach(w => body.parent.add(w.st)); body.userData.gw = gw; };
   if (GLB[M.id] && GLB[M.id].scene) put(); else loadGLB(M).then(put);
 }
 function extrude(pts, depth, bevel, arches, r) {
@@ -364,7 +394,20 @@ function makeCar(mi, hex) {
   }
   /* رمل الغراز حول الكفرات */
   const mounds = new THREE.Group(); mounds.visible = false;
-  M.wx.forEach(wx => [1, -1].forEach(sg => { const mg = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), mp = mg.attributes.position; for (let k = 0; k < mp.count; k++) { const x = mp.getX(k), z = mp.getZ(k); mp.setY(k, mp.getY(k) * (.7 + hash(k, wx * 10 | 0) * .5)); mp.setX(k, x * (1 + hash(k, 3) * .2)); } mg.computeVertexNormals(); const md = new THREE.Mesh(mg, MAT.sand); md.scale.set(.75, .42, .45); md.position.set(wx + .12, -.02, sg * (W / 2 - .05)); md.receiveShadow = true; mounds.add(md); }));
+  /* الرمل المتكوّم حول السيارة الغارزة: عند الكفرات، قدّام الصدام، وكومتين وراها من التفحيط */
+  const bg = new THREE.PlaneGeometry(9.6, 5.2, 72, 42).rotateX(-Math.PI / 2), bp = bg.attributes.position, bu = bg.attributes.uv, gs = (a, b) => Math.exp(-(a * a + b * b));
+  for (let k = 0; k < bp.count; k++) {
+    const x = bp.getX(k) - .4, z = bp.getZ(k), n = fbm(x * 1.7 + M.W * 9, z * 1.7 + 4, 3); let y = -.3 + gs(x / 2.6, z / 1) * .2 + gs((x - front - .15) / .55, z / 1.15) * .42;
+    for (const wx of M.wx) for (const sg of [-1, 1]) y += gs((x - wx - .1) / .85, (z - sg * (W / 2 + .12)) / .48) * .46;
+    for (const sg of [-1, 1]) y += gs((x - M.wx[0] + 1.75) / .95, (z - sg * (W / 2 - .15)) / .5) * .6 - gs((x - M.wx[0] + .62) / .4, (z - sg * (W / 2 - .15)) / .3) * .34;
+    bp.setXYZ(k, x, y * (.72 + n * .62) - (y > 0 ? 0 : .06), z); bu.setXY(k, x / 1900, z / 1900);
+  }
+  bg.computeVertexNormals(); const berm = new THREE.Mesh(bg, BERM()); berm.receiveShadow = berm.castShadow = true; mounds.add(berm);
+  /* عدّة الطلعة: صاجات رمل تحت الكفرات الخلفية وكريك مغروز جنب السيارة */
+  const kit = new THREE.Group(), pm = PLANK(); kit.visible = false;
+  [-1, 1].forEach(sg => { const p = new THREE.Mesh(new THREE.BoxGeometry(1.9, .05, .42), pm); p.position.set(M.wx[0] + 1.25, .3, sg * (W / 2 - .1)); p.rotation.z = .16; p.castShadow = true; kit.add(p); });
+  const hw2 = new THREE.MeshStandardMaterial({ color: 0x7a5230, roughness: .8 }), sv = new THREE.Group(), hd = new THREE.Mesh(new THREE.CylinderGeometry(.025, .028, 1.25, 8), hw2), gr3 = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, .24, 8).rotateX(Math.PI / 2), hw2), bl = new THREE.Mesh(new THREE.BoxGeometry(.05, .42, .3), MAT.trim);
+  hd.position.y = .85; gr3.position.y = 1.48; bl.position.y = .12; sv.add(hd, gr3, bl); sv.children.forEach(o => { o.castShadow = true; }); sv.position.set(M.wx[0] - .3, .05, W / 2 + 1.05); sv.rotation.set(.22, .4, -.16); kit.add(sv); mounds.add(kit);
   const dm = new THREE.MeshBasicMaterial({ map: digTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
   M.wx.forEach((wx, wi) => [1, -1].forEach(sg => { const dg = new THREE.Mesh(new THREE.PlaneGeometry(wi ? 1.6 : 2.6, 1.1).rotateX(-Math.PI / 2), dm); dg.position.set(wx - (wi ? 0 : .5), .02, sg * (W / 2 - .12)); mounds.add(dg); }));
   car.add(mounds);
@@ -380,10 +423,12 @@ function makeCar(mi, hex) {
   { /* ظل التلامس تحت السيارة (من صورة الظل) */
     if (!AOT) { AOT = new THREE.TextureLoader().load('enjad-cars/ao.png'); AOT.colorSpace = THREE.SRGBColorSpace; AOM = new THREE.MeshBasicMaterial({ map: AOT, transparent: true, opacity: .8, depthWrite: false, color: 0x000000, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); }
     const ao = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.9, (front - rear) * 1.16), AOM); ao.rotation.x = -Math.PI / 2; ao.rotation.z = Math.PI / 2; ao.position.y = .04; ao.renderOrder = 3; car.add(ao); }
-  car.userData = { body, wheels, heads, M, front, rear, mounds, ropeG };
+  car.userData = { body, wheels, heads, M, front, rear, mounds, ropeG, berm, kit };
   return car;
 }
 let _pt; function plateTex() { if (_pt) return _pt; const c = cnv(256, 80, (g, w, h) => { g.fillStyle = '#f4f4f0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#222'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); g.fillStyle = '#1a1a1a'; g.font = '900 40px Tahoma,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('٤٥٦٧  ن ج د', w / 2, h / 2 + 2); }); _pt = new THREE.CanvasTexture(c); _pt.colorSpace = THREE.SRGBColorSpace; return _pt; }
+let _bm; function BERM() { return _bm || (_bm = new THREE.MeshStandardMaterial({ color: 0xce8145, roughness: 1, normalMap: sandTex(), normalScale: new THREE.Vector2(.5, .5), envMapIntensity: .22 })); }
+let _pk; function PLANK() { if (_pk) return _pk; const c = cnv(256, 64, (g, w, h) => { g.fillStyle = '#d9641c'; g.fillRect(0, 0, w, h); g.fillStyle = '#7c3208'; for (let x = 14; x < w; x += 22) for (let y = 12; y < h; y += 20) { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } g.fillStyle = 'rgba(205,140,80,.4)'; for (let k = 0; k < 70; k++) g.fillRect(Math.random() * w, Math.random() * h, 12, 3); }), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return _pk = new THREE.MeshStandardMaterial({ map: t, roughness: .7, envMapIntensity: .3 }); }
 let _sht; function SHT() { if (_sht) return _sht; const c = cnv(128, 64, (g) => { const r = g.createRadialGradient(64, 32, 4, 64, 32, 62); r.addColorStop(0, 'rgba(0,0,0,.8)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.save(); g.scale(1, .5); g.fillRect(0, 0, 128, 128); g.restore(); g.fillStyle = r; g.fillRect(0, 0, 128, 64); }); return _sht = new THREE.CanvasTexture(c); }
 
 /* المختصر: مسار ثاني جنب الطريق على الكثبان */
@@ -396,8 +441,9 @@ function el(tag, cls, parent) { const e = document.createElement(tag); if (cls) 
 
 function buildWorld(scene) {
   /* التضاريس */
-  const SZ = 1900, SEG = 300, g = new THREE.PlaneGeometry(SZ, SZ, SEG, SEG); g.rotateX(-Math.PI / 2);
-  const pos = g.attributes.position, col = new Float32Array(pos.count * 3), cA = new THREE.Color(0xc98148), cB = new THREE.Color(0xe2a362), cC = new THREE.Color(0x9e5f30), cT = new THREE.Color(0xb98050), tmp = new THREE.Color();
+  const SZ = 1900, SEG = 360, g = new THREE.PlaneGeometry(SZ, SZ, SEG, SEG); g.rotateX(-Math.PI / 2);
+  { /* نقاط أكثر في النص حول الطريق عشان القمم تطلع حادة، وأقل عند الأفق */ const p = g.attributes.position, u = g.attributes.uv, w = t => t * (.5 + .5 * t * t); for (let i = 0; i < p.count; i++) { const x = w(p.getX(i) / SZ * 2) * SZ / 2, z = w(p.getZ(i) / SZ * 2) * SZ / 2; p.setX(i, x); p.setZ(i, z); u.setXY(i, x / SZ, z / SZ); } }
+  const pos = g.attributes.position, col = new Float32Array(pos.count * 3), cA = new THREE.Color(0xc4743c), cB = new THREE.Color(0xe39f5c), cC = new THREE.Color(0x9c5429), cT = new THREE.Color(0xb98050), tmp = new THREE.Color();
   for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i); pos.setY(i, height(x, z)); }
   g.computeVertexNormals();
   const nrm = g.attributes.normal;
@@ -411,7 +457,27 @@ function buildWorld(scene) {
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const st = sandTex();
   const terrain = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .97, metalness: 0, normalMap: st, normalScale: new THREE.Vector2(.85, .85), envMapIntensity: .45 }));
-  terrain.material.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;', 'vec3 mapN = normalize( texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0 + ( texture2D( normalMap, vNormalMapUv * .137 + .31 ).xyz * 2.0 - 1.0 ) * .9 );'); };
+  /* رمل النفود: وجه الانهيار أنعم وأغمق، حبيبات تلمع قريب من الكاميرا، وخيوط رمل تزحف مع الريح */
+  const SU = { uT: { value: 0 }, uWind: { value: 1 }, uGl: { value: 1 } };
+  terrain.material.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, SU);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP=position;vWN=normal;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vWP;varying vec3 vWN;uniform float uT,uWind,uGl;
+float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float n21(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+float sDist=length(vWP-cameraPosition),slip=smoothstep(.93,.85,normalize(vWN).y);
+vec2 wq=vec2(dot(vWP.xz,vec2(${WIND[0]},${WIND[1]})),dot(vWP.xz,vec2(${-WIND[1]},${WIND[0]})));
+diffuseColor.rgb*=mix(vec3(1.),vec3(.93,.84,.76),slip);
+diffuseColor.rgb*=.94+.12*n21(vWP.xz*.8)*smoothstep(160.,20.,sDist)+.05*h21(floor(vWP.xz*28.))*smoothstep(16.,4.,sDist);
+float snake=smoothstep(.6,.88,n21(vec2(wq.x*.16-uT*1.5,wq.y*1.1+n21(wq*.12+uT*.12)*3.)))*n21(vec2(wq.x*.03-uT*.35,wq.y*.05));
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.72,.46),snake*.42*uWind*smoothstep(110.,12.,sDist)*(1.-slip));`)
+      .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replace('vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;', `vec3 mapN=texture2D(normalMap,vNormalMapUv).xyz*2.-1.;vec3 mapB=texture2D(normalMap,vNormalMapUv.yx*.137+.31).xyz*2.-1.;
+mapN.xy=(mapN.xy*mix(.45,1.15,n21(vWP.xz*.07))+mapB.xy*.8)*(1.-slip*.85)*mix(1.,.3,smoothstep(30.,240.,sDist));`))
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+if(sDist<30.){vec2 gc=floor(vWP.xz*24.);float gh=h21(gc);if(gh>.965){float gp=sin(gh*917.+dot(normalize(cameraPosition-vWP),vec3(h21(gc+7.),h21(gc+13.),h21(gc+19.))-.5)*70.);totalEmissiveRadiance+=vec3(1.,.86,.62)*smoothstep(.93,1.,gp)*.9*uGl*smoothstep(30.,8.,sDist);}}`);
+  };
   terrain.receiveShadow = true; terrain.castShadow = true; scene.add(terrain);
   /* آثار الكفرات على الطريق */
   const strip = (off, half, op) => {
@@ -467,7 +533,11 @@ function buildWorld(scene) {
   for (let k = 0; k < pp.count; k++) { const x = pp.getX(k) + PIT.x, z = pp.getZ(k) + PIT.z; pp.setY(k, height(x, z) + .06); pp.setX(k, x); pp.setZ(k, z); }
   pg2.computeVertexNormals();
   const pit = new THREE.Mesh(pg2, new THREE.MeshStandardMaterial({ map: pitTex(), transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -3 })); pit.receiveShadow = true; scene.add(pit);
-  return { terrain, ruts, cut };
+  /* قمم الكثبان القريبة من الطريق: يطير منها الرمل مع الريح */
+  const crests = []; for (let i = 0; i < NS; i += 9) for (let o = -110; o <= 110; o += 11) { if (Math.abs(o) < 16) continue; const x = TP[i].x - TT[i].z * o + (hash(i, o) - .5) * 8, z = TP[i].z + TT[i].x * o, h0 = height(x, z); if (h0 - (height(x + WIND[0] * 7, z + WIND[1] * 7) + height(x - WIND[0] * 7, z - WIND[1] * 7)) / 2 > 1.5) crests.push(new THREE.Vector3(x, h0, z)); }
+  /* أثر الكفرات اللي تتركه السيارات وراها */
+  const TN = 700, trk = new THREE.InstancedMesh(new THREE.PlaneGeometry(2.5, 1.5).rotateX(-Math.PI / 2).rotateY(Math.PI / 2), new THREE.MeshStandardMaterial({ map: RUT, transparent: true, opacity: .8, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -5 }), TN); trk.count = 0; trk.receiveShadow = true; trk.frustumCulled = false; trk.userData.n = 0; scene.add(trk);
+  return { terrain, ruts, cut, SU, crests, trk };
 }
 function signs(scene, goal, sur) {
   /* محطة كل ٥٠ كلم: لوحة سدو، وصندوق المفاجأة وفانوس جنبها */
@@ -603,7 +673,7 @@ function mount(host) {
   const fillL = new THREE.SpotLight(0x8fb4ff, 30, 40, .7, .8, 1.6); fillL.position.set(-3, 5, 8); gscene.add(fillL);
   gscene.add(new THREE.AmbientLight(0x404650, .6));
   const turn = new THREE.Group(); turn.position.y = .16; gscene.add(turn);
-  R = { host, renderer, labels, scene, camera, sky, su, hemi, sun, world, camp, parts, dust, rain, stars, dome, conf, pmrem, gscene, turn, cars: [], state: null, env: '', camPos: new THREE.Vector3(300, 120, 380), camLook: new THREE.Vector3(0, 0, 0), t: 0, last: performance.now(), signGoal: 0, signs: null, gcar: null, gkey: '', moving: -1, moveUntil: 0, flash: 0, paused: false };
+  R = { host, renderer, labels, scene, camera, sky, su, hemi, sun, world, camp, parts, dust, rain, stars, dome, conf, spin: particles(scene, 900, 1500, 0xe8bd86, .2), stormT: 0, near: [], nearT: 0, pmrem, gscene, turn, cars: [], state: null, env: '', camPos: new THREE.Vector3(300, 120, 380), camLook: new THREE.Vector3(0, 0, 0), t: 0, last: performance.now(), signGoal: 0, signs: null, gcar: null, gkey: '', moving: -1, moveUntil: 0, flash: 0, paused: false };
   const ro = new ResizeObserver(() => resize()); ro.observe(host); R.ro = ro; resize();
   setEnv('day');
   const loop = () => { R.raf = requestAnimationFrame(loop); if (R.paused || document.hidden) { R.last = performance.now(); return; } const now = performance.now(), dt = Math.min(.1, (now - R.last) / 1000); R.last = now; R.t += dt; frame(dt); };
@@ -628,6 +698,7 @@ function setEnv(kind) {
   if (kind === 'night') { es.background = new THREE.Color(0x2c3666); } else if (kind === 'rain') { es.background = new THREE.Color(0x5d656d); } else { const s2 = new Sky(); s2.scale.setScalar(1000); Object.keys(su).forEach(k => { if (s2.material.uniforms[k]) s2.material.uniforms[k].value = su[k].value; }); es.add(s2); }
   if (R.envTex) R.envTex.dispose();
   R.envTex = R.pmrem.fromScene(es, 0).texture; scene.environment = R.envTex;
+  R.fogB = scene.fog.density; R.fogC = scene.fog.color.clone(); R.world.SU.uGl.value = kind === 'day' ? 1 : kind === 'night' ? .35 : 0; R.world.SU.uWind.value = kind === 'rain' ? .15 : kind === 'night' ? .5 : 1;
   R.camp.fireLight.intensity = kind === 'night' ? 26 : 0;
   R.world.terrain.material.envMapIntensity = kind === 'rain' ? .3 : kind === 'night' ? .3 : .22;
   Object.keys(MAT).forEach(k => { if (k.startsWith('p') || k === 'glass') MAT[k].envMapIntensity = kind === 'night' ? 1.2 : 1.1; });
@@ -653,12 +724,14 @@ function syncCars() {
     if (!c || c.key !== key) {
       if (c) { R.scene.remove(c.obj); if (c.spot) R.scene.remove(c.spot, c.spot.target); c.lab.remove(); if (c.pop) c.pop.d.remove(); }
       const obj = makeCar(tm.model, tm.paint); R.scene.add(obj);
-      c = R.cars[i] = { obj, key, df: tm.frac, tf: tm.frac, lane: 0, lab: el('div', 'nj3lab', R.labels), lost: tm.lost || 0, spin: 0, sink: tm.stuck ? .38 : 0, exitAnim: 0, wasStuck: !!tm.stuck, slot: i, fxn: (tm.fx && tm.fx.n) || 0, cut: tm.cut && tm.frac > 0 ? CUTL : 0, cutT: tm.cut && tm.frac > 0 ? CUTL : 0 };
+      c = R.cars[i] = { obj, key, df: tm.frac, tf: tm.frac, lane: 0, lab: el('div', 'nj3lab', R.labels), lost: tm.lost || 0, spin: 0, sink: tm.stuck ? .38 : 0, exitAnim: 0, heave: 0, off: 0, tow: -1, held: 0, ex: tm.ex || 0, stk: tm.stuck, steer: 0, wasStuck: !!tm.stuck, slot: i, fxn: (tm.fx && tm.fx.n) || 0, cut: tm.cut && tm.frac > 0 ? CUTL : 0, cutT: tm.cut && tm.frac > 0 ? CUTL : 0 };
     }
     /* أي سيارة يصير لها شي (تمشي، تطلع من الغراز، تدور) تروح لها الكاميرا شوي ثم ترجع لصاحب الدور */
-    const spot = s => { const u = R.moving === i ? R.moveUntil : 0; R.moving = i; R.moveUntil = Math.max(u, R.t + s); };
-    if ((tm.lost || 0) > c.lost) { c.spin = 2.6; c.lost = tm.lost; spot(3.5); }
-    if (c.wasStuck && !tm.stuck) { c.exitAnim = 2.2; c.spin = 2.2; spot(4.5); }
+    const spot = s => { const b9 = R.cars[R.moving]; if (R.moving !== i && b9 && b9.exitAnim > 1 && R.t < R.moveUntil) return; const u = R.moving === i ? R.moveUntil : 0; R.moving = i; R.moveUntil = Math.max(u, R.t + s); };
+    if ((tm.ex || 0) > c.ex && tm.stuck) { c.heave = 3; spot(4.2); sfx('dig'); }
+    else if ((tm.lost || 0) > c.lost && tm.stuck) { c.spin = 2.6; spot(3.5); }
+    c.lost = tm.lost || 0; if (tm.stuck === 'rope' && c.stk === 'sand') sfx('rope'); c.ex = tm.ex || 0; c.stk = tm.stuck;
+    if (c.wasStuck && !tm.stuck) { c.exitAnim = EXT; c.spin = EXT - 1; c.sink0 = c.sink; c.tow = tm.fx && tm.fx.k === 'free' && tm.fx.n !== c.fxn && tm.fx.by !== i && R.cars[tm.fx.by] ? tm.fx.by : -1; spot(EXT + 2.2); sfx(c.tow >= 0 ? 'tow' : 'free'); }
     c.wasStuck = !!tm.stuck;
     if (tm.frac > c.tf + 1e-6) spot(Math.max(4, 2 + (tm.frac - c.df) * 40));
     if (tm.fx && tm.fx.n !== c.fxn) { c.fxq = tm.fx; spot(6); } c.fxn = (tm.fx && tm.fx.n) || 0;
@@ -669,12 +742,14 @@ function syncCars() {
 }
 function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 function ar(n) { return String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+/* الطلعة من الغراز: EXT كل المشهد، وآخر EXM ثانية يرجع فيها للطريق */
+const STC = new THREE.Color(0xc98f55), EXT = 5.6, EXM = 1.8, ONE = new THREE.Vector3(1, 1, 1), tmpQ = new THREE.Vector3(), tmpM = new THREE.Matrix4();
 const tmpV = new THREE.Vector3(), tmpL = new THREE.Vector3();
 function frame(dt) {
   const S = R.state; if (!S) { R.renderer.render(R.scene, R.camera); return; }
   try {
     let near = 0; if (R.camera) { const d = Math.hypot(R.camera.position.x - CAMP.x, R.camera.position.z - CAMP.z); near = Math.max(0, 1 - d / 90); }
-    audioFrame(dt, { env: S.night ? 'night' : S.rain ? 'rain' : 'day', moving: R.t < R.moveUntil && S.mode === 'race', spinning: R.cars.some(c => c.spin > 0) && S.mode !== 'garage', mode: S.mode, t: R.t, title: S.mode === 'title', campNear: S.mode === 'garage' ? 0 : near });
+    audioFrame(dt, { env: S.night ? 'night' : S.rain ? 'rain' : 'day', moving: R.t < R.moveUntil && S.mode === 'race', storm: S.mode === 'garage' ? 0 : Math.min(1, R.stormT / 2), spinning: R.cars.some(c => c.spin > 0) && S.mode !== 'garage', eng: S.teams[R.t < R.moveUntil && R.moving >= 0 ? R.moving : S.focus] ? S.teams[R.t < R.moveUntil && R.moving >= 0 ? R.moving : S.focus].model : 0, mode: S.mode, t: R.t, title: S.mode === 'title', campNear: S.mode === 'garage' ? 0 : near });
   } catch (e) { }
   if (S.mode === 'garage') return garageFrame(dt);
   const night = S.night, T = S.teams;
@@ -682,13 +757,14 @@ function frame(dt) {
   const slotsUsed = {}; let si = 0;
   R.cars.forEach((c, i) => {
     const tm = T[i]; if (!tm) return;
-    const wasMoving = c.df < c.tf - 1e-5;
+    const hold = c.exitAnim > EXM; c.held = Math.max(0, c.held - dt); const wasMoving = !hold && c.held <= 0 && c.df < c.tf - 1e-5;
     if (wasMoving) c.df = Math.min(c.tf, c.df + dt * (.015 + (c.tf - c.df) * .5));
-    else if (c.df > c.tf) c.df = c.tf < .001 || c.df - c.tf > .12 ? c.tf : Math.max(c.tf, c.df - dt * .03); /* رجعة العاصفة بالتدريج، والرحلة الجديدة على طول */
-    const sinkT = tm.stuck && !wasMoving ? Math.min(.66, .3 + (tm.lost || 0) * .05) : 0; c.sink += (sinkT - c.sink) * Math.min(1, dt * (tm.stuck ? 1 : 1.6));
+    else if (!hold && c.df > c.tf) c.df = c.tf < .001 || c.df - c.tf > .12 ? c.tf : Math.max(c.tf, c.df - dt * .03); /* رجعة العاصفة بالتدريج، والرحلة الجديدة على طول */
+    const xp = hold ? 1 - (c.exitAnim - EXM) / (EXT - EXM) : 0;
+    const sinkT = tm.stuck && !wasMoving ? Math.min(.66, .36 + (tm.lost || 0) * .05) * (1 - (tm.stuck === 'rope' ? (tm.ex || 0) / 5 * .5 : 0)) : hold ? (c.sink0 || .4) * (1 - xp * .55) : 0; c.sink += (sinkT - c.sink) * Math.min(1, dt * (tm.stuck ? 1 : 1.6));
     let x, z, yaw;
-    if (c.df <= .0005 && (tm.stuck || (c.exitAnim <= 0 && !wasMoving))) {
-      const k = si++, ang = k * 2.39996, rad = 7 + Math.sqrt(k) * 6.5;
+    if (c.df <= .0005 && (tm.stuck || hold || c.tf <= .0005)) {
+      const k = i, ang = k * 2.39996, rad = 7 + Math.sqrt(k) * 6.5;
       x = PIT.x + Math.cos(ang) * rad * .9; z = PIT.z + Math.sin(ang) * rad; const toT = Math.atan2(-(TP[4].z - z), TP[4].x - x); yaw = toT + Math.sin(k * 1.7) * .35;
       c.pit = { x, z, yaw };
     } else {
@@ -696,21 +772,33 @@ function frame(dt) {
       c.cut = (c.cut || 0) + ((c.cutT || 0) - (c.cut || 0)) * Math.min(1, dt * .9);
       c.lane += ((((n - 1) % 2 ? 1 : -1) * Math.ceil((n - 1) / 2) * 3.2) - c.lane) * Math.min(1, dt * 2);
       const P = trackPose(c.df - (n - 1) * .004, c.lane + c.cut); x = P.x; z = P.z; yaw = P.yaw;
-      if (c.exitAnim > 0 && c.pit) { const k2 = Math.min(1, 1 - c.exitAnim / 2.2); x = c.pit.x + (x - c.pit.x) * k2; z = c.pit.z + (z - c.pit.z) * k2; } else if (c.exitAnim <= 0) c.pit = null;
+      if (!hold && c.exitAnim > 0 && c.from) { const e2 = Math.min(1, 1 - c.exitAnim / EXM), k2 = e2 * e2 * (3 - 2 * e2); x = c.from.x + (x - c.from.x) * k2; z = c.from.z + (z - c.from.z) * k2; const dy = Math.atan2(Math.sin(yaw - c.from.yaw), Math.cos(yaw - c.from.yaw)); yaw = c.from.yaw + dy * k2; c.off = 0; } else if (c.exitAnim <= 0) c.pit = null;
       /* الفايز يكمل ويدخل المخيم من تحت البوابة */
       const home = S.mode === 'end' && S.win === i && !wasMoving && c.df >= .999; c.fin = home ? Math.min(1, (c.fin || 0) + dt * .3) : 0;
       if (c.fin > 0) { const e = c.fin * (2 - c.fin) * 17, t9 = TT[NS]; x += t9.x * e; z += t9.z * e; }
     }
+    /* الهزّ قدّام وورا: خفيف مع كل حفرة، ويقوى بالطلعة لين تنط السيارة من الغراز */
+    let rock = 0;
+    if (hold) { const w = Math.max(0, (xp - .82) / .18); rock = Math.sin(xp * 26) * (.18 + xp * .5) * (1 - w); c.off = rock + w * w * 3.4; }
+    else if (c.heave > 0) { c.heave -= dt; const h9 = 1 - Math.max(0, c.heave) / 3; rock = Math.sin(h9 * 15.7) * .34 * Math.sin(h9 * Math.PI); c.off = rock; c.spin = Math.max(c.spin, .1); }
+    else if (tm.stuck || wasMoving) c.off *= Math.exp(-dt * 3);
+    if (c.off) { x += Math.cos(yaw) * c.off; z -= Math.sin(yaw) * c.off; }
+    if (hold) c.from = { x, z, yaw };
     c.exitAnim = Math.max(0, c.exitAnim - dt);
-    placeCar(c.obj, x, z, yaw, c.sink); c.obj.userData.mounds.visible = c.sink > .12; c.obj.userData.mounds.position.y = c.sink * .62;
-    if (c.sink > .05) { c.obj.rotation.z -= c.sink * .22; c.obj.rotation.x += c.sink * .09 * (i % 2 ? 1 : -1); }
-    c.obj.userData.mounds.children.forEach((m2, k2) => { if (m2.geometry.type === 'SphereGeometry') m2.scale.set(.75 + c.sink * .9, .32 + c.sink * .55, .45 + c.sink * .35); });
-    c.obj.userData.ropeG.visible = tm.stuck === 'rope';
-    const ud = c.obj.userData, moving = wasMoving || c.exitAnim > 0 || (c.fin > 0 && c.fin < 1), spinning = c.spin > 0;
+    placeCar(c.obj, x, z, yaw, c.sink); c.obj.userData.mounds.visible = c.sink > .05; c.obj.userData.mounds.position.set(-c.off, c.sink * .95, 0);
+    if (c.sink > .02) { c.obj.rotation.z += c.sink * .2 + rock * .07 + (hold ? xp * xp * .1 : 0); c.obj.rotation.x += c.sink * .11 * (i % 2 ? 1 : -1); }
+    c.obj.userData.berm.scale.set(1, Math.max(.01, c.sink / .5), 1); c.obj.userData.kit.visible = tm.stuck === 'rope' || (hold && c.tow < 0);
+    c.obj.userData.ropeG.visible = tm.stuck === 'rope' || hold; c.obj.userData.ropeG.children[1].visible = !(hold && c.tow >= 0);
+    const ud = c.obj.userData, moving = wasMoving || (c.exitAnim > 0 && !hold) || (c.fin > 0 && c.fin < 1), spinning = c.spin > 0;
     const wspd = moving ? 14 : spinning ? 26 : 0;
     ud.wheels.forEach((w, k) => { w.children.forEach(ch => { }); w.rotation.z -= wspd * dt * (k % 2 ? -1 : 1) * (w.rotation.y ? -1 : 1); });
-    ud.body.position.y = (moving ? Math.sin(R.t * 18 + i) * .025 : 0) + (spinning ? Math.sin(R.t * 40) * .03 : 0);
-    ud.body.rotation.x = spinning ? Math.sin(R.t * 31) * .015 : 0;
+    const gw = ud.body.userData.gw;
+    if (gw) { const dy = c.pyaw == null ? 0 : Math.atan2(Math.sin(yaw - c.pyaw), Math.cos(yaw - c.pyaw)) / Math.max(.001, dt), st = moving ? Math.max(-.5, Math.min(.5, dy * .55)) : spinning || hold ? Math.sin(R.t * 2.6) * .3 : c.steer; c.steer += (st - c.steer) * Math.min(1, dt * 5); gw.forEach(w => { w.sp.rotation.z -= wspd * dt; if (w.front) w.st.rotation.y = c.steer; }); }
+    c.pyaw = yaw;
+    /* أثر الكفرات */
+    if (moving) { const T9 = R.world.trk; if (!c.tp || Math.hypot(c.tp.x - x, c.tp.z - z) > 1.45) { c.tp = { x, z }; const o9 = c.obj; tmpQ.copy(o9.position); tmpQ.y += .07; tmpM.compose(tmpQ, o9.quaternion, ONE); T9.setMatrixAt(T9.userData.n % T9.instanceMatrix.count, tmpM); T9.userData.n++; T9.count = Math.min(T9.userData.n, T9.instanceMatrix.count); T9.instanceMatrix.needsUpdate = true; } }
+    ud.body.position.y = (moving ? Math.sin(R.t * 18 + i) * .02 + Math.sin(R.t * 5.3 + i) * .025 : 0) + (spinning ? Math.sin(R.t * 40) * .03 : 0);
+    ud.body.rotation.x = spinning ? Math.sin(R.t * 31) * .015 : moving ? Math.sin(R.t * 3.7 + i) * .018 : 0; ud.body.rotation.z = moving ? Math.sin(R.t * 4.6 + i * 2) * .014 : 0;
     /* رمل */
     const fx = Math.cos(yaw), fz = -Math.sin(yaw), rx = ud.M.wx[0];
     if (spinning) { c.spin -= dt; for (let s = -1; s <= 1; s += 2) { const wxp = x + fx * rx + fz * s * .9, wzp = z + fz * rx - fx * s * .9, wy = c.obj.position.y + .25; R.parts.emit(wxp, wy, wzp, -fx * 7.5, 5.2, -fz * 7.5, 3.4, 4, 1.3); R.dust.emit(wxp - fx * 1.2, wy + .4, wzp - fz * 1.2, -fx * 1.6, 1.1, -fz * 1.6, 1.4, 1, 3.2); } }
@@ -723,7 +811,8 @@ function frame(dt) {
     c.obj.visible = true;
     /* رمز المفاجأة يطلع فوق السيارة لما توصل */
     if (c.fxq && !wasMoving) { const f = c.fxq; c.fxq = null; if (c.pop) c.pop.d.remove(); const d = el('div', 'nj3fx', R.labels); d.textContent = f.i; c.pop = { d, t: 0 }; const py = c.obj.position.y;
-      if (f.k === 'dune' || f.k === 'storm') R.dust.emit(x, py + 1, z, 0, 2, 0, f.k === 'storm' ? 16 : 8, 70, 3); else R.conf[1].emit(x, py + 2, z, 0, 3, 0, 6, 45, 1.6); try { sfx(f.k === 'storm' ? 'bad' : f.k === 'dune' ? 'stuck' : 'buy'); } catch (e) { } }
+      if (f.k === 'storm') R.stormT = 6;
+      if (f.k === 'dune' || f.k === 'storm') R.dust.emit(x, py + 1, z, 0, 2, 0, f.k === 'storm' ? 16 : 8, 70, 3); else R.conf[1].emit(x, py + 2, z, 0, 3, 0, 6, 45, 1.6); try { sfx({ storm: 'storm', dune: 'stuck', well: 'well', gold: 'gold', fuel: 'barrel' }[f.k] || 'tick'); } catch (e) { } }
     if (c.pop) { c.pop.t += dt; tmpV.set(x, c.obj.position.y + 4.6 + c.pop.t * .7, z).project(R.camera); const k5 = c.pop.t, v5 = tmpV.z < 1; c.pop.d.style.opacity = v5 ? Math.max(0, Math.min(1, 3 - k5)) : 0; c.pop.d.style.transform = 'translate(-50%,-100%) translate(' + ((tmpV.x * .5 + .5) * R.host.clientWidth).toFixed(1) + 'px,' + ((-tmpV.y * .5 + .5) * R.host.clientHeight).toFixed(1) + 'px) scale(' + Math.min(1, .3 + k5 * 3).toFixed(2) + ')'; if (k5 > 3) { c.pop.d.remove(); c.pop = null; } }
     /* الملصقات */
     tmpV.set(x, c.obj.position.y + 3.4, z).project(R.camera);
@@ -731,6 +820,19 @@ function frame(dt) {
     c.lab.style.display = vis ? '' : 'none';
     if (vis) { c.lab.style.transform = 'translate(-50%,-100%) translate(' + ((tmpV.x * .5 + .5) * R.host.clientWidth).toFixed(1) + 'px,' + ((-tmpV.y * .5 + .5) * R.host.clientHeight).toFixed(1) + 'px)'; const d = R.camera.position.distanceTo(c.obj.position); c.lab.style.opacity = d > 260 ? .0 : d > 140 ? .55 : 1; }
   });
+  /* الفزعة: سيارة اللي فزع توقف قدام المغرّزة وتسحبها بالحبل */
+  R.cars.forEach(c => { if (c.tow < 0) return; const H = R.cars[c.tow]; if (!H || c.exitAnim <= EXM || !c.from) { c.tow = -1; return; }
+    const f = c.from, d = 9.6, hx = f.x + Math.cos(f.yaw) * d, hz = f.z - Math.sin(f.yaw) * d; placeCar(H.obj, hx, hz, f.yaw, .06); H.held = .3; H.lab.style.display = 'none'; H.obj.userData.mounds.visible = false;
+    const g9 = H.obj.userData.body.userData.gw; if (g9) g9.forEach(w => { w.sp.rotation.z -= dt * 7; });
+    if (Math.random() < dt * 30) R.parts.emit(hx - Math.cos(f.yaw) * 1.6, H.obj.position.y + .3, hz + Math.sin(f.yaw) * 1.6, -Math.cos(f.yaw) * 4, 2.6, Math.sin(f.yaw) * 4, 2, 3, 1.1); });
+  /* الريح: رمل يطير من قمم الكثبان القريبة، والعاصفة تغطي كل شي */
+  R.world.SU.uT.value = R.t; R.nearT -= dt;
+  if (R.nearT < 0) { R.nearT = .5; const cp = R.camera.position; R.near = R.world.crests.filter(p => (p.x - cp.x) ** 2 + (p.z - cp.z) ** 2 < 24000).slice(0, 40); }
+  if (S.mode !== 'garage' && !S.rain) R.near.forEach(p => { if (Math.random() < dt * 5) R.spin.emit(p.x + (Math.random() - .5) * 7, p.y + .2, p.z + (Math.random() - .5) * 7, WIND[0] * 7, 1.7, WIND[1] * 7, 1.5, 1, 2.2); });
+  R.stormT = Math.max(0, R.stormT - dt); const sk9 = Math.min(1, R.stormT / 1.6) * Math.min(1, (6 - R.stormT) / 1.2);
+  if (R.fogB) { R.scene.fog.density = R.fogB + .021 * sk9; R.scene.fog.color.copy(R.fogC).lerp(STC, sk9 * (S.night ? .3 : .85)); }
+  if (sk9 > .05) { const q9 = R.camLook; for (let k = 0; k < 5; k++) R.spin.emit(q9.x - WIND[0] * 18 + (Math.random() - .5) * 30, q9.y + Math.random() * 7, q9.z - WIND[1] * 18 + (Math.random() - .5) * 30, WIND[0] * 22, 1.5, WIND[1] * 22, 3, 1, 1.8); }
+  R.spin.step(dt);
   /* العلم والنار */
   const fp = R.camp.flag.geometry.attributes.position;
   if (!R.flag0) R.flag0 = fp.array.slice();
@@ -820,6 +922,7 @@ function camFrame(dt) {
       const car = R.cars[fi], yaw = car.obj.rotation.y, follow = R.t < R.moveUntil && R.moving === fi;
       look = new THREE.Vector3(p.x, p.y + 1.2, p.z);
       if (S.mode === 'end' && car.fin > 0) { /* من داخل المخيم: الفايز قدام، والبوابة وراه */ const t9 = TT[NS], a = .5 + Math.sin(R.t * .22) * .28, d = R.camera.aspect < .8 ? 15 : 11.5; look.y += R.camera.aspect < .8 ? -2 : 1.1; want = new THREE.Vector3(p.x + (t9.x * Math.cos(a) - t9.z * Math.sin(a)) * d, p.y + 3.1, p.z + (t9.z * Math.cos(a) + t9.x * Math.sin(a)) * d); }
+      else if (follow && (car.exitAnim > EXM || car.heave > 0 || (car.spin > 0 && S.teams[fi] && S.teams[fi].stuck))) { /* لقطة قريبة وواطية للغراز */ const tw = car.exitAnim > EXM && car.tow >= 0, a = yaw + (tw ? 1.35 : 2.45) - R.t % 6 * .02, d = (tw ? 13.5 : 8.4) * (R.camera.aspect < .8 ? 1.25 : 1); if (tw) { look.x += Math.cos(yaw) * 4; look.z -= Math.sin(yaw) * 4; } look.y -= .5; want = new THREE.Vector3(look.x + Math.cos(a) * d, p.y + (tw ? 3 : 2.3), look.z - Math.sin(a) * d); }
       else if (follow) { want = new THREE.Vector3(p.x - Math.cos(yaw) * 11 + Math.sin(yaw) * 3, p.y + 4.2, p.z + Math.sin(yaw) * 11 + Math.cos(yaw) * 3); }
       else { const a = yaw + 2.3 + Math.sin(R.t * .15) * .5; want = new THREE.Vector3(p.x + Math.cos(a) * 12.5, p.y + 4.6, p.z - Math.sin(a) * 12.5); }
       const gy = height(want.x, want.z) + 2.2; if (want.y < gy) want.y = gy;
@@ -849,13 +952,13 @@ function setState(s) {
     if (prev) {
       if (prev.mode === 'garage' && s.mode === 'race') sfx('start');
       if (prev.mode !== 'end' && s.mode === 'end') sfx('win');
-      s.teams.forEach((tm, i) => { const p = prev.teams[i]; if (!p) return; if (p.stuck && !tm.stuck) sfx('free'); });
       if (s.lgn !== prev.lgn && s.log) { const ch = s.log.charAt(0); if (ch === '\u2713') { sfx('ok'); if (s.log.indexOf('\u0644\u062a\u0631') > -1) setTimeout(() => sfx('fuel'), 600); } else if (ch === '\u2717') sfx('bad'); else if (s.log.indexOf('\ud83d\uded2') === 0) sfx('buy'); else if (s.log.indexOf('\ud83d\udcb0') === 0) sfx('deny'); }
     }
   } catch (e) { }
   if (s.mode === 'garage') { R.cars.forEach(c => c.lab.style.display = 'none'); return; }
   if (prev && prev.mode === 'garage') R.env = '';
   if (s.mode !== 'title') R.camera.clearViewOffset();
+  if (prev && prev.mode === 'garage') { R.world.trk.count = R.world.trk.userData.n = 0; }
   if (!prev || prev.mode === 'garage') R.snap = 1;
   setEnv(s.night ? 'night' : s.rain ? 'rain' : 'day'); R.renderer.toneMappingExposure = s.night ? 1.25 : s.rain ? .95 : .5;
   const sk = s.goal + (s.sur ? 's' : ''); if (R.signGoal !== sk) { if (R.signs) R.scene.remove(R.signs); R.signs = signs(R.scene, s.goal, s.sur); R.signGoal = sk; }

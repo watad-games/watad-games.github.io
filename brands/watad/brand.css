@@ -263,3 +263,19 @@ button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .l3cov img{position:absolute;top:50%;left:50%;width:min(220px,46%);aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:20px;border:4px solid var(--w-sand);box-shadow:-6px 8px 0 rgba(0,0,0,.4)}
 .l3cov img:nth-child(1){transform:translate(-112%,-46%) rotate(-11deg)}.l3cov img:nth-child(2){transform:translate(12%,-46%) rotate(11deg)}.l3cov img:nth-child(3){transform:translate(-50%,-52%);z-index:1}
 @media (max-width:699px){.l3art.l3cov{position:relative;inset:auto;width:100%;height:158px;margin:6px 0 0}.l3cov img{width:106px;border-width:3px;border-radius:14px}}
+
+/* مسرح الألعاب: ليل البر بلون كل لعبة، ونجومه وكثبانه */
+.gx::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='360' fill='%23fbeed8'%3E%3Ccircle cx='40' cy='60' r='1.6' opacity='.8'/%3E%3Ccircle cx='150' cy='22' r='1.1' opacity='.6'/%3E%3Ccircle cx='232' cy='118' r='1.7' opacity='.5'/%3E%3Ccircle cx='318' cy='44' r='1.2' opacity='.85'/%3E%3Ccircle cx='430' cy='92' r='1.6' opacity='.6'/%3E%3Ccircle cx='488' cy='20' r='1' opacity='.7'/%3E%3Ccircle cx='92' cy='196' r='1.1' opacity='.45'/%3E%3Ccircle cx='372' cy='210' r='1.3' opacity='.5'/%3E%3Ccircle cx='206' cy='268' r='1' opacity='.4'/%3E%3C/svg%3E"),linear-gradient(color-mix(in srgb,var(--s) 88%,#000),color-mix(in srgb,var(--s) 82%,var(--w-ter)) 70%,color-mix(in srgb,var(--s) 60%,var(--w-ter)))}
+.gx::after{top:auto;height:44vh;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 420' preserveAspectRatio='none'%3E%3Cpath d='M0 160Q300 40 640 140T1200 110T1600 150V420H0z' opacity='.16'/%3E%3Cpath d='M0 240Q420 130 820 230T1600 200V420H0z' opacity='.24'/%3E%3Cpath d='M0 330Q500 250 1000 320T1600 300V420H0z' opacity='.34'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.gxn b,.gxp b{text-shadow:0 3px 0 rgba(0,0,0,.45)}
+.gxi{box-shadow:0 0 0 3px var(--w-saf)}
+.gx .sjq,:root:not([data-theme="light"]) .gx .sjq{box-shadow:0 9px 0 rgba(0,0,0,.35)}
+.gx .sjring{background:var(--w-ind);border-radius:50%;padding:4px;--rt:#38367c;--rc:var(--w-saf);--rx:#fffaf0;--rh:#ff9d8a;box-shadow:0 0 0 3px #00000044}
+.gx .card{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
+.gx .gact>button:not(.g){background:#fffaf0;color:var(--w-ind);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.gx .sjacts>.aw{box-shadow:inset -10px 0 0 var(--c),0 4px 0 rgba(0,0,0,.45)}
+.gx .sjteam{background:var(--card);border:0;border-inline-start:9px solid var(--c);border-radius:14px}
+.gx .sjteam.turn{outline:4px solid var(--w-saf)}
+.gxp{box-shadow:0 0 0 4px var(--w-saf),0 12px 0 4px rgba(0,0,0,.35)}
+.gx .win{background:var(--w-saf);color:var(--w-ind);border:0;border-radius:18px;box-shadow:inset 0 -6px 0 #b86f12}
+.gx .sheet.sjq{background:var(--card)}
