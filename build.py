@@ -66,6 +66,9 @@ def qimages():
             for f in (x.get('q'), x.get('a')):
                 assert f is None or os.path.exists(os.path.join(SRC, 'qimg', f)), ('صورة ناقصة', f)
             m[str(pos[qid])] = [x.get('q'), x.get('a')]
+    for name, f in d.get('an', {}).items():  # صور لعبة «أين ذُكر في القرآن؟» حسب اسم الحيوان
+        assert os.path.exists(os.path.join(SRC, 'qimg', f)), ('صورة ناقصة', f)
+        m['an:' + name] = [f, None]
     return m, d.get('credits', {})
 
 
