@@ -148,3 +148,25 @@ button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .wide .sjx .sjteam.turn{outline:5px solid var(--w-saf);outline-offset:0;background:var(--w-ind);color:#fffaf0;--ct:#fffaf0;--text:#fffaf0;--card2:#38367c;--line2:#ffffff33}
 .wide .sjx .sjteam.turn .hp{background:#38367c;color:#fffaf0}
 }
+
+/* السؤال على المسرح: لوحة منسوجة بحاشيتي سدو */
+.sjx .sjq{position:relative;overflow:hidden;background:var(--card);border:0;border-radius:18px;padding:34px 16px;box-shadow:-5px 6px 0 var(--w-ind);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root:not([data-theme="light"]) .sjx .sjq{box-shadow:-5px 6px 0 #070617}
+.sjx .sjq::before,.sjx .sjq::after{content:"";position:absolute;inset-inline:0;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='44' height='44' fill='%238f1d1d'/%3E%3Cpath d='M0 0h44L33 10 22 0 11 10zM0 44h44L33 34 22 44 11 34z' fill='%2315132f'/%3E%3Cpath d='M22 9L35 22 22 35 9 22z' fill='%23f4e6cf'/%3E%3Cpath d='M22 15l7 7-7 7-7-7z' fill='%23c8432b'/%3E%3Cpath d='M22 19l3 3-3 3-3-3z' fill='%23f2a93b'/%3E%3Cpath d='M0 14l8 8-8 8zM44 14l-8 8 8 8z' fill='%23f2a93b'/%3E%3C/svg%3E") center/22px 22px repeat-x}
+.sjx .sjq::before{top:0}.sjx .sjq::after{bottom:0}
+.sjx .sjans{background:var(--w-saf);color:var(--w-ind);border-radius:14px;box-shadow:inset 0 -6px 0 #b86f12}
+@media (min-width:900px) and (min-height:560px){
+.wide .ask .sjq{border-radius:26px;padding:clamp(70px,11vh,110px) clamp(40px,7vw,130px) 56px;box-shadow:-9px 11px 0 var(--w-ind)}
+.wide .ask .sjq::before,.wide .ask .sjq::after{height:40px;background-size:40px 40px}
+.wide .ask .sjwho{position:absolute;z-index:2;top:54px;inset-inline-start:clamp(24px,3vw,56px)}
+.wide .ask .sjring{position:fixed;position:absolute;top:0;background:var(--w-ind);border-radius:50%;padding:6px;--rt:#38367c;--rc:var(--w-saf);--rx:#fffaf0;--rh:#ff9d8a}
+.wide .ask .sjstage>.sjwho{inset-inline-end:clamp(24px,3vw,56px);justify-content:flex-start}
+.wide .ask .sjstage .sjring{top:-34px;inset-inline-end:0}
+.wide .ask .sjmeta{position:absolute;bottom:52px;inset-inline:0}
+.wide .ask .sjans{margin-bottom:34px}
+}
+@media (min-width:900px) and (min-height:560px){
+.wide .ask .hasimg{padding-top:clamp(84px,13vh,120px)}
+.wide .ask .hasimg .sjmeta{position:static}
+.wide .ask .hasimg .sjans{margin-bottom:0}
+}

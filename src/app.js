@@ -4157,7 +4157,7 @@ function sjChange(){var s=G.sj;if(!s.cur||s.phase==="rev")return;var c=s.board[s
 function sjVal(c){return c.v*(c.g?2:1);}
 function sjT(){return G.sj.phase==="steal"?G.sj.st:G.sj.t;}
 function sjLeft(){var s=G.sj;return Math.max(0,Math.round(sjT()*(G.tmul||1))-Math.floor((hnow()-s.qAt)/1000));}
-function sjTick(){var el=document.getElementById("tm");if(!el){clearInterval(tick);tick=null;return;}var l=tLeft();el.textContent=l>0?fmtClock(l):"انتهى الوقت ⏰";el.className="tl"+(l<=5?" hot":"");if(l<=0){clearInterval(tick);tick=null;sfx("end");}}
+function sjTick(){var el=document.getElementById("tm");if(!el){clearInterval(tick);tick=null;return;}var l=tLeft(),rg=document.getElementById('tmr');if(rg&&sjT()>0)rg.setAttribute('stroke-dasharray',(Math.max(0,Math.min(1,l/sjT()))*100).toFixed(1)+' 200');el.textContent=l>0?fmtClock(l):"انتهى الوقت ⏰";el.className="tl"+(l<=5?" hot":"");if(l<=0){clearInterval(tick);tick=null;sfx("end");}}
 function sjNorm(){var s=G.sj,n=G.teams.length;if(!s.tm||!s.tm.length)s.tm=G.teams.map(function(_,i){return i;});s.tm=s.tm.filter(function(t){return t<n;});if(s.tm.length<2)s.tm=G.teams.map(function(_,i){return i;}).slice(0,Math.max(2,n));return s.tm;}
 function sjTeam(k){return G.sj.tm[k];}
 function sjDone(){var s=G.sj;return s.board.length&&s.board.every(function(col){return col.every(function(c){return c.d;});});}
@@ -4180,26 +4180,27 @@ function vSJS(){
 function sjTeamCard(k){var s=G.sj,ti=sjTeam(k),on=s.turn===k&&!s.cur,hl=s.helps[k]||(s.helps[k]={}),h='<div class="sjteam'+(s.turn===k?' turn':'')+'" style="--c:'+COL[ti%8]+';--ci:'+inkOn(COL[ti%8])+'"><div class="top" style="margin:0">'+emb(ti)+'<b>'+esc(tname(ti))+'</b><div class="sp"></div><span class="sjsc">'+ar(s.sc[k]||0)+'</span></div><div class="helps">';
  var hs=sjHsel(k);HELPS.filter(function(hp){return hs.indexOf(hp[0])>=0;}).forEach(function(hp){var used=hl[hp[0]],armed=(hp[0]==="pit"&&s.pit===k)||(hp[0]==="trap"&&s.trap&&s.trap.by===k),dis=used||(hp[0]==="pit"&&!on)||(hp[0]==="trap"&&(!!s.cur||(s.trap&&s.trap.by!==k)))||(hp[0]!=="pit"&&hp[0]!=="trap"&&!(s.cur&&s.phase==="ans"&&s.turn===k));h+='<button class="sm hp'+(used&&!armed?' used':'')+(armed?' g':'')+'" data-a="sjh" data-k="'+hp[0]+'" data-v="'+k+'" '+(dis&&!armed?'disabled':'')+' title="'+hp[2]+': '+hp[3]+'" aria-label="'+hp[2]+'">'+hp[1]+'<i class="hpt"> '+hp[2]+'</i></button>';});
  return h+'</div>'+(s.turn===k&&!s.cur?'<div class="muted">دوره يختار سؤال</div>':'')+'</div>';}
+function sjRing(){var T=sjT(),f=T>0?Math.max(0,Math.min(1,tLeft()/T)):0;return '<span class="sjring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle id="tmr" class="rp" cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="'+(f*100).toFixed(1)+' 200" transform="rotate(-90 50 50)"/></svg>'+tmHtml()+'</span>';}
 function vSJ(){
  var s=G.sj;if(!s.on||!s.tm||s.sc.length!==s.tm.length)return vSJS();
  var n=s.tm.length,h='<div class="top"><button class="sm" data-a="home">🏠</button><button class="sm" data-a="sjset">⚙️ إعداد</button>'+pres()+tmCtl()+flagBtn()+'<div class="sp"></div><button class="sm" data-a="finish">🏁 الفائز</button></div>';
- if(!s.cur)h='<div class="sjx'+(n>4?' many':'')+(s.cats.length<4?' few':'')+'">'+h;
+ var TC=COL[sjTeam(s.turn)%8];h='<div class="sjx'+(s.cur?' ask ph-'+s.phase:'')+(n>4?' many':'')+(s.cats.length<4&&!s.cur?' few':'')+'" style="--tc:'+TC+';--tci:'+inkOn(TC)+'">'+h;
  h+=koSjBar()+'<div class="sjteams">'+s.tm.map(function(_,k){return sjTeamCard(k);}).join('')+'</div>';
  if(s.cur){var c=s.board[s.cur[0]][s.cur[1]],b=Q(c.q),cat=s.cats[s.cur[0]],V=sjVal(c),A=sjTeam(s.turn);
-  h+='<div class="card sjq" style="text-align:center"><div><span class="chip">'+catNm(cat)+'</span> <span class="chip" style="background:var(--c3)">'+ar(V)+' نقطة</span>'+(c.g?' <span class="chip gold">⭐ سؤال ذهبي ×٢</span>':'')+(c.pit>=0?' <span class="chip" style="background:var(--c1);color:#fff">🕳️ حفرة على '+esc(tname(sjTeam(c.po)))+'</span>':'')+(c.trap>=0?' <span class="chip" style="background:#b3261e;color:#fff">🪤 فخ: إذا ما جاوب ينخصم '+ar(Math.round(V/2))+'</span>':'')+edBtn(c.q)+c.h.map(function(x){var hp=HELPS.filter(function(y){return y[0]===x;})[0];return hp?' <span class="chip">'+hp[1]+' '+hp[2]+'</span>':'';}).join('')+'</div>';
-  h+='<div class="muted" style="margin-top:8px">'+(s.phase==="steal"?'الفرصة الحين لباقي الفرق، أول من يجاوب':'يجاوب: <b style="color:'+tc(COL[A%8])+'">'+esc(tname(A))+'</b>')+'</div>';
-  h+='<h2 style="font-size:1.5rem;margin:14px 0">'+(b?srcTag(c.q,b)+esc(b[1]):'ما فيه سؤال لهذه الخانة')+'</h2>';
+  var ST=s.phase==="steal",QL=b?String(b[1]).length:0,RT=s.phase!=="rev"&&sjT()>0;
+  h+='<div class="sjstage"><div class="sjwho">'+(ST?'<b>الفرصة للباقين</b><small>أول من يجاوب</small>':emb(A)+'<b>'+esc(tname(A))+'</b><small>'+(s.phase==="rev"?'كان الدور عليهم':'دورهم يجاوبون')+'</small>')+(RT?sjRing():'')+'</div><div class="card sjq'+(QL>110?' q3':QL>55?' q2':'')+(qImg(c.q)[s.phase==="rev"&&qImg(c.q)[1]?1:0]?' hasimg':'')+'"><div class="sjmeta"><span class="chip">'+catNm(cat)+'</span> <span class="chip" style="background:var(--c3)">'+ar(V)+' نقطة</span>'+(c.g?' <span class="chip gold">⭐ سؤال ذهبي ×٢</span>':'')+(c.pit>=0?' <span class="chip" style="background:var(--c1);color:#fff">🕳️ حفرة على '+esc(tname(sjTeam(c.po)))+'</span>':'')+(c.trap>=0?' <span class="chip" style="background:#b3261e;color:#fff">🪤 فخ: إذا ما جاوب ينخصم '+ar(Math.round(V/2))+'</span>':'')+edBtn(c.q)+c.h.map(function(x){var hp=HELPS.filter(function(y){return y[0]===x;})[0];return hp?' <span class="chip">'+hp[1]+' '+hp[2]+'</span>':'';}).join('')+'</div>';
+  h+='<h2 class="sjqt">'+(b?srcTag(c.q,b)+esc(b[1]):'ما فيه سؤال لهذه الخانة')+'</h2>';
   var QI=qImg(c.q);
-  if(s.phase!=="rev"){h+=(QI[0]?qImgHtml(QI[0]):'')+(sjT()>0?tmHtml():'')+(b?peekBox(esc(b[2])):'');if(QI[1])qImgPre(QI[1]);}
-  else h+=(QI[0]&&!QI[1]?qImgHtml(QI[0]):'')+'<div class="win" style="margin:10px 0 0">'+(QI[1]?qImgHtml(QI[1],1):'')+'<b style="font-size:1.5rem">'+(b?esc(b[2]):'')+'</b></div>';
-  h+='</div>'+bzStrip();
+  if(s.phase!=="rev"){h+=(QI[0]?qImgHtml(QI[0]):'')+(b?peekBox(esc(b[2])):'');if(QI[1])qImgPre(QI[1]);}
+  else h+=(QI[0]&&!QI[1]?qImgHtml(QI[0]):'')+'<div class="win sjans">'+(QI[1]?qImgHtml(QI[1],1):'')+'<b>'+(b?esc(b[2]):'')+'</b></div>';
+  h+='</div></div>'+bzStrip()+'<div class="sjacts">';
   if(s.phase==="ans")h+='<button class="g" style="width:100%;padding:14px;margin-bottom:8px" data-a="sjrv">👀 اعرض الجواب</button><button style="width:100%;padding:12px" data-a="sjsteal">⏭️ ما جاوب، الفرصة '+(n===2?'لـ '+esc(tname(sjTeam(1-s.turn))):'لباقي الفرق')+'</button>';
   else if(s.phase==="steal")h+='<button class="g" style="width:100%;padding:14px" data-a="sjrv">👀 اعرض الجواب</button>';
-  else{h+='<p class="muted">مين جاوب صح؟</p>';
+  else{h+='<p class="muted sjwhoq">مين جاوب صح؟</p>';
    s.tm.forEach(function(ti,k){if(s.steal&&k===s.turn)return;h+='<button class="g" style="width:100%;padding:13px;margin-bottom:8px;background:'+COL[ti%8]+';color:'+inkOn(COL[ti%8])+'" data-a="sjw" data-v="'+k+'">✓ '+esc(tname(ti))+' +'+ar(V)+(k===s.turn&&c.pit>=0?' و −'+ar(V)+' على '+esc(tname(sjTeam(c.po))):'')+'</button>';});
    h+='<button style="width:100%;padding:12px" data-a="sjw" data-v="-1">✗ ما أحد جاوب</button>';}
   if(s.phase!=="rev")h+='<button style="width:100%;padding:12px;margin-top:8px" data-a="sjchg">🔁 غيّر السؤال</button>';
-  return h+'<div style="height:80px"></div>';}
+  return h+'</div><div class="sjpad" style="height:80px"></div></div>';}
  if(sjDone()){var mx=Math.max.apply(null,s.sc),ws=s.tm.filter(function(_,k){return s.sc[k]===mx;});h+='<div class="win"><span>'+(ws.length>1?'🤝 تعادل':'🏆 فاز في سين جيم')+'</span><b>'+ws.map(function(t){return esc(tname(t));}).join(' و ')+'</b><span>'+ar(mx)+' نقطة</span></div><button class="g" style="width:100%;padding:14px" data-a="sjset">🔄 لوحة جديدة</button>';}
  if(s.trap&&s.trap.on<0){h+='<div class="peekbox" style="text-align:center">🪤 '+esc(tname(sjTeam(s.trap.by)))+' يحط الفخ على مين؟<div class="chips" style="justify-content:center;margin-top:6px">'+s.tm.map(function(ti,k){return k===s.trap.by?'':'<button class="sm" data-a="sjtp" data-v="'+k+'">'+esc(tname(ti))+'</button>';}).join('')+'</div></div>';}else if(s.trap&&s.trap.on>=0){h+='<div class="muted" style="text-align:center">🪤 فخ على '+esc(tname(sjTeam(s.trap.on)))+' في سؤاله الجاي</div>';}
  if(s.pit>=0){h+='<div class="peekbox" style="text-align:center">🕳️ '+esc(tname(sjTeam(s.pit)))+' فعّل الحفرة على السؤال الجاي'+(n>2?'، على مين؟<div class="chips" style="justify-content:center;margin-top:6px">'+s.tm.map(function(ti,k){return k===s.pit?'':'<button class="sm'+(s.po===k?' g':'')+'" data-a="sjpo" data-v="'+k+'">'+esc(tname(ti))+'</button>';}).join('')+'</div>':'')+'</div>';}
