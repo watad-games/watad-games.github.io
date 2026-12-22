@@ -33,7 +33,8 @@
 "q": "flag-tr.svg"
 },
 "q0201": {
-"q": "flag-gr.svg"
+"q": "flag-gr.svg",
+"a": "acropolis.webp"
 },
 "q0202": {
 "q": "flag-ae.svg"
@@ -45,13 +46,15 @@
 "q": "flag-af.svg"
 },
 "q0224": {
-"q": "flag-iq.svg"
+"q": "flag-iq.svg",
+"a": "baghdad.webp"
 },
 "q0225": {
 "q": "flag-lb.svg"
 },
 "q0226": {
-"q": "flag-cn.svg"
+"q": "flag-cn.svg",
+"a": "forbidden.webp"
 },
 "q0227": {
 "a": "flag-bh.svg"
@@ -66,16 +69,19 @@
 "q": "flag-dz.svg"
 },
 "q0266": {
-"q": "flag-sy.svg"
+"q": "flag-sy.svg",
+"a": "umayyad.webp"
 },
 "q0267": {
 "q": "flag-qa.svg"
 },
 "q0276": {
-"q": "flag-sa.svg"
+"q": "flag-sa.svg",
+"a": "kingdom.webp"
 },
 "q0277": {
-"q": "flag-it.svg"
+"q": "flag-it.svg",
+"a": "colosseum.webp"
 },
 "q0285": {
 "a": "flag-zm.svg"
@@ -90,13 +96,15 @@
 "a": "flag-fi.svg"
 },
 "q0318": {
-"q": "flag-eg.svg"
+"q": "flag-eg.svg",
+"a": "azhar.webp"
 },
 "q0319": {
 "a": "flag-qa.svg"
 },
 "q0331": {
-"q": "flag-gb.svg"
+"q": "flag-gb.svg",
+"a": "bigben.webp"
 },
 "q0332": {
 "a": "flag-lb.svg"
@@ -138,7 +146,8 @@
 "a": "flag-cn.svg"
 },
 "q0391": {
-"q": "flag-fr.svg"
+"q": "flag-fr.svg",
+"a": "eiffel.webp"
 },
 "q0392": {
 "a": "flag-no.svg"
@@ -1335,13 +1344,16 @@
 "a": "carrier.webp"
 },
 "q1669": {
-"q": "aqsa.webp"
+"q": "aqsa.webp",
+"a": "aqsa.webp"
 },
 "q1671": {
-"q": "kingdom.webp"
+"q": "kingdom.webp",
+"a": "kingdom.webp"
 },
 "q1673": {
-"q": "bigben.webp"
+"q": "bigben.webp",
+"a": "bigben.webp"
 },
 "q1678": {
 "q": "fuji.webp"
@@ -1350,52 +1362,64 @@
 "q": "tajmahal.webp"
 },
 "q1682": {
-"q": "hagiasophia.webp"
+"q": "hagiasophia.webp",
+"a": "bluemosque.webp"
 },
 "q1683": {
-"q": "umayyad.webp"
+"q": "umayyad.webp",
+"a": "umayyad.webp"
 },
 "q3217": {
-"q": "umayyad.webp"
+"q": "umayyad.webp",
+"a": "umayyad.webp"
 },
 "q1687": {
-"q": "alhambra.webp"
+"q": "alhambra.webp",
+"a": "alhambra.webp"
 },
 "q1690": {
 "q": "niagara.webp"
 },
 "q1691": {
-"q": "colosseum.webp"
+"q": "colosseum.webp",
+"a": "colosseum.webp"
 },
 "q1692": {
-"q": "bosphorus.webp"
+"q": "bosphorus.webp",
+"a": "bluemosque.webp"
 },
 "q1697": {
-"q": "bluemosque.webp"
+"q": "bluemosque.webp",
+"a": "bluemosque.webp"
 },
 "q1700": {
-"q": "victoria.webp"
+"q": "victoria.webp",
+"a": "victoriafalls.webp"
 },
 "q1701": {
-"q": "acropolis.webp"
+"q": "acropolis.webp",
+"a": "acropolis.webp"
 },
 "q1702": {
 "q": "machupicchu.webp"
 },
 "q1705": {
-"q": "qarawiyyin.webp"
+"q": "qarawiyyin.webp",
+"a": "qarawiyyin.webp"
 },
 "q1706": {
 "q": "zaytuna.webp"
 },
 "q1707": {
-"q": "uqba.webp"
+"q": "uqba.webp",
+"a": "uqba.webp"
 },
 "q1708": {
 "q": "cordoba.webp"
 },
 "q1710": {
-"q": "forbidden.webp"
+"q": "forbidden.webp",
+"a": "forbidden.webp"
 },
 "q0274": {
 "a": "fly.webp"
@@ -1990,6 +2014,1482 @@
 },
 "q1329": {
 "a": "ganymede.webp"
+},
+"q8346": {
+"a": "mouse.webp"
+},
+"q0243": {
+"a": "spider.webp"
+},
+"q2939": {
+"a": "spider.webp"
+},
+"q0604": {
+"a": "octopus.webp"
+},
+"q0596": {
+"a": "lion.webp"
+},
+"q8537": {
+"a": "lion.webp"
+},
+"q2924": {
+"a": "lion.webp"
+},
+"q8532": {
+"a": "lion.webp"
+},
+"q7860": {
+"a": "lion.webp"
+},
+"q1429": {
+"a": "camel.webp"
+},
+"q1541": {
+"a": "camel.webp"
+},
+"q5029": {
+"a": "camel.webp"
+},
+"q1542": {
+"a": "camel.webp"
+},
+"q7478": {
+"a": "camel.webp"
+},
+"q0259": {
+"a": "camel.webp"
+},
+"q7529": {
+"a": "camel.webp"
+},
+"q8339": {
+"a": "camel.webp"
+},
+"q7793": {
+"a": "camel.webp"
+},
+"q7965": {
+"a": "camel.webp"
+},
+"q2435": {
+"a": "camel.webp"
+},
+"q8309": {
+"a": "camel.webp"
+},
+"q8535": {
+"a": "camel.webp"
+},
+"q3265": {
+"a": "camel.webp"
+},
+"q2333": {
+"a": "fox.webp"
+},
+"q7877": {
+"a": "wolf.webp"
+},
+"q1556": {
+"a": "wolf.webp"
+},
+"q7687": {
+"a": "wolf.webp"
+},
+"q7725": {
+"a": "hyena.webp"
+},
+"q8205": {
+"a": "ostrich.webp"
+},
+"q1936": {
+"a": "ostrich.webp"
+},
+"q8830": {
+"a": "gazelle.webp"
+},
+"q7750": {
+"a": "gazelle.webp"
+},
+"q7969": {
+"a": "gazelle.webp"
+},
+"q0595": {
+"a": "gazelle.webp"
+},
+"q1846": {
+"a": "gazelle.webp"
+},
+"q1430": {
+"a": "bee.webp"
+},
+"q1559": {
+"a": "hoopoe.webp"
+},
+"q1923": {
+"a": "hoopoe.webp"
+},
+"q2258": {
+"a": "hoopoe.webp"
+},
+"q2873": {
+"a": "hoopoe.webp"
+},
+"q0866": {
+"a": "whale.webp"
+},
+"q1456": {
+"a": "whale.webp"
+},
+"q1432": {
+"a": "saturn.webp"
+},
+"q1434": {
+"a": "sun.webp"
+},
+"q2012": {
+"a": "sun.webp"
+},
+"q2022": {
+"a": "sun.webp"
+},
+"q3356": {
+"a": "sun.webp"
+},
+"q7932": {
+"a": "sun.webp"
+},
+"q1313": {
+"a": "sun.webp"
+},
+"q5012": {
+"a": "horse.webp"
+},
+"q7510": {
+"a": "horse.webp"
+},
+"q0402": {
+"a": "horse.webp"
+},
+"q1070": {
+"a": "elephant.webp"
+},
+"q3765": {
+"a": "elephant.webp"
+},
+"q5044": {
+"a": "elephant.webp"
+},
+"q8692": {
+"a": "pyramid.webp"
+},
+"q8703": {
+"a": "pyramid.webp"
+},
+"q1079": {
+"a": "anchor.svg"
+},
+"q8114": {
+"a": "peacock.webp"
+},
+"q1560": {
+"a": "raven.webp"
+},
+"q2269": {
+"a": "raven.webp"
+},
+"q8275": {
+"a": "raven.webp"
+},
+"q7839": {
+"a": "dove.webp"
+},
+"q2347": {
+"a": "dove.webp"
+},
+"q8324": {
+"a": "tortoise.webp"
+},
+"q8776": {
+"a": "nest.webp"
+},
+"q3266": {
+"a": "kangaroo.webp"
+},
+"q0594": {
+"a": "sheepgoat.webp"
+},
+"q7476": {
+"a": "sheepgoat.webp"
+},
+"q7350": {
+"a": "sheepgoat.webp"
+},
+"q7862": {
+"a": "sheepgoat.webp"
+},
+"q3032": {
+"a": "sheepgoat.webp"
+},
+"q7867": {
+"a": "palm.webp"
+},
+"q8342": {
+"a": "palm.webp"
+},
+"q8544": {
+"a": "palm.webp"
+},
+"q1451": {
+"a": "ajwa.webp"
+},
+"q7332": {
+"a": "ajwa.webp"
+},
+"q1854": {
+"a": "ajwa.webp"
+},
+"q0962": {
+"a": "ajwa.webp"
+},
+"q1452": {
+"a": "dallah.webp"
+},
+"q1514": {
+"a": "dallah.webp"
+},
+"q1577": {
+"a": "dallah.webp"
+},
+"q0270": {
+"a": "umayyad.webp"
+},
+"q1699": {
+"a": "umayyad.webp"
+},
+"q2348": {
+"a": "umayyad.webp"
+},
+"q5119": {
+"a": "umayyad.webp"
+},
+"q7647": {
+"a": "umayyad.webp"
+},
+"q1566": {
+"a": "hornedviper.webp"
+},
+"q3086": {
+"a": "hornedviper.webp"
+},
+"q1311": {
+"a": "hornedviper.webp"
+},
+"q7664": {
+"a": "chicken.webp"
+},
+"q8352": {
+"a": "chicken.webp"
+},
+"q2365": {
+"a": "miswak.webp"
+},
+"q8637": {
+"a": "sidr.webp"
+},
+"q1896": {
+"a": "jerboa.webp"
+},
+"q1895": {
+"a": "uromastyx.webp"
+},
+"q8055": {
+"a": "uromastyx.webp"
+},
+"q8520": {
+"a": "pearl.webp"
+},
+"q2146": {
+"a": "whaleshark.webp"
+},
+"q1640": {
+"a": "dune.webp"
+},
+"q7995": {
+"a": "dune.webp"
+},
+"q7432": {
+"a": "cow.webp"
+},
+"q2244": {
+"a": "cow.webp"
+},
+"q3174": {
+"a": "cow.webp"
+},
+"q2228": {
+"a": "donkey.webp"
+},
+"q1551": {
+"a": "donkey.webp"
+},
+"q3766": {
+"a": "donkey.webp"
+},
+"q5054": {
+"a": "donkey.webp"
+},
+"q0251": {
+"a": "puppy.webp"
+},
+"q7454": {
+"a": "puppy.webp"
+},
+"q0600": {
+"a": "stable.webp"
+},
+"q2678": {
+"a": "stable.webp"
+},
+"q0601": {
+"a": "burrow.webp"
+},
+"q3110": {
+"a": "burrow.webp"
+},
+"q7455": {
+"a": "burrow.webp"
+},
+"q0376": {
+"a": "tadpole.webp"
+},
+"q2921": {
+"a": "tadpole.webp"
+},
+"q2379": {
+"a": "tsetse.webp"
+},
+"q7354": {
+"a": "tsetse.webp"
+},
+"q8462": {
+"a": "cobra.webp"
+},
+"q7996": {
+"a": "cobra.webp"
+},
+"q7217": {
+"a": "barbary.webp"
+},
+"q7786": {
+"a": "tarantula.webp"
+},
+"q8282": {
+"a": "crane.webp"
+},
+"q8432": {
+"a": "tick.webp"
+},
+"q2330": {
+"a": "brownbear.webp"
+},
+"q2332": {
+"a": "hare.webp"
+},
+"q7615": {
+"a": "hare.webp"
+},
+"q3371": {
+"a": "carp.webp"
+},
+"q7954": {
+"a": "carp.webp"
+},
+"q8256": {
+"a": "toad.webp"
+},
+"q7516": {
+"a": "scales.webp"
+},
+"q1312": {
+"a": "cat2.webp"
+},
+"q2473": {
+"a": "victorialake.webp"
+},
+"q3477": {
+"a": "victorialake.webp"
+},
+"q0210": {
+"a": "antarctica.webp"
+},
+"q0433": {
+"a": "superior.webp"
+},
+"q0457": {
+"a": "yangtze.webp"
+},
+"q0577": {
+"a": "bab.webp"
+},
+"q2403": {
+"a": "pyrenees.webp"
+},
+"q2406": {
+"a": "tibet.webp"
+},
+"q2412": {
+"a": "titicaca.webp"
+},
+"q2582": {
+"a": "volga.webp"
+},
+"q3230": {
+"a": "danube.webp"
+},
+"q3290": {
+"a": "rockies.webp"
+},
+"q3328": {
+"a": "seine.webp"
+},
+"q3373": {
+"a": "shatt.webp"
+},
+"q7661": {
+"a": "whirlpool.webp"
+},
+"q7784": {
+"a": "capegood.webp"
+},
+"q0801": {
+"a": "cave.webp"
+},
+"q8452": {
+"a": "cave.webp"
+},
+"q8291": {
+"a": "cave.webp"
+},
+"q8513": {
+"a": "lava.webp"
+},
+"q3545": {
+"a": "lava.webp"
+},
+"q7944": {
+"a": "waterfall.webp"
+},
+"q7856": {
+"a": "dam.webp"
+},
+"q8743": {
+"a": "valley.webp"
+},
+"q8814": {
+"a": "spring.webp"
+},
+"q8686": {
+"a": "plateau.webp"
+},
+"q8413": {
+"a": "caucasus.webp"
+},
+"q7282": {
+"a": "well.webp"
+},
+"q7330": {
+"a": "tellhill.webp"
+},
+"q2615": {
+"a": "bluemosque.webp"
+},
+"q1704": {
+"a": "bluemosque.webp"
+},
+"q0762": {
+"a": "bluemosque.webp"
+},
+"q8443": {
+"a": "bluemosque.webp"
+},
+"q1666": {
+"a": "eiffel.webp"
+},
+"q1679": {
+"a": "eiffel.webp"
+},
+"q1935": {
+"a": "aqsa.webp"
+},
+"q8425": {
+"a": "aqsa.webp"
+},
+"q1676": {
+"a": "bigben.webp"
+},
+"q2693": {
+"a": "bigben.webp"
+},
+"q3767": {
+"a": "bigben.webp"
+},
+"q8526": {
+"a": "bigben.webp"
+},
+"q1674": {
+"a": "newyork.webp"
+},
+"q1680": {
+"a": "newyork.webp"
+},
+"q8659": {
+"a": "newyork.webp"
+},
+"q8270": {
+"a": "alhambra.webp"
+},
+"q7766": {
+"a": "colosseum.webp"
+},
+"q1698": {
+"a": "aleppo.webp"
+},
+"q3148": {
+"a": "aleppo.webp"
+},
+"q0335": {
+"a": "madinah.webp"
+},
+"q0583": {
+"a": "madinah.webp"
+},
+"q1438": {
+"a": "madinah.webp"
+},
+"q1709": {
+"a": "madinah.webp"
+},
+"q2575": {
+"a": "madinah.webp"
+},
+"q5575": {
+"a": "madinah.webp"
+},
+"q5576": {
+"a": "madinah.webp"
+},
+"q5577": {
+"a": "madinah.webp"
+},
+"q5578": {
+"a": "madinah.webp"
+},
+"q5651": {
+"a": "madinah.webp"
+},
+"q5652": {
+"a": "madinah.webp"
+},
+"q5653": {
+"a": "madinah.webp"
+},
+"q5654": {
+"a": "madinah.webp"
+},
+"q5815": {
+"a": "madinah.webp"
+},
+"q5816": {
+"a": "madinah.webp"
+},
+"q5817": {
+"a": "madinah.webp"
+},
+"q5818": {
+"a": "madinah.webp"
+},
+"q6755": {
+"a": "madinah.webp"
+},
+"q6756": {
+"a": "madinah.webp"
+},
+"q6757": {
+"a": "madinah.webp"
+},
+"q6758": {
+"a": "madinah.webp"
+},
+"q6879": {
+"a": "madinah.webp"
+},
+"q6880": {
+"a": "madinah.webp"
+},
+"q6881": {
+"a": "madinah.webp"
+},
+"q6882": {
+"a": "madinah.webp"
+},
+"q1668": {
+"a": "burj.webp"
+},
+"q1439": {
+"a": "kingdom.webp"
+},
+"q0246": {
+"a": "jeddah.webp"
+},
+"q1672": {
+"a": "jeddah.webp"
+},
+"q1684": {
+"a": "azhar.webp"
+},
+"q5132": {
+"a": "azhar.webp"
+},
+"q0405": {
+"a": "baghdad.webp"
+},
+"q1688": {
+"a": "baghdad.webp"
+},
+"q3031": {
+"a": "baghdad.webp"
+},
+"q5118": {
+"a": "baghdad.webp"
+},
+"q7299": {
+"a": "baghdad.webp"
+},
+"q0520": {
+"a": "taif.webp"
+},
+"q0584": {
+"a": "taif.webp"
+},
+"q1693": {
+"a": "taif.webp"
+},
+"q5443": {
+"a": "taif.webp"
+},
+"q5444": {
+"a": "taif.webp"
+},
+"q5445": {
+"a": "taif.webp"
+},
+"q5446": {
+"a": "taif.webp"
+},
+"q6567": {
+"a": "taif.webp"
+},
+"q6568": {
+"a": "taif.webp"
+},
+"q6569": {
+"a": "taif.webp"
+},
+"q6570": {
+"a": "taif.webp"
+},
+"q6703": {
+"a": "taif.webp"
+},
+"q6704": {
+"a": "taif.webp"
+},
+"q6705": {
+"a": "taif.webp"
+},
+"q6706": {
+"a": "taif.webp"
+},
+"q0746": {
+"a": "abha.webp"
+},
+"q1694": {
+"a": "abha.webp"
+},
+"q5018": {
+"a": "acropolis.webp"
+},
+"q1703": {
+"a": "bukhara.webp"
+},
+"q7309": {
+"a": "bukhara.webp"
+},
+"q2592": {
+"a": "alexandria.webp"
+},
+"q2999": {
+"a": "alexandria.webp"
+},
+"q3341": {
+"a": "samarra.webp"
+},
+"q3430": {
+"a": "toledo.webp"
+},
+"q7296": {
+"a": "pentagon.webp"
+},
+"q7376": {
+"a": "palmyra.webp"
+},
+"q7983": {
+"a": "sanaa.webp"
+},
+"q8012": {
+"a": "sanaa.webp"
+},
+"q8126": {
+"a": "tangier.webp"
+},
+"q8210": {
+"a": "aqaba.webp"
+},
+"q8470": {
+"a": "karachi.webp"
+},
+"q8567": {
+"a": "lahore.webp"
+},
+"q8666": {
+"a": "naples.webp"
+},
+"q0345": {
+"a": "makkah.webp"
+},
+"q0498": {
+"a": "makkah.webp"
+},
+"q1437": {
+"a": "makkah.webp"
+},
+"q2015": {
+"a": "makkah.webp"
+},
+"q2607": {
+"a": "makkah.webp"
+},
+"q2870": {
+"a": "makkah.webp"
+},
+"q5171": {
+"a": "makkah.webp"
+},
+"q5172": {
+"a": "makkah.webp"
+},
+"q5173": {
+"a": "makkah.webp"
+},
+"q5174": {
+"a": "makkah.webp"
+},
+"q5595": {
+"a": "makkah.webp"
+},
+"q5596": {
+"a": "makkah.webp"
+},
+"q5597": {
+"a": "makkah.webp"
+},
+"q5598": {
+"a": "makkah.webp"
+},
+"q6523": {
+"a": "makkah.webp"
+},
+"q6524": {
+"a": "makkah.webp"
+},
+"q6525": {
+"a": "makkah.webp"
+},
+"q6526": {
+"a": "makkah.webp"
+},
+"q2818": {
+"a": "makkah.webp"
+},
+"q1459": {
+"a": "kaaba.webp"
+},
+"q0316": {
+"a": "quba.webp"
+},
+"q1927": {
+"a": "quba.webp"
+},
+"q5639": {
+"a": "quba.webp"
+},
+"q5640": {
+"a": "quba.webp"
+},
+"q5641": {
+"a": "quba.webp"
+},
+"q5642": {
+"a": "quba.webp"
+},
+"q1928": {
+"a": "jabalnour.webp"
+},
+"q2491": {
+"a": "jabalnour.webp"
+},
+"q1929": {
+"a": "thawr.webp"
+},
+"q1380": {
+"a": "dhahran.webp"
+},
+"q1889": {
+"a": "dhahran.webp"
+},
+"q8167": {
+"a": "dhahran.webp"
+},
+"q8175": {
+"a": "dhahran.webp"
+},
+"q1382": {
+"a": "yanbu.webp"
+},
+"q3587": {
+"a": "yanbu.webp"
+},
+"q8842": {
+"a": "yanbu.webp"
+},
+"q0750": {
+"a": "hail.webp"
+},
+"q1886": {
+"a": "hail.webp"
+},
+"q0234": {
+"a": "tabuk.webp"
+},
+"q0751": {
+"a": "tabuk.webp"
+},
+"q6663": {
+"a": "tabuk.webp"
+},
+"q6664": {
+"a": "tabuk.webp"
+},
+"q6665": {
+"a": "tabuk.webp"
+},
+"q6666": {
+"a": "tabuk.webp"
+},
+"q7336": {
+"a": "tabuk.webp"
+},
+"q0265": {
+"a": "gulf.webp"
+},
+"q2432": {
+"a": "gulf.webp"
+},
+"q0745": {
+"a": "buraydah.webp"
+},
+"q1381": {
+"a": "jubail.webp"
+},
+"q1877": {
+"a": "jazan.webp"
+},
+"q1878": {
+"a": "najran.webp"
+},
+"q6719": {
+"a": "najran.webp"
+},
+"q6720": {
+"a": "najran.webp"
+},
+"q6721": {
+"a": "najran.webp"
+},
+"q6722": {
+"a": "najran.webp"
+},
+"q1884": {
+"a": "sarawat.webp"
+},
+"q1879": {
+"a": "sarawat.webp"
+},
+"q7360": {
+"a": "tayma.webp"
+},
+"q7663": {
+"a": "dumat.webp"
+},
+"q7576": {
+"a": "khobar.webp"
+},
+"q8626": {
+"a": "oil.webp"
+},
+"q7703": {
+"a": "oil.webp"
+},
+"q0543": {
+"a": "abqaiq.webp"
+},
+"q1323": {
+"a": "atmosphere.webp"
+},
+"q2387": {
+"a": "laika.webp"
+},
+"q2436": {
+"a": "deimos.webp"
+},
+"q1433": {
+"a": "moon.webp"
+},
+"q1431": {
+"a": "mars.webp"
+},
+"q1584": {
+"a": "tomato.webp"
+},
+"q1588": {
+"a": "wheat.webp"
+},
+"q1606": {
+"a": "doner.webp"
+},
+"q1612": {
+"a": "kleicha.webp"
+},
+"q1616": {
+"a": "dal.webp"
+},
+"q2170": {
+"a": "kofta.webp"
+},
+"q1050": {
+"a": "onion.webp"
+},
+"q7271": {
+"a": "onion.webp"
+},
+"q7285": {
+"a": "okra.webp"
+},
+"q7293": {
+"a": "watermelon.webp"
+},
+"q7301": {
+"a": "peas.webp"
+},
+"q7325": {
+"a": "apple.webp"
+},
+"q7463": {
+"a": "cheese.webp"
+},
+"q7563": {
+"a": "lettuce.webp"
+},
+"q7571": {
+"a": "bread.webp"
+},
+"q7590": {
+"a": "cucumber.webp"
+},
+"q7752": {
+"a": "palm.webp"
+},
+"q7816": {
+"a": "raisin.webp"
+},
+"q7936": {
+"a": "chocolate.webp"
+},
+"q8365": {
+"a": "pistachio.webp"
+},
+"q8449": {
+"a": "leek.webp"
+},
+"q8453": {
+"a": "cherry.webp"
+},
+"q8494": {
+"a": "zucchini.webp"
+},
+"q8555": {
+"a": "almond.webp"
+},
+"q8829": {
+"a": "mandarin.webp"
+},
+"q3214": {
+"a": "molasses.webp"
+},
+"q8552": {
+"a": "blackeyed.webp"
+},
+"q2161": {
+"a": "qamar.webp"
+},
+"q2210": {
+"a": "fattah.webp"
+},
+"q2181": {
+"a": "dolma.webp"
+},
+"q2179": {
+"a": "springroll.webp"
+},
+"q1738": {
+"a": "morse.webp"
+},
+"q1720": {
+"a": "brakes.webp"
+},
+"q1730": {
+"a": "gps.webp"
+},
+"q1796": {
+"a": "mouse2.webp"
+},
+"q1812": {
+"a": "ram.webp"
+},
+"q1803": {
+"a": "qr.webp"
+},
+"q1806": {
+"a": "gates.webp"
+},
+"q1820": {
+"a": "jobs.webp"
+},
+"q1821": {
+"a": "bezos.webp"
+},
+"q1829": {
+"a": "tbl.webp"
+},
+"q1830": {
+"a": "turing.webp"
+},
+"q1831": {
+"a": "eniac.webp"
+},
+"q2545": {
+"a": "babbage.webp"
+},
+"q7281": {
+"a": "steamboat.webp"
+},
+"q7300": {
+"a": "battleship.webp"
+},
+"q7618": {
+"a": "tank.webp"
+},
+"q7657": {
+"a": "steering.webp"
+},
+"q8117": {
+"a": "cruiser.webp"
+},
+"q8129": {
+"a": "torpedo.webp"
+},
+"q8271": {
+"a": "submarine.webp"
+},
+"q2577": {
+"a": "emerald.webp"
+},
+"q3310": {
+"a": "emerald.webp"
+},
+"q7846": {
+"a": "emerald.webp"
+},
+"q2670": {
+"a": "baldeagle.webp"
+},
+"q2676": {
+"a": "braille.webp"
+},
+"q7313": {
+"a": "braille.webp"
+},
+"q3010": {
+"a": "arabesque.webp"
+},
+"q3183": {
+"a": "khanjar.webp"
+},
+"q7584": {
+"a": "khanjar.webp"
+},
+"q7609": {
+"a": "khanjar.webp"
+},
+"q3195": {
+"a": "helmet.webp"
+},
+"q7592": {
+"a": "helmet.webp"
+},
+"q3233": {
+"a": "bucket.webp"
+},
+"q7628": {
+"a": "bucket.webp"
+},
+"q3309": {
+"a": "canteen.webp"
+},
+"q1081": {
+"a": "clock.webp"
+},
+"q1930": {
+"a": "clock.webp"
+},
+"q2448": {
+"a": "clock.webp"
+},
+"q7863": {
+"a": "clock.webp"
+},
+"q3448": {
+"a": "clock.webp"
+},
+"q0275": {
+"a": "gold.webp"
+},
+"q1933": {
+"a": "gold.webp"
+},
+"q3248": {
+"a": "gold.webp"
+},
+"q7684": {
+"a": "gold.webp"
+},
+"q7716": {
+"a": "gold.webp"
+},
+"q8328": {
+"a": "axe.webp"
+},
+"q0220": {
+"a": "armstrong.webp"
+},
+"q0737": {
+"a": "hiroshima.webp"
+},
+"q8707": {
+"a": "hiroshima.webp"
+},
+"q2540": {
+"a": "geneva.webp"
+},
+"q2569": {
+"a": "sanfrancisco.webp"
+},
+"q2629": {
+"a": "papyrus.webp"
+},
+"q2962": {
+"a": "marib.webp"
+},
+"q3198": {
+"a": "pyramid.webp"
+},
+"q3514": {
+"a": "ataturk.webp"
+},
+"q3490": {
+"a": "roosevelt.webp"
+},
+"q3729": {
+"a": "lenin.webp"
+},
+"q8312": {
+"a": "guantanamo.webp"
+},
+"q0669": {
+"a": "needle.webp"
+},
+"q2325": {
+"a": "needle.webp"
+},
+"q7216": {
+"a": "needle.webp"
+},
+"q0670": {
+"a": "clouds.webp"
+},
+"q7888": {
+"a": "clouds.webp"
+},
+"q7896": {
+"a": "clouds.webp"
+},
+"q0716": {
+"a": "candle.webp"
+},
+"q7951": {
+"a": "candle.webp"
+},
+"q7956": {
+"a": "candle.webp"
+},
+"q0718": {
+"a": "chair.webp"
+},
+"q2326": {
+"a": "chair.webp"
+},
+"q1046": {
+"a": "sea.webp"
+},
+"q3014": {
+"a": "sea.webp"
+},
+"q1080": {
+"a": "egg.webp"
+},
+"q3015": {
+"a": "egg.webp"
+},
+"q1065": {
+"a": "egg.webp"
+},
+"q1082": {
+"a": "fire.webp"
+},
+"q8630": {
+"a": "fire.webp"
+},
+"q0666": {
+"a": "comb.webp"
+},
+"q0719": {
+"a": "chili.webp"
+},
+"q0720": {
+"a": "plate.webp"
+},
+"q1051": {
+"a": "telephone.webp"
+},
+"q1062": {
+"a": "mountain.webp"
+},
+"q7449": {
+"a": "mountain.webp"
+},
+"q1063": {
+"a": "shirt.webp"
+},
+"q8408": {
+"a": "shirt.webp"
+},
+"q1072": {
+"a": "pleiades.webp"
+},
+"q5371": {
+"a": "pleiades.webp"
+},
+"q5372": {
+"a": "pleiades.webp"
+},
+"q5373": {
+"a": "pleiades.webp"
+},
+"q5374": {
+"a": "pleiades.webp"
+},
+"q1073": {
+"a": "pleiades.webp"
+},
+"q1078": {
+"a": "stairs.webp"
+},
+"q1095": {
+"a": "fish.webp"
+},
+"q1309": {
+"a": "fish.webp"
+},
+"q3337": {
+"a": "blackboard.webp"
+},
+"q7389": {
+"a": "thobe.webp"
+},
+"q7495": {
+"a": "embers.webp"
+},
+"q7782": {
+"a": "radio.webp"
+},
+"q7801": {
+"a": "oliveoil.webp"
+},
+"q7878": {
+"a": "sky.webp"
+},
+"q0857": {
+"a": "honey.webp"
+},
+"q8222": {
+"a": "honey.webp"
+},
+"q8340": {
+"a": "cup.webp"
+},
+"q8419": {
+"a": "seashell.webp"
+},
+"q8454": {
+"a": "hut.webp"
+},
+"q8510": {
+"a": "lemon.webp"
+},
+"q8590": {
+"a": "fan.webp"
+},
+"q8609": {
+"a": "scales2.webp"
+},
+"q1838": {
+"a": "bisht.webp"
+},
+"q1839": {
+"a": "shemagh.webp"
+},
+"q1872": {
+"a": "shemagh.webp"
+},
+"q1873": {
+"a": "honeycomb.webp"
+},
+"q8333": {
+"a": "lantern.webp"
+},
+"q0876": {
+"a": "canopus.webp"
+},
+"q0877": {
+"a": "ghada.webp"
+},
+"q8296": {
+"a": "ghada.webp"
+},
+"q0888": {
+"a": "brazier.webp"
+},
+"q1292": {
+"a": "teapot.webp"
+},
+"q1299": {
+"a": "saj.webp"
+},
+"q1302": {
+"a": "mortar2.webp"
+},
+"q7337": {
+"a": "hay.webp"
+},
+"q7392": {
+"a": "thumam.webp"
+},
+"q7930": {
+"a": "shih.webp"
+},
+"q8122": {
+"a": "talh.webp"
+},
+"q8589": {
+"a": "sickle.webp"
+},
+"q8741": {
+"a": "peg.webp"
+},
+"q2138": {
+"a": "rudder.webp"
+},
+"q2139": {
+"a": "mast.webp"
+},
+"q3593": {
+"a": "yacht.webp"
+},
+"q7870": {
+"a": "sardine.webp"
+},
+"q8119": {
+"a": "bait.webp"
+},
+"q1922": {
+"a": "asia.webp"
+},
+"q1938": {
+"a": "pencil.webp"
+},
+"q1316": {
+"a": "grapes.webp"
+},
+"q1636": {
+"a": "lion.webp"
+},
+"q1875": {
+"a": "gold.webp"
+},
+"q7469": {
+"a": "mountain.webp"
+},
+"q7257": {
+"a": "flag-de.svg"
+},
+"q7295": {
+"a": "flag-be.svg"
+},
+"q7338": {
+"a": "flag-tn.svg"
+},
+"q7477": {
+"a": "flag-dj.svg"
+},
+"q7484": {
+"a": "flag-za.svg"
+},
+"q7659": {
+"a": "flag-dk.svg"
+},
+"q8308": {
+"a": "flag-gh.svg"
 }
 },
 "credits": {
@@ -3397,6 +4897,1051 @@
 "t": "Dead Sea",
 "by": "لا روسا",
 "lic": "CC BY-SA 4.0"
+},
+"plateau.webp": {
+"t": "Plateau",
+"by": "NASA",
+"lic": "Public domain"
+},
+"cave.webp": {
+"t": "Cave",
+"by": "Dave Bunnell / Under Earth Images",
+"lic": "CC BY-SA 2.5"
+},
+"valley.webp": {
+"t": "Valley",
+"by": "Wikimedia Commons contributor",
+"lic": "CC BY-SA 3.0"
+},
+"almond.webp": {
+"t": "Almond",
+"by": "Ivar Leidus",
+"lic": "CC BY-SA 4.0"
+},
+"samarra.webp": {
+"t": "Great Mosque of Samarra",
+"by": "Fakhri Mahmood",
+"lic": "CC BY-SA 4.0"
+},
+"rockies.webp": {
+"t": "Rocky Mountains",
+"by": "Rhododendrites",
+"lic": "CC BY-SA 4.0"
+},
+"naples.webp": {
+"t": "Naples",
+"by": "Richard Nevell",
+"lic": "CC BY-SA 4.0"
+},
+"marib.webp": {
+"t": "Marib Dam",
+"by": "H. Grobe",
+"lic": "CC BY-SA 3.0"
+},
+"axe.webp": {
+"t": "Axe",
+"by": "タクナワン",
+"lic": "CC BY-SA 3.0"
+},
+"capegood.webp": {
+"t": "Cape of Good Hope",
+"by": "August Dominus",
+"lic": "CC0"
+},
+"cherry.webp": {
+"t": "Cherry",
+"by": "spurekar",
+"lic": "CC BY 2.0"
+},
+"taif.webp": {
+"t": "Taif",
+"by": "عباد ديرانية",
+"lic": "CC BY-SA 3.0"
+},
+"mortar2.webp": {
+"t": "Mortar and pestle",
+"by": "Evan-Amos",
+"lic": "Public domain"
+},
+"baghdad.webp": {
+"t": "Baghdad",
+"by": "USACE, Jim Gordan",
+"lic": "Public domain"
+},
+"egg.webp": {
+"t": "Egg as food",
+"by": "Horacio Cambeiro",
+"lic": "CC BY-SA 4.0"
+},
+"zucchini.webp": {
+"t": "Zucchini",
+"by": "Evan-Amos",
+"lic": "Public domain"
+},
+"tsetse.webp": {
+"t": "Tsetse fly",
+"by": "Alan R Walker",
+"lic": "CC BY-SA 3.0"
+},
+"wheat.webp": {
+"t": "Wheat",
+"by": "kallerna",
+"lic": "CC BY-SA 4.0"
+},
+"watermelon.webp": {
+"t": "Watermelon",
+"by": "Fred Hsu",
+"lic": "CC BY-SA 3.0"
+},
+"palmyra.webp": {
+"t": "Palmyra",
+"by": "Bernard Gagnon",
+"lic": "CC BY-SA 3.0"
+},
+"thobe.webp": {
+"t": "Thawb",
+"by": "Mary Paulose",
+"lic": "CC BY 2.0"
+},
+"gulf.webp": {
+"t": "Persian Gulf",
+"by": "NASA",
+"lic": "Public domain"
+},
+"pistachio.webp": {
+"t": "Pistachio",
+"by": "THOR",
+"lic": "CC BY 2.0"
+},
+"peg.webp": {
+"t": "Tent peg",
+"by": "Ashley Pomeroy",
+"lic": "CC BY-SA 4.0"
+},
+"torpedo.webp": {
+"t": "Torpedo",
+"by": "Bidgee",
+"lic": "CC BY-SA 3.0 au"
+},
+"bukhara.webp": {
+"t": "Bukhara",
+"by": "Euyasik",
+"lic": "CC BY-SA 3.0"
+},
+"ghada.webp": {
+"t": "Haloxylon persicum",
+"by": "Abodi009",
+"lic": "CC BY-SA 3.0"
+},
+"burrow.webp": {
+"t": "Burrow",
+"by": "EIC",
+"lic": "CC BY-SA 3.0"
+},
+"sky.webp": {
+"t": "Sky",
+"by": "Uroš Novina",
+"lic": "CC BY 2.0"
+},
+"newyork.webp": {
+"t": "New York City",
+"by": "Dllu",
+"lic": "CC BY-SA 4.0"
+},
+"gps.webp": {
+"t": "Global Positioning System",
+"by": "U.S. Air Force",
+"lic": "Public domain"
+},
+"moon.webp": {
+"t": "Moon",
+"by": "Gregory H. Revera",
+"lic": "CC BY-SA 3.0"
+},
+"mandarin.webp": {
+"t": "Mandarin orange",
+"by": "4028mdk09",
+"lic": "CC BY-SA 3.0"
+},
+"jobs.webp": {
+"t": "Steve Jobs",
+"by": "Matthew Yohe",
+"lic": "CC BY-SA 3.0"
+},
+"shih.webp": {
+"t": "Artemisia herba-alba",
+"by": "Floratrek",
+"lic": "CC BY-SA 3.0"
+},
+"bread.webp": {
+"t": "Bread",
+"by": "3268zauber",
+"lic": "CC BY-SA 3.0"
+},
+"jazan.webp": {
+"t": "Jizan",
+"by": "AliAlghamdi12",
+"lic": "CC BY-SA 4.0"
+},
+"raisin.webp": {
+"t": "Raisin",
+"by": "Paweł Kuźniar",
+"lic": "CC BY-SA 3.0"
+},
+"quba.webp": {
+"t": "Quba Mosque",
+"by": "Muhammad Mahdi Karim",
+"lic": "GFDL 1.2"
+},
+"cobra.webp": {
+"t": "Indian cobra",
+"by": "Pavan Kumar N",
+"lic": "CC BY-SA 3.0"
+},
+"hail.webp": {
+"t": "Ha'il",
+"by": "Khalid Alhallabi",
+"lic": "CC BY 3.0"
+},
+"stairs.webp": {
+"t": "Stairs",
+"by": "Mike Peel",
+"lic": "CC BY-SA 4.0"
+},
+"cucumber.webp": {
+"t": "Cucumber",
+"by": "Stephen Ausmus, USDA ARS",
+"lic": "Public domain"
+},
+"grapes.webp": {
+"t": "Grape",
+"by": "Vyacheslav Argenberg",
+"lic": "CC BY 4.0"
+},
+"teapot.webp": {
+"t": "Teapot",
+"by": "Mendhak",
+"lic": "CC BY-SA 2.0"
+},
+"embers.webp": {
+"t": "Ember",
+"by": "Jens Buurgaard Nielsen",
+"lic": "Public domain"
+},
+"needle.webp": {
+"t": "Sewing needle",
+"by": "Thamizhpparithi Maari",
+"lic": "CC BY-SA 3.0"
+},
+"roosevelt.webp": {
+"t": "Franklin D. Roosevelt",
+"by": "Leon Perskie",
+"lic": "CC BY 2.0"
+},
+"okra.webp": {
+"t": "Okra",
+"by": "Earth100",
+"lic": "CC BY-SA 3.0"
+},
+"armstrong.webp": {
+"t": "Neil Armstrong",
+"by": "Unknown author (NASA)",
+"lic": "Public domain"
+},
+"khanjar.webp": {
+"t": "Khanjar",
+"by": "Looi",
+"lic": "Public domain"
+},
+"jabalnour.webp": {
+"t": "Jabal al-Nour",
+"by": "Kaliper1",
+"lic": "CC BY-SA 4.0"
+},
+"steering.webp": {
+"t": "Steering wheel",
+"by": "Chris 73",
+"lic": "CC BY-SA 3.0"
+},
+"yanbu.webp": {
+"t": "Yanbu",
+"by": "Abdullah Imran",
+"lic": "CC BY-SA 4.0"
+},
+"antarctica.webp": {
+"t": "Antarctica",
+"by": "Heraldry",
+"lic": "CC BY-SA 3.0"
+},
+"scales.webp": {
+"t": "Fish scale",
+"by": "Rajesh dangi",
+"lic": "CC BY 2.5"
+},
+"sanfrancisco.webp": {
+"t": "Golden Gate Bridge",
+"by": "Frank Schulenburg",
+"lic": "CC BY-SA 4.0"
+},
+"sickle.webp": {
+"t": "Sickle",
+"by": "Krish Dulal",
+"lic": "CC BY-SA 3.0"
+},
+"tayma.webp": {
+"t": "Tayma",
+"by": "Richard Mortel",
+"lic": "CC BY 2.0"
+},
+"volga.webp": {
+"t": "Volga",
+"by": "Alexxx1979",
+"lic": "CC BY-SA 4.0"
+},
+"radio.webp": {
+"t": "Radio receiver",
+"by": "Mspecht",
+"lic": "CC BY-SA 3.0"
+},
+"buraydah.webp": {
+"t": "Buraydah",
+"by": "Daydream-Pho",
+"lic": "CC BY-SA 3.0"
+},
+"gates.webp": {
+"t": "Bill Gates",
+"by": "Bogdan Hoyaux / European Union",
+"lic": "CC BY 4.0"
+},
+"kofta.webp": {
+"t": "Kofta",
+"by": "Fabienkhan",
+"lic": "CC BY-SA 2.5"
+},
+"asia.webp": {
+"t": "Asia",
+"by": "Koyos + Ssolbergj",
+"lic": "CC BY-SA 4.0"
+},
+"mountain.webp": {
+"t": "Mountain",
+"by": "David Herrera",
+"lic": "CC BY 2.0"
+},
+"molasses.webp": {
+"t": "Date syrup",
+"by": "Hakeem.gadi",
+"lic": "CC BY-SA 3.0"
+},
+"lenin.webp": {
+"t": "Vladimir Lenin",
+"by": "Unknown author",
+"lic": "Public domain"
+},
+"helmet.webp": {
+"t": "Helmet",
+"by": "Brandenads",
+"lic": "CC BY-SA 4.0"
+},
+"turing.webp": {
+"t": "Alan Turing",
+"by": "Elliott & Fry",
+"lic": "Public domain"
+},
+"telephone.webp": {
+"t": "Telephone",
+"by": "Berthold Werner",
+"lic": "CC BY-SA 3.0"
+},
+"victorialake.webp": {
+"t": "Lake Victoria",
+"by": "NASA Johnson Space Center",
+"lic": "Public domain"
+},
+"tibet.webp": {
+"t": "Tibetan Plateau",
+"by": "NASA",
+"lic": "Public domain"
+},
+"plate.webp": {
+"t": "Plate (dishware)",
+"by": "Metropolitan Museum of Art",
+"lic": "CC0"
+},
+"bezos.webp": {
+"t": "Jeff Bezos",
+"by": "SECWAR",
+"lic": "Public domain"
+},
+"fan.webp": {
+"t": "Electric fan",
+"by": "Peachyo",
+"lic": "CC BY-SA 4.0"
+},
+"dam.webp": {
+"t": "Dam",
+"by": "Qurren",
+"lic": "CC BY-SA 3.0"
+},
+"titicaca.webp": {
+"t": "Lake Titicaca",
+"by": "European Space Agency",
+"lic": "Attribution"
+},
+"geneva.webp": {
+"t": "Geneva",
+"by": "Stéphane Pecorini",
+"lic": "CC BY-SA 2.0 fr"
+},
+"khobar.webp": {
+"t": "Khobar",
+"by": "Francisco Anzola",
+"lic": "CC BY 2.0"
+},
+"eniac.webp": {
+"t": "ENIAC",
+"by": "Logg Tandy",
+"lic": "CC BY 4.0"
+},
+"oil.webp": {
+"t": "Petroleum",
+"by": "Nefronus",
+"lic": "CC0"
+},
+"abqaiq.webp": {
+"t": "Dammam No. 7",
+"by": "Unknown author",
+"lic": "Public domain"
+},
+"brakes.webp": {
+"t": "Disc brake",
+"by": "Wikimedia Commons contributor",
+"lic": "CC BY-SA 3.0"
+},
+"hiroshima.webp": {
+"t": "Hiroshima Peace Memorial",
+"by": "Oilstreet",
+"lic": "CC BY 2.5"
+},
+"stable.webp": {
+"t": "Stable",
+"by": "AgnosticPreachersKid",
+"lic": "CC BY-SA 4.0"
+},
+"lettuce.webp": {
+"t": "Lettuce",
+"by": "Geographer",
+"lic": "CC BY 1.0"
+},
+"waterfall.webp": {
+"t": "Waterfall",
+"by": "Diego Delso",
+"lic": "CC BY-SA 4.0"
+},
+"alexandria.webp": {
+"t": "Alexandria",
+"by": "TheEgyptian",
+"lic": "CC BY-SA 3.0"
+},
+"tellhill.webp": {
+"t": "Tell (archaeology)",
+"by": "Zoeperkoe",
+"lic": "CC BY-SA 3.0"
+},
+"whirlpool.webp": {
+"t": "Whirlpool",
+"by": "Walter Baxter",
+"lic": "CC BY-SA 2.0"
+},
+"lahore.webp": {
+"t": "Lahore",
+"by": "Rohaan Bhatti",
+"lic": "CC BY-SA 3.0"
+},
+"honeycomb.webp": {
+"t": "Honeycomb",
+"by": "Merdal",
+"lic": "CC BY-SA 3.0"
+},
+"canteen.webp": {
+"t": "Canteen (bottle)",
+"by": "Ashley Pomeroy",
+"lic": "CC BY-SA 4.0"
+},
+"arabesque.webp": {
+"t": "Arabesque",
+"by": "Jan Smith",
+"lic": "CC BY 2.0"
+},
+"yangtze.webp": {
+"t": "Yangtze",
+"by": "Andrew Hitchcock",
+"lic": "CC BY 2.0"
+},
+"tbl.webp": {
+"t": "Tim Berners-Lee",
+"by": "Web Summit",
+"lic": "CC BY 4.0"
+},
+"pencil.webp": {
+"t": "Pencil",
+"by": "Dmgerman",
+"lic": "CC BY 3.0"
+},
+"pyrenees.webp": {
+"t": "Pyrenees",
+"by": "kallerna",
+"lic": "CC BY-SA 4.0"
+},
+"bucket.webp": {
+"t": "Bucket",
+"by": "Wolfgang Sauber",
+"lic": "CC BY-SA 3.0"
+},
+"chair.webp": {
+"t": "Chair",
+"by": "Metropolitan Museum of Art",
+"lic": "CC0"
+},
+"cheese.webp": {
+"t": "Cheese",
+"by": "Tim Reckmann",
+"lic": "CC BY 2.0"
+},
+"laika.webp": {
+"t": "Laika",
+"by": "Музей космонавтики / Главархив Москвы",
+"lic": "CC BY 4.0"
+},
+"qr.webp": {
+"t": "QR code",
+"by": "Brdall",
+"lic": "Public domain"
+},
+"mast.webp": {
+"t": "Mast (sailing)",
+"by": "Australian National Maritime Museum",
+"lic": "No known restrictions"
+},
+"submarine.webp": {
+"t": "Submarine",
+"by": "U.S. Navy / General Dynamics Electric Boat",
+"lic": "Public domain"
+},
+"chili.webp": {
+"t": "Chili pepper",
+"by": "Takeaway",
+"lic": "CC BY-SA 4.0"
+},
+"dal.webp": {
+"t": "Dal",
+"by": "Justinc",
+"lic": "CC BY-SA 2.5"
+},
+"gold.webp": {
+"t": "Gold",
+"by": "Alchemist-hp",
+"lic": "CC BY-SA 3.0 de"
+},
+"blackeyed.webp": {
+"t": "Black-eyed pea",
+"by": "Jud McCranie",
+"lic": "CC BY-SA 4.0"
+},
+"victoriafalls.webp": {
+"t": "Victoria Falls",
+"by": "Diego Delso",
+"lic": "CC BY-SA 4.0"
+},
+"dolma.webp": {
+"t": "Dolma",
+"by": "Violetamyftari",
+"lic": "CC BY-SA 3.0"
+},
+"spring.webp": {
+"t": "Spring (hydrology)",
+"by": "Kbh3rd",
+"lic": "CC BY-SA 3.0"
+},
+"tarantula.webp": {
+"t": "Tarantula",
+"by": "Carlos Valenzuela Montuy",
+"lic": "CC BY-SA 4.0"
+},
+"emerald.webp": {
+"t": "Emerald",
+"by": "Géry Parent",
+"lic": "CC0"
+},
+"clock.webp": {
+"t": "Clock",
+"by": "Christoph Braun",
+"lic": "CC0"
+},
+"fattah.webp": {
+"t": "Fatteh",
+"by": "Eaeeae",
+"lic": "CC BY 3.0"
+},
+"cup.webp": {
+"t": "Teacup",
+"by": "LACMA",
+"lic": "Public domain"
+},
+"barbary.webp": {
+"t": "Barbary sheep",
+"by": "Rei",
+"lic": "CC BY-SA 3.0"
+},
+"springroll.webp": {
+"t": "Spring roll",
+"by": "Donna Benjamin",
+"lic": "CC BY-SA 2.0"
+},
+"cruiser.webp": {
+"t": "Cruiser",
+"by": "Bill Larkins",
+"lic": "CC BY-SA 2.0"
+},
+"apple.webp": {
+"t": "Apple",
+"by": "fir0002",
+"lic": "GFDL 1.2"
+},
+"brownbear.webp": {
+"t": "Brown bear",
+"by": "Yathin S Krishnappa",
+"lic": "CC BY-SA 3.0"
+},
+"pentagon.webp": {
+"t": "The Pentagon",
+"by": "Touch Of Light",
+"lic": "CC BY-SA 4.0"
+},
+"bait.webp": {
+"t": "Bait (fishing)",
+"by": "USFWS Midwest",
+"lic": "Public domain"
+},
+"seashell.webp": {
+"t": "Seashell",
+"by": "Alessio Sbarbaro",
+"lic": "CC BY-SA 2.5"
+},
+"thumam.webp": {
+"t": "Panicum turgidum",
+"by": "Alex Sergeev",
+"lic": "CC BY-SA 3.0"
+},
+"honey.webp": {
+"t": "Honey",
+"by": "Scott Bauer, USDA ARS",
+"lic": "Public domain"
+},
+"candle.webp": {
+"t": "Candle",
+"by": "LA2",
+"lic": "CC BY-SA 3.0"
+},
+"fire.webp": {
+"t": "Fire",
+"by": "Fir0002",
+"lic": "CC BY-SA 3.0"
+},
+"dhahran.webp": {
+"t": "Dhahran",
+"by": "Eagleamn",
+"lic": "Public domain"
+},
+"thawr.webp": {
+"t": "Jabal Thawr",
+"by": "Abdul Razzaq Phulpoto",
+"lic": "CC BY-SA 3.0"
+},
+"mars.webp": {
+"t": "Mars",
+"by": "Kevin Gill",
+"lic": "CC BY 2.0"
+},
+"aleppo.webp": {
+"t": "Citadel of Aleppo",
+"by": "Memorino",
+"lic": "CC BY-SA 3.0"
+},
+"blackboard.webp": {
+"t": "Blackboard",
+"by": "NASA",
+"lic": "Public domain"
+},
+"oliveoil.webp": {
+"t": "Olive oil",
+"by": "Poyraz 72",
+"lic": "CC BY-SA 4.0"
+},
+"qamar.webp": {
+"t": "Qamar al-Din",
+"by": "Galjundi7",
+"lic": "CC BY-SA 4.0"
+},
+"jubail.webp": {
+"t": "Jubail",
+"by": "Aaiq2005",
+"lic": "CC BY-SA 4.0"
+},
+"peas.webp": {
+"t": "Pea",
+"by": "Rasbak",
+"lic": "CC BY-SA 3.0"
+},
+"lantern.webp": {
+"t": "Lantern",
+"by": "Wikimedia Commons contributor",
+"lic": "CC BY-SA 2.0"
+},
+"kleicha.webp": {
+"t": "Kleicha",
+"by": "Faisal1904",
+"lic": "CC BY-SA 4.0"
+},
+"battleship.webp": {
+"t": "Battleship",
+"by": "PH1 Jeff Hilton",
+"lic": "Public domain"
+},
+"leek.webp": {
+"t": "Leek",
+"by": "Amada44",
+"lic": "CC BY-SA 4.0"
+},
+"papyrus.webp": {
+"t": "Papyrus",
+"by": "Unknown author",
+"lic": "Public domain"
+},
+"braille.webp": {
+"t": "Braille",
+"by": "Stefan Malmesjö",
+"lic": "CC BY 2.0"
+},
+"mouse.webp": {
+"t": "House mouse",
+"by": "Unknown author / Ilmari Karonen",
+"lic": "Public domain"
+},
+"abha.webp": {
+"t": "Abha",
+"by": "أمانة منطقة عسير",
+"lic": "CC BY-SA 4.0"
+},
+"tadpole.webp": {
+"t": "Tadpole",
+"by": "Viridiflavus",
+"lic": "CC BY-SA 3.0"
+},
+"sarawat.webp": {
+"t": "Sarawat Mountains",
+"by": "Richard Mortel",
+"lic": "CC BY 2.0"
+},
+"babbage.webp": {
+"t": "Charles Babbage",
+"by": "Unknown author",
+"lic": "Public domain"
+},
+"doner.webp": {
+"t": "Doner kebab",
+"by": "Wikimedia Commons contributor",
+"lic": "CC BY-SA 3.0"
+},
+"seine.webp": {
+"t": "Seine",
+"by": "Mortimer62",
+"lic": "CC BY-SA 2.0"
+},
+"danube.webp": {
+"t": "Danube",
+"by": "Visions of Domino",
+"lic": "CC BY 2.0"
+},
+"lava.webp": {
+"t": "Lava",
+"by": "Giles Laurent",
+"lic": "CC BY-SA 4.0"
+},
+"mouse2.webp": {
+"t": "Computer mouse",
+"by": "Darkone",
+"lic": "CC BY-SA 2.5"
+},
+"canopus.webp": {
+"t": "Canopus",
+"by": "NASA",
+"lic": "Public domain"
+},
+"crane.webp": {
+"t": "Common crane",
+"by": "Andreas Trepte",
+"lic": "CC BY-SA 2.5"
+},
+"hay.webp": {
+"t": "Straw",
+"by": "Green",
+"lic": "CC BY-SA 3.0"
+},
+"aqaba.webp": {
+"t": "Aqaba",
+"by": "Freedom's Falcon",
+"lic": "CC BY-SA 3.0"
+},
+"onion.webp": {
+"t": "Onion",
+"by": "Colin",
+"lic": "CC BY-SA 3.0"
+},
+"cat2.webp": {
+"t": "Kitten",
+"by": "Leijurv",
+"lic": "CC BY-SA 4.0"
+},
+"bab.webp": {
+"t": "Bab-el-Mandeb",
+"by": "NASA",
+"lic": "Public domain"
+},
+"tabuk.webp": {
+"t": "Tabuk, Saudi Arabia",
+"by": "amanderson2",
+"lic": "CC BY 2.0"
+},
+"dumat.webp": {
+"t": "Dumat al-Jandal",
+"by": "Nora Ali",
+"lic": "CC BY-SA 3.0"
+},
+"scales2.webp": {
+"t": "Weighing scale",
+"by": "Poussin jean",
+"lic": "CC BY-SA 3.0"
+},
+"bisht.webp": {
+"t": "Bisht (clothing)",
+"by": "Unidentified photographer",
+"lic": "Public domain"
+},
+"atmosphere.webp": {
+"t": "Atmosphere of Earth",
+"by": "NASA Earth Observatory",
+"lic": "Public domain"
+},
+"hare.webp": {
+"t": "European hare",
+"by": "Nagusb",
+"lic": "CC BY-SA 4.0"
+},
+"shemagh.webp": {
+"t": "Keffiyeh",
+"by": "Rod Waddington",
+"lic": "CC BY-SA 2.0"
+},
+"brazier.webp": {
+"t": "Brazier",
+"by": "Davidbena",
+"lic": "CC0"
+},
+"yacht.webp": {
+"t": "Yacht",
+"by": "Justin Leighton",
+"lic": "CC BY-SA 3.0"
+},
+"deimos.webp": {
+"t": "Deimos (moon)",
+"by": "NASA/JPL/University of Arizona",
+"lic": "Public domain"
+},
+"toad.webp": {
+"t": "Common toad",
+"by": "Tythatguy1312",
+"lic": "CC BY-SA 4.0"
+},
+"caucasus.webp": {
+"t": "Caucasus Mountains",
+"by": "Riadchikova",
+"lic": "CC BY-SA 4.0"
+},
+"tangier.webp": {
+"t": "Tangier",
+"by": "Ifni95",
+"lic": "CC BY-SA 4.0"
+},
+"shirt.webp": {
+"t": "Shirt",
+"by": "Unknown author",
+"lic": "CC BY-SA 3.0"
+},
+"superior.webp": {
+"t": "Lake Superior",
+"by": "NASA",
+"lic": "Public domain"
+},
+"saj.webp": {
+"t": "Saj bread",
+"by": "Adem Durdu",
+"lic": "CC BY-SA 3.0"
+},
+"ataturk.webp": {
+"t": "Mustafa Kemal Atatürk",
+"by": "Unknown author",
+"lic": "Public domain"
+},
+"baldeagle.webp": {
+"t": "Bald eagle",
+"by": "Andy Morffew",
+"lic": "CC BY 2.0"
+},
+"tank.webp": {
+"t": "Tank",
+"by": "Bain News Service",
+"lic": "Public domain"
+},
+"kaaba.webp": {
+"t": "Kaaba",
+"by": "Richard Mortel",
+"lic": "CC BY 2.0"
+},
+"tick.webp": {
+"t": "Tick",
+"by": "Richard Bartz",
+"lic": "CC BY-SA 2.5"
+},
+"comb.webp": {
+"t": "Comb",
+"by": "Crisco 1492",
+"lic": "CC BY-SA 4.0"
+},
+"rudder.webp": {
+"t": "Rudder",
+"by": "Brosen",
+"lic": "CC BY 2.5"
+},
+"fish.webp": {
+"t": "Fish",
+"by": "H. Zell",
+"lic": "CC BY-SA 3.0"
+},
+"madinah.webp": {
+"t": "Al-Masjid an-Nabawi",
+"by": "Muhammad Mahdi Karim",
+"lic": "GFDL 1.2"
+},
+"lemon.webp": {
+"t": "Lemon",
+"by": "Elena Chochkova",
+"lic": "CC BY-SA 4.0"
+},
+"najran.webp": {
+"t": "Najran",
+"by": "Mansour mohsen",
+"lic": "CC BY-SA 4.0"
+},
+"sanaa.webp": {
+"t": "Sanaa",
+"by": "Dan",
+"lic": "CC BY-SA 2.0"
+},
+"karachi.webp": {
+"t": "Karachi",
+"by": "Ktownboy103",
+"lic": "CC0"
+},
+"puppy.webp": {
+"t": "Puppy",
+"by": "Golden Trvs Gol twister",
+"lic": "CC BY-SA 3.0"
+},
+"steamboat.webp": {
+"t": "Steamboat",
+"by": "Mathew Benjamin Brady",
+"lic": "Public domain"
+},
+"makkah.webp": {
+"t": "Masjid al-Haram",
+"by": "Saudipics.com",
+"lic": "CC BY-SA 4.0"
+},
+"clouds.webp": {
+"t": "Cloud",
+"by": "NASA",
+"lic": "Public domain"
+},
+"well.webp": {
+"t": "Well",
+"by": "MANOJTV",
+"lic": "CC BY-SA 3.0"
+},
+"carp.webp": {
+"t": "Common carp",
+"by": "George Chernilevsky",
+"lic": "CC BY-SA 3.0"
+},
+"morse.webp": {
+"t": "Samuel Morse",
+"by": "Mathew Benjamin Brady",
+"lic": "Public domain"
+},
+"ram.webp": {
+"t": "Random-access memory",
+"by": "An-d",
+"lic": "CC BY-SA 3.0"
+},
+"toledo.webp": {
+"t": "Toledo, Spain",
+"by": "Dmitry Dzhus",
+"lic": "CC BY 2.0"
+},
+"hut.webp": {
+"t": "Hut",
+"by": "Frobles",
+"lic": "Public domain"
+},
+"shatt.webp": {
+"t": "Shatt al-Arab",
+"by": "Aziz1005",
+"lic": "Public domain"
+},
+"guantanamo.webp": {
+"t": "Guantanamo Bay Naval Base",
+"by": "U.S. Navy, Bill Mesta",
+"lic": "Public domain"
+},
+"jeddah.webp": {
+"t": "Jeddah",
+"by": "Unknown author",
+"lic": "CC BY-SA 4.0"
+},
+"talh.webp": {
+"t": "Vachellia tortilis",
+"by": "Robur.q",
+"lic": "CC BY-SA 3.0"
+},
+"chocolate.webp": {
+"t": "Chocolate",
+"by": "Lynnereal",
+"lic": "CC BY-SA 4.0"
+},
+"tomato.webp": {
+"t": "Tomato",
+"by": "Softeis",
+"lic": "CC BY-SA 3.0"
+},
+"sardine.webp": {
+"t": "Sardine",
+"by": "TANAKA Juuyoh",
+"lic": "CC BY 2.0"
+},
+"sea.webp": {
+"t": "Sea",
+"by": "NASA, edited by Eric Gaba",
+"lic": "Public domain"
 }
 },
 "an": {
