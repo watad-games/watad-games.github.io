@@ -613,7 +613,7 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .mmfo .mmin{animation:mmfo .55s ease-in var(--d) both}
 @keyframes mmfi{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
 @keyframes mmfo{from{transform:rotateY(180deg)}to{transform:rotateY(0)}}
-/* وتد: ظهر السدو */
+/* ظهر السدو */
 .mmw .mmbk{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2224%22%3E%3Crect%20width%3D%2228%22%20height%3D%2224%22%20fill%3D%22%239e1b22%22/%3E%3Cpath%20d%3D%22M0%2024L7%2010L14%2024Z%22%20fill%3D%22%23f3e6cf%22/%3E%3Cpath%20d%3D%22M14%2024L21%2010L28%2024Z%22%20fill%3D%22%231b1410%22/%3E%3Cpath%20d%3D%22M0%200L7%208L14%200Z%22%20fill%3D%22%231b1410%22/%3E%3Cpath%20d%3D%22M14%200L21%208L28%200Z%22%20fill%3D%22%23f3e6cf%22/%3E%3C/svg%3E");background-size:28px 24px;border:clamp(2px,3.5cqi,5px) solid #f3e6cf;box-shadow:0 0 0 2px #1b1410,0 10px 22px -10px rgba(0,0,0,.6)}
 .mmw .mmbk span{width:46%;aspect-ratio:1;display:grid;place-items:center;background:#f3e6cf;color:#9e1b22;border-radius:12px;transform:rotate(45deg);font-family:Lalezar,Readex Pro,sans-serif;font-size:32cqi;box-shadow:0 0 0 2px #1b1410}
 .mmbk span i{font-style:normal;line-height:1}.mmw .mmbk span i{transform:rotate(-45deg)}

@@ -220,3 +220,46 @@ button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .wtent{position:relative}
 
 @media (max-width:899px),(max-height:559px){.sjx .sjcell:not(.done){padding-block:4px 11px}.sjx .sjcell.l1:not(.done),.sjx .sjcell.l2:not(.done){padding-block:9px}.sjx .sjcell.l2:not(.done){--sh2:7px;background-size:14px 14px}}
+
+/* بطاقات الألعاب: مجسّم على سجاد السدو في ليل البر، والاسم تحته */
+.gc{background:var(--s)!important;color:#fbeed8!important;aspect-ratio:10/13;border-radius:22px!important}
+.gc::before,.gccov::after{display:none}
+.gc .gccov{position:absolute;inset:0;aspect-ratio:auto;background:var(--s)}
+.gc .gccov .gcscene{object-position:50% 30%}
+.gc .gcbody{position:absolute;inset:auto 0 0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 8px;padding:62px 14px 14px;background:linear-gradient(transparent,var(--s) 58%)}
+.gc .gctl{grid-column:1/-1;font-size:1.7rem;color:#ffc45c;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.gc .gckick{grid-column:1/-1;font-size:.82rem;font-weight:600;color:#fbeed8;opacity:.9;margin-bottom:5px}
+.gc .gcd{display:none}
+.gc .gcmeta{gap:3px 10px}
+.gc .gcmeta i{background:none;padding:0;color:#fbeed8;font-size:.78rem}
+.gc .gcplay,:root:not([data-theme="light"]) .gc .gcplay{margin:0;padding:7px 20px 8px;font-family:Lalezar,"Readex Pro",sans-serif;font-weight:400;font-size:1.25rem;line-height:1.25;background:var(--w-saf);color:var(--w-ind);border-radius:13px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.gc .gcbadge{font-size:.74rem;top:12px;inset-inline-start:12px}
+.gc .gclock{top:12px;bottom:auto;inset-inline-end:12px}
+.gc.glocked .gcplay{font-size:.85rem;padding:9px 10px}
+.gc.gfeat,.gc.gfeat .gccov.scene{aspect-ratio:auto}
+.gc.gfeat .gccov .gcscene{object-position:50% 40%}
+.gc.gfeat .gcbody{background:linear-gradient(transparent 30%,rgba(0,0,0,.5))}
+.gc.gfeat .gctl{font-size:clamp(2.2rem,4vw,3.4rem)}
+.gc.gfeat .gckick{display:none}
+.gc.gfeat .gcd{display:block;grid-column:1/-1;width:min(230px,46%);font-size:.95rem;overflow:visible}
+.gban{height:128px;background:linear-gradient(90deg,transparent 30%,var(--s)),var(--s)}
+.gban img{inset:0 auto 0 0;width:min(230px,56%);height:100%;object-position:50% 27%;-webkit-mask:linear-gradient(90deg,#000 62%,transparent);mask:linear-gradient(90deg,#000 62%,transparent)}
+@media (min-width:900px){
+.wrap:has(>.ggrid2),.wrap:has(>*>.ggrid2){max-width:1240px}
+.ggrid2{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 22px}
+}
+@media (max-width:899px){
+.ggrid2{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px 12px}
+.gc{aspect-ratio:10/15.8}
+.gc.gfeat{aspect-ratio:16/11}
+.gc:not(.gfeat) .gccov .gcscene{height:auto;inset:-6px 0 auto}
+.gc .gcbody{padding:30px 11px 12px;grid-template-columns:1fr}
+.gc .gctl{font-size:1.35rem}.gc .gckick{font-size:.72rem}.gc .gcmeta i{font-size:.7rem}
+.gc .gcplay{margin-top:7px!important;padding:5px 10px 6px!important;font-size:1.1rem!important}
+.gc.gfeat .gcbody{grid-template-columns:1fr auto}.gc.gfeat .gcd{font-size:.76rem;line-height:1.45;width:48%}.gc.gfeat .gctl{font-size:1.9rem}
+}
+/* البطل: ثلاث بطاقات ألعاب مروّحة */
+.l3art.l3cov{position:absolute;inset:0 auto 0 0;width:46%;transform:none;opacity:1;filter:none}
+.l3cov img{position:absolute;top:50%;left:50%;width:min(220px,46%);aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:20px;border:4px solid var(--w-sand);box-shadow:-6px 8px 0 rgba(0,0,0,.4)}
+.l3cov img:nth-child(1){transform:translate(-112%,-46%) rotate(-11deg)}.l3cov img:nth-child(2){transform:translate(12%,-46%) rotate(11deg)}.l3cov img:nth-child(3){transform:translate(-50%,-52%);z-index:1}
+@media (max-width:699px){.l3art.l3cov{position:relative;inset:auto;width:100%;height:158px;margin:6px 0 0}.l3cov img{width:106px;border-width:3px;border-radius:14px}}

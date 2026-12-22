@@ -16,6 +16,7 @@ import hashlib
 import html
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -128,13 +129,15 @@ def questions(br):
 def build():
     br = json.loads(rd(os.path.join(BRAND, 'brand.json')))
     cats, bank, wrong, grp = questions(br)
-    BR = {k: v for k, v in br.items() if k not in ('css', 'manifest', 'keepPack', 'packMode', 'cache')}
+    BR = {k: v for k, v in br.items() if k not in ('css', 'cssFrom', 'manifest', 'keepPack', 'packMode', 'cache')}
     BR['built'] = time.strftime('%Y-%m-%d %H:%M', time.gmtime(time.time() + 3 * 3600))
     BR['logo'] = 'data:image/webp;base64,' + b64(os.path.join(BRAND, 'logo.webp'))
     fonts = '\n'.join('@font-face{font-family:"%s";font-style:normal;font-display:swap;font-weight:%d;src:url(data:font/woff2;base64,%s) format("woff2");unicode-range:%s}'
                       % (fam, w, b64(os.path.join(SRC, 'fonts', f + '.woff2')), rng) for fam, w, f, rng in FONTS)
-    bcss = os.path.join(BRAND, 'brand.css')
-    css = '\n'.join([fonts, rd(os.path.join(SRC, 'style.css')), rd(os.path.join(SRC, 'theme.css')), br.get('css', ''), rd(bcss) if os.path.exists(bcss) else ''])
+    # هوية وحدة للموقعين: "cssFrom" ياخذ تنسيق هوية ثانية بدون التعليقات
+    shared = br.get('cssFrom')
+    bcss = os.path.join(HERE, 'brands', shared, 'brand.css') if shared else os.path.join(BRAND, 'brand.css')
+    css = '\n'.join([fonts, rd(os.path.join(SRC, 'style.css')), rd(os.path.join(SRC, 'theme.css')), br.get('css', ''), re.sub(r'/\*.*?\*/', '', rd(bcss), flags=re.S) if os.path.exists(bcss) else ''])
     app = rd(os.path.join(SRC, 'app.js'))
     pos = {qid: i for i, qid in enumerate(BANKIDS)}
     kf = os.path.join(SRC, 'kids.json')
