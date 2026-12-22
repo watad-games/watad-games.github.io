@@ -778,3 +778,40 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .wide .ask .sjacts>.aw~button:not(.aw){flex:.6 1 110px}
 }
 @media (min-width:900px) and (max-width:1300px) and (min-height:560px){.wide .ask .sjacts>.aw{padding-inline:20px 16px!important}.wide .ask .sjacts>.aw b{font-size:1rem}}
+
+/* ===== لحظة الفوز ===== */
+.wstage{position:relative;overflow:hidden;border-radius:22px;padding:18px 10px 14px;display:flex;flex-direction:column;height:min(620px,74vh);color:#fff}
+.whead{text-align:center;position:relative;z-index:2}
+.whead span{font-weight:700;font-size:1.1rem}
+.whead h1{font-size:clamp(2.4rem,11vw,3.4rem);line-height:1.1;margin:2px 0 0;overflow-wrap:anywhere}
+.whead h1.sm{font-size:clamp(1.5rem,6vw,2.6rem)}
+.wrow{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;gap:clamp(4px,1vw,18px);position:relative;z-index:1}
+.wcol{flex:1 1 0;min-width:0;max-width:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.wcol.r1{flex-grow:1.55;max-width:440px}
+.wrise{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.wlab{text-align:center;padding-top:8px;line-height:1.15}
+.wlab b{display:block;font-size:clamp(.85rem,1.7vw,1.7rem);overflow-wrap:anywhere}
+.wlab i{font-family:Lalezar,Readex Pro,sans-serif;font-style:normal;font-size:clamp(1.25rem,2.8vw,3rem);line-height:1}
+.wcol.r1 .wlab b{font-size:clamp(1rem,2.1vw,2.2rem)}.wcol.r1 .wlab i{font-size:clamp(1.7rem,3.8vw,4rem)}
+.wacts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center;justify-content:center}
+.wacts>button{flex:1 1 40%;padding:12px 10px}.wacts>button.g{flex-basis:100%}.wacts>span{flex:1 1 40%;text-align:center}
+.wstage .rain{position:absolute;z-index:0}
+@media (max-width:899px){.wstage{height:min(500px,62vh)}.wrow{padding-top:6px}.wstage .o3,.wstage .o4,.wstage .o5,.wstage .o6,.wstage .o7{display:none}}
+@media (min-width:900px) and (min-height:560px){
+.wide .wnx{flex:1}
+.wide .wstage{height:calc(100vh - 128px);height:calc(100dvh - 128px);min-height:430px;padding:clamp(14px,2.6vh,30px) clamp(16px,4vw,70px) 18px}
+.whead span{font-size:clamp(1.1rem,1.9vw,2rem)}
+.whead h1{font-size:clamp(3rem,6.4vw,7.5rem)}.whead h1.sm{font-size:clamp(2rem,3.6vw,4rem)}
+.wide .wacts{flex-wrap:nowrap}
+.wide .wacts>button{flex:1 1 auto;white-space:nowrap;padding:12px 8px;font-size:clamp(.82rem,1.05vw,1.1rem)}
+.wide .wnx:not(.long) .wlist{display:none}
+.wide .wlist,.wide .wmore{max-width:780px;margin:0 auto}
+.tv.wide .wnx .wstage{height:calc(100vh - 54px)}.tv.wide .wacts{display:none}.wide .wrow{padding-top:1.4vh}.tv.wide:has(.wnx) .tvbar{display:none}
+}
+@media (min-width:900px) and (max-width:1150px){.wide .wacts{flex-wrap:wrap}.wide .wstage{height:calc(100vh - 166px)}}
+@media (prefers-reduced-motion:no-preference){
+.wstage.anim .wrise{animation:wrise .8s cubic-bezier(.2,.9,.25,1.12) var(--d) both}
+.wstage.anim .wlab{animation:wfade .4s ease calc(var(--d) + .5s) both}
+.wstage.anim .whead h1{animation:wpop .6s cubic-bezier(.2,1.4,.4,1) 1.5s both}
+}
+@keyframes wrise{from{transform:translateY(105%)}}@keyframes wfade{from{opacity:0}}@keyframes wpop{from{opacity:0;transform:scale(.5)}}
