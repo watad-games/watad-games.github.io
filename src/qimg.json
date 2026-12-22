@@ -1,1 +1,2602 @@
-{"img":{"q1770":{"q":"flag-de.svg","a":"flag-de.svg"},"q1696":{"q":"pisa.webp"},"q0614":{"a":"whale.webp"},"q1592":{"a":"lasagna.webp"},"q0186":{"a":"neptune.webp"},"q1735":{"q":"mustang.webp"},"q0162":{"q":"flag-at.svg","a":"vienna.webp"},"q1596":{"a":"knafeh.webp"},"q2126":{"a":"anchor.svg"},"q0200":{"q":"flag-tr.svg"},"q0201":{"q":"flag-gr.svg"},"q0202":{"q":"flag-ae.svg"},"q0203":{"q":"flag-ca.svg"},"q0204":{"q":"flag-af.svg"},"q0224":{"q":"flag-iq.svg"},"q0225":{"q":"flag-lb.svg"},"q0226":{"q":"flag-cn.svg"},"q0227":{"a":"flag-bh.svg"},"q0232":{"a":"flag-tr.svg"},"q0233":{"q":"flag-tn.svg"},"q0248":{"q":"flag-dz.svg"},"q0266":{"q":"flag-sy.svg"},"q0267":{"q":"flag-qa.svg"},"q0276":{"q":"flag-sa.svg"},"q0277":{"q":"flag-it.svg"},"q0285":{"a":"flag-zm.svg"},"q0303":{"q":"flag-jo.svg"},"q0304":{"a":"flag-om.svg"},"q0314":{"a":"flag-fi.svg"},"q0318":{"q":"flag-eg.svg"},"q0319":{"a":"flag-qa.svg"},"q0331":{"q":"flag-gb.svg"},"q0332":{"a":"flag-lb.svg"},"q0341":{"q":"flag-es.svg"},"q0342":{"q":"flag-ru.svg"},"q0343":{"q":"flag-om.svg"},"q0344":{"q":"flag-bh.svg"},"q0351":{"a":"flag-in.svg"},"q0358":{"a":"flag-us.svg"},"q0363":{"a":"flag-ye.svg"},"q0364":{"a":"flag-jp.svg"},"q0365":{"a":"flag-gr.svg"},"q0371":{"a":"flag-sa.svg"},"q0372":{"q":"flag-kr.svg"},"q0380":{"a":"flag-cn.svg"},"q0391":{"q":"flag-fr.svg"},"q0392":{"a":"flag-no.svg"},"q0420":{"q":"flag-sd.svg"},"q0421":{"q":"flag-kw.svg"},"q0422":{"q":"flag-my.svg"},"q0423":{"q":"flag-id.svg"},"q0424":{"q":"flag-de.svg"},"q0425":{"q":"flag-ar.svg"},"q0426":{"q":"flag-br.svg"},"q0427":{"q":"flag-au.svg"},"q0428":{"q":"flag-so.svg"},"q0429":{"q":"flag-ir.svg"},"q0551":{"q":"flag-ke.svg"},"q0552":{"q":"flag-et.svg"},"q0553":{"q":"flag-ng.svg"},"q0554":{"q":"flag-za.svg"},"q0555":{"q":"flag-mr.svg"},"q0556":{"q":"flag-dj.svg"},"q0557":{"q":"flag-km.svg"},"q0558":{"q":"flag-ch.svg"},"q0559":{"q":"flag-nl.svg"},"q0560":{"q":"flag-be.svg"},"q0561":{"q":"flag-pt.svg"},"q0562":{"q":"flag-se.svg"},"q0563":{"q":"flag-pl.svg"},"q0564":{"q":"flag-ua.svg"},"q0565":{"q":"flag-th.svg"},"q0566":{"q":"flag-ph.svg"},"q0567":{"q":"flag-bd.svg"},"q0568":{"q":"flag-uz.svg"},"q0569":{"q":"flag-kz.svg"},"q0570":{"q":"flag-mx.svg"},"q0571":{"q":"flag-cl.svg"},"q0572":{"q":"flag-nz.svg"},"q0573":{"q":"flag-cu.svg"},"q0593":{"q":"flag-sa.svg"},"q0671":{"q":"flag-jp.svg"},"q0672":{"q":"flag-cn.svg"},"q0673":{"q":"flag-in.svg"},"q0674":{"q":"flag-gb.svg"},"q0675":{"a":"flag-eu.svg"},"q0676":{"q":"flag-us.svg"},"q0677":{"q":"flag-jo.svg"},"q0678":{"q":"flag-bh.svg"},"q0679":{"q":"flag-qa.svg"},"q0680":{"q":"flag-ye.svg"},"q0681":{"q":"flag-iq.svg"},"q0682":{"q":"flag-dz.svg"},"q0683":{"q":"flag-tn.svg"},"q0684":{"q":"flag-ly.svg"},"q0685":{"q":"flag-ru.svg"},"q0686":{"q":"flag-kr.svg"},"q0687":{"q":"flag-my.svg"},"q0688":{"q":"flag-id.svg"},"q0689":{"q":"flag-pk.svg"},"q0690":{"q":"flag-lb.svg"},"q0691":{"q":"flag-sy.svg"},"q0823":{"q":"flag-co.svg"},"q0824":{"q":"flag-pe.svg"},"q0825":{"q":"flag-ve.svg"},"q0826":{"q":"flag-dk.svg"},"q0827":{"q":"flag-vn.svg"},"q0828":{"q":"flag-np.svg"},"q0829":{"q":"flag-mn.svg"},"q0830":{"q":"flag-sn.svg"},"q0831":{"q":"flag-ml.svg"},"q0832":{"q":"flag-gh.svg"},"q0833":{"q":"flag-tz.svg"},"q0834":{"q":"flag-fi.svg"},"q1338":{"q":"flag-de.svg"},"q1339":{"q":"flag-ca.svg"},"q1340":{"q":"flag-au.svg"},"q1341":{"q":"flag-mx.svg"},"q1342":{"q":"flag-ir.svg"},"q1343":{"q":"flag-za.svg"},"q1344":{"q":"flag-br.svg"},"q1345":{"q":"flag-th.svg"},"q1346":{"q":"flag-vn.svg"},"q1347":{"q":"flag-af.svg"},"q1348":{"q":"flag-ng.svg"},"q1349":{"q":"flag-ke.svg"},"q1350":{"q":"flag-se.svg"},"q1351":{"q":"flag-mr.svg"},"q1352":{"q":"flag-so.svg"},"q1356":{"a":"flag-lb.svg"},"q1360":{"a":"flag-ca.svg"},"q1361":{"a":"flag-us.svg"},"q1362":{"a":"flag-ae.svg"},"q1364":{"a":"flag-lk.svg"},"q1365":{"a":"flag-ma.svg"},"q1753":{"a":"flag-sa.svg"},"q1754":{"a":"flag-jp.svg"},"q1755":{"a":"flag-tr.svg"},"q1756":{"a":"flag-fr.svg"},"q1757":{"a":"flag-it.svg"},"q1758":{"a":"flag-iq.svg"},"q1759":{"a":"flag-pk.svg"},"q1760":{"a":"flag-ma.svg"},"q1761":{"a":"flag-qa.svg"},"q1762":{"a":"flag-eg.svg"},"q1763":{"a":"flag-ye.svg"},"q1764":{"a":"flag-dz.svg"},"q1765":{"a":"flag-om.svg"},"q1766":{"a":"flag-ps.svg"},"q1767":{"a":"flag-vn.svg"},"q1768":{"a":"flag-cn.svg"},"q1769":{"a":"flag-br.svg"},"q1771":{"a":"flag-id.svg"},"q1772":{"a":"flag-pl.svg"},"q1773":{"a":"flag-bh.svg"},"q1774":{"a":"flag-mr.svg"},"q1775":{"a":"flag-jo.svg"},"q1776":{"a":"flag-kw.svg"},"q1777":{"a":"flag-sd.svg"},"q1778":{"a":"flag-so.svg"},"q1779":{"a":"flag-mx.svg"},"q1780":{"a":"flag-al.svg"},"q1781":{"a":"flag-ke.svg"},"q1782":{"a":"flag-ug.svg"},"q1783":{"a":"flag-my.svg"},"q1784":{"a":"flag-ng.svg"},"q1785":{"a":"flag-gh.svg"},"q1786":{"a":"flag-sn.svg"},"q1787":{"a":"flag-ar.svg"},"q1788":{"a":"flag-kw.svg"},"q1790":{"a":"flag-ae.svg"},"q1791":{"a":"flag-tn.svg"},"q2304":{"q":"flag-er.svg"},"q2305":{"q":"flag-ug.svg"},"q2306":{"q":"flag-tw.svg"},"q2307":{"q":"flag-al.svg"},"q2308":{"q":"flag-hr.svg"},"q2309":{"q":"flag-dk.svg"},"q2402":{"q":"flag-et.svg"},"q3078":{"q":"flag-bd.svg"},"q3329":{"q":"flag-ba.svg"},"q3633":{"q":"flag-ie.svg"},"q3635":{"q":"flag-ru.svg"},"q3711":{"q":"flag-me.svg"},"q3712":{"q":"flag-lu.svg"},"q5091":{"a":"flag-sa.svg"},"q5092":{"a":"flag-tr.svg"},"q5093":{"a":"flag-lb.svg"},"q5094":{"a":"flag-ae.svg"},"q5095":{"a":"flag-bd.svg"},"q5096":{"a":"flag-in.svg"},"q5097":{"a":"flag-us.svg"},"q5098":{"a":"flag-ru.svg"},"q5099":{"a":"flag-ua.svg"},"q5100":{"a":"flag-cn.svg"},"q5101":{"a":"flag-us.svg"},"q5102":{"a":"flag-ly.svg"},"q5103":{"a":"flag-es.svg"},"q5104":{"a":"flag-be.svg"},"q5105":{"a":"flag-np.svg"},"q5106":{"a":"flag-kr.svg"},"q5107":{"a":"flag-br.svg"},"q5108":{"a":"flag-au.svg"},"q5109":{"a":"flag-dj.svg"},"q5110":{"a":"flag-km.svg"},"q5111":{"a":"flag-sg.svg"},"q3326":{"q":"flag-et.svg"},"q0287":{"a":"saturn.webp"},"q0307":{"a":"mercury.webp"},"q0346":{"a":"jupiter.webp"},"q3646":{"a":"jupiter.webp"},"q0649":{"a":"venus.webp"},"q1328":{"a":"venus.webp"},"q3632":{"a":"venus.webp"},"q1335":{"a":"uranus.webp"},"q0208":{"a":"earth.webp"},"q0721":{"a":"earth.webp"},"q0378":{"a":"sun.webp"},"q1325":{"a":"pluto.webp"},"q0723":{"a":"milkyway.webp"},"q2666":{"a":"milkyway.webp"},"q3216":{"a":"milkyway.webp"},"q1333":{"a":"hubble.webp"},"q1334":{"a":"jwst.webp"},"q3096":{"a":"pleiades.webp"},"q3638":{"a":"andromeda.webp"},"q1336":{"a":"redspot.webp"},"q1330":{"a":"titan.webp"},"q0725":{"a":"solareclipse.webp"},"q3500":{"a":"solareclipse.webp"},"q0726":{"a":"lunareclipse.webp"},"q3186":{"a":"lunareclipse.webp"},"q3354":{"a":"nebula.webp"},"q0211":{"a":"lion.webp"},"q0620":{"a":"lion.webp"},"q2925":{"a":"lion.webp"},"q2926":{"a":"lion.webp"},"q0230":{"a":"macaw.webp"},"q0231":{"a":"penguin.webp"},"q0236":{"a":"crocodile.webp"},"q0241":{"a":"fox.webp"},"q0250":{"a":"camel.webp"},"q0619":{"a":"camel.webp"},"q2727":{"a":"camel.webp"},"q2225":{"a":"camel.webp"},"q0257":{"a":"chameleon.webp"},"q0293":{"a":"peacock.webp"},"q2374":{"a":"peacock.webp"},"q3429":{"a":"peacock.webp"},"q0310":{"a":"cheetah.webp"},"q0311":{"a":"elephant.webp"},"q2351":{"a":"elephant.webp"},"q0312":{"a":"hippo.webp"},"q0322":{"a":"cat.webp"},"q0323":{"a":"whaleshark.webp"},"q0353":{"a":"hoopoe.webp"},"q3556":{"a":"hoopoe.webp"},"q0397":{"a":"ostrich.webp"},"q2599":{"a":"ostrich.webp"},"q0398":{"a":"tiger.webp"},"q0399":{"a":"bee.webp"},"q0441":{"a":"gorilla.webp"},"q0442":{"a":"platypus.webp"},"q0443":{"a":"bat.webp"},"q2668":{"a":"bat.webp"},"q3187":{"a":"bat.webp"},"q0444":{"a":"sloth.webp"},"q0445":{"a":"rhino.webp"},"q3515":{"a":"rhino.webp"},"q0607":{"a":"panda.webp"},"q0608":{"a":"dolphin.webp"},"q2836":{"a":"dolphin.webp"},"q0609":{"a":"emu.webp"},"q0610":{"a":"owl.webp"},"q0612":{"a":"zebra.webp"},"q0615":{"a":"flamingo.webp"},"q2923":{"a":"octopus.webp"},"q2948":{"a":"orangutan.webp"},"q2950":{"a":"capybara.webp"},"q3364":{"a":"chimp.webp"},"q0375":{"a":"falcon.webp"},"q0212":{"a":"anteater.webp"},"q0440":{"a":"hummingbird.webp"},"q2534":{"a":"hummingbird.webp"},"q3594":{"a":"jerboa.webp"},"q2931":{"a":"cougar.webp"},"q0382":{"a":"uromastyx.webp"},"q0258":{"a":"dove.webp"},"q2970":{"a":"chicken.webp"},"q0438":{"a":"tortoise.webp"},"q0229":{"a":"burj.webp"},"q0374":{"a":"greatwall.webp"},"q1685":{"a":"petra.webp"},"q2482":{"a":"kremlin.webp"},"q2542":{"a":"venice.webp"},"q2609":{"a":"louvre.webp"},"q2993":{"a":"eiffel.webp"},"q3557":{"a":"pyramid.webp"},"q2384":{"a":"azhar.webp"},"q3038":{"a":"baalbek.webp"}},"credits":{"pisa.webp":{"t":"The Duomo and Tower of Pisa at sunrise","by":"MHoser","lic":"CC BY-SA 4.0"},"whale.webp":{"t":"001 Humpback whale breaching in Ballena Marine National Park","by":"Giles Laurent","lic":"CC BY-SA 4.0"},"lasagna.webp":{"t":"Lasagne - stonesoup","by":"jules / stonesoup","lic":"CC BY 2.0"},"neptune.webp":{"t":"Neptune - Voyager 2 (29347980845) flatten crop","by":"NASA / JPL / Voyager-ISS / Aster Cowart","lic":"ملكية عامة"},"mustang.webp":{"t":"Ford Mustang VII GT Rutesheimer Autoschau 2025","by":"Alexander Migl","lic":"CC BY-SA 4.0"},"vienna.webp":{"t":"Wien - Schloss Schönbrunn","by":"C.Stadler/Bwag","lic":"CC BY-SA 4.0"},"knafeh.webp":{"t":"Künefe","by":"elif ayse","lic":"CC BY 2.0"},"anchor.svg":{"t":"مرساة (رسم)","by":"رسم خاص بالموقع","lic":"-"},"saturn.webp":{"t":"Saturn global view from Cassini, rings open Better Colour","by":"NASA/JPL-Caltech/SSI/Gordan Ugarkovic","lic":"Public domain"},"mercury.webp":{"t":"Mercury in true color","by":"NASA/JHUAPL/ASU/CIW","lic":"Public domain"},"jupiter.webp":{"t":"Jupiter OPAL 2024","by":"NASA/STScI","lic":"Public domain"},"venus.webp":{"t":"Venus from Mariner 10","by":"NASA/JPL-Caltech","lic":"Public domain"},"uranus.webp":{"t":"Uranus Voyager2 color calibrated","by":"Ardenau4","lic":"CC0"},"earth.webp":{"t":"Meteosat-12-fci-march-equinox-2025-noon","by":"EUMETSAT","lic":"Attribution"},"sun.webp":{"t":"The Sun in white light","by":"Matúš Motlo","lic":"CC BY-SA 4.0"},"pluto.webp":{"t":"Pluto in True Color - High-Res","by":"NASA/JHUAPL/SwRI/Alex Parker","lic":"Public domain"},"milkyway.webp":{"t":"ESO-VLT-Laser-phot-33a-07","by":"ESO/Y. Beletsky","lic":"CC BY 4.0"},"hubble.webp":{"t":"Hubble 2009 close-up 2","by":"NASA","lic":"Public domain"},"jwst.webp":{"t":"JWST spacecraft model 3","by":"NASA","lic":"Public domain"},"pleiades.webp":{"t":"The Pleiades Epsilon-180ED extender 1.5x ASI2600MC Pro","by":"Yaumgui24","lic":"CC BY 4.0"},"andromeda.webp":{"t":"M31-Andromede-16-09-2023-Hamois","by":"Lviatour","lic":"CC BY-SA 2.5"},"redspot.webp":{"t":"Jupiter - Great Red Spot - PJ7-60 61 62 - Balanced (49803032983)","by":"Kevin Gill","lic":"CC BY 2.0"},"titan.webp":{"t":"Titan in true color by Kevin M. Gill","by":"NASA/JPL-Caltech/SSI/Kevin M. Gill","lic":"CC BY 2.0"},"solareclipse.webp":{"t":"Solar eclipse 1999 4","by":"Luc Viatour","lic":"CC BY-SA 3.0"},"lunareclipse.webp":{"t":"Lunar eclipse 04-15-2014 by R Jay GaBany","by":"Robert Jay GaBany","lic":"CC BY-SA 3.0"},"nebula.webp":{"t":"Trifid Nebula by Deddy Dayag","by":"David (Deddy) Dayag","lic":"CC BY-SA 4.0"},"lion.webp":{"t":"020 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent","by":"Giles Laurent","lic":"CC BY-SA 4.0"},"macaw.webp":{"t":"Scarlet macaw (Ara macao cyanopterus) Copan","by":"Charles J. Sharp","lic":"CC BY-SA 4.0"},"penguin.webp":{"t":"Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8","by":"Ian Duffy","lic":"CC BY 2.0"},"crocodile.webp":{"t":"NileCrocodile","by":"Dewet","lic":"CC BY-SA 2.0"},"fox.webp":{"t":"Portrait of a red fox in Rautas fjällurskog (4×3)","by":"ClaudiaTen","lic":"CC BY-SA 4.0"},"camel.webp":{"t":"Camelus dromedarius in Nuweiba","by":"Florian Prischl","lic":"CC BY-SA 3.0"},"chameleon.webp":{"t":"Panther Chameleon 738367 (cropped)","by":"Rod Waddington","lic":"CC BY-SA 2.0"},"peacock.webp":{"t":"Peacock on tree (52077240794)","by":"Kandukuru Nagarjun","lic":"CC BY 2.0"},"cheetah.webp":{"t":"Male cheetah facing left in South Africa","by":"AfricanConservation","lic":"CC BY-SA 4.0"},"elephant.webp":{"t":"178 Male African bush elephant in Etosha National Park Photo by Giles Laurent","by":"Giles Laurent","lic":"CC BY-SA 4.0"},"hippo.webp":{"t":"Portrait Hippopotamus in the water","by":"Muhammad Mahdi Karim","lic":"CC BY-SA 4.0"},"cat.webp":{"t":"Siam lilacpoint","by":"Karin Langner-Bahmann","lic":"CC BY-SA 3.0"},"whaleshark.webp":{"t":"Similan Dive Center - great whale shark","by":"Abe Khao Lak","lic":"CC BY-SA 4.0"},"hoopoe.webp":{"t":"Israel. Eurasian Hoopoe (6497645007)","by":"Greg Schechter","lic":"CC BY 2.0"},"ostrich.webp":{"t":"Struthio camelus - Etosha 2014 (3)","by":"Yathin S Krishnappa","lic":"CC BY-SA 4.0"},"tiger.webp":{"t":"Bengal tiger (Panthera tigris tigris) female 3 crop","by":"Charles J. Sharp","lic":"CC BY-SA 4.0"},"bee.webp":{"t":"Apis mellifera Western honey bee","by":"Andreas Trepte","lic":"CC BY-SA 2.5"},"gorilla.webp":{"t":"Male gorilla in SF zoo","by":"Brocken Inaglory","lic":"CC BY-SA 3.0"},"platypus.webp":{"t":"Duck-billed platypus (Ornithorhynchus anatinus) Scottsdale","by":"Charles J. Sharp","lic":"CC BY-SA 4.0"},"bat.webp":{"t":"Big-eared-townsend-fledermaus","by":"U.S. Government","lic":"Public domain"},"sloth.webp":{"t":"Bicho-preguiça 3","by":"Daniella Maraschiello","lic":"CC BY-SA 4.0"},"rhino.webp":{"t":"109 Male White rhinoceros walking in the Kalahari Desert of Namibia Photo by Giles Laurent","by":"Giles Laurent","lic":"CC BY-SA 4.0"},"panda.webp":{"t":"Grosser Panda","by":"J. Patrick Fischer","lic":"CC BY-SA 3.0"},"dolphin.webp":{"t":"Tursiops truncatus 01-cropped","by":"NASA","lic":"Public domain"},"emu.webp":{"t":"Emu 1 - Tidbinbilla","by":"JJ Harrison","lic":"CC BY-SA 4.0"},"owl.webp":{"t":"American Barn Owl (Tyto furcata guatemalae), Orange Walk","by":"Charles J. Sharp","lic":"CC BY-SA 4.0"},"zebra.webp":{"t":"Equus quagga burchellii - Etosha, 2014","by":"Yathin S Krishnappa","lic":"CC BY-SA 3.0"},"flamingo.webp":{"t":"010 Greater flamingos male and female in the Camargue during mating season Photo by Giles Laurent","by":"Giles Laurent","lic":"CC BY-SA 4.0"},"octopus.webp":{"t":"Octopus2","by":"albert kok","lic":"CC BY-SA 3.0"},"orangutan.webp":{"t":"Tanjung Puting30477","by":"Nanosanchez","lic":"CC BY-SA 4.0"},"capybara.webp":{"t":"Capybaracropped","by":"Giles Laurent","lic":"CC BY-SA 4.0"},"chimp.webp":{"t":"015 Chimpanzee at Kibale forest National Park Photo by Giles Laurent","by":"Giles Laurent","lic":"CC BY-SA 4.0"},"falcon.webp":{"t":"Falco peregrinus m Humber Bay Park Toronto","by":"Mykola Swarnyk","lic":"CC BY-SA 3.0"},"anteater.webp":{"t":"Myresluger2","by":"Malene Thyssen","lic":"CC BY-SA 3.0"},"hummingbird.webp":{"t":"Trinidad and Tobago hummingbirds composite","by":"Charles J. Sharp","lic":"CC BY-SA 4.0"},"jerboa.webp":{"t":"Scarturus euphraticus 438215030 (cropped)","by":"Marius Burger","lic":"CC0"},"cougar.webp":{"t":"Mountain Lion in Glacier National Park","by":"National Park Service","lic":"Public domain"},"uromastyx.webp":{"t":"Uromastyx aegyptia 2","by":"Eitan Ferman","lic":"CC BY-SA 3.0"},"dove.webp":{"t":"Columba livia (Rock Dove, wild), Duncansby Head, Caithness, Scotland 1","by":"william_stephens","lic":"CC BY 4.0"},"chicken.webp":{"t":"Male and female chicken sitting together","by":"Andrei Niemimäki","lic":"CC BY-SA 2.0"},"tortoise.webp":{"t":"Giant Tortoise","by":"Yotcmdr","lic":"Public domain"},"burj.webp":{"t":"Burj Khalifa (worlds tallest building) and the Dubai skyline (25781049892)","by":"imran shahabuddin","lic":"CC BY 2.0"},"greatwall.webp":{"t":"The Great Wall of China at Jinshanling-edit","by":"Severin.stalder","lic":"CC BY-SA 3.0"},"petra.webp":{"t":"Al Deir Petra","by":"Azurfrog","lic":"CC BY-SA 3.0"},"kremlin.webp":{"t":"Moscow Kremlin (8281675670)","by":"Pavel Kazachkov","lic":"CC BY 2.0"},"venice.webp":{"t":"Venezia aerial view","by":"kallerna","lic":"CC BY-SA 4.0"},"louvre.webp":{"t":"Louvre Museum Wikimedia Commons","by":"Benh LIEU SONG","lic":"CC BY-SA 3.0"},"eiffel.webp":{"t":"Tour Eiffel Wikimedia Commons (cropped)","by":"Benh LIEU SONG","lic":"Public domain"},"pyramid.webp":{"t":"Great Pyramid of Giza - Pyramid of Khufu","by":"Douwe C. van der Zee","lic":"CC BY-SA 4.0"},"azhar.webp":{"t":"Mosquée Al-Azhar","by":"Wildoo78","lic":"CC BY-SA 4.0"},"baalbek.webp":{"t":"Temple of Bacchus, Baalbek, Lebanon (49890013476)","by":"Lodo","lic":"CC BY-SA 2.0"}}}
+{
+ "img": {
+  "q1770": {
+   "q": "flag-de.svg",
+   "a": "flag-de.svg"
+  },
+  "q1696": {
+   "q": "pisa.webp"
+  },
+  "q0614": {
+   "a": "whale.webp"
+  },
+  "q1592": {
+   "a": "lasagna.webp"
+  },
+  "q0186": {
+   "a": "neptune.webp"
+  },
+  "q1735": {
+   "q": "mustang.webp"
+  },
+  "q0162": {
+   "q": "flag-at.svg",
+   "a": "vienna.webp"
+  },
+  "q1596": {
+   "a": "knafeh.webp"
+  },
+  "q2126": {
+   "a": "anchor.svg"
+  },
+  "q0200": {
+   "q": "flag-tr.svg"
+  },
+  "q0201": {
+   "q": "flag-gr.svg"
+  },
+  "q0202": {
+   "q": "flag-ae.svg"
+  },
+  "q0203": {
+   "q": "flag-ca.svg"
+  },
+  "q0204": {
+   "q": "flag-af.svg"
+  },
+  "q0224": {
+   "q": "flag-iq.svg"
+  },
+  "q0225": {
+   "q": "flag-lb.svg"
+  },
+  "q0226": {
+   "q": "flag-cn.svg"
+  },
+  "q0227": {
+   "a": "flag-bh.svg"
+  },
+  "q0232": {
+   "a": "flag-tr.svg"
+  },
+  "q0233": {
+   "q": "flag-tn.svg"
+  },
+  "q0248": {
+   "q": "flag-dz.svg"
+  },
+  "q0266": {
+   "q": "flag-sy.svg"
+  },
+  "q0267": {
+   "q": "flag-qa.svg"
+  },
+  "q0276": {
+   "q": "flag-sa.svg"
+  },
+  "q0277": {
+   "q": "flag-it.svg"
+  },
+  "q0285": {
+   "a": "flag-zm.svg"
+  },
+  "q0303": {
+   "q": "flag-jo.svg"
+  },
+  "q0304": {
+   "a": "flag-om.svg"
+  },
+  "q0314": {
+   "a": "flag-fi.svg"
+  },
+  "q0318": {
+   "q": "flag-eg.svg"
+  },
+  "q0319": {
+   "a": "flag-qa.svg"
+  },
+  "q0331": {
+   "q": "flag-gb.svg"
+  },
+  "q0332": {
+   "a": "flag-lb.svg"
+  },
+  "q0341": {
+   "q": "flag-es.svg"
+  },
+  "q0342": {
+   "q": "flag-ru.svg"
+  },
+  "q0343": {
+   "q": "flag-om.svg"
+  },
+  "q0344": {
+   "q": "flag-bh.svg"
+  },
+  "q0351": {
+   "a": "flag-in.svg"
+  },
+  "q0358": {
+   "a": "flag-us.svg"
+  },
+  "q0363": {
+   "a": "flag-ye.svg"
+  },
+  "q0364": {
+   "a": "flag-jp.svg"
+  },
+  "q0365": {
+   "a": "flag-gr.svg"
+  },
+  "q0371": {
+   "a": "flag-sa.svg"
+  },
+  "q0372": {
+   "q": "flag-kr.svg"
+  },
+  "q0380": {
+   "a": "flag-cn.svg"
+  },
+  "q0391": {
+   "q": "flag-fr.svg"
+  },
+  "q0392": {
+   "a": "flag-no.svg"
+  },
+  "q0420": {
+   "q": "flag-sd.svg"
+  },
+  "q0421": {
+   "q": "flag-kw.svg"
+  },
+  "q0422": {
+   "q": "flag-my.svg"
+  },
+  "q0423": {
+   "q": "flag-id.svg"
+  },
+  "q0424": {
+   "q": "flag-de.svg"
+  },
+  "q0425": {
+   "q": "flag-ar.svg"
+  },
+  "q0426": {
+   "q": "flag-br.svg"
+  },
+  "q0427": {
+   "q": "flag-au.svg"
+  },
+  "q0428": {
+   "q": "flag-so.svg"
+  },
+  "q0429": {
+   "q": "flag-ir.svg"
+  },
+  "q0551": {
+   "q": "flag-ke.svg"
+  },
+  "q0552": {
+   "q": "flag-et.svg"
+  },
+  "q0553": {
+   "q": "flag-ng.svg"
+  },
+  "q0554": {
+   "q": "flag-za.svg"
+  },
+  "q0555": {
+   "q": "flag-mr.svg"
+  },
+  "q0556": {
+   "q": "flag-dj.svg"
+  },
+  "q0557": {
+   "q": "flag-km.svg"
+  },
+  "q0558": {
+   "q": "flag-ch.svg"
+  },
+  "q0559": {
+   "q": "flag-nl.svg"
+  },
+  "q0560": {
+   "q": "flag-be.svg"
+  },
+  "q0561": {
+   "q": "flag-pt.svg"
+  },
+  "q0562": {
+   "q": "flag-se.svg"
+  },
+  "q0563": {
+   "q": "flag-pl.svg"
+  },
+  "q0564": {
+   "q": "flag-ua.svg"
+  },
+  "q0565": {
+   "q": "flag-th.svg"
+  },
+  "q0566": {
+   "q": "flag-ph.svg"
+  },
+  "q0567": {
+   "q": "flag-bd.svg"
+  },
+  "q0568": {
+   "q": "flag-uz.svg"
+  },
+  "q0569": {
+   "q": "flag-kz.svg"
+  },
+  "q0570": {
+   "q": "flag-mx.svg"
+  },
+  "q0571": {
+   "q": "flag-cl.svg"
+  },
+  "q0572": {
+   "q": "flag-nz.svg"
+  },
+  "q0573": {
+   "q": "flag-cu.svg"
+  },
+  "q0593": {
+   "q": "flag-sa.svg"
+  },
+  "q0671": {
+   "q": "flag-jp.svg"
+  },
+  "q0672": {
+   "q": "flag-cn.svg"
+  },
+  "q0673": {
+   "q": "flag-in.svg"
+  },
+  "q0674": {
+   "q": "flag-gb.svg"
+  },
+  "q0675": {
+   "a": "flag-eu.svg"
+  },
+  "q0676": {
+   "q": "flag-us.svg"
+  },
+  "q0677": {
+   "q": "flag-jo.svg"
+  },
+  "q0678": {
+   "q": "flag-bh.svg"
+  },
+  "q0679": {
+   "q": "flag-qa.svg"
+  },
+  "q0680": {
+   "q": "flag-ye.svg"
+  },
+  "q0681": {
+   "q": "flag-iq.svg"
+  },
+  "q0682": {
+   "q": "flag-dz.svg"
+  },
+  "q0683": {
+   "q": "flag-tn.svg"
+  },
+  "q0684": {
+   "q": "flag-ly.svg"
+  },
+  "q0685": {
+   "q": "flag-ru.svg"
+  },
+  "q0686": {
+   "q": "flag-kr.svg"
+  },
+  "q0687": {
+   "q": "flag-my.svg"
+  },
+  "q0688": {
+   "q": "flag-id.svg"
+  },
+  "q0689": {
+   "q": "flag-pk.svg"
+  },
+  "q0690": {
+   "q": "flag-lb.svg"
+  },
+  "q0691": {
+   "q": "flag-sy.svg"
+  },
+  "q0823": {
+   "q": "flag-co.svg"
+  },
+  "q0824": {
+   "q": "flag-pe.svg"
+  },
+  "q0825": {
+   "q": "flag-ve.svg"
+  },
+  "q0826": {
+   "q": "flag-dk.svg"
+  },
+  "q0827": {
+   "q": "flag-vn.svg"
+  },
+  "q0828": {
+   "q": "flag-np.svg"
+  },
+  "q0829": {
+   "q": "flag-mn.svg"
+  },
+  "q0830": {
+   "q": "flag-sn.svg"
+  },
+  "q0831": {
+   "q": "flag-ml.svg"
+  },
+  "q0832": {
+   "q": "flag-gh.svg"
+  },
+  "q0833": {
+   "q": "flag-tz.svg"
+  },
+  "q0834": {
+   "q": "flag-fi.svg"
+  },
+  "q1338": {
+   "q": "flag-de.svg"
+  },
+  "q1339": {
+   "q": "flag-ca.svg"
+  },
+  "q1340": {
+   "q": "flag-au.svg"
+  },
+  "q1341": {
+   "q": "flag-mx.svg"
+  },
+  "q1342": {
+   "q": "flag-ir.svg"
+  },
+  "q1343": {
+   "q": "flag-za.svg"
+  },
+  "q1344": {
+   "q": "flag-br.svg"
+  },
+  "q1345": {
+   "q": "flag-th.svg"
+  },
+  "q1346": {
+   "q": "flag-vn.svg"
+  },
+  "q1347": {
+   "q": "flag-af.svg"
+  },
+  "q1348": {
+   "q": "flag-ng.svg"
+  },
+  "q1349": {
+   "q": "flag-ke.svg"
+  },
+  "q1350": {
+   "q": "flag-se.svg"
+  },
+  "q1351": {
+   "q": "flag-mr.svg"
+  },
+  "q1352": {
+   "q": "flag-so.svg"
+  },
+  "q1356": {
+   "a": "flag-lb.svg"
+  },
+  "q1360": {
+   "a": "flag-ca.svg"
+  },
+  "q1361": {
+   "a": "flag-us.svg"
+  },
+  "q1362": {
+   "a": "flag-ae.svg"
+  },
+  "q1364": {
+   "a": "flag-lk.svg"
+  },
+  "q1365": {
+   "a": "flag-ma.svg"
+  },
+  "q1753": {
+   "a": "flag-sa.svg"
+  },
+  "q1754": {
+   "a": "flag-jp.svg"
+  },
+  "q1755": {
+   "a": "flag-tr.svg"
+  },
+  "q1756": {
+   "a": "flag-fr.svg"
+  },
+  "q1757": {
+   "a": "flag-it.svg"
+  },
+  "q1758": {
+   "a": "flag-iq.svg"
+  },
+  "q1759": {
+   "a": "flag-pk.svg"
+  },
+  "q1760": {
+   "a": "flag-ma.svg"
+  },
+  "q1761": {
+   "a": "flag-qa.svg"
+  },
+  "q1762": {
+   "a": "flag-eg.svg"
+  },
+  "q1763": {
+   "a": "flag-ye.svg"
+  },
+  "q1764": {
+   "a": "flag-dz.svg"
+  },
+  "q1765": {
+   "a": "flag-om.svg"
+  },
+  "q1766": {
+   "a": "flag-ps.svg"
+  },
+  "q1767": {
+   "a": "flag-vn.svg"
+  },
+  "q1768": {
+   "a": "flag-cn.svg"
+  },
+  "q1769": {
+   "a": "flag-br.svg"
+  },
+  "q1771": {
+   "a": "flag-id.svg"
+  },
+  "q1772": {
+   "a": "flag-pl.svg"
+  },
+  "q1773": {
+   "a": "flag-bh.svg"
+  },
+  "q1774": {
+   "a": "flag-mr.svg"
+  },
+  "q1775": {
+   "a": "flag-jo.svg"
+  },
+  "q1776": {
+   "a": "flag-kw.svg"
+  },
+  "q1777": {
+   "a": "flag-sd.svg"
+  },
+  "q1778": {
+   "a": "flag-so.svg"
+  },
+  "q1779": {
+   "a": "flag-mx.svg"
+  },
+  "q1780": {
+   "a": "flag-al.svg"
+  },
+  "q1781": {
+   "a": "flag-ke.svg"
+  },
+  "q1782": {
+   "a": "flag-ug.svg"
+  },
+  "q1783": {
+   "a": "flag-my.svg"
+  },
+  "q1784": {
+   "a": "flag-ng.svg"
+  },
+  "q1785": {
+   "a": "flag-gh.svg"
+  },
+  "q1786": {
+   "a": "flag-sn.svg"
+  },
+  "q1787": {
+   "a": "flag-ar.svg"
+  },
+  "q1788": {
+   "a": "flag-kw.svg"
+  },
+  "q1790": {
+   "a": "flag-ae.svg"
+  },
+  "q1791": {
+   "a": "flag-tn.svg"
+  },
+  "q2304": {
+   "q": "flag-er.svg"
+  },
+  "q2305": {
+   "q": "flag-ug.svg"
+  },
+  "q2306": {
+   "q": "flag-tw.svg"
+  },
+  "q2307": {
+   "q": "flag-al.svg"
+  },
+  "q2308": {
+   "q": "flag-hr.svg"
+  },
+  "q2309": {
+   "q": "flag-dk.svg"
+  },
+  "q2402": {
+   "q": "flag-et.svg"
+  },
+  "q3078": {
+   "q": "flag-bd.svg"
+  },
+  "q3329": {
+   "q": "flag-ba.svg"
+  },
+  "q3633": {
+   "q": "flag-ie.svg"
+  },
+  "q3635": {
+   "q": "flag-ru.svg"
+  },
+  "q3711": {
+   "q": "flag-me.svg"
+  },
+  "q3712": {
+   "q": "flag-lu.svg"
+  },
+  "q5091": {
+   "a": "flag-sa.svg"
+  },
+  "q5092": {
+   "a": "flag-tr.svg"
+  },
+  "q5093": {
+   "a": "flag-lb.svg"
+  },
+  "q5094": {
+   "a": "flag-ae.svg"
+  },
+  "q5095": {
+   "a": "flag-bd.svg"
+  },
+  "q5096": {
+   "a": "flag-in.svg"
+  },
+  "q5097": {
+   "a": "flag-us.svg"
+  },
+  "q5098": {
+   "a": "flag-ru.svg"
+  },
+  "q5099": {
+   "a": "flag-ua.svg"
+  },
+  "q5100": {
+   "a": "flag-cn.svg"
+  },
+  "q5101": {
+   "a": "flag-us.svg"
+  },
+  "q5102": {
+   "a": "flag-ly.svg"
+  },
+  "q5103": {
+   "a": "flag-es.svg"
+  },
+  "q5104": {
+   "a": "flag-be.svg"
+  },
+  "q5105": {
+   "a": "flag-np.svg"
+  },
+  "q5106": {
+   "a": "flag-kr.svg"
+  },
+  "q5107": {
+   "a": "flag-br.svg"
+  },
+  "q5108": {
+   "a": "flag-au.svg"
+  },
+  "q5109": {
+   "a": "flag-dj.svg"
+  },
+  "q5110": {
+   "a": "flag-km.svg"
+  },
+  "q5111": {
+   "a": "flag-sg.svg"
+  },
+  "q3326": {
+   "q": "flag-et.svg"
+  },
+  "q0287": {
+   "a": "saturn.webp"
+  },
+  "q0307": {
+   "a": "mercury.webp"
+  },
+  "q0346": {
+   "a": "jupiter.webp"
+  },
+  "q3646": {
+   "a": "jupiter.webp"
+  },
+  "q0649": {
+   "a": "venus.webp"
+  },
+  "q1328": {
+   "a": "venus.webp"
+  },
+  "q3632": {
+   "a": "venus.webp"
+  },
+  "q1335": {
+   "a": "uranus.webp"
+  },
+  "q0208": {
+   "a": "earth.webp"
+  },
+  "q0721": {
+   "a": "earth.webp"
+  },
+  "q0378": {
+   "a": "sun.webp"
+  },
+  "q1325": {
+   "a": "pluto.webp"
+  },
+  "q0723": {
+   "a": "milkyway.webp"
+  },
+  "q2666": {
+   "a": "milkyway.webp"
+  },
+  "q3216": {
+   "a": "milkyway.webp"
+  },
+  "q1333": {
+   "a": "hubble.webp"
+  },
+  "q1334": {
+   "a": "jwst.webp"
+  },
+  "q3096": {
+   "a": "pleiades.webp"
+  },
+  "q3638": {
+   "a": "andromeda.webp"
+  },
+  "q1336": {
+   "a": "redspot.webp"
+  },
+  "q1330": {
+   "a": "titan.webp"
+  },
+  "q0725": {
+   "a": "solareclipse.webp"
+  },
+  "q3500": {
+   "a": "solareclipse.webp"
+  },
+  "q0726": {
+   "a": "lunareclipse.webp"
+  },
+  "q3186": {
+   "a": "lunareclipse.webp"
+  },
+  "q3354": {
+   "a": "nebula.webp"
+  },
+  "q0211": {
+   "a": "lion.webp"
+  },
+  "q0620": {
+   "a": "lion.webp"
+  },
+  "q2925": {
+   "a": "lion.webp"
+  },
+  "q2926": {
+   "a": "lion.webp"
+  },
+  "q0230": {
+   "a": "macaw.webp"
+  },
+  "q0231": {
+   "a": "penguin.webp"
+  },
+  "q0236": {
+   "a": "crocodile.webp"
+  },
+  "q0241": {
+   "a": "fox.webp"
+  },
+  "q0250": {
+   "a": "camel.webp"
+  },
+  "q0619": {
+   "a": "camel.webp"
+  },
+  "q2727": {
+   "a": "camel.webp"
+  },
+  "q2225": {
+   "a": "camel.webp"
+  },
+  "q0257": {
+   "a": "chameleon.webp"
+  },
+  "q0293": {
+   "a": "peacock.webp"
+  },
+  "q2374": {
+   "a": "peacock.webp"
+  },
+  "q3429": {
+   "a": "peacock.webp"
+  },
+  "q0310": {
+   "a": "cheetah.webp"
+  },
+  "q0311": {
+   "a": "elephant.webp"
+  },
+  "q2351": {
+   "a": "elephant.webp"
+  },
+  "q0312": {
+   "a": "hippo.webp"
+  },
+  "q0322": {
+   "a": "cat.webp"
+  },
+  "q0323": {
+   "a": "whaleshark.webp"
+  },
+  "q0353": {
+   "a": "hoopoe.webp"
+  },
+  "q3556": {
+   "a": "hoopoe.webp"
+  },
+  "q0397": {
+   "a": "ostrich.webp"
+  },
+  "q2599": {
+   "a": "ostrich.webp"
+  },
+  "q0398": {
+   "a": "tiger.webp"
+  },
+  "q0399": {
+   "a": "bee.webp"
+  },
+  "q0441": {
+   "a": "gorilla.webp"
+  },
+  "q0442": {
+   "a": "platypus.webp"
+  },
+  "q0443": {
+   "a": "bat.webp"
+  },
+  "q2668": {
+   "a": "bat.webp"
+  },
+  "q3187": {
+   "a": "bat.webp"
+  },
+  "q0444": {
+   "a": "sloth.webp"
+  },
+  "q0445": {
+   "a": "rhino.webp"
+  },
+  "q3515": {
+   "a": "rhino.webp"
+  },
+  "q0607": {
+   "a": "panda.webp"
+  },
+  "q0608": {
+   "a": "dolphin.webp"
+  },
+  "q2836": {
+   "a": "dolphin.webp"
+  },
+  "q0609": {
+   "a": "emu.webp"
+  },
+  "q0610": {
+   "a": "owl.webp"
+  },
+  "q0612": {
+   "a": "zebra.webp"
+  },
+  "q0615": {
+   "a": "flamingo.webp"
+  },
+  "q2923": {
+   "a": "octopus.webp"
+  },
+  "q2948": {
+   "a": "orangutan.webp"
+  },
+  "q2950": {
+   "a": "capybara.webp"
+  },
+  "q3364": {
+   "a": "chimp.webp"
+  },
+  "q0375": {
+   "a": "falcon.webp"
+  },
+  "q0212": {
+   "a": "anteater.webp"
+  },
+  "q0440": {
+   "a": "hummingbird.webp"
+  },
+  "q2534": {
+   "a": "hummingbird.webp"
+  },
+  "q3594": {
+   "a": "jerboa.webp"
+  },
+  "q2931": {
+   "a": "cougar.webp"
+  },
+  "q0382": {
+   "a": "uromastyx.webp"
+  },
+  "q0258": {
+   "a": "dove.webp"
+  },
+  "q2970": {
+   "a": "chicken.webp"
+  },
+  "q0438": {
+   "a": "tortoise.webp"
+  },
+  "q0229": {
+   "a": "burj.webp"
+  },
+  "q0374": {
+   "a": "greatwall.webp"
+  },
+  "q1685": {
+   "a": "petra.webp"
+  },
+  "q2482": {
+   "a": "kremlin.webp"
+  },
+  "q2542": {
+   "a": "venice.webp"
+  },
+  "q2609": {
+   "a": "louvre.webp"
+  },
+  "q2993": {
+   "a": "eiffel.webp"
+  },
+  "q3557": {
+   "a": "pyramid.webp"
+  },
+  "q2384": {
+   "a": "azhar.webp"
+  },
+  "q3038": {
+   "a": "baalbek.webp"
+  },
+  "q1574": {
+   "a": "kabsa.webp"
+  },
+  "q1575": {
+   "a": "mandi.webp"
+  },
+  "q1578": {
+   "a": "koshary.webp"
+  },
+  "q1579": {
+   "a": "tabbouleh.webp"
+  },
+  "q1582": {
+   "a": "luqaimat.webp"
+  },
+  "q1583": {
+   "a": "qatayef.webp"
+  },
+  "q1585": {
+   "a": "shakshouka.webp"
+  },
+  "q0887": {
+   "a": "cardamom.webp"
+  },
+  "q1586": {
+   "a": "cardamom.webp"
+  },
+  "q1587": {
+   "a": "mozzarella.webp"
+  },
+  "q1593": {
+   "a": "tajine.webp"
+  },
+  "q1594": {
+   "a": "couscous.webp"
+  },
+  "q1595": {
+   "a": "harira.webp"
+  },
+  "q1597": {
+   "a": "ummali.webp"
+  },
+  "q1598": {
+   "a": "turmeric.webp"
+  },
+  "q3516": {
+   "a": "turmeric.webp"
+  },
+  "q1599": {
+   "a": "saffron.webp"
+  },
+  "q2713": {
+   "a": "saffron.webp"
+  },
+  "q3319": {
+   "a": "saffron.webp"
+  },
+  "q7817": {
+   "a": "saffron.webp"
+  },
+  "q1600": {
+   "a": "mansaf.webp"
+  },
+  "q1601": {
+   "a": "musakhan.webp"
+  },
+  "q1602": {
+   "a": "maqluba.webp"
+  },
+  "q1603": {
+   "a": "mujaddara.webp"
+  },
+  "q1604": {
+   "a": "mutabbaq.webp"
+  },
+  "q1605": {
+   "a": "ramen.webp"
+  },
+  "q1608": {
+   "a": "mutabbal.webp"
+  },
+  "q1613": {
+   "a": "paella.webp"
+  },
+  "q1614": {
+   "a": "kimchi.webp"
+  },
+  "q1615": {
+   "a": "taco.webp"
+  },
+  "q1617": {
+   "a": "halloumi.webp"
+  },
+  "q1619": {
+   "a": "pastilla.webp"
+  },
+  "q2211": {
+   "a": "mulukhiyah.webp"
+  },
+  "q2162": {
+   "a": "tharid.webp"
+  },
+  "q2418": {
+   "a": "tharid.webp"
+  },
+  "q1043": {
+   "a": "tea.webp"
+  },
+  "q3361": {
+   "a": "tea.webp"
+  },
+  "q7947": {
+   "a": "tea.webp"
+  },
+  "q3512": {
+   "a": "cocoa.webp"
+  },
+  "q8472": {
+   "a": "cocoa.webp"
+  },
+  "q3536": {
+   "a": "apricot.webp"
+  },
+  "q3538": {
+   "a": "banana.webp"
+  },
+  "q3596": {
+   "a": "pumpkin.webp"
+  },
+  "q8821": {
+   "a": "pumpkin.webp"
+  },
+  "q2159": {
+   "a": "samosa.webp"
+  },
+  "q2160": {
+   "a": "lentil.webp"
+  },
+  "q2164": {
+   "a": "ajwa.webp"
+  },
+  "q2166": {
+   "a": "basbousa.webp"
+  },
+  "q2167": {
+   "a": "falafel.webp"
+  },
+  "q2168": {
+   "a": "fattoush.webp"
+  },
+  "q2169": {
+   "a": "maamoul.webp"
+  },
+  "q2172": {
+   "a": "tamarind.webp"
+  },
+  "q2175": {
+   "a": "harees.webp"
+  },
+  "q2176": {
+   "a": "muhallebi.webp"
+  },
+  "q2180": {
+   "a": "kibbeh.webp"
+  },
+  "q2182": {
+   "a": "baklava.webp"
+  },
+  "q2185": {
+   "a": "msemen.webp"
+  },
+  "q2186": {
+   "a": "baghrir.webp"
+  },
+  "q2187": {
+   "a": "chebakia.webp"
+  },
+  "q2190": {
+   "a": "ricepudding.webp"
+  },
+  "q2191": {
+   "a": "hibiscus.webp"
+  },
+  "q8486": {
+   "a": "hibiscus.webp"
+  },
+  "q2192": {
+   "a": "fulmedames.webp"
+  },
+  "q2193": {
+   "a": "mahshi.webp"
+  },
+  "q2212": {
+   "a": "balaleet.webp"
+  },
+  "q2122": {
+   "a": "oyster.webp"
+  },
+  "q2951": {
+   "a": "oyster.webp"
+  },
+  "q2125": {
+   "a": "lighthouse.webp"
+  },
+  "q2127": {
+   "a": "seahorse.webp"
+  },
+  "q2128": {
+   "a": "jellyfish.webp"
+  },
+  "q2129": {
+   "a": "gull.webp"
+  },
+  "q0320": {
+   "a": "suez.webp"
+  },
+  "q2130": {
+   "a": "suez.webp"
+  },
+  "q2131": {
+   "a": "shark.webp"
+  },
+  "q2134": {
+   "a": "dhow.webp"
+  },
+  "q2135": {
+   "a": "coral.webp"
+  },
+  "q2136": {
+   "a": "grouper.webp"
+  },
+  "q2143": {
+   "a": "pelican.webp"
+  },
+  "q0578": {
+   "a": "hormuz.webp"
+  },
+  "q2144": {
+   "a": "hormuz.webp"
+  },
+  "q2155": {
+   "a": "reef.webp"
+  },
+  "q2158": {
+   "a": "cuttlefish.webp"
+  },
+  "q2205": {
+   "a": "starfish.webp"
+  },
+  "q2206": {
+   "a": "crab.webp"
+  },
+  "q2207": {
+   "a": "shrimp.webp"
+  },
+  "q2142": {
+   "a": "pearl.webp"
+  },
+  "q0878": {
+   "a": "compass.webp"
+  },
+  "q1453": {
+   "a": "compass.webp"
+  },
+  "q0880": {
+   "a": "dallah.webp"
+  },
+  "q7621": {
+   "a": "dallah.webp"
+  },
+  "q0881": {
+   "a": "fennec.webp"
+  },
+  "q0883": {
+   "a": "truffle.webp"
+  },
+  "q0885": {
+   "a": "oryx.webp"
+  },
+  "q0886": {
+   "a": "coffeebeans.webp"
+  },
+  "q7276": {
+   "a": "coffeebeans.webp"
+  },
+  "q1291": {
+   "a": "miswak.webp"
+  },
+  "q7208": {
+   "a": "miswak.webp"
+  },
+  "q1293": {
+   "a": "dune.webp"
+  },
+  "q3504": {
+   "a": "dune.webp"
+  },
+  "q1294": {
+   "a": "houbara.webp"
+  },
+  "q1876": {
+   "a": "houbara.webp"
+  },
+  "q7518": {
+   "a": "houbara.webp"
+  },
+  "q1295": {
+   "a": "nefud.webp"
+  },
+  "q1296": {
+   "a": "lavender.webp"
+  },
+  "q7582": {
+   "a": "lavender.webp"
+  },
+  "q1297": {
+   "a": "sidr.webp"
+  },
+  "q1301": {
+   "a": "dahna.webp"
+  },
+  "q3227": {
+   "a": "dahna.webp"
+  },
+  "q7634": {
+   "a": "dahna.webp"
+  },
+  "q1303": {
+   "a": "sabkha.webp"
+  },
+  "q7885": {
+   "a": "sabkha.webp"
+  },
+  "q1304": {
+   "a": "harrat.webp"
+  },
+  "q1890": {
+   "a": "samr.webp"
+  },
+  "q1891": {
+   "a": "dust.webp"
+  },
+  "q1894": {
+   "a": "monitor.webp"
+  },
+  "q1897": {
+   "a": "scorpion.webp"
+  },
+  "q1898": {
+   "a": "hornedviper.webp"
+  },
+  "q1721": {
+   "a": "patrol.webp"
+  },
+  "q1722": {
+   "a": "landcruiser.webp"
+  },
+  "q1733": {
+   "a": "accord.webp"
+  },
+  "q1734": {
+   "a": "tahoe.webp"
+  },
+  "q1737": {
+   "a": "sportage.webp"
+  },
+  "q1747": {
+   "a": "rollsroyce.webp"
+  },
+  "q1752": {
+   "a": "lexus.webp"
+  },
+  "q1717": {
+   "a": "microscope.webp"
+  },
+  "q8569": {
+   "a": "microscope.webp"
+  },
+  "q1731": {
+   "a": "radar.webp"
+  },
+  "q0871": {
+   "a": "telescope.webp"
+  },
+  "q2409": {
+   "a": "telescope.webp"
+  },
+  "q7353": {
+   "a": "telescope.webp"
+  },
+  "q1744": {
+   "a": "anemometer.webp"
+  },
+  "q1332": {
+   "a": "sputnik.webp"
+  },
+  "q1748": {
+   "a": "sputnik.webp"
+  },
+  "q3405": {
+   "a": "rocket.webp"
+  },
+  "q1711": {
+   "a": "edison.webp"
+  },
+  "q0252": {
+   "a": "bell.webp"
+  },
+  "q1712": {
+   "a": "bell.webp"
+  },
+  "q1728": {
+   "a": "diesel.webp"
+  },
+  "q1739": {
+   "a": "marconi.webp"
+  },
+  "q1740": {
+   "a": "benz.webp"
+  },
+  "q1741": {
+   "a": "ford.webp"
+  },
+  "q3271": {
+   "a": "wright.webp"
+  },
+  "q2995": {
+   "a": "nobel.webp"
+  },
+  "q1750": {
+   "a": "carrier.webp"
+  },
+  "q1669": {
+   "q": "aqsa.webp"
+  },
+  "q1671": {
+   "q": "kingdom.webp"
+  },
+  "q1673": {
+   "q": "bigben.webp"
+  },
+  "q1678": {
+   "q": "fuji.webp"
+  },
+  "q1681": {
+   "q": "tajmahal.webp"
+  },
+  "q1682": {
+   "q": "hagiasophia.webp"
+  },
+  "q1683": {
+   "q": "umayyad.webp"
+  },
+  "q3217": {
+   "q": "umayyad.webp"
+  },
+  "q1687": {
+   "q": "alhambra.webp"
+  },
+  "q1690": {
+   "q": "niagara.webp"
+  },
+  "q1691": {
+   "q": "colosseum.webp"
+  },
+  "q1692": {
+   "q": "bosphorus.webp"
+  },
+  "q1697": {
+   "q": "bluemosque.webp"
+  },
+  "q1700": {
+   "q": "victoria.webp"
+  },
+  "q1701": {
+   "q": "acropolis.webp"
+  },
+  "q1702": {
+   "q": "machupicchu.webp"
+  },
+  "q1705": {
+   "q": "qarawiyyin.webp"
+  },
+  "q1706": {
+   "q": "zaytuna.webp"
+  },
+  "q1707": {
+   "q": "uqba.webp"
+  },
+  "q1708": {
+   "q": "cordoba.webp"
+  },
+  "q1710": {
+   "q": "forbidden.webp"
+  }
+ },
+ "credits": {
+  "pisa.webp": {
+   "t": "The Duomo and Tower of Pisa at sunrise",
+   "by": "MHoser",
+   "lic": "CC BY-SA 4.0"
+  },
+  "whale.webp": {
+   "t": "001 Humpback whale breaching in Ballena Marine National Park",
+   "by": "Giles Laurent",
+   "lic": "CC BY-SA 4.0"
+  },
+  "lasagna.webp": {
+   "t": "Lasagne - stonesoup",
+   "by": "jules / stonesoup",
+   "lic": "CC BY 2.0"
+  },
+  "neptune.webp": {
+   "t": "Neptune - Voyager 2 (29347980845) flatten crop",
+   "by": "NASA / JPL / Voyager-ISS / Aster Cowart",
+   "lic": "ملكية عامة"
+  },
+  "mustang.webp": {
+   "t": "Ford Mustang VII GT Rutesheimer Autoschau 2025",
+   "by": "Alexander Migl",
+   "lic": "CC BY-SA 4.0"
+  },
+  "vienna.webp": {
+   "t": "Wien - Schloss Schönbrunn",
+   "by": "C.Stadler/Bwag",
+   "lic": "CC BY-SA 4.0"
+  },
+  "knafeh.webp": {
+   "t": "Künefe",
+   "by": "elif ayse",
+   "lic": "CC BY 2.0"
+  },
+  "anchor.svg": {
+   "t": "مرساة (رسم)",
+   "by": "رسم خاص بالموقع",
+   "lic": "-"
+  },
+  "saturn.webp": {
+   "t": "Saturn global view from Cassini, rings open Better Colour",
+   "by": "NASA/JPL-Caltech/SSI/Gordan Ugarkovic",
+   "lic": "Public domain"
+  },
+  "mercury.webp": {
+   "t": "Mercury in true color",
+   "by": "NASA/JHUAPL/ASU/CIW",
+   "lic": "Public domain"
+  },
+  "jupiter.webp": {
+   "t": "Jupiter OPAL 2024",
+   "by": "NASA/STScI",
+   "lic": "Public domain"
+  },
+  "venus.webp": {
+   "t": "Venus from Mariner 10",
+   "by": "NASA/JPL-Caltech",
+   "lic": "Public domain"
+  },
+  "uranus.webp": {
+   "t": "Uranus Voyager2 color calibrated",
+   "by": "Ardenau4",
+   "lic": "CC0"
+  },
+  "earth.webp": {
+   "t": "Meteosat-12-fci-march-equinox-2025-noon",
+   "by": "EUMETSAT",
+   "lic": "Attribution"
+  },
+  "sun.webp": {
+   "t": "The Sun in white light",
+   "by": "Matúš Motlo",
+   "lic": "CC BY-SA 4.0"
+  },
+  "pluto.webp": {
+   "t": "Pluto in True Color - High-Res",
+   "by": "NASA/JHUAPL/SwRI/Alex Parker",
+   "lic": "Public domain"
+  },
+  "milkyway.webp": {
+   "t": "ESO-VLT-Laser-phot-33a-07",
+   "by": "ESO/Y. Beletsky",
+   "lic": "CC BY 4.0"
+  },
+  "hubble.webp": {
+   "t": "Hubble 2009 close-up 2",
+   "by": "NASA",
+   "lic": "Public domain"
+  },
+  "jwst.webp": {
+   "t": "JWST spacecraft model 3",
+   "by": "NASA",
+   "lic": "Public domain"
+  },
+  "pleiades.webp": {
+   "t": "The Pleiades Epsilon-180ED extender 1.5x ASI2600MC Pro",
+   "by": "Yaumgui24",
+   "lic": "CC BY 4.0"
+  },
+  "andromeda.webp": {
+   "t": "M31-Andromede-16-09-2023-Hamois",
+   "by": "Lviatour",
+   "lic": "CC BY-SA 2.5"
+  },
+  "redspot.webp": {
+   "t": "Jupiter - Great Red Spot - PJ7-60 61 62 - Balanced (49803032983)",
+   "by": "Kevin Gill",
+   "lic": "CC BY 2.0"
+  },
+  "titan.webp": {
+   "t": "Titan in true color by Kevin M. Gill",
+   "by": "NASA/JPL-Caltech/SSI/Kevin M. Gill",
+   "lic": "CC BY 2.0"
+  },
+  "solareclipse.webp": {
+   "t": "Solar eclipse 1999 4",
+   "by": "Luc Viatour",
+   "lic": "CC BY-SA 3.0"
+  },
+  "lunareclipse.webp": {
+   "t": "Lunar eclipse 04-15-2014 by R Jay GaBany",
+   "by": "Robert Jay GaBany",
+   "lic": "CC BY-SA 3.0"
+  },
+  "nebula.webp": {
+   "t": "Trifid Nebula by Deddy Dayag",
+   "by": "David (Deddy) Dayag",
+   "lic": "CC BY-SA 4.0"
+  },
+  "lion.webp": {
+   "t": "020 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent",
+   "by": "Giles Laurent",
+   "lic": "CC BY-SA 4.0"
+  },
+  "macaw.webp": {
+   "t": "Scarlet macaw (Ara macao cyanopterus) Copan",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0"
+  },
+  "penguin.webp": {
+   "t": "Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8",
+   "by": "Ian Duffy",
+   "lic": "CC BY 2.0"
+  },
+  "crocodile.webp": {
+   "t": "NileCrocodile",
+   "by": "Dewet",
+   "lic": "CC BY-SA 2.0"
+  },
+  "fox.webp": {
+   "t": "Portrait of a red fox in Rautas fjällurskog (4×3)",
+   "by": "ClaudiaTen",
+   "lic": "CC BY-SA 4.0"
+  },
+  "camel.webp": {
+   "t": "Camelus dromedarius in Nuweiba",
+   "by": "Florian Prischl",
+   "lic": "CC BY-SA 3.0"
+  },
+  "chameleon.webp": {
+   "t": "Panther Chameleon 738367 (cropped)",
+   "by": "Rod Waddington",
+   "lic": "CC BY-SA 2.0"
+  },
+  "peacock.webp": {
+   "t": "Peacock on tree (52077240794)",
+   "by": "Kandukuru Nagarjun",
+   "lic": "CC BY 2.0"
+  },
+  "cheetah.webp": {
+   "t": "Male cheetah facing left in South Africa",
+   "by": "AfricanConservation",
+   "lic": "CC BY-SA 4.0"
+  },
+  "elephant.webp": {
+   "t": "178 Male African bush elephant in Etosha National Park Photo by Giles Laurent",
+   "by": "Giles Laurent",
+   "lic": "CC BY-SA 4.0"
+  },
+  "hippo.webp": {
+   "t": "Portrait Hippopotamus in the water",
+   "by": "Muhammad Mahdi Karim",
+   "lic": "CC BY-SA 4.0"
+  },
+  "cat.webp": {
+   "t": "Siam lilacpoint",
+   "by": "Karin Langner-Bahmann",
+   "lic": "CC BY-SA 3.0"
+  },
+  "whaleshark.webp": {
+   "t": "Similan Dive Center - great whale shark",
+   "by": "Abe Khao Lak",
+   "lic": "CC BY-SA 4.0"
+  },
+  "hoopoe.webp": {
+   "t": "Israel. Eurasian Hoopoe (6497645007)",
+   "by": "Greg Schechter",
+   "lic": "CC BY 2.0"
+  },
+  "ostrich.webp": {
+   "t": "Struthio camelus - Etosha 2014 (3)",
+   "by": "Yathin S Krishnappa",
+   "lic": "CC BY-SA 4.0"
+  },
+  "tiger.webp": {
+   "t": "Bengal tiger (Panthera tigris tigris) female 3 crop",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0"
+  },
+  "bee.webp": {
+   "t": "Apis mellifera Western honey bee",
+   "by": "Andreas Trepte",
+   "lic": "CC BY-SA 2.5"
+  },
+  "gorilla.webp": {
+   "t": "Male gorilla in SF zoo",
+   "by": "Brocken Inaglory",
+   "lic": "CC BY-SA 3.0"
+  },
+  "platypus.webp": {
+   "t": "Duck-billed platypus (Ornithorhynchus anatinus) Scottsdale",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0"
+  },
+  "bat.webp": {
+   "t": "Big-eared-townsend-fledermaus",
+   "by": "U.S. Government",
+   "lic": "Public domain"
+  },
+  "sloth.webp": {
+   "t": "Bicho-preguiça 3",
+   "by": "Daniella Maraschiello",
+   "lic": "CC BY-SA 4.0"
+  },
+  "rhino.webp": {
+   "t": "109 Male White rhinoceros walking in the Kalahari Desert of Namibia Photo by Giles Laurent",
+   "by": "Giles Laurent",
+   "lic": "CC BY-SA 4.0"
+  },
+  "panda.webp": {
+   "t": "Grosser Panda",
+   "by": "J. Patrick Fischer",
+   "lic": "CC BY-SA 3.0"
+  },
+  "dolphin.webp": {
+   "t": "Tursiops truncatus 01-cropped",
+   "by": "NASA",
+   "lic": "Public domain"
+  },
+  "emu.webp": {
+   "t": "Emu 1 - Tidbinbilla",
+   "by": "JJ Harrison",
+   "lic": "CC BY-SA 4.0"
+  },
+  "owl.webp": {
+   "t": "American Barn Owl (Tyto furcata guatemalae), Orange Walk",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0"
+  },
+  "zebra.webp": {
+   "t": "Equus quagga burchellii - Etosha, 2014",
+   "by": "Yathin S Krishnappa",
+   "lic": "CC BY-SA 3.0"
+  },
+  "flamingo.webp": {
+   "t": "010 Greater flamingos male and female in the Camargue during mating season Photo by Giles Laurent",
+   "by": "Giles Laurent",
+   "lic": "CC BY-SA 4.0"
+  },
+  "octopus.webp": {
+   "t": "Octopus2",
+   "by": "albert kok",
+   "lic": "CC BY-SA 3.0"
+  },
+  "orangutan.webp": {
+   "t": "Tanjung Puting30477",
+   "by": "Nanosanchez",
+   "lic": "CC BY-SA 4.0"
+  },
+  "capybara.webp": {
+   "t": "Capybaracropped",
+   "by": "Giles Laurent",
+   "lic": "CC BY-SA 4.0"
+  },
+  "chimp.webp": {
+   "t": "015 Chimpanzee at Kibale forest National Park Photo by Giles Laurent",
+   "by": "Giles Laurent",
+   "lic": "CC BY-SA 4.0"
+  },
+  "falcon.webp": {
+   "t": "Falco peregrinus m Humber Bay Park Toronto",
+   "by": "Mykola Swarnyk",
+   "lic": "CC BY-SA 3.0"
+  },
+  "anteater.webp": {
+   "t": "Myresluger2",
+   "by": "Malene Thyssen",
+   "lic": "CC BY-SA 3.0"
+  },
+  "hummingbird.webp": {
+   "t": "Trinidad and Tobago hummingbirds composite",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0"
+  },
+  "jerboa.webp": {
+   "t": "Scarturus euphraticus 438215030 (cropped)",
+   "by": "Marius Burger",
+   "lic": "CC0"
+  },
+  "cougar.webp": {
+   "t": "Mountain Lion in Glacier National Park",
+   "by": "National Park Service",
+   "lic": "Public domain"
+  },
+  "uromastyx.webp": {
+   "t": "Uromastyx aegyptia 2",
+   "by": "Eitan Ferman",
+   "lic": "CC BY-SA 3.0"
+  },
+  "dove.webp": {
+   "t": "Columba livia (Rock Dove, wild), Duncansby Head, Caithness, Scotland 1",
+   "by": "william_stephens",
+   "lic": "CC BY 4.0"
+  },
+  "chicken.webp": {
+   "t": "Male and female chicken sitting together",
+   "by": "Andrei Niemimäki",
+   "lic": "CC BY-SA 2.0"
+  },
+  "tortoise.webp": {
+   "t": "Giant Tortoise",
+   "by": "Yotcmdr",
+   "lic": "Public domain"
+  },
+  "burj.webp": {
+   "t": "Burj Khalifa (worlds tallest building) and the Dubai skyline (25781049892)",
+   "by": "imran shahabuddin",
+   "lic": "CC BY 2.0"
+  },
+  "greatwall.webp": {
+   "t": "The Great Wall of China at Jinshanling-edit",
+   "by": "Severin.stalder",
+   "lic": "CC BY-SA 3.0"
+  },
+  "petra.webp": {
+   "t": "Al Deir Petra",
+   "by": "Azurfrog",
+   "lic": "CC BY-SA 3.0"
+  },
+  "kremlin.webp": {
+   "t": "Moscow Kremlin (8281675670)",
+   "by": "Pavel Kazachkov",
+   "lic": "CC BY 2.0"
+  },
+  "venice.webp": {
+   "t": "Venezia aerial view",
+   "by": "kallerna",
+   "lic": "CC BY-SA 4.0"
+  },
+  "louvre.webp": {
+   "t": "Louvre Museum Wikimedia Commons",
+   "by": "Benh LIEU SONG",
+   "lic": "CC BY-SA 3.0"
+  },
+  "eiffel.webp": {
+   "t": "Tour Eiffel Wikimedia Commons (cropped)",
+   "by": "Benh LIEU SONG",
+   "lic": "Public domain"
+  },
+  "pyramid.webp": {
+   "t": "Great Pyramid of Giza - Pyramid of Khufu",
+   "by": "Douwe C. van der Zee",
+   "lic": "CC BY-SA 4.0"
+  },
+  "azhar.webp": {
+   "t": "Mosquée Al-Azhar",
+   "by": "Wildoo78",
+   "lic": "CC BY-SA 4.0"
+  },
+  "baalbek.webp": {
+   "t": "Temple of Bacchus, Baalbek, Lebanon (49890013476)",
+   "by": "Lodo",
+   "lic": "CC BY-SA 2.0"
+  },
+  "termite.webp": {
+   "t": "Termite",
+   "by": "Scott Bauer",
+   "lic": "Public domain"
+  },
+  "pumpkin.webp": {
+   "t": "Pumpkin",
+   "by": "Infrogmation of New Orleans",
+   "lic": "CC BY-SA 3.0"
+  },
+  "couscous.webp": {
+   "t": "Couscous",
+   "by": "Lmmima",
+   "lic": "CC BY-SA 4.0"
+  },
+  "ant.webp": {
+   "t": "Ant",
+   "by": "Samantha Henneke",
+   "lic": "CC BY 2.0"
+  },
+  "bosphorus.webp": {
+   "t": "Bosphorus Bridge",
+   "by": "Huseyinakbas63",
+   "lic": "CC BY 4.0"
+  },
+  "miswak.webp": {
+   "t": "Salvadora persica",
+   "by": "Mehdi.sq",
+   "lic": "CC BY-SA 3.0"
+  },
+  "wolf.webp": {
+   "t": "Arabian wolf",
+   "by": "Ahmad Qarmish12",
+   "lic": "CC BY-SA 4.0"
+  },
+  "mulukhiyah.webp": {
+   "t": "Mulukhiyah",
+   "by": "Habib M'henni",
+   "lic": "CC BY-SA 3.0"
+  },
+  "suez.webp": {
+   "t": "Suez Canal",
+   "by": "NASA",
+   "lic": "Public domain"
+  },
+  "basbousa.webp": {
+   "t": "Basbousa",
+   "by": "stu_spivack",
+   "lic": "CC BY-SA 2.0"
+  },
+  "dune.webp": {
+   "t": "Dune",
+   "by": "Himarerme",
+   "lic": "Public domain"
+  },
+  "harira.webp": {
+   "t": "Harira",
+   "by": "Kattusa24",
+   "lic": "Public domain"
+  },
+  "locust.webp": {
+   "t": "Desert locust",
+   "by": "Christiaan Kooyman",
+   "lic": "Public domain"
+  },
+  "hormuz.webp": {
+   "t": "Strait of Hormuz",
+   "by": "NASA GSFC",
+   "lic": "Public domain"
+  },
+  "forbidden.webp": {
+   "t": "Forbidden City",
+   "by": "Pixelflake",
+   "lic": "CC BY-SA 3.0"
+  },
+  "tea.webp": {
+   "t": "Tea",
+   "by": "Difference engine",
+   "lic": "CC BY-SA 4.0"
+  },
+  "anemometer.webp": {
+   "t": "Anemometer",
+   "by": "Sean Linehan, NOAA",
+   "lic": "Public domain"
+  },
+  "shakshouka.webp": {
+   "t": "Shakshouka",
+   "by": "Calliopejen1",
+   "lic": "CC BY-SA 3.0"
+  },
+  "nefud.webp": {
+   "t": "Nafud desert",
+   "by": "NASA",
+   "lic": "Public domain"
+  },
+  "lexus.webp": {
+   "t": "Lexus LX",
+   "by": "Kevauto",
+   "lic": "CC BY-SA 4.0"
+  },
+  "fuji.webp": {
+   "t": "Mount Fuji",
+   "by": "Suicasmo",
+   "lic": "CC BY-SA 4.0"
+  },
+  "pearl.webp": {
+   "t": "Pearl",
+   "by": "MASAYUKI KATO",
+   "lic": "CC BY-SA 3.0"
+  },
+  "qarawiyyin.webp": {
+   "t": "University of al-Qarawiyyin",
+   "by": "Abdel Hassouni",
+   "lic": "CC BY-SA 4.0"
+  },
+  "telescope.webp": {
+   "t": "Telescope",
+   "by": "Andrew Dunn",
+   "lic": "CC BY-SA 2.0"
+  },
+  "carrier.webp": {
+   "t": "Willis Carrier",
+   "by": "Carrier Corp",
+   "lic": "Public domain"
+  },
+  "aqsa.webp": {
+   "t": "Al-Aqsa Mosque",
+   "by": "Godot13",
+   "lic": "CC BY-SA 4.0"
+  },
+  "umayyad.webp": {
+   "t": "Umayyad Mosque",
+   "by": "Bernard Gagnon",
+   "lic": "CC BY-SA 3.0"
+  },
+  "mansaf.webp": {
+   "t": "Mansaf",
+   "by": "Jktab",
+   "lic": "CC BY-SA 4.0"
+  },
+  "cocoa.webp": {
+   "t": "Cocoa bean",
+   "by": "Medicaster",
+   "lic": "Public domain"
+  },
+  "grouper.webp": {
+   "t": "Orange-spotted grouper",
+   "by": "Sahat Ratmuangkhwang",
+   "lic": "CC BY 3.0"
+  },
+  "microscope.webp": {
+   "t": "Microscope",
+   "by": "Ann 2000",
+   "lic": "CC BY-SA 4.0"
+  },
+  "msemen.webp": {
+   "t": "Msemen",
+   "by": "إيان",
+   "lic": "CC BY-SA 4.0"
+  },
+  "sputnik.webp": {
+   "t": "Sputnik 1",
+   "by": "Andrey Butko",
+   "lic": "CC BY-SA 3.0"
+  },
+  "bell.webp": {
+   "t": "Alexander Graham Bell",
+   "by": "Unknown author",
+   "lic": "CC0"
+  },
+  "spider.webp": {
+   "t": "Spider",
+   "by": "Michael Gäbler",
+   "lic": "CC BY-SA 3.0"
+  },
+  "ricepudding.webp": {
+   "t": "Rice pudding",
+   "by": "Shivangisj",
+   "lic": "CC BY-SA 4.0"
+  },
+  "compass.webp": {
+   "t": "Compass",
+   "by": "Jacek Halicki",
+   "lic": "CC BY-SA 4.0"
+  },
+  "ramen.webp": {
+   "t": "Ramen",
+   "by": "Quercus acuta",
+   "lic": "CC BY-SA 4.0"
+  },
+  "wright.webp": {
+   "t": "Wright brothers",
+   "by": "Orville and Wilbur Wright",
+   "lic": "Public domain"
+  },
+  "colosseum.webp": {
+   "t": "Colosseum",
+   "by": "FeaturedPics",
+   "lic": "CC BY-SA 4.0"
+  },
+  "quail.webp": {
+   "t": "Common quail",
+   "by": "christoph_moning",
+   "lic": "CC BY 4.0"
+  },
+  "birds.webp": {
+   "t": "Flock (birds)",
+   "by": "Faisal Akram",
+   "lic": "CC BY-SA 2.0"
+  },
+  "victoria.webp": {
+   "t": "Victoria Falls",
+   "by": "Diego Delso",
+   "lic": "CC BY-SA 4.0"
+  },
+  "butterfly.webp": {
+   "t": "Butterfly",
+   "by": "fesoj",
+   "lic": "CC BY 2.0"
+  },
+  "monkey.webp": {
+   "t": "Hamadryas baboon",
+   "by": "Manuel González Olaechea y Franco",
+   "lic": "CC BY 3.0"
+  },
+  "oyster.webp": {
+   "t": "Pearl oyster",
+   "by": "Didier Descouens",
+   "lic": "CC BY-SA 4.0"
+  },
+  "hibiscus.webp": {
+   "t": "Hibiscus tea",
+   "by": "Emna Mizouni",
+   "lic": "CC BY-SA 4.0"
+  },
+  "landcruiser.webp": {
+   "t": "Toyota Land Cruiser",
+   "by": "Autosdeprimera",
+   "lic": "CC BY 3.0"
+  },
+  "cordoba.webp": {
+   "t": "Mosque–Cathedral of Córdoba",
+   "by": "Toni Castillo Quero",
+   "lic": "CC BY-SA 2.0"
+  },
+  "chebakia.webp": {
+   "t": "Chebakia",
+   "by": "Indif",
+   "lic": "CC BY-SA 3.0"
+  },
+  "fly.webp": {
+   "t": "Housefly",
+   "by": "USDAgov",
+   "lic": "CC BY 2.0"
+  },
+  "fulmedames.webp": {
+   "t": "Ful medames",
+   "by": "Abdullah Geelah",
+   "lic": "CC BY-SA 3.0"
+  },
+  "scorpion.webp": {
+   "t": "Deathstalker",
+   "by": "Ester Inbar",
+   "lic": "Attribution"
+  },
+  "edison.webp": {
+   "t": "Thomas Edison",
+   "by": "Louis Bachrach",
+   "lic": "Public domain"
+  },
+  "harees.webp": {
+   "t": "Harees",
+   "by": "Ketone16",
+   "lic": "CC BY-SA 4.0"
+  },
+  "balaleet.webp": {
+   "t": "Balaleet",
+   "by": "Mohamed Toorani",
+   "lic": "CC BY-SA 4.0"
+  },
+  "mujaddara.webp": {
+   "t": "Mujaddara",
+   "by": "Bazel",
+   "lic": "CC BY-SA 3.0"
+  },
+  "jellyfish.webp": {
+   "t": "Jellyfish",
+   "by": "Dan90266",
+   "lic": "CC BY-SA 2.0"
+  },
+  "kibbeh.webp": {
+   "t": "Kibbeh",
+   "by": "Bazel",
+   "lic": "CC BY-SA 3.0"
+  },
+  "koshary.webp": {
+   "t": "Koshary",
+   "by": "Dina Said",
+   "lic": "CC BY-SA 4.0"
+  },
+  "cuttlefish.webp": {
+   "t": "Cuttlefish",
+   "by": "Diego Delso",
+   "lic": "CC BY-SA 4.0"
+  },
+  "radar.webp": {
+   "t": "Radar",
+   "by": "US Army",
+   "lic": "Public domain"
+  },
+  "bigben.webp": {
+   "t": "Big Ben",
+   "by": "Christian David",
+   "lic": "CC BY-SA 4.0"
+  },
+  "niagara.webp": {
+   "t": "Niagara Falls",
+   "by": "Saffron Blaze",
+   "lic": "CC BY-SA 3.0"
+  },
+  "ajwa.webp": {
+   "t": "Ajwa date",
+   "by": "Ahmed1251985",
+   "lic": "CC BY-SA 4.0"
+  },
+  "samosa.webp": {
+   "t": "Samosa",
+   "by": "Moheen Reeyad",
+   "lic": "CC BY-SA 4.0"
+  },
+  "pastilla.webp": {
+   "t": "Pastilla",
+   "by": "Krista",
+   "lic": "CC BY 2.0"
+  },
+  "maqluba.webp": {
+   "t": "Maqluba",
+   "by": "Arafataslan",
+   "lic": "Public domain"
+  },
+  "kimchi.webp": {
+   "t": "Kimchi",
+   "by": "국립국어원",
+   "lic": "CC BY-SA 2.0 kr"
+  },
+  "rocket.webp": {
+   "t": "Rocket",
+   "by": "Bill Ingalls (NASA)",
+   "lic": "Public domain"
+  },
+  "mosquito.webp": {
+   "t": "Mosquito",
+   "by": "Muhammad Mahdi Karim",
+   "lic": "GFDL 1.2"
+  },
+  "nobel.webp": {
+   "t": "Alfred Nobel",
+   "by": "Unknown author",
+   "lic": "Public domain"
+  },
+  "tahoe.webp": {
+   "t": "Chevrolet Tahoe",
+   "by": "Kevauto",
+   "lic": "CC BY-SA 4.0"
+  },
+  "tajmahal.webp": {
+   "t": "Taj Mahal",
+   "by": "Yann, Jim Carter",
+   "lic": "CC BY-SA 4.0"
+  },
+  "ummali.webp": {
+   "t": "Umm Ali",
+   "by": "Miansari66",
+   "lic": "CC0"
+  },
+  "seahorse.webp": {
+   "t": "Seahorse",
+   "by": "Hans Hillewaert",
+   "lic": "CC BY-SA 4.0"
+  },
+  "hornedviper.webp": {
+   "t": "Cerastes cerastes",
+   "by": "Holger Krisp",
+   "lic": "CC BY 3.0"
+  },
+  "maamoul.webp": {
+   "t": "Maamoul",
+   "by": "fugzu",
+   "lic": "CC BY 2.0"
+  },
+  "dhow.webp": {
+   "t": "Dhow",
+   "by": "Muhammad Mahdi Karim",
+   "lic": "GFDL 1.2"
+  },
+  "bluemosque.webp": {
+   "t": "Sultan Ahmed Mosque",
+   "by": "Pedro Szekely",
+   "lic": "CC BY-SA 2.0"
+  },
+  "mahshi.webp": {
+   "t": "Mahshi",
+   "by": "Violetamyftari",
+   "lic": "CC BY-SA 3.0"
+  },
+  "paella.webp": {
+   "t": "Paella",
+   "by": "Jan Harenburg",
+   "lic": "CC BY-SA 4.0"
+  },
+  "taco.webp": {
+   "t": "Taco",
+   "by": "Larry Miller",
+   "lic": "CC BY-SA 2.0"
+  },
+  "accord.webp": {
+   "t": "Honda Accord",
+   "by": "MercurySable99",
+   "lic": "CC BY-SA 4.0"
+  },
+  "machupicchu.webp": {
+   "t": "Machu Picchu",
+   "by": "Draceane",
+   "lic": "CC BY-SA 4.0"
+  },
+  "horse.webp": {
+   "t": "Arabian horse",
+   "by": "Ealdgyth",
+   "lic": "CC BY-SA 3.0"
+  },
+  "fennec.webp": {
+   "t": "Fennec fox",
+   "by": "Drew Avery",
+   "lic": "CC BY 2.0"
+  },
+  "hagiasophia.webp": {
+   "t": "Hagia Sophia",
+   "by": "Adli Wahid",
+   "lic": "CC BY-SA 3.0"
+  },
+  "harrat.webp": {
+   "t": "Harrat Rahat",
+   "by": "NASA",
+   "lic": "Public domain"
+  },
+  "cardamom.webp": {
+   "t": "Cardamom",
+   "by": "Silar",
+   "lic": "CC BY-SA 4.0"
+  },
+  "starfish.webp": {
+   "t": "Starfish",
+   "by": "Klaus Rassinger, Katie Ahlfeld, Jon Zander, Espen Rekdal",
+   "lic": "CC BY-SA 4.0"
+  },
+  "luqaimat.webp": {
+   "t": "Luqaimat",
+   "by": "elif ayse",
+   "lic": "CC BY 2.0"
+  },
+  "uqba.webp": {
+   "t": "Great Mosque of Kairouan",
+   "by": "Marek Szarejko",
+   "lic": "CC BY-SA 2.0"
+  },
+  "mule.webp": {
+   "t": "Mule",
+   "by": "Pacific Southwest Region 5",
+   "lic": "Public domain"
+  },
+  "coral.webp": {
+   "t": "Coral",
+   "by": "Toby Hudson",
+   "lic": "CC BY-SA 3.0"
+  },
+  "dahna.webp": {
+   "t": "Dahna desert",
+   "by": "Eagleamn",
+   "lic": "Public domain"
+  },
+  "dust.webp": {
+   "t": "Dust storm",
+   "by": "Olga Ernst & Hp.Baumeler",
+   "lic": "CC BY-SA 4.0"
+  },
+  "truffle.webp": {
+   "t": "Terfeziaceae",
+   "by": "katpatuka",
+   "lic": "FAL"
+  },
+  "lighthouse.webp": {
+   "t": "Lighthouse",
+   "by": "Walter Rademacher, Lämpel",
+   "lic": "CC BY-SA 3.0"
+  },
+  "sportage.webp": {
+   "t": "Kia Sportage",
+   "by": "LuvsMG481",
+   "lic": "CC BY-SA 4.0"
+  },
+  "pelican.webp": {
+   "t": "Pelican",
+   "by": "Rui Ornelas",
+   "lic": "CC BY 2.0"
+  },
+  "mandi.webp": {
+   "t": "Mandi (food)",
+   "by": "Donpapa",
+   "lic": "CC BY-SA 4.0"
+  },
+  "baghrir.webp": {
+   "t": "Baghrir",
+   "by": "فاطمة الزهراء",
+   "lic": "CC BY-SA 4.0"
+  },
+  "apricot.webp": {
+   "t": "Apricot",
+   "by": "Fir0002",
+   "lic": "GFDL 1.2"
+  },
+  "donkey.webp": {
+   "t": "Donkey",
+   "by": "Adrian Pingstone",
+   "lic": "Public domain"
+  },
+  "calf.webp": {
+   "t": "Calf",
+   "by": "Liv2002",
+   "lic": "CC BY-SA 4.0"
+  },
+  "halloumi.webp": {
+   "t": "Halloumi",
+   "by": "J.P.Lon, Zlerman",
+   "lic": "Public domain"
+  },
+  "kingdom.webp": {
+   "t": "Kingdom Centre",
+   "by": "Hamza A. Durrani",
+   "lic": "CC BY-SA 4.0"
+  },
+  "alhambra.webp": {
+   "t": "Alhambra",
+   "by": "Diego Delso",
+   "lic": "CC BY-SA 4.0"
+  },
+  "raven.webp": {
+   "t": "Common raven",
+   "by": "Frank Schulenburg",
+   "lic": "CC BY-SA 4.0"
+  },
+  "acropolis.webp": {
+   "t": "Acropolis of Athens",
+   "by": "Giles Laurent",
+   "lic": "CC BY-SA 4.0"
+  },
+  "mutabbal.webp": {
+   "t": "Baba ghanoush",
+   "by": "Breville USA",
+   "lic": "CC BY 2.0"
+  },
+  "frog.webp": {
+   "t": "Common frog",
+   "by": "Richard Bartz",
+   "lic": "CC BY-SA 2.5"
+  },
+  "monitor.webp": {
+   "t": "Desert monitor",
+   "by": "Marius Burger",
+   "lic": "CC0"
+  },
+  "banana.webp": {
+   "t": "Banana",
+   "by": "TimothyPilgrim",
+   "lic": "CC BY-SA 3.0"
+  },
+  "gull.webp": {
+   "t": "Gull",
+   "by": "Beata May",
+   "lic": "CC BY-SA 3.0"
+  },
+  "mutabbaq.webp": {
+   "t": "Murtabak",
+   "by": "Mojackjutaily",
+   "lic": "CC BY-SA 4.0"
+  },
+  "fattoush.webp": {
+   "t": "Fattoush",
+   "by": "Arousing Appetites",
+   "lic": "CC BY-SA 3.0"
+  },
+  "musakhan.webp": {
+   "t": "Musakhan",
+   "by": "Kokaly",
+   "lic": "CC BY-SA 3.0"
+  },
+  "mozzarella.webp": {
+   "t": "Mozzarella",
+   "by": "Popo le Chien",
+   "lic": "CC BY-SA 3.0"
+  },
+  "kabsa.webp": {
+   "t": "Kabsa",
+   "by": "Miansari66",
+   "lic": "CC0"
+  },
+  "saffron.webp": {
+   "t": "Saffron",
+   "by": "Shaharbano",
+   "lic": "CC BY 4.0"
+  },
+  "sabkha.webp": {
+   "t": "Sabkha",
+   "by": "NASA",
+   "lic": "Public domain"
+  },
+  "oryx.webp": {
+   "t": "Arabian oryx",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 3.0"
+  },
+  "shrimp.webp": {
+   "t": "Shrimp",
+   "by": "Etrusko25",
+   "lic": "Public domain"
+  },
+  "diesel.webp": {
+   "t": "Rudolf Diesel",
+   "by": "Unknown author",
+   "lic": "Public domain"
+  },
+  "turmeric.webp": {
+   "t": "Turmeric",
+   "by": "SKsiddhartthan",
+   "lic": "CC BY-SA 4.0"
+  },
+  "lentil.webp": {
+   "t": "Lentil",
+   "by": "Justinc",
+   "lic": "CC BY-SA 2.5"
+  },
+  "benz.webp": {
+   "t": "Carl Benz",
+   "by": "Unknown author",
+   "lic": "Public domain"
+  },
+  "tamarind.webp": {
+   "t": "Tamarind",
+   "by": "B.navez",
+   "lic": "CC BY 2.5"
+  },
+  "reef.webp": {
+   "t": "Great Barrier Reef",
+   "by": "NASA/Kjell Lindgren",
+   "lic": "Public domain"
+  },
+  "patrol.webp": {
+   "t": "Nissan Patrol",
+   "by": "EurovisionNim",
+   "lic": "CC BY-SA 4.0"
+  },
+  "houbara.webp": {
+   "t": "Houbara bustard",
+   "by": "Jimfbleak",
+   "lic": "CC BY-SA 3.0"
+  },
+  "falafel.webp": {
+   "t": "Falafel",
+   "by": "Popo le Chien",
+   "lic": "CC BY-SA 3.0"
+  },
+  "cow.webp": {
+   "t": "Cattle",
+   "by": "Kim Hansen",
+   "lic": "CC BY-SA 3.0"
+  },
+  "samr.webp": {
+   "t": "Vachellia tortilis",
+   "by": "Robur.q",
+   "lic": "CC BY-SA 3.0"
+  },
+  "tajine.webp": {
+   "t": "Tajine",
+   "by": "BBouchra00",
+   "lic": "CC BY-SA 4.0"
+  },
+  "muhallebi.webp": {
+   "t": "Muhallebi",
+   "by": "Jktab",
+   "lic": "CC BY-SA 4.0"
+  },
+  "saluki.webp": {
+   "t": "Saluki",
+   "by": "r.",
+   "lic": "CC BY-SA 3.0"
+  },
+  "tharid.webp": {
+   "t": "Tharid",
+   "by": "Miansari66",
+   "lic": "CC0"
+  },
+  "qatayef.webp": {
+   "t": "Qatayef",
+   "by": "عباد ديرانية",
+   "lic": "CC BY-SA 3.0"
+  },
+  "zaytuna.webp": {
+   "t": "Al-Zaytuna Mosque",
+   "by": "T A",
+   "lic": "CC BY-SA 2.0"
+  },
+  "shark.webp": {
+   "t": "Great white shark",
+   "by": "Pterantula (Terry Goss)",
+   "lic": "CC BY 2.5"
+  },
+  "coffeebeans.webp": {
+   "t": "Coffee bean",
+   "by": "MarkSweep",
+   "lic": "Public domain"
+  },
+  "crab.webp": {
+   "t": "Crab",
+   "by": "Hans Hillewaert",
+   "lic": "CC BY-SA 4.0"
+  },
+  "ford.webp": {
+   "t": "Henry Ford",
+   "by": "Ford Motor Company",
+   "lic": "Public domain"
+  },
+  "baklava.webp": {
+   "t": "Baklava",
+   "by": "Sakaman",
+   "lic": "CC BY-SA 4.0"
+  },
+  "lavender.webp": {
+   "t": "Lavandula",
+   "by": "Fir0002",
+   "lic": "GFDL 1.2"
+  },
+  "onager.webp": {
+   "t": "Onager",
+   "by": "Alexxx1979",
+   "lic": "CC BY-SA 3.0"
+  },
+  "sidr.webp": {
+   "t": "Ziziphus spina-christi",
+   "by": "Dov Grobgeld",
+   "lic": "Public domain"
+  },
+  "marconi.webp": {
+   "t": "Guglielmo Marconi",
+   "by": "Pach Brothers",
+   "lic": "Public domain"
+  },
+  "dallah.webp": {
+   "t": "Dallah (coffee pot)",
+   "by": "Elph",
+   "lic": "Public domain"
+  },
+  "sheepgoat.webp": {
+   "t": "Sheep",
+   "by": "Keith Weller",
+   "lic": "Public domain"
+  },
+  "rollsroyce.webp": {
+   "t": "Rolls-Royce Phantom",
+   "by": "Vauxford",
+   "lic": "CC BY-SA 4.0"
+  },
+  "tabbouleh.webp": {
+   "t": "Tabbouleh",
+   "by": "Miansari66",
+   "lic": "CC0"
+  }
+ },
+ "an": {
+  "البقر": "cow.webp",
+  "العجل": "calf.webp",
+  "الضأن والمعز": "sheepgoat.webp",
+  "النعجة": "sheepgoat.webp",
+  "الخيل": "horse.webp",
+  "البغال": "mule.webp",
+  "الحمير": "donkey.webp",
+  "الحمار": "donkey.webp",
+  "الحمر المستنفرة": "onager.webp",
+  "الكلب": "saluki.webp",
+  "القرد": "monkey.webp",
+  "الذئب": "wolf.webp",
+  "الغراب": "raven.webp",
+  "الطير": "birds.webp",
+  "السلوى": "quail.webp",
+  "الضفادع": "frog.webp",
+  "النمل": "ant.webp",
+  "الجراد": "locust.webp",
+  "البعوضة": "mosquito.webp",
+  "الذباب": "fly.webp",
+  "الفراش": "butterfly.webp",
+  "دابة الأرض (الأرضة)": "termite.webp",
+  "العنكبوت": "spider.webp",
+  "الإبل": "camel.webp",
+  "الجمل": "camel.webp",
+  "الناقة": "camel.webp",
+  "الجمالات": "camel.webp",
+  "الفيل": "elephant.webp",
+  "القسورة": "lion.webp",
+  "الهدهد": "hoopoe.webp",
+  "النحل": "bee.webp",
+  "الحوت": "whale.webp",
+  "الحيتان": "whale.webp",
+  "الحية": "hornedviper.webp",
+  "الثعبان": "hornedviper.webp",
+  "الجان": "hornedviper.webp",
+  "الغنم": "sheepgoat.webp"
+ }
+}
