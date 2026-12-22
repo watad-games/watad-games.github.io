@@ -233,16 +233,16 @@ const EV = {
 };
 function startEv(n) { E.ev = EV[n]; E.evT = 0; }
 /* غرفة رمل بالكريك: احتكاك الحديد بالرمل ثم الرمل ينكب */
-function scoop(w, v) { burst(.3, v, 'bandpass', 2600, .8, w, 1300, GR); burst(.09, v * .5, 'bandpass', 3400, 3, w); burst(.55, v * .55, 'highpass', 2600, .6, w + .42, 1500, GR); burst(.12, v * .5, 'lowpass', 260, .8, w + .45, 120, BN); }
+function scoop(w, v) { v *= 4; burst(.3, v, 'bandpass', 2600, .8, w, 1300, GR); burst(.09, v * .5, 'bandpass', 3400, 3, w); burst(.55, v * .55, 'highpass', 2600, .6, w + .42, 1500, GR); burst(.12, v * .5, 'lowpass', 260, .8, w + .45, 120, BN); }
 /* الحبل وهو يشتد: أنين من احتكاك الخيوط، طقّات متقاربة تتسارع مع الشد */
 function creak(w, dur, v, f0) {
-  const n = Math.round(dur * 34); let t = w;
+  const n = Math.round(dur * 34); let t = w; v *= 6;
   for (let k = 0; k < n; k++) { const u = k / n, f = f0 * (1 + u * .7) * (1 + rnd() * .06); burst(.028, v * (.35 + .65 * Math.random()) * Math.sin(Math.PI * Math.min(1, u * 1.1 + .08)), 'bandpass', f, 9, t); t += dur / n * (1.35 - u * .7) * (1 + rnd() * .3); }
 }
 /* صرير المقصات والبودي مع المطبات */
-function squeak(v) { const f = 520 + Math.random() * 500, d = .07 + Math.random() * .1; burst(d, v, 'bandpass', f, 14, 0, f * (1.15 + Math.random() * .3)); burst(.1, v * 1.4, 'lowpass', 150, .8, .02, 80, BN); }
+function squeak(v) { v *= 3; const f = 520 + Math.random() * 500, d = .07 + Math.random() * .1; burst(d, v, 'bandpass', f, 14, 0, f * (1.15 + Math.random() * .3)); burst(.1, v * 1.4, 'lowpass', 150, .8, .02, 80, BN); }
 /* قطرة موية: فقاعة يرتفع صوتها */
-function drip(w, v) { const f = 700 + Math.random() * 900; tone(f, .06, 'sine', v, w, f * 1.7); }
+function drip(w, v) { v *= 2; const f = 700 + Math.random() * 900; tone(f, .06, 'sine', v, w, f * 1.7); }
 export function sfx(name) {
   if (!ctx || muted) return;
   switch (name) {
@@ -259,16 +259,16 @@ export function sfx(name) {
       burst(.45, .35, 'lowpass', 160, .9, 0, 70, BN); burst(1.2, .14, 'bandpass', 1800, .6, .05, 700, GR); burst(.3, .2, 'lowpass', 130, .9, 1.55, 60, BN); burst(1.6, .07, 'highpass', 2400, .6, 1.7, 1200, GR); startEv('stuck'); break;
     case 'dig': scoop(0, .15); scoop(.85, .13); startEv('dig'); break;
     case 'rope': /* الحبل ينربط: طقّة الحلقة الحديد ثم يشتد */
-      strike([1240, 2710, 4630], [.16, .1, .06], [1, .6, .35], .09, .05); strike([1410, 3050, 5210], [.2, .12, .07], [1, .6, .3], .08, .32); creak(.6, .8, .1, 420); break;
+      strike([1240, 2710, 4630], [.16, .1, .06], [1, .6, .35], .16, .05); strike([1410, 3050, 5210], [.2, .12, .07], [1, .6, .3], .15, .32); creak(.6, .8, .1, 420); break;
     case 'free': scoop(0, .1); creak(.4, 2.5, .1, 360); burst(.35, .3, 'lowpass', 220, .8, 3.1, 90, BN); burst(1, .13, 'bandpass', 2000, .6, 3.1, 900, GR); startEv('free'); break;
     case 'tow': /* الفزعة: بوري اللي جاي يفزع، الحبل يشتد، ثم تطلع السيارة */
-      honk(0, .13, 372, 447, .05); honk(.2, .2, 372, 447, .05); strike([1240, 2710, 4630], [.16, .1, .06], [1, .6, .35], .09, .55); creak(.8, 2.3, .13, 330); burst(.35, .32, 'lowpass', 220, .8, 3.1, 90, BN); burst(1, .13, 'bandpass', 2000, .6, 3.1, 900, GR); startEv('tow'); break;
+      honk(0, .13, 372, 447, .05); honk(.2, .2, 372, 447, .05); strike([1240, 2710, 4630], [.16, .1, .06], [1, .6, .35], .16, .55); creak(.8, 2.3, .13, 330); burst(.35, .32, 'lowpass', 220, .8, 3.1, 90, BN); burst(1, .13, 'bandpass', 2000, .6, 3.1, 900, GR); startEv('tow'); break;
     case 'storm': burst(3.4, .2, 'bandpass', 350, .7, 0, 900, PN); burst(3, .09, 'highpass', 2800, .6, .3, 4200, GR); break;
     case 'well': { /* دلو ينزل بالبير ويطلع موية */
       creak(0, .7, .07, 620); burst(.35, .22, 'bandpass', 700, .8, .8, 1500, PN); burst(.5, .1, 'highpass', 2200, .7, .85); for (let i = 0; i < 9; i++) drip(.95 + i * .11 + Math.random() * .09, .09 * (1 - i / 12)); break; }
     case 'gold': /* عملات تنكب وتتصادم */
-      for (let i = 0; i < 9; i++) { const f = 2600 + Math.random() * 1500; strike([f, f * 1.54, f * 2.13], [.22, .15, .09], [1, .55, .3], .05 + Math.random() * .03, i * .06 + Math.random() * .05); } break;
-    case 'barrel': strike([210, 487, 913, 1610], [.4, .3, .18, .1], [1, .7, .5, .3], .13); burst(.12, .16, 'lowpass', 400, .8, 0, 160, BN); sfx('fuel'); break;
+      for (let i = 0; i < 9; i++) { const f = 2600 + Math.random() * 1500; strike([f, f * 1.54, f * 2.13], [.22, .15, .09], [1, .55, .3], .09 + Math.random() * .05, i * .06 + Math.random() * .05); } break;
+    case 'barrel': strike([210, 487, 913, 1610], [.4, .3, .18, .1], [1, .7, .5, .3], .3); burst(.12, .5, 'lowpass', 400, .8, 0, 160, BN); sfx('fuel'); break;
     case 'fuel': { /* سكب بنزين من جالون: قرقرة متقطعة */
       burst(1.5, .07, 'bandpass', 900, .7, .05); let t = .05;
       for (let i = 0; i < 8; i++) { const f0 = 160 + Math.random() * 120; tone(f0, .07, 'sine', .16, t, f0 * 2.3); burst(.04, .05, 'lowpass', 1400, .8, t); t += .12 + Math.random() * .1; }
