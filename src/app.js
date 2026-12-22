@@ -2008,7 +2008,7 @@ var MDR=[
  {k:"rsun",n:"المزولة",i:"🌞",v:34,max:1,d:"ساعة الشمس، قيمتها عالية في العمران"}
 ];
 /* التطوير: سعر كل مرحلة، وزيادة العمران، وزيادة الدخل */
-var MDU={house:{p:[40,60],v:[6,9],inc:0,d:"غرف أكثر وسكان أكثر"},farm:{p:[60,80],v:[8,11],inc:10,d:"محصول أكثر ودخل أعلى"},market:{p:[80,110],v:[12,16],inc:15,d:"دكاكين أكثر ودخل أعلى"}};
+var MDU={house:{n:"البيت",p:[40,60],v:[6,9],inc:0,d:"غرف أكثر وسكان أكثر"},farm:{n:"المزرعة",p:[60,80],v:[8,11],inc:10,d:"محصول أكثر ودخل أعلى"},market:{n:"السوق",p:[80,110],v:[12,16],inc:15,d:"دكاكين أكثر ودخل أعلى"}};
 var MDOPT=[["up","⬆️","تطوير المباني","البيت والمزرعة والسوق يكبرون على ٣ مراحل"],["req","📜","طلبات الأهالي","كل مدينة يجيها طلب، واللي يلبّيه بوقته له مكافأة"],["auc","🔨","المزاد","كل ٣ جولات ينزل بناء نادر وتتزايد عليه الفرق"]];
 var MDAUC=30,MDHP=5;
 var MDLV={200:40,400:60,600:90};
@@ -2031,7 +2031,7 @@ function mdReqNew(t){var m=G.md.tm[t];if(!mdOpt("req")||!m||m.rq)return;var c=[]
  MDB.forEach(function(d){if(mdCnt(t,d.k)<d.max&&(!d.need||mdCnt(t,d.need))&&d.p<=lim)c.push({k:d.k,u:0,p:d.p});var w=mdUpT(t,d.k);if(w&&mdUpP(w)<=lim)c.push({k:d.k,u:1,p:mdUpP(w)});});
  var f=c.filter(function(o){return o.k!==m.rl;});if(f.length)c=f;if(!c.length)return;
  var o=c[Math.floor(Math.random()*c.length)];m.rl=o.k;m.rq={k:o.k,u:o.u,left:3,c:10+Math.round(o.p*.3/10)*10};}
-function mdReqTxt(r){return (r.u?"طوّروا ":"نبي ")+mdB(r.k).n;}
+function mdReqTxt(r){return r.u?"طوّروا "+MDU[r.k].n:"نبي "+mdB(r.k).n;}
 function mdReqLeft(r){return r.left===1?"آخر دور":r.left===2?"باقي دورين":"باقي ٣ أدوار";}
 function mdReqHit(t,k,u){var x=G.md,m=x.tm[t],r=m.rq;if(!r||r.k!==k||!!r.u!==!!u)return;m.cash+=r.c;m.hp=(m.hp||0)+1;m.rq=null;
  x.log+="، ولبّت طلب الأهالي: +"+ar(r.c)+" ريال و+"+ar(MDHP)+" عمران";mdPopTxt(t,"📜 لبّوا الطلب +"+ar(r.c));mdSnd("coin");}
@@ -2039,7 +2039,7 @@ function mdReqEnd(t){var m=G.md.tm[t],r=m&&m.rq;if(!r)return;r.left--;if(r.left<
 /* التطوير: يبدأ من أقل مبنى مرحلة */
 function mdUpT(t,k){if(!mdOpt("up")||!MDU[k])return null;var w=null;(G.md.tm[t].bl||[]).forEach(function(b){if(b.k===k&&(b.l||1)<3&&(!w||(b.l||1)<(w.l||1)))w=b;});return w;}
 function mdUpP(b){return MDU[b.k].p[(b.l||1)-1];}
-function mdUp(t,k){var x=G.md,m=x.tm[t],b=mdUpT(t,k);x.lgn=(x.lgn||0)+1;if(!b||m.cash<mdUpP(b))return;m.cash-=mdUpP(b);b.l=(b.l||1)+1;x.log="⬆️ "+tname(t)+" طوّرت "+mdB(k).n+" للمرحلة "+ar(b.l);mdReqHit(t,k,1);}
+function mdUp(t,k){var x=G.md,m=x.tm[t],b=mdUpT(t,k);x.lgn=(x.lgn||0)+1;if(!b||m.cash<mdUpP(b))return;m.cash-=mdUpP(b);b.l=(b.l||1)+1;x.log="⬆️ "+tname(t)+" طوّرت "+MDU[k].n+" للمرحلة "+ar(b.l);mdReqHit(t,k,1);}
 /* المزاد */
 function mdAucGo(){var x=G.md;if(!x.lots||!x.lots.length)return false;var mx=Math.max.apply(null,x.tm.map(function(m){return m.cash;}));if(mx<MDAUC)return false;x.au={k:x.lots[0],p:0,lead:-1};x.st="auc";x.shop=-1;return true;}
 function mdBidP(d){var a=G.md.au;return a.lead<0?MDAUC+d-10:a.p+d;}

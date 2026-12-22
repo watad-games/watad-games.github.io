@@ -540,7 +540,7 @@ function syncPlot(P, tm, animate) {
   if (newest) {
     const wp = newest.holder.getWorldPosition(new V3()); R.parts.emit(wp, 90, { sp: 5, up: 4, life: 1.8, cols: [0xd9b27c, 0xc9a06a, 0xf0dcb4], r: newest.it.k === 'wall' ? 24 : 4, g: 2 });
     const k = newest.it.k; sfx(newest.up ? 'chisel' : k === 'palm' || k === 'farm' ? 'plant' : k === 'well' ? 'well' : k === 'lamp' || k === 'tent' || k === 'rtent' ? 'wood' : 'mud'); if (newest.up) R.parts.emit(wp.clone().setY(newest.h), 40, { sp: 2.5, up: 4, life: 1.6, cols: [0xffd54a, 0xfff1a8], r: 3, g: 4 });
-    R.focus = { p: wp, h: newest.h, P, until: R.t + 4.2, k: newest.it.k };
+    R.focus = { p: wp, h: newest.h, P, until: R.t + 4.2, k: newest.it.k, dir: new V3(0, 0, 1).applyQuaternion(newest.holder.getWorldQuaternion(new THREE.Quaternion())) };
   }
   P.lamp = [...P.items.values()].some(b => b.it.k === 'lamp');
   /* الناس */
@@ -691,9 +691,9 @@ function camStep(dt, s) {
     const flatR = (R.L ? R.L.R0 : 30) + 22, p = cvAt(cv, cv.t * cv.sp - 7), fx = Math.sin(p.ang), fz = Math.cos(p.ang), sx = fz, sz = -fx, gy = groundH(p.x, p.z, flatR);
     const pr = Math.max(1, Math.hypot(p.x, p.z)), ux = p.x / pr, uz = p.z / pr; tg.set(p.x - ux * 6, gy + 1.5, p.z - uz * 6); pos.set(p.x + ux * 22 + sx * 9, 0, p.z + uz * 22 + sz * 9); pos.y = Math.max(gy, groundH(pos.x, pos.z, flatR)) + 15; k = 1.3;
   } else if (R.focus && R.t < R.focus.until && mode !== 'end') {
-    const f = R.focus, out = new V3(f.P.g.position.x, 0, f.P.g.position.z).normalize(), side = new V3(-out.z, 0, out.x), sway = Math.sin(R.t * .35) * .6;
-    const dist = f.k === 'wall' ? 30 : 9 + f.h * 1.15;
-    tg.set(f.p.x, f.h * .45, f.p.z); pos.copy(tg).addScaledVector(out, -dist * Math.cos(sway)).addScaledVector(side, dist * Math.sin(sway)); pos.y = f.h * .6 + dist * .7; k = 1.8;
+    const f = R.focus, out = new V3(f.P.g.position.x, 0, f.P.g.position.z).normalize().multiplyScalar(.8).sub(f.dir).normalize(), side = new V3(-out.z, 0, out.x), sway = Math.sin(R.t * .35) * .6;
+    const dist = f.k === 'wall' ? 32 : 10 + f.h * 1.3;
+    tg.set(f.p.x, f.h * .45, f.p.z); pos.copy(tg).addScaledVector(out, -dist * Math.cos(sway)).addScaledVector(side, dist * Math.sin(sway)); pos.y = f.h * .6 + dist * .55; k = 1.8;
   } else if (mode === 'play' && s.auc) {
     const a = Math.sin(R.t * .25) * .22, d = R.mobile ? 15 : 10.5; tg.set(0, 2.1, 0); pos.set(Math.cos(a) * d, 3.9, Math.sin(a) * d); k = 1.6;
   } else if (mode === 'play' && R.plots[s.focus]) {
