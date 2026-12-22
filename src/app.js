@@ -3866,7 +3866,7 @@ function fxTilt(ev){if(ev.pointerType!=="mouse")return;var c=ev.target.closest&&
 function fxBg(){if(document.getElementById("fxbg"))return;var d=document.createElement("div");d.id="fxbg";d.setAttribute("aria-hidden","true");d.innerHTML="<i></i><i></i><i></i>";document.body.insertBefore(d,document.body.firstChild);document.documentElement.classList.add("fxon");}
 if(FX.on){try{fxBg();}catch(_){}document.addEventListener("pointermove",fxTilt,{passive:true});document.addEventListener("pointerleave",function(){if(FXT)FXT.classList.remove("fxtilt");FXT=null;});}
 document.addEventListener("pointerdown",fxRipple,{passive:true});
-var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh">')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}try{rhSync(h.indexOf('<div class="njh rhh">')>=0);}catch(e){}try{g3Sync();}catch(e){}if(h===APPH&&app.firstChild)return;APPH=h;app.classList.toggle("wide",h.indexOf('<div class="sjx')>=0||h.indexOf('<div class="wnx')>=0||h.indexOf('<div class="pkx')>=0);var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});try{fxPre();}catch(_){}app.innerHTML=h;try{fxPost();}catch(_){}sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
+var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh">')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}try{rhSync(h.indexOf('<div class="njh rhh">')>=0);}catch(e){}try{g3Sync();}catch(e){}if(h===APPH&&app.firstChild)return;APPH=h;app.classList.toggle("wide",h.indexOf('<div class="sjx')>=0||h.indexOf('<div class="wnx')>=0);var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});try{fxPre();}catch(_){}app.innerHTML=h;try{fxPost();}catch(_){}sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
 function renderInner(){
  app.classList.toggle("tv",!!L.tv);a11yApply();
  if(/demo=1/.test(location.hash)){var dgm=(location.hash.match(/[&#]g=(\w+)/)||[])[1],hmI=hmGet()==="ind",fresh=!G.teams.length||hmI!==!!G.indiv;if(fresh){G.indiv=hmI;if(hmI){L.nTeams=4;L.names=["","","",""];}else{L.nTeams=2;L.names=["الصقور","النمور"];}L.embs=[];L.cols=null;G.players=G.players||8;mk();}if(G.grp)grpEnd();G.v=(fresh&&hmI&&!dgm)?"setup":"home";if(dgm&&GAMES.some(function(x){return x.id===dgm;})){if(SOLOG.indexOf(dgm)>=0&&!G.indiv)G.indiv=true;try{startGame(dgm);}catch(_){G.v="home";}}saveLocal();try{history.replaceState(null,"",location.pathname+location.search+"#solo");}catch(_){}if(fresh)setTimeout(function(){toast("👋 هذي جلسة تجريبية، اختر أي لعبة وجرّب");},400);}document.documentElement.classList.toggle("tvh",!!L.tv);document.documentElement.setAttribute("data-occ",G.theme||"def");
@@ -3953,39 +3953,13 @@ var ind=!!G.indiv,h='<div class="top">'+landBtn()+'<div class="sp"></div>'+schem
  for(var i=0;i<L.nTeams;i++)h+='<div class="trow">'+(RMP?'<span class="embb" style="--c:'+setupCol(i)+';display:inline-flex;align-items:center;justify-content:center">'+icon(EMB[(L.embs[i]!=null?L.embs[i]:i)%EMB.length],"ic emb")+'</span>':'<button class="embb" style="--c:'+setupCol(i)+'" data-a="tpick" data-k="emb" data-v="'+i+'" title="اختر الشعار">'+icon(EMB[(L.embs[i]!=null?L.embs[i]:i)%EMB.length],"ic emb")+'</button><button class="colb" style="--c:'+setupCol(i)+'" data-a="tpick" data-k="col" data-v="'+i+'" title="اختر اللون">🎨</button>')+'<input data-n="'+i+'" placeholder="'+((ind?"اللاعب ":"الفريق ")+ar(i+1))+'" value="'+esc(L.names[i]||"")+'"></div>';
  return h+'</div>'+pickSheet()+wpkBox()+'<button class="g" style="width:100%;padding:15px;font-size:1.2rem" data-a="start">🚀 ابدأ</button>'+(G.teams.length?'<button style="width:100%;margin-top:10px" data-a="home">رجوع بدون تغيير</button>':'');
 }
-/* ---------- اختيار اللعبة: لعبة كبيرة بالنص والباقي حولها ---------- */
-var PKALL=null;
-function pkAll(){if(PKALL===null){try{PKALL=localStorage.getItem("wd_pkall")==="1";}catch(e){PKALL=false;}}return PKALL;}
-function pkSw(){return '<button class="sm" data-a="pkall">'+(pkAll()?'🖼️ لعبة لعبة':'▦ كل الألعاب')+'</button>';}
-function pkIdx(gl){for(var i=0;i<gl.length;i++)if(gl[i].id===L.pk)return i;return 0;}
-function pkOff(i,at,n){var d=((i-at)%n+n)%n;return d>n/2?d-n:d;}
-function pkPos(d){var m=Math.min(3,Math.abs(d));return 'pkc p'+m+(d<0?' neg':'');}
-function pkAct(g,d){return d===0?(gLock(g.id)?"glock":"game"):"pk";}
-function vPick(){
- var gl=gList(),n=gl.length,at=pkIdx(gl);
- return '<div class="pkx"><div class="pkst"><div class="pkh"><h2>وش نلعب؟</h2>'+pkSw()+'</div><div class="pkrow">'+gl.map(function(g,i){var m=GMETA[g.id]||["فرق",8,"#19e39b","#065f46",""],bd=GBADGE[g.id],d=pkOff(i,at,n),lk=gLock(g.id),cv=window.COVER&&COVER[g.id];
-  return '<button class="'+pkPos(d)+'" style="--a:'+m[2]+';--b:'+m[3]+'" data-a="'+pkAct(g,d)+'" data-v="'+i+'" data-id="'+g.id+'"'+(Math.abs(d)>2?' tabindex="-1"':'')+'><span class="pkin"><span class="pkim">'+(cv?'<img src="'+cv+'" alt="" draggable="false" decoding="async">':(ART[g.id]||''))+(bd?'<span class="gcbadge">'+bd[0]+' '+bd[1]+'</span>':'')+'</span><span class="pkbd"><b>'+g.name+'</b><span class="pkds">'+g.desc+'</span><span class="pkmt">👥 '+m[0]+' &nbsp; ⏱ '+ar(m[1])+' دقيقة</span></span></span><span class="pkgo">'+(lk?'🔒 للأفراد فقط':'العب')+'</span></button>';}).join('')+'</div>'+
-  (n>1?'<button class="pkar pkpr" data-a="pkmv" data-v="-1" aria-label="اللعبة السابقة">‹</button><button class="pkar pknx" data-a="pkmv" data-v="1" aria-label="اللعبة التالية">›</button>':'')+'<span class="pkno">'+ar(at+1)+' من '+ar(n)+'</span></div>'+gFilters()+'</div>';
-}
-/* التنقل يحرّك البطاقات في مكانها بدون إعادة رسم الصفحة */
-function pkGo(i){
- var gl=gList(),n=gl.length;if(!n)return;i=(i%n+n)%n;L.pk=gl[i].id;
- [].forEach.call(app.querySelectorAll(".pkc"),function(e,k){var d=pkOff(k,i,n);e.className=pkPos(d);e.dataset.a=pkAct(gl[k],d);e.tabIndex=Math.abs(d)>2?-1:0;});
- var c=app.querySelector(".pkno");if(c)c.textContent=ar(i+1)+" من "+ar(n);
-}
-function pkMove(s){pkGo(pkIdx(gList())+s);}
-var PKSW=null,PKSWT=0;
-app.addEventListener("pointerdown",function(e){PKSW=e.target.closest(".pkrow")?{x:e.clientX,y:e.clientY}:null;});
-document.addEventListener("pointerup",function(e){if(!PKSW)return;var dx=e.clientX-PKSW.x,dy=e.clientY-PKSW.y;PKSW=null;if(Math.abs(dx)<36||Math.abs(dx)<Math.abs(dy))return;PKSWT=Date.now();pkMove(dx>0?1:-1);});
-document.addEventListener("pointercancel",function(){PKSW=null;});
-document.addEventListener("keydown",function(e){if((e.key!=="ArrowLeft"&&e.key!=="ArrowRight")||!app.querySelector(".pkst")||app.querySelector(".ov")||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return;e.preventDefault();pkMove(e.key==="ArrowLeft"?1:-1);var c=app.querySelector(".pkc.p0");if(c&&document.activeElement&&document.activeElement.classList.contains("pkc"))c.focus({preventScroll:true});});
 function vHome(){
  var h='<div class="lhead">'+(BR.logo?'<img src="'+BR.logo+'" alt="" data-a="devtap">':'')+'<div class="lwm"><b>'+BR.name+'</b><span>'+(G.teams.length?ar(G.teams.length)+(G.indiv?' لاعبين':' فرق')+' جاهزة':'جهّز الفرق وابدأ')+'</span></div>'+syncChip()+'<div class="sp"></div>'+(window.WSHIM&&CANEDIT?'<button class="sm g" data-a="share">🔗 '+esc(WSHIM.room)+'</button>':'')+'<button class="sm" data-a="setup">👥 الفرق</button></div>'+teamStrip();
  h+=noticeBox()+evtBanner()+'<div class="top">'+landBtn()+'<button class="sm g" data-a="prog">🎬 السهرة الجاهزة</button>'+(!REMOTE?'<button class="sm" data-a="tvon">📺 شاشة العرض</button>':'')+(!REMOTE?'<button class="sm g" data-a="rmt">📱 تحكم من الجوال</button>':'')+'<button class="sm'+(L.snd?' g':'')+'" data-a="snd" title="الصوت" aria-label="الصوت">'+(L.snd?'🔊':'🔇')+'</button><button class="sm'+(L.more?' g':'')+'" data-a="moremenu">☰ المزيد</button></div>';
  if(L.more)h+='<div class="card moremenu">'+schemeBtn()+pres()+'<button class="sm" data-a="lobby">🖥️ شاشة الانتظار</button><button class="sm" data-a="hist">📜 السجل</button><button class="sm" data-a="league">🏆 الدوري</button><button class="sm'+(L.tts?' g':'')+'" data-a="ttson" title="الجهاز يقرأ السؤال بصوت">'+(L.tts?'🗣️ القراءة شغّالة':'🗣️ قراءة الأسئلة')+'</button><button class="sm" data-a="lbon">🔔 جرس الطاولة</button><button class="sm" data-a="print">🖨️ بطاقات للطباعة</button><button class="sm" data-a="thpop">🎨 ثيم المناسبة</button><button class="sm'+(studioOn()?' g':'')+'" data-a="studio">🎬 الاستوديو '+(studioOn()?'شغّال':'مقفل')+'</button><button class="sm" data-a="daily">📅 مسابقة اليوم</button><button class="sm" data-a="a11">👓 الوضوح</button><button class="sm" data-a="prac">🎯 تدرّب لحالك</button>'+installBtn()+(devOn()?'<button class="sm" data-a="dev">🛠️ وضع المطور</button>':'')+(CANEDIT?'<button class="sm" data-a="myq">📝 أسئلتي'+(CUSTOM.length?' ('+ar(CUSTOM.length)+')':'')+(FL.length?' · 🚩'+ar(FL.length):'')+'</button>':'')+(ROOM?'<button class="sm" data-a="toplayer">📱 هذا الجهاز للاعب</button>':'')+'</div>';h+=roundBox(false);
  if(ROOM&&G.teams.length)h+='<div class="card" style="padding:10px 14px"><b>🔔 الجرس من الجوال</b><div class="muted">اللاعبين يفتحون نفس الرابط من جوالاتهم ويختارون فريقهم. المتصلين الحين: '+ar(players().length)+'</div>'+'<div class="top" style="margin:6px 0 0;flex-wrap:wrap;gap:6px">'+(!G.indiv?'<button class="sm g" data-a="tasgx">👥 حدّد أفرقة اللاعبين</button>':'')+(players().length>=2&&G.teams.length>=2&&!G.indiv?'<button class="sm" data-a="shuf">🔀 وزّع عشوائي بالتساوي</button>':'')+'</div></div>'+tasgSheet();
  if(L.tv){h+='<div class="card tvwait"><b>📱 اختاروا اللعبة من جوال التحكم</b><span class="muted">أول ما تبدأ اللعبة تظهر هنا</span></div>';return h;}
- h+=(pkAll()?'<div class="lsec"><div class="top pktop"><h2>وش نلعب؟</h2><div class="sp"></div>'+pkSw()+'</div>'+gFilters()+'</div>'+gGrid("game")+sadu():vPick())+wpkBox();
+ h+='<div class="lsec"><h2>وش نلعب؟</h2>'+gFilters()+'</div>'+gGrid("game")+sadu()+wpkBox();
  return h+'<div class="stats"><div><b>'+ar(gAvail())+'</b><span class="muted">لعبة</span></div><div><b>'+ar(BANK.length+CUSTOM.length)+'</b><span class="muted">سؤال في البنك</span></div><div><b>'+ar(CATS.length+FEUD.length)+'</b><span class="muted">فئة واستبيان</span></div></div>'+(newThisWeek()?'<div class="card" style="text-align:center">🆕 <b>جديد هالأسبوع: '+ar(newThisWeek())+' سؤال</b></div>':'')+'<div class="card" style="padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="n" style="flex:1">♻️ الموقع يتجنب الأسئلة اللي انسألت قبل. المستعمل لين الحين: <b>'+ar(seenCount())+'</b></span><button class="sm" data-a="seenreset">'+(L.seenAsk?'متأكد؟ صفّرها':'تصفير')+'</button></div>'+(window.WSOLO?'<p class="muted" style="text-align:center">📴 وضع جهاز واحد بدون إنترنت.'+(location.protocol==="file:"||window.WOFFILE?' للجرس من الجوالات افتح الموقع'+(SITE_URL?': '+SITE_URL.replace(/^https?:\/\//,"").replace(/\/$/,""):' الأونلاين')+'.':' <a href="#" data-a="online">ارجع للغرف الأونلاين</a>')+'</p>':'')+offChip()+'<div style="height:80px"></div>';
 }
 function gBanner(){var id=G.game,g=GAMES.filter(function(x){return x.id===id;})[0];if(!g||!window.COVER||!COVER[id])return "";return '<div class="gban"><img src="'+COVER[id]+'" alt="" decoding="async"><span class="gcwm">'+g.name+'</span></div>';}
@@ -4554,10 +4528,6 @@ app.addEventListener("click",function(e){
  if(el.classList.contains("ov")&&e.target!==el)return;
  var a=el.dataset.a,v=el.dataset.v!==undefined?+el.dataset.v:0,t=el.dataset.t!==undefined?+el.dataset.t:0,ch=true,x=G.hx;
  RVCHG=/chg$/.test(a)?Date.now():0;
- if(el.classList.contains("pkc")&&Date.now()-PKSWT<350)return;
- if(a==="pk"){pkGo(v);return;}
- if(a==="pkmv"){pkMove(v);return;}
- if(a==="pkall"){PKALL=!pkAll();try{localStorage.setItem("wd_pkall",PKALL?"1":"0");}catch(_){}render();return;}
  if(a==="undo"){undoGo();return;}
  var PRE=(L.mode!=="player"&&UNDO_SKIP.indexOf(a)<0)?JSON.stringify(G):null;
  if(G.grp&&(a==="home"||a==="game"||a==="finish"||a==="newgo"||a==="setup"))grpEnd();
@@ -4567,7 +4537,7 @@ app.addEventListener("click",function(e){
  else if(a==="setup"){L.names=G.teams.map(function(x){return x.n});L.embs=G.teams.map(function(x,i){return x.em!=null?x.em:i;});L.cols=G.teams.map(function(x){return x.col||null;});L.nTeams=G.teams.length||4;G.v="setup";ch=false;}
  else if(a==="home"){L.myq=false;L.hist=false;L.league=false;L.print=false;L.daily=false;L.prac=false;G.v=G.teams.length?"home":"setup";}
  else if(a==="glock"){toast("🔒 هذي اللعبة للأفراد فقط. اختر «فردي» من أعلى الصفحة عشان تلعبها");ch=false;}
- else if(a==="flt"){L.filter=el.dataset.f;L.pk=null;ch=false;}
+ else if(a==="flt"){L.filter=el.dataset.f;ch=false;}
  else if(a==="hm"){try{localStorage.setItem("wd_hm",el.dataset.v==="ind"?"ind":"fam");}catch(_){}ch=false;}
  else if(a==="pres"){L.presenter=!L.presenter;ch=false;}
  else if(a==="myq"){L.myq=true;ch=false;}
