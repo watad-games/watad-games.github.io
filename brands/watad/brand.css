@@ -170,3 +170,9 @@ button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .wide .ask .hasimg .sjmeta{position:static}
 .wide .ask .hasimg .sjans{margin-bottom:0}
 }
+@media (min-width:900px) and (min-height:560px){
+.wide .ask .sjq>.qimg{box-sizing:border-box;padding-inline-end:clamp(60px,7vw,130px)}
+.wide .ask .hasimg{padding-bottom:50px}
+.wide .ask.ph-rev .hasimg{padding-top:62px}
+.wide .ask .hasimg .sjans .qimg img{max-height:21vh}
+}
