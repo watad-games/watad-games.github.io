@@ -4198,7 +4198,7 @@ function vSJ(){
   if(s.phase==="ans")h+='<button class="g" style="width:100%;padding:14px;margin-bottom:8px" data-a="sjrv">👀 اعرض الجواب</button><button style="width:100%;padding:12px" data-a="sjsteal">⏭️ ما جاوب، الفرصة '+(n===2?'لـ '+esc(tname(sjTeam(1-s.turn))):'لباقي الفرق')+'</button>';
   else if(s.phase==="steal")h+='<button class="g" style="width:100%;padding:14px" data-a="sjrv">👀 اعرض الجواب</button>';
   else{h+='<p class="muted sjwhoq">مين جاوب صح؟</p>';
-   s.tm.forEach(function(ti,k){if(s.steal&&k===s.turn)return;h+='<button class="g" style="width:100%;padding:13px;margin-bottom:8px;background:'+COL[ti%8]+';color:'+inkOn(COL[ti%8])+'" data-a="sjw" data-v="'+k+'">✓ '+esc(tname(ti))+' +'+ar(V)+(k===s.turn&&c.pit>=0?' و −'+ar(V)+' على '+esc(tname(sjTeam(c.po))):'')+'</button>';});
+   s.tm.forEach(function(ti,k){if(s.steal&&k===s.turn)return;h+='<button class="aw" style="--c:'+COL[ti%8]+';--ci:'+inkOn(COL[ti%8])+'" data-a="sjw" data-v="'+k+'">'+emb(ti)+'<b>'+esc(tname(ti))+(k===s.turn&&c.pit>=0?' <small>و −'+ar(V)+' على '+esc(tname(sjTeam(c.po)))+'</small>':'')+'</b><i>+'+ar(V)+'</i></button>';});
    h+='<button style="width:100%;padding:12px" data-a="sjw" data-v="-1">✗ ما أحد جاوب</button>';}
   if(s.phase!=="rev")h+='<button style="width:100%;padding:12px;margin-top:8px" data-a="sjchg">🔁 غيّر السؤال</button>';
   return h+'</div><div class="sjpad" style="height:80px"></div></div>';}

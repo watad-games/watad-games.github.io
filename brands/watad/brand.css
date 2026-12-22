@@ -176,3 +176,27 @@ button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .wide .ask.ph-rev .hasimg{padding-top:62px}
 .wide .ask .hasimg .sjans .qimg img{max-height:21vh}
 }
+
+/* النقاط: نقش السدو يزيد مع القيمة */
+.sjx .sjcell:not(.done){box-shadow:0 4px 0 rgba(0,0,0,.28)!important;--sd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='44' height='44' fill='%238f1d1d'/%3E%3Cpath d='M0 0h44L33 10 22 0 11 10zM0 44h44L33 34 22 44 11 34z' fill='%2315132f'/%3E%3Cpath d='M22 9L35 22 22 35 9 22z' fill='%23f4e6cf'/%3E%3Cpath d='M22 15l7 7-7 7-7-7z' fill='%23c8432b'/%3E%3Cpath d='M22 19l3 3-3 3-3-3z' fill='%23f2a93b'/%3E%3Cpath d='M0 14l8 8-8 8zM44 14l-8 8 8 8z' fill='%23f2a93b'/%3E%3C/svg%3E")}
+.sjx .sjcell:not(.done)::after{opacity:1}
+.sjx .sjcell.l0:not(.done)::after{content:"";inset:auto 0 0;height:var(--sh1,9px);background:var(--sd) center/var(--sh1,9px) var(--sh1,9px) repeat-x}
+.sjx .sjcell.l1:not(.done)::before,.sjx .sjcell.l1:not(.done)::after{content:"";inset:0 0 auto;height:var(--sh1,9px);background:var(--sd) center/var(--sh1,9px) var(--sh1,9px) repeat-x}
+.sjx .sjcell.l1:not(.done)::after{inset:auto 0 0}
+.sjx .sjcell.l2:not(.done){background:var(--sd) center/18px 18px}
+.sjx .sjcell.l2:not(.done)::before{content:"";inset:var(--sh2,9px);background:var(--w-saf);border-radius:6px;box-shadow:0 0 0 2px #15132f}
+.sjx .sjcell:not(.done){padding-block:14px}
+.sjacts>.aw{background:#fffaf0;color:var(--w-ind);border:0;border-radius:12px;padding:10px 24px 22px 12px;box-shadow:inset -10px 0 0 var(--c),0 4px 0 var(--w-ind)}
+.sjacts>.aw::after{content:"";position:absolute;inset:auto 0 0;height:12px;opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='44' height='44' fill='%238f1d1d'/%3E%3Cpath d='M0 0h44L33 10 22 0 11 10zM0 44h44L33 34 22 44 11 34z' fill='%2315132f'/%3E%3Cpath d='M22 9L35 22 22 35 9 22z' fill='%23f4e6cf'/%3E%3Cpath d='M22 15l7 7-7 7-7-7z' fill='%23c8432b'/%3E%3Cpath d='M22 19l3 3-3 3-3-3z' fill='%23f2a93b'/%3E%3Cpath d='M0 14l8 8-8 8zM44 14l-8 8 8 8z' fill='%23f2a93b'/%3E%3C/svg%3E") center/12px 12px repeat-x}
+.sjacts>.aw i{background:var(--w-saf);border-radius:7px;padding:8px 12px 3px}
+@media (hover:hover){.sjacts>.aw:not(:disabled):hover{background:#fff1cf}}
+@media (min-width:900px) and (min-height:560px){
+.wide .sjx .sjcell{--sh1:clamp(11px,1.15vw,20px);--sh2:clamp(9px,1.15vw,20px)}
+.wide .sjx .sjcell.l2:not(.done){background-size:22px 22px;font-size:clamp(1.4rem,2.9vw,3.4rem)}
+.wide .ask .sjacts>.aw{padding-block:4px 16px}
+}
+@media (min-width:900px) and (min-height:560px){
+.wide .ask.ph-rev .sjq{padding-block:62px 50px}
+.wide .ask.ph-rev .sjmeta{position:static}
+.wide .ask.ph-rev .sjans{margin-bottom:0}
+}

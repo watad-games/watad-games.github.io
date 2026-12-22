@@ -736,7 +736,7 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .sjx.ask .sjpad{order:6;flex:none}
 @media (min-width:900px) and (min-height:560px){
 .wide .ask .sjacts>button{margin:0!important}
-.wide .ask.many .sjacts>button{flex:1 1 118px;font-size:1rem;padding-inline:4px!important}
+.wide .ask.many .sjacts>button{flex:1 1 118px;font-size:1rem}
 .wide .ask.many .sjwhoq{flex:0 0 100%;text-align:center}
 .wide .ask .sjteams{margin-top:12px}
 }
@@ -748,3 +748,33 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .wide .ask .sjans:has(.qimg){display:flex;align-items:center;gap:clamp(16px,2.5vw,44px);padding:12px 24px}
 .wide .ask .sjans .qimg{width:auto;flex:none;margin:0}.wide .ask .sjans .qimg img{width:auto;max-width:36vw;max-height:30vh}
 }
+
+/* مربعات النقاط وأزرار «مين جاوب صح» */
+#wtoast{color:var(--text)}
+.sjx .sjcell{position:relative;overflow:hidden;isolation:isolate}
+.sjx .sjcell:not(.done)::before,.sjx .sjcell:not(.done)::after{position:absolute;z-index:-1;pointer-events:none}
+.sjacts>.aw{display:flex;align-items:center;gap:10px;position:relative;overflow:hidden;text-align:start;color:var(--text)}
+.sjacts>.aw .ic{width:34px;height:34px;flex:none;margin:0}
+.sjacts>.aw b{flex:1;min-width:0;font-size:1.2rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.sjacts>.aw b small{display:block;font-size:.75rem;font-weight:600}
+.sjacts>.aw i{font-family:Lalezar,Readex Pro,sans-serif;font-style:normal;font-weight:400;font-size:1.9rem;line-height:1;white-space:nowrap}
+@media (min-width:900px) and (min-height:560px){
+.wide .sjx .sjcell:not(.done){font-size:clamp(1.6rem,3.2vw,3.8rem)}
+.wide .ask .sjacts>.aw{flex:1 1 200px;min-height:72px;padding-block:6px}
+.wide .ask .sjacts>button:not(.aw):last-child:not(:first-child){flex-grow:.6}
+.wide .ask.many .sjacts>.aw{flex:1 1 23%;min-height:52px}
+.wide .ask.many .sjacts>.aw .ic{width:26px;height:26px}
+.wide .ask.many .sjacts>.aw b{font-size:1.05rem}
+.wide .ask.many .sjacts>.aw i{font-size:1.5rem}
+}
+@media (min-width:900px) and (min-height:560px){
+.wide .ask.many .sjacts>.aw{flex:1 1 18%}
+.wide .ask.many .sjacts>button:not(.aw){flex:1 1 18%}
+}
+@media (min-width:900px) and (max-width:1300px) and (min-height:560px){
+.wide .ask .sjwhoq{flex:0 0 100%;text-align:center}
+.wide .ask:not(.many) .sjacts>.aw{flex:1 1 160px;padding-inline-end:8px;gap:6px}
+.wide .ask .sjacts>.aw i{font-size:1.5rem}.wide .ask .sjacts>.aw .ic{width:26px;height:26px}
+.wide .ask .sjacts>.aw~button:not(.aw){flex:.6 1 110px}
+}
+@media (min-width:900px) and (max-width:1300px) and (min-height:560px){.wide .ask .sjacts>.aw{padding-inline:20px 16px!important}.wide .ask .sjacts>.aw b{font-size:1rem}}
