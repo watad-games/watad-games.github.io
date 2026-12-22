@@ -2,7 +2,8 @@
    ينبني مع إنجاد في نفس الملف (src/enjad3d.js) عشان يشاركون three والصحراء، ويشتغل بـ window.RH3D */
 import * as THREE from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
-import { duneH, fbm, hash, sstep, cnv, sandTex, dotTex, signTex, particles, nafud, nafudShader, smoothIco, WIND, saduBand, bannerTex, woolTex } from './main.js';
+import { signTex, particles, smoothIco } from './main.js';
+import { fbm, hash, sstep, cnv, sandTex, dotTex, nafud, nafudShader, WIND, saduBand, bannerTex, woolTex, tuft, rippleTex, pondTex } from './sand.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { audioInit, caravanFrame, sfx, audioMute, audioMuted } from './audio.js';
 
@@ -93,17 +94,6 @@ function leafTex() {
 function barkTex() {
   const c = cnv(64, 128, (g, w, h) => { g.fillStyle = '#7a5a36'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 10) { g.fillStyle = 'rgba(50,32,15,.55)'; g.fillRect(0, y, w, 3); g.fillStyle = 'rgba(160,120,70,.35)'; g.fillRect(0, y + 4, w, 2); } });
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-function rippleTex() {
-  const N = 256, c = cnv(N, N, (g) => {
-    const id = g.createImageData(N, N), d = id.data;
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-      const u = x / N * 6.283, v = y / N * 6.283, hx = Math.cos(u * 3 + v) * .5 + Math.cos(u * 5 - v * 2) * .3, hy = Math.cos(v * 4 + u) * .5 + Math.cos(v * 2 - u * 3) * .3;
-      const nx = -hx * .35, ny = -hy * .35, l = Math.hypot(nx, ny, 1), o = (y * N + x) * 4; d[o] = (nx / l * .5 + .5) * 255; d[o + 1] = (ny / l * .5 + .5) * 255; d[o + 2] = (1 / l * .5 + .5) * 255; d[o + 3] = 255;
-    }
-    g.putImageData(id, 0, 0);
-  });
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; return t;
 }
 
 /* ========== أدوات أشكال ========== */
@@ -230,8 +220,6 @@ let R = null;
 function el(tag, cls, parent) { const e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.appendChild(e); return e; }
 function frac(i, len) { return U0 + (U1 - U0) * (i / len); }
 function pose(u, lane) { const p = rcurve.getPointAt(Math.min(1, Math.max(0, u))), t = rcurve.getTangentAt(Math.min(1, Math.max(0, u))), x = p.x - t.z * lane, z = p.z + t.x * lane; return { x, z, y: hgt(x, z), t, yaw: Math.atan2(-t.z, t.x) }; }
-/* حزمة عشب: شفرات رفيعة مايلة */
-function tuft(n, h, sp) { const b = []; for (let k = 0; k < n; k++) { const c = new THREE.ConeGeometry(.04, h * (.8 + hash(k, 1) * .8), 3); c.translate(0, h * .5, 0); c.rotateZ((hash(k, 2) - .5) * 1.4 * sp); c.rotateY(k * 2.4); c.translate((hash(k, 3) - .5) * .4, 0, (hash(k, 4) - .5) * .4); b.push(c); } return mergeGeometries(b); }
 function buildTerrain(scene) {
   const SZ = 1500, SEG = 360, g = new THREE.PlaneGeometry(SZ, SZ, SEG, SEG); g.rotateX(-Math.PI / 2);
   { /* نقاط أكثر حول الطريق والواحة، وأقل عند الأفق */ const p = g.attributes.position, u = g.attributes.uv, w = t => t * (.3 + .7 * t * t); for (let i = 0; i < p.count; i++) { const x = w(p.getX(i) / SZ * 2) * SZ / 2, z = w(p.getZ(i) / SZ * 2) * SZ / 2; p.setX(i, x); p.setZ(i, z - 105); u.setXY(i, x / SZ, z / SZ); } }
@@ -398,7 +386,6 @@ function buildStations(len, sp) {
     } else if (i % 2) well(prop); else tent(prop, .75);
   }
 }
-function pondTex() { const t = new THREE.CanvasTexture(cnv(256, 256, (g) => { const r = g.createRadialGradient(128, 128, 20, 128, 128, 128); r.addColorStop(0, 'rgba(10,66,78,.97)'); r.addColorStop(.5, 'rgba(20,104,110,.94)'); r.addColorStop(.7, 'rgba(64,150,140,.8)'); r.addColorStop(.8, 'rgba(130,180,150,.5)'); r.addColorStop(1, 'rgba(150,180,140,.25)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); })); t.colorSpace = THREE.SRGBColorSpace; return t; }
 function buildOasis(scene) {
   const water = new THREE.Mesh(new THREE.CircleGeometry(9.5, 64).rotateX(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ map: pondTex(), roughness: .05, metalness: 0, envMapIntensity: .9, normalMap: rippleTex(), normalScale: new THREE.Vector2(.3, .3), transparent: true }));
   water.position.set(POND.x, OY - .55, POND.z); water.receiveShadow = true; scene.add(water);

@@ -144,7 +144,8 @@ function filt(type, f, q, gain) { const x = ctx.createBiquadFilter(); x.type = t
 function lfo(freq, depth, param) { const o = ctx.createOscillator(); o.frequency.value = freq; const g = mkGain(depth); o.connect(g); g.connect(param); o.start(); return o; }
 function shaper(k) { const s = ctx.createWaveShaper(), c = new Float32Array(512); for (let i = 0; i < 512; i++) { const x = i / 256 - 1; c[i] = Math.tanh(x * k) / Math.tanh(k); } s.curve = c; return s; }
 
-export function audioInit() {
+/* noEng: مدينة الأسرة ما فيها سيارات، فما نجهّز المكينة والكفرات */
+export function audioInit(noEng) {
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   ctx = new AC(); master = ctx.createGain(); master.gain.value = muted ? 0 : .9;
@@ -160,6 +161,11 @@ export function audioInit() {
   const sf = filt('bandpass', 520, .9), sg = mkGain(0), sm = mkGain(1); lfo(.43, 190, sf.frequency); lfo(.31, .35, sm.gain); chain(loopSrc(PN), [sf, sm, sg]);
   const sgr = mkGain(0); chain(loopSrc(GR, .9), [filt('bandpass', 3800, .5), sgr]);
   amb = { wg, hg, sg, sgr };
+  if (!noEng) initCar();
+  if (ctx.state === 'suspended') ctx.resume();
+  document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
+}
+function initCar() {
   /* المكينة: نبضات احتراق ← تشويه خفيف ← رنين العادم ← تنعيم حسب الدعسة */
   const es = loopSrc(engineBuf(), .78), drive = mkGain(1), sh = shaper(2.4), hp = filt('highpass', 32, .7), p1 = filt('peaking', 105, 1.1, 8), p2 = filt('peaking', 330, 2, 4), p3 = filt('peaking', 760, 1.4, 3), elp = filt('lowpass', 600, .8), eg = mkGain(0);
   chain(es, [drive, sh, hp, p1, p2, p3, elp, eg]);
@@ -177,8 +183,6 @@ export function audioInit() {
   /* بوري السيارة */
   const hin = mkGain(1); chain(hin, [shaper(3), filt('bandpass', 1500, .7), filt('peaking', 2900, 2, 5)]);
   horn = { hin };
-  if (ctx.state === 'suspended') ctx.resume();
-  document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
 }
 /* المطر وصوت الليل يتجهّزون أول ما يحتاجهم المشهد عشان ما يثقّلون بداية اللعبة */
 function ensureRain() {
@@ -280,6 +284,16 @@ export function sfx(name) {
     case 'win': honk(0, .16, 415, 498, .07); honk(.24, .16, 415, 498, .07); honk(.48, .7, 415, 498, .07); honk(.35, .5, 372, 447, .05); startEv('win'); break;
     case 'pad': /* خف الجمل على الرمل، ومعه أنين خفيف من جلد الشداد */
       burst(.1, .5, 'lowpass', 240, .8, 0, 110, BN); burst(.13, .6, 'bandpass', 1900 + Math.random() * 700, .7, .015, 1100, GR); if (Math.random() < .3) burst(.09, .12, 'bandpass', 430 + Math.random() * 160, 12, .05, 520); break;
+    /* مدينة الأسرة */
+    case 'mud': for (let i = 0; i < 5; i++) { const w = i * .24 + Math.random() * .04; burst(.16, .95 - i * .05, 'lowpass', 210, .9, w, 90, BN); burst(.1, .418, 'bandpass', 900 + Math.random() * 400, .8, w, 420, PN); } scoop(.5, .095); break;
+    case 'wood': for (let i = 0; i < 4; i++) { const w = i * .26 + Math.random() * .05; burst(.045, 1.3, 'bandpass', 780 + Math.random() * 160, 5, w); burst(.05, .78, 'lowpass', 300, .8, w, 140, BN); } break;
+    case 'chisel': for (let i = 0; i < 6; i++) { const w = i * .17 + Math.random() * .04, f = 2300 + Math.random() * 500; strike([f, f * 1.63, f * 2.41], [.07, .05, .03], [1, .5, .3], .16, w); burst(.05, .308, 'bandpass', 1700, 1.5, w, 900, GR); } burst(.7, .352, 'bandpass', 1500, .6, .9, 600, GR); break;
+    case 'plant': scoop(0, .168); burst(1.1, .72, 'highpass', 2600, .6, .35, 4200, GR); burst(.8, .528, 'bandpass', 3400, .7, .9, 2400, GR); break;
+    case 'crumble': burst(1.5, .35, 'lowpass', 420, .7, 0, 90, BN); burst(1.7, .21, 'bandpass', 1500, .6, .05, 500, GR); for (let i = 0; i < 9; i++) burst(.09, .21, 'lowpass', 500 + Math.random() * 500, .8, .1 + Math.random() * 1.1, 160, PN); break;
+    case 'bid': burst(.05, 1, 'bandpass', 640, 4); burst(.06, .6, 'lowpass', 260, .8, 0, 120, BN); break;
+    case 'sold': [0, .22].forEach(w => { burst(.06, 1.35, 'bandpass', 560, 4, w); burst(.09, .9, 'lowpass', 240, .8, w, 100, BN); }); setTimeout(() => sfx('gold'), 420); break;
+    case 'camels': for (let i = 0; i < 9; i++) setTimeout(() => sfx('pad'), i * 380 + Math.random() * 90); break;
+    case 'fireworks': for (let i = 0; i < 6; i++) { const w = i * .55 + Math.random() * .2; burst(.4, .06, 'bandpass', 1300, 5, w, 2600); burst(.5, .85, 'lowpass', 260, .8, w + .4, 70, BN); for (let k = 0; k < 14; k++) burst(.03, .119 * Math.random(), 'highpass', 3000, .7, w + .5 + Math.random() * .7); } break;
     case 'horn': honk(0, .45, 415, 498, .07); break;
   }
 }
@@ -302,7 +316,7 @@ function engineTarget(dt, s) {
 let oas = null;
 export function caravanFrame(dt, s) {
   if (!ctx || ctx.state !== 'running') return;
-  E.ev = null; [eng.eg, eng.rg, tyre.rollG, tyre.crG, tyre.sprG, tyre.digG, camp.fg].forEach(g => tw(g.gain, 0, .1));
+  E.ev = null; if (eng) [eng.eg, eng.rg, tyre.rollG, tyre.crG, tyre.sprG, tyre.digG, camp.fg].forEach(g => tw(g.gain, 0, .1));
   if (wet) [wet.rg, wet.rg2, wet.rg3].forEach(g => tw(g.gain, 0, .3)); if (nite) tw(nite.cg.gain, 0, .3);
   const sto = s.storm || 0, o = s.oasis || 0;
   tw(amb.wg.gain, .075 * (1 - o * .5) + sto * .1, .8); tw(amb.hg.gain, .016 * (1 - o) + sto * .03, .6); tw(amb.sg.gain, sto * .26, .4); tw(amb.sgr.gain, sto * .06, .4);
@@ -312,6 +326,14 @@ export function caravanFrame(dt, s) {
     oas = { lap, lf, t: 0 };
   }
   if (oas) { tw(oas.lap.gain, o * .16, .6); tw(oas.lf.gain, o * .09, .6); oas.t -= dt; if (oas.t < 0) { oas.t = .3 + Math.random() * 1.6; if (o > .2) drip(0, .02 * o); } }
+}
+/* أصوات مدينة الأسرة: ريح البر، والواحة وسط المدن، والمطر والعاصفة، وصراصير الليل وفتايل الفوانيس */
+export function madinaFrame(dt, s) {
+  if (!ctx || ctx.state !== 'running') return;
+  if (!s.on) { [amb.wg, amb.hg, amb.sg, amb.sgr].forEach(g => tw(g.gain, 0, .2)); if (oas) { tw(oas.lap.gain, 0, .2); tw(oas.lf.gain, 0, .2); } if (wet) [wet.rg, wet.rg2, wet.rg3].forEach(g => tw(g.gain, 0, .2)); if (nite) tw(nite.cg.gain, 0, .2); return; }
+  caravanFrame(dt, { storm: s.storm, oasis: s.oasis });
+  if (s.rain > .05 || wet) { const w = ensureRain(); tw(w.rg.gain, .22 * s.rain, 1); tw(w.rg2.gain, .09 * s.rain, 1.2); tw(w.rg3.gain, .015 * s.rain, 1); }
+  if (s.night > .3 || nite) tw(ensureNight().cg.gain, .045 * s.night * (1 - s.rain), 1.5);
 }
 /* كل إطار: يضبط الأصوات الدائمة حسب المشهد */
 export function audioFrame(dt, s) {
