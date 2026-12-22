@@ -815,3 +815,38 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .wstage.anim .whead h1{animation:wpop .6s cubic-bezier(.2,1.4,.4,1) 1.5s both}
 }
 @keyframes wrise{from{transform:translateY(105%)}}@keyframes wfade{from{opacity:0}}@keyframes wpop{from{opacity:0;transform:scale(.5)}}
+
+/* لوحة سين جيم على الجوال: اللوحة كاملة والفرق شريط صغير */
+.ptx{font-style:normal}
+.sjhb{display:none}
+@media (max-width:899px),(max-height:559px){
+.wrap.wide{max-width:780px}
+.sjx{display:flex;flex-direction:column}
+.sjx>.top{flex-wrap:nowrap;gap:5px;margin-bottom:8px}
+.sjx>.top .sm{padding:7px 9px;font-size:.8rem;white-space:nowrap}
+.sjx .ptx,.sjx .sjnow{display:none}
+.sjx .sjteams{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.sjx.t2 .sjteams{grid-template-columns:1fr 1fr}.sjx.t3 .sjteams{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sjx .sjteam{padding:6px 5px;border-radius:12px}
+.sjx .sjteam>.top{justify-content:center;gap:5px;flex-wrap:nowrap}
+.sjx .sjteam .helps,.sjx .sjteam>.muted,.sjx .sjteam .sp{display:none}
+.sjx .sjteam>.top b{display:none}
+.sjx.t2 .sjteam>.top b,.sjx.t3 .sjteam>.top b{display:block;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sjx .sjteam .ic{width:24px;height:24px;margin:0;flex:none}
+.sjx .sjsc{font-size:1.2rem}
+.sjhb{display:flex;align-items:center;gap:4px;margin:0 0 10px;padding:6px 8px;border-radius:12px;background:var(--card);border:2px solid var(--tc)}
+.sjhb>b{flex:1;min-width:0;font-size:.82rem;line-height:1.2;overflow-wrap:anywhere}
+.sjhb .hp{padding:8px 5px;font-size:.7rem;border-radius:9px;white-space:nowrap}
+.sjhb .hp.used{text-decoration:line-through;opacity:.45}
+.sjx.ask .sjhb{order:4;margin:4px 0 0}
+.tv .sjhb{display:none}
+.sjx .sjboard{grid-template-columns:repeat(var(--m),minmax(0,1fr))!important;gap:9px}
+.sjx .sjhead{font-size:.76rem;padding:5px 3px;min-height:80px;line-height:1.2}
+.sjx .ca.hd.im{height:50px;aspect-ratio:auto;max-width:none}
+.sjx .ca.hd.im img{width:100%;height:100%;object-fit:cover}
+.sjx .sjcells{gap:5px;padding:5px}
+.sjx .sjcell{min-height:52px;font-size:1.12rem;padding-inline:0}
+.sjx .sjcell.done{padding:0}
+.sjx.few .sjhead{font-size:1rem}.sjx.few .ca.hd.im{height:84px}.sjx.few .sjcell{min-height:64px;font-size:1.4rem}
+}
+@media (min-width:640px) and (max-width:899px),(min-width:640px) and (max-height:559px){.sjx .sjboard{grid-template-columns:repeat(var(--n),minmax(0,1fr))!important}}

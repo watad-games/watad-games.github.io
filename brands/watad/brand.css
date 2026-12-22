@@ -218,3 +218,5 @@ button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .wrise .wflag::before{content:"";position:absolute;inset:0;background:var(--c);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,20% 50%)}
 .wrise .wflag::after{content:"";position:absolute;top:-4px;right:-3px;width:5px;height:calc(100% + var(--fg) + 12px);background:#f4e6cf;border-radius:3px}
 .wtent{position:relative}
+
+@media (max-width:899px),(max-height:559px){.sjx .sjcell:not(.done){padding-block:4px 11px}.sjx .sjcell.l1:not(.done),.sjx .sjcell.l2:not(.done){padding-block:9px}.sjx .sjcell.l2:not(.done){--sh2:7px;background-size:14px 14px}}

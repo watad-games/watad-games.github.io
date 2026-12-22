@@ -3922,7 +3922,7 @@ function syncChip(){
  var m={off:"",loading:'<span class="pill">⏳ يتصل…</span>',on:'<span class="pill ok">🟢 متزامن</span>',slow:'<span class="pill">⚠️ الاتصال بطيء</span>',err:'<span class="pill">⚠️ بدون مزامنة</span>',ro:'<span class="pill">👀 عرض فقط</span>'};
  return m[SYNC]||"";
 }
-function pres(){return '<button class="sm'+(L.presenter?' g':'')+'" data-a="pres" title="يظهر الإجابات على هذا الجهاز فقط">'+(L.presenter?'👁️ وضع المقدم':'🙈 وضع العرض')+'</button>';}
+function pres(){return '<button class="sm'+(L.presenter?' g':'')+'" data-a="pres" title="يظهر الإجابات على هذا الجهاز فقط">'+(L.presenter?'👁️<i class="ptx"> وضع المقدم</i>':'🙈<i class="ptx"> وضع العرض</i>')+'</button>';}
 function logo(){return BR.logo?'<img src="'+BR.logo+'" alt="'+BR.name+'">':'<span class="em">'+icon("pad","ic hero")+'</span>';}
 function hero(sub){return '<div class="hero">'+logo()+'<h1 data-a="devtap">'+BR.name+'</h1><p>'+sub+'</p></div>';}
 function canLand(){return !!(window.WSHIM||(window.WSOLO&&!window.WOFFILE));}
@@ -4178,15 +4178,18 @@ function vSJS(){
  var ok=s.cats.length>=2&&s.cats.length<=6&&tm.length>=2&&!(PT&&PK!==-1);
  return h+(ok?'':'<p class="muted">'+(PT&&PK!==-1?'باقي فئات ما انختارت.':'اختر من فئتين إلى ٦ فئات، وفريقين أو أكثر.')+'</p>')+''+resBtn("sj")+'<button class="g" style="width:100%;padding:14px;font-size:1.1rem" data-a="sjgo" '+(ok?'':'disabled')+'>ابدأ اللوحة</button><div style="height:80px"></div>';
 }
-function sjTeamCard(k){var s=G.sj,ti=sjTeam(k),on=s.turn===k&&!s.cur,hl=s.helps[k]||(s.helps[k]={}),h='<div class="sjteam'+(s.turn===k?' turn':'')+'" style="--c:'+COL[ti%8]+';--ci:'+inkOn(COL[ti%8])+'"><div class="top" style="margin:0">'+emb(ti)+'<b>'+esc(tname(ti))+'</b><div class="sp"></div><span class="sjsc">'+ar(s.sc[k]||0)+'</span></div><div class="helps">';
+function sjHelps(k){var s=G.sj,ti=sjTeam(k),on=s.turn===k&&!s.cur,hl=s.helps[k]||(s.helps[k]={}),h='';
  var hs=sjHsel(k);HELPS.filter(function(hp){return hs.indexOf(hp[0])>=0;}).forEach(function(hp){var used=hl[hp[0]],armed=(hp[0]==="pit"&&s.pit===k)||(hp[0]==="trap"&&s.trap&&s.trap.by===k),dis=used||(hp[0]==="pit"&&!on)||(hp[0]==="trap"&&(!!s.cur||(s.trap&&s.trap.by!==k)))||(hp[0]!=="pit"&&hp[0]!=="trap"&&!(s.cur&&s.phase==="ans"&&s.turn===k));h+='<button class="sm hp'+(used&&!armed?' used':'')+(armed?' g':'')+'" data-a="sjh" data-k="'+hp[0]+'" data-v="'+k+'" '+(dis&&!armed?'disabled':'')+' title="'+hp[2]+': '+hp[3]+'" aria-label="'+hp[2]+'">'+hp[1]+'<i class="hpt"> '+hp[2]+'</i></button>';});
+ return h;}
+function sjTeamCard(k){var s=G.sj,ti=sjTeam(k),on=s.turn===k&&!s.cur,h='<div class="sjteam'+(s.turn===k?' turn':'')+'" style="--c:'+COL[ti%8]+';--ci:'+inkOn(COL[ti%8])+'"><div class="top" style="margin:0">'+emb(ti)+'<b>'+esc(tname(ti))+'</b><div class="sp"></div><span class="sjsc">'+ar(s.sc[k]||0)+'</span></div><div class="helps">';
+ h+=sjHelps(k);
  return h+'</div>'+(s.turn===k&&!s.cur?'<div class="muted">دوره يختار سؤال</div>':'')+'</div>';}
 function sjRing(){var T=sjT(),f=T>0?Math.max(0,Math.min(1,tLeft()/T)):0;return '<span class="sjring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle id="tmr" class="rp" cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="'+(f*100).toFixed(1)+' 200" transform="rotate(-90 50 50)"/></svg>'+tmHtml()+'</span>';}
 function vSJ(){
  var s=G.sj;if(!s.on||!s.tm||s.sc.length!==s.tm.length)return vSJS();
  var n=s.tm.length,h='<div class="top"><button class="sm" data-a="home">🏠</button><button class="sm" data-a="sjset">⚙️ إعداد</button>'+pres()+tmCtl()+flagBtn()+'<div class="sp"></div><button class="sm" data-a="finish">🏁 الفائز</button></div>';
- var TC=COL[sjTeam(s.turn)%8];h='<div class="sjx'+(s.cur?' ask ph-'+s.phase:'')+(n>4?' many':'')+(s.cats.length<4&&!s.cur?' few':'')+'" style="--tc:'+TC+';--tci:'+inkOn(TC)+'">'+h;
- h+=koSjBar()+'<div class="sjteams">'+s.tm.map(function(_,k){return sjTeamCard(k);}).join('')+'</div>';
+ var TC=COL[sjTeam(s.turn)%8];h='<div class="sjx t'+n+(s.cur?' ask ph-'+s.phase:'')+(n>4?' many':'')+(s.cats.length<4&&!s.cur?' few':'')+'" style="--tc:'+TC+';--tci:'+inkOn(TC)+'">'+h;
+ h+=koSjBar()+'<div class="sjteams">'+s.tm.map(function(_,k){return sjTeamCard(k);}).join('')+'</div>'+(s.phase==='rev'&&s.cur||sjDone()?'':'<div class="sjhb"><b><i class="ptx">دور </i>'+esc(tname(sjTeam(s.turn)))+'</b>'+sjHelps(s.turn)+'</div>');
  if(s.cur){var c=s.board[s.cur[0]][s.cur[1]],b=Q(c.q),cat=s.cats[s.cur[0]],V=sjVal(c),A=sjTeam(s.turn);
   var ST=s.phase==="steal",QL=b?String(b[1]).length:0,RT=s.phase!=="rev"&&sjT()>0;
   h+='<div class="sjstage"><div class="sjwho">'+(ST?'<b>الفرصة للباقين</b><small>أول من يجاوب</small>':emb(A)+'<b>'+esc(tname(A))+'</b><small>'+(s.phase==="rev"?'كان الدور عليهم':'دورهم يجاوبون')+'</small>')+(RT?sjRing():'')+'</div><div class="card sjq'+(QL>110?' q3':QL>55?' q2':'')+(qImg(c.q)[s.phase==="rev"&&qImg(c.q)[1]?1:0]?' hasimg':'')+'"><div class="sjmeta"><span class="chip">'+catNm(cat)+'</span> <span class="chip" style="background:var(--c3)">'+ar(V)+' نقطة</span>'+(c.g?' <span class="chip gold">⭐ سؤال ذهبي ×٢</span>':'')+(c.pit>=0?' <span class="chip" style="background:var(--c1);color:#fff">🕳️ حفرة على '+esc(tname(sjTeam(c.po)))+'</span>':'')+(c.trap>=0?' <span class="chip" style="background:#b3261e;color:#fff">🪤 فخ: إذا ما جاوب ينخصم '+ar(Math.round(V/2))+'</span>':'')+edBtn(c.q)+c.h.map(function(x){var hp=HELPS.filter(function(y){return y[0]===x;})[0];return hp?' <span class="chip">'+hp[1]+' '+hp[2]+'</span>':'';}).join('')+'</div>';
