@@ -4224,7 +4224,8 @@ function wdraw(){var w=G.wh;if(!w.d.length)w.d=freshDeck(AN.length,function(i){r
 function qImg(id){var m=window.QIMG,i=id&&id.charAt(0)==="b"?id.slice(1):null,x=m&&i!==null?m[i]:null;return x?[x[0]?"qimg/"+x[0]:null,x[1]?"qimg/"+x[1]:null]:[null,null];}
 function qImgHtml(u,ans){return '<div class="qimg'+(ans?' qimga':'')+'"><img src="'+u+'" alt="" decoding="async" onerror="this.parentNode.style.display=\'none\'"><a class="qimgsrc" href="qimg/credits.html" target="_blank" rel="noopener">مصدر الصورة</a></div>';}
 function qImgPre(u){try{var im=new Image();im.decoding="async";im.src=u;}catch(e){}}
-function qPicH(id,rev){var I=qImg(id);if(rev)return I[1]?qImgHtml(I[1],1):(I[0]?qImgHtml(I[0]):'');if(I[1])qImgPre(I[1]);return I[0]?qImgHtml(I[0]):'';}
+function qCatPic(id){var r=Q(id),k=r&&r[0];if(k&&SECOF[k]&&!(window.CATIMG&&CATIMG[k]))k=SECREP[SECOF[k]];var u=k&&window.CATIMG&&CATIMG[k];return u?'<div class="qimg qimgc"><img src="'+u+'" alt="" decoding="async" onerror="this.parentNode.style.display=\'none\'"></div>':'';}
+function qPicH(id,rev,fb){var I=qImg(id);if(rev)return I[1]?qImgHtml(I[1],1):(I[0]?qImgHtml(I[0]):(fb?qCatPic(id):''));if(I[1])qImgPre(I[1]);return I[0]?qImgHtml(I[0]):(fb?qCatPic(id):'');}
 function peekBox(txt){return L.presenter?'<div class="peekbox">🔒 للمقدم فقط: <b>'+txt+'</b></div>':'';}
 function vWH(){
  if(G.wh.cur<0)wdraw();
@@ -4389,7 +4390,7 @@ function vHX(){
  var b=Q(x.q);
  if(x.q&&!b){x.q=null;x.cur=-1;}
  if(x.q&&b){var Lt=x.letters[x.cur];
-  h+='<div class="ov"><div class="sheet" data-stop="1">'+genTimer()+'<div class="top">'+srcTag(x.q,b)+'<span class="chip">'+CATN[b[0]]+'</span>'+edBtn(x.q)+tmCtl(1)+'<div class="sp"></div><span class="word" style="margin:0;font-size:2.4rem">'+Lt+'</span></div><h2 style="font-size:1.35rem">'+esc(b[1])+'</h2>'+qPicH(x.q,x.rev)+'<p class="muted">الإجابة تبدأ بحرف «'+Lt+'»</p>'+bzStrip();
+  h+='<div class="ov"><div class="sheet" data-stop="1">'+genTimer()+'<div class="top">'+srcTag(x.q,b)+'<span class="chip">'+CATN[b[0]]+'</span>'+edBtn(x.q)+tmCtl(1)+'<div class="sp"></div><span class="word" style="margin:0;font-size:2.4rem">'+Lt+'</span></div><h2 style="font-size:1.35rem">'+esc(b[1])+'</h2>'+qPicH(x.q,x.rev,1)+'<p class="muted">الإجابة تبدأ بحرف «'+Lt+'»</p>'+bzStrip();
   if(!x.rev)h+=peekBox(esc(b[2]))+'<button class="g" style="width:100%;padding:14px" data-a="hxrv">👀 اعرض الجواب</button><button style="width:100%;margin-top:8px" data-a="hxsk">🔁 سؤال آخر بنفس الحرف</button><button style="width:100%;margin-top:8px" data-a="hxlt">🔤 غيّر الحرف</button><button style="width:100%;margin-top:8px" data-a="hxcl" data-v="-1">إلغاء السؤال</button>';
   else{h+='<div class="win"><b style="font-size:1.6rem">'+esc(b[2])+'</b></div><p class="muted">من أجاب أولاً؟</p>';
    x.order.forEach(function(t){h+=awB(t,'data-a="hxcl" data-v="'+t+'"','✓');});
