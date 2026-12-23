@@ -126,9 +126,9 @@ def questions(br):
     return cats, bank, wrong, grp
 
 
-def tiny(path):
-    """نسخة مصغّرة جداً من الغلاف (أقل من نص كيلو) تنحط داخل الصفحة وتبان لين يوصل الغلاف."""
-    cache = path[:-5] + '.tiny'
+def light(path):
+    """نسخة خفيفة واضحة من الغلاف تنحط داخل الصفحة نفسها فتطلع معها على طول، وبعدها تتبدل بالأصلية."""
+    cache = path[:-5] + '.light'
     h = hashlib.sha1(rd(path, 'rb')).hexdigest()[:10]
     if os.path.exists(cache):
         old, data = rd(cache).split(' ', 1)
@@ -137,10 +137,13 @@ def tiny(path):
     import io
     from PIL import Image
     im = Image.open(path).convert('RGB')
-    im.thumbnail((28, 28), Image.LANCZOS)
+    w = 576 if path.endswith('_w.webp') else 360
+    if im.width > w:
+        im = im.resize((w, im.height * w // im.width), Image.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, 'WEBP', quality=45, method=6)
-    data = 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
+    im.save(buf, 'WEBP', quality=55, method=6)
+    raw = min(buf.getvalue(), rd(path, 'rb'), key=len)
+    data = 'data:image/webp;base64,' + base64.b64encode(raw).decode()
     with open(cache, 'w') as f:
         f.write(h + ' ' + data)
     return data
@@ -199,7 +202,7 @@ def build():
             'c': '%s-assets' % br.get('cache', br['id'])}
     ef = os.path.join(OUT, 'edits.json')
     pube = 'var PUBE=%s;\n' % js(json.loads(rd(ef))) if os.path.exists(ef) else ''
-    covt = {k: tiny(os.path.join(covd, k + '.webp')) for k in covids}
+    covt = {k: light(os.path.join(covd, k + '.webp')) for k in covids}
     pages = {}
     for name, online in (('index.html', True), ('offline.html', False)):
         covmap = {k: ('covers/%s.webp?v=%s' % (k, assets['covers/%s.webp' % k]) if online else 'data:image/webp;base64,' + b64(os.path.join(covd, k + '.webp'))) for k in covids}
@@ -209,8 +212,6 @@ def build():
         if online:
             meta = (rd(head_extra) if os.path.exists(head_extra) else '') + \
                 '<link rel="manifest" href="manifest.json">\n<meta name="theme-color" content="#070a0d">\n<link rel="apple-touch-icon" href="icon-192.png">\n'
-            # أغلفة أول شاشة تنزل مع الصفحة نفسها، ما تنتظر لين تكتمل
-            meta += ''.join('<link rel="preload" as="image" fetchpriority="high" href="%s">\n' % covmap[k] for k in ('sj', 'hex', 'rank', 'sj_w') if k in covmap)
         pages[name] = ('<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
                        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
                        '<title>%s</title>\n'
