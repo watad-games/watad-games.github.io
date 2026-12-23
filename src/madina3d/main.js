@@ -5,7 +5,7 @@ import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { audioInit, sfx, audioMute, audioMuted, madinaFrame } from '../enjad3d/audio.js';
-import { fbm, sstep, hash, nafud, nafudShader, sandTex, WIND, saduBand, woolTex, tuft, rippleTex, pondTex } from '../enjad3d/sand.js';
+import { fbm, sstep, hash, nafud, nafudShader, sandTex, WIND, saduBand, woolTex, tuft, rippleTex, pondTex, sideView } from '../enjad3d/sand.js';
 
 const V3 = THREE.Vector3, PI = Math.PI;
 function rnd(seed) { let s = (seed * 9301 + 49297) % 233280; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
@@ -714,7 +714,7 @@ function camStep(dt, s) {
   R.camPos.lerp(pos, f); R.camTgt.lerp(tg, f);
   if (R.camPos.y < groundH(R.camPos.x, R.camPos.z, L.R0 + 22) + 3) R.camPos.y = groundH(R.camPos.x, R.camPos.z, L.R0 + 22) + 3;
   cam.position.copy(R.camPos); cam.lookAt(R.camTgt);
-  const w = R.host.clientWidth, h = R.host.clientHeight; if (mode === 'play' && !R.free) cam.setViewOffset(w, h, 0, h * (s.auc ? (R.N > 4 ? .24 : .19) : s.shop ? (R.mobile ? .3 : .25) : (R.mobile ? .16 : .1)), w, h); else cam.clearViewOffset();
+  const w = R.host.clientWidth, h = R.host.clientHeight; if (sideView(w, h) && !R.free) cam.setViewOffset(w, h, w * (mode === 'title' ? .27 : .22), 0, w, h); else if (mode === 'play' && !R.free) cam.setViewOffset(w, h, 0, h * (s.auc ? (R.N > 4 ? .24 : .19) : s.shop ? (R.mobile ? .3 : .25) : (R.mobile ? .16 : .1)), w, h); else cam.clearViewOffset();
 }
 function freeCam(on) {
   if (!R) return; on = !!on; if (R.free === on) return; R.free = on; R.ctrl.enabled = on;
