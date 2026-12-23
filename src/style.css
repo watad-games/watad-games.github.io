@@ -949,3 +949,152 @@ button.svchip.on{background:#dc2626!important;border-color:#991b1b!important;col
 
 /* صور الأسئلة والإجابات */
 .qimg{margin:6px auto 12px;max-width:560px}.qimg img{display:block;width:100%;height:auto;max-height:40vh;object-fit:contain;border-radius:16px;background:rgba(0,0,0,.28);box-shadow:0 6px 18px rgba(0,0,0,.28)}.win .qimga{margin:0 auto 10px;width:100%}.qimgsrc{display:block;text-align:center;font-size:11px;opacity:.55;margin-top:3px;color:inherit;text-decoration:none}
+
+/* ===== ألعاب الـ٣د والجوال ممسوك بالعرض: اللوحة على اليمين والمشهد على اليسار (نفس الشرط في sideView داخل ملفات الـ٣د) ===== */
+@media (orientation:landscape) and (min-width:540px) and (max-height:520px){
+ .njh.njh.njh{--lsw:44vw;--lsr:max(8px,env(safe-area-inset-right));--lsl:max(8px,env(safe-area-inset-left));--lsb:max(8px,env(safe-area-inset-bottom))}
+ .njh.njh.njh .njtx{display:none}
+ .njh.njh.njh .njh-top{top:6px;inset-inline:auto;left:var(--lsl);right:var(--lsr);gap:5px;overflow:visible;padding:0;flex-wrap:nowrap}
+ .njh.njh.njh .njh-top .sp{flex:1}
+ .njh.njh.njh .njh-top .njb{padding:0;width:38px;height:36px;font-size:1rem;border-radius:10px;display:grid;place-items:center;flex:none}
+ .njh.njh.njh .njh-brand{padding:4px 10px 8px;border-radius:10px;flex:none}
+ .njh.njh.njh .njh-brand b{font-size:1.15rem}.njh.njh.njh .njh-brand span{display:none}
+ .njh.njh.njh .njh-clock{padding:4px 9px;border-radius:10px;gap:5px}
+ .njh.njh.njh .njh-clock b{font-size:.8rem;white-space:nowrap}.njh.njh.njh .njh-clock i{font-size:1rem}.njh.njh.njh .njh-clock span{font-size:.68rem;white-space:nowrap}
+ /* اللوحة الرئيسية */
+ .njh.njh.njh :is(.njh-bottom,.njh-title,.njh-end,.njg-panel){inset-inline:auto;left:auto;right:var(--lsr);top:auto;bottom:var(--lsb);width:var(--lsw);min-width:0;max-height:calc(100% - 50px - var(--lsb));transform:none;box-sizing:border-box}
+ .njh.njh.njh .njh-bottom{display:flex}
+ .njh.njh.njh :is(.njh-turn,.njh-q){flex:1;min-width:0;padding:0 12px 10px;border-radius:14px;overflow:hidden auto;scrollbar-width:none;box-sizing:border-box}
+ .njh.njh.njh :is(.njh-turn,.njh-q)::before{margin:0 -12px 7px;height:7px}
+ .njh.njh.njh .njh-turn>.njh-who{grid-template-columns:auto 1fr;margin-bottom:7px;gap:3px 8px}
+ .njh.njh.njh .njh-who b{font-size:1.25rem}.njh.njh.njh .njh-who span{grid-column:1/-1;justify-self:start;padding:1px 9px}
+ .njh.njh.njh .njh-lv{grid-template-columns:repeat(3,1fr);gap:5px}
+ .njh.njh.njh .njh-lv .lv{padding:5px 2px 4px;border-radius:11px;border-bottom-width:4px}
+ .njh.njh.njh .njh-lv .lv b{font-size:1.15rem}.njh.njh.njh .njh-lv .lv small{font-size:.62rem;line-height:1.35}
+ .njh.njh.njh .njh-lv>.ghost{grid-column:1/-1;padding:5px;min-height:32px}
+ .njacts{margin-top:6px;gap:5px}
+ .njh .njacts .njb{flex:1 1 auto;font-size:.72rem!important;padding:6px 5px!important;min-height:32px}.njseg{flex:1 1 100%}
+ .njh.njh.njh .njh-qh{gap:4px;font-size:.7rem}.njh.njh.njh .njh-qh>b{font-size:.82rem;padding:1px 9px}.njh.njh.njh .njh-qh span{padding:1px 7px}
+ .njh.njh.njh .njh-q h2{font-size:1.02rem;margin:6px 0;line-height:1.5}
+ .njh.njh.njh .njh-ans{font-size:1.12rem;padding:5px 8px;margin-bottom:6px}
+ .njh.njh.njh .njh-qa{gap:6px;position:sticky;bottom:0}
+ .njh.njh.njh .njh-qa .njb{padding:8px 4px;font-size:.92rem}
+ .njh.njh.njh .njh-qa .njb.ghost{background:#1b1a4b}
+ /* الترتيب: عمود صغير على طرف المشهد */
+ .njh.njh.njh .njh-board{inset-inline:auto;left:var(--lsl);right:auto;top:50px;width:136px;max-height:calc(100% - 152px);display:flex;flex-direction:column;gap:3px}
+ .njh.njh.njh .njr{display:grid;grid-template-columns:15px 1fr auto;grid-template-areas:"e n k";gap:0 5px;padding:1px 7px;border-inline-start-width:4px;border-radius:8px;flex:none;transform:none}
+ .njh.njh.njh .njr em{font-size:.85rem}.njh.njh.njh .njr-n b{font-size:.74rem;line-height:1.6}
+ .njh.njh.njh .njr-k{display:flex;align-items:baseline;gap:2px}.njh.njh.njh .njr-k b{font-size:.92rem}.njh.njh.njh .njr-k small{font-size:.55rem}
+ .njh.njh.njh :is(.njr-n small,.njr-bar,.njr-i,.njr-inv){display:none}
+ /* الأزرار والخريطة تحت المشهد */
+ .njh.njh.njh .njh-tools{inset-inline:auto;left:var(--lsl);right:calc(var(--lsw) + var(--lsr) + 8px);bottom:var(--lsb);flex-direction:row;gap:4px}
+ .njh.njh.njh .njb.tool{flex:1;width:auto;min-width:0;height:36px;padding:0;font-size:1.05rem;border-radius:10px;justify-content:center}
+ .njh.njh.njh .njb.tool span{display:none}
+ .njh.njh.njh .njmap{top:auto;bottom:calc(var(--lsb) + 42px);left:var(--lsl);right:calc(var(--lsw) + var(--lsr) + 8px);width:auto;min-width:0;transform:none;height:46px;padding:0 24px;border-radius:11px}
+ .njh.njh.njh.rhh .njmap{bottom:var(--lsb)}
+ .njh.njh.njh.rhh .njh-board{max-height:calc(100% - 110px)}.njh.njh.njh.mdh .njh-board{max-height:calc(100% - 104px)}
+ .njh.njh.njh .njmap em{font-size:1.05rem}
+ /* الرسائل: فوق المشهد بين الترتيب واللوحة */
+ .njh.njh.njh :is(.njh-evt,.njh-log){display:block;position:absolute;top:50px;bottom:auto;left:calc(var(--lsl) + 144px);right:calc(var(--lsw) + var(--lsr) + 8px);max-width:none!important;margin:0;transform:none;animation:njfade .3s;font-size:.72rem!important;line-height:1.5;padding:4px 9px!important;border-radius:9px}
+ .njh.njh.njh .njh-evt{border-inline-start-width:5px}
+ .njh.njh.njh .njh-evt~.njh-log{display:none}
+ .njh.njh.njh .njh-fch{top:50px;left:calc(var(--lsl) + 144px);right:calc(var(--lsw) + var(--lsr) + 8px);transform:none;max-width:none;padding:4px 8px;font-size:.7rem;gap:4px 8px}
+ .njh.njh.njh .njh-fch :is(.lg,.sh){display:none}
+ /* البداية والنهاية */
+ .njh.njh.njh .njh-title{width:54vw;padding:0 14px 0;overflow:hidden auto;border-radius:16px}
+ .njh.njh.njh :is(.njh-title,.njh-end)::before{margin:0 -14px 7px;height:7px}
+ .njh.njh.njh .njh-title h1{font-size:1.9rem;margin:0}
+ .njh.njh.njh .njh-title p{font-size:.8rem;line-height:1.55;margin-bottom:6px}
+ .njh.njh.njh .njh-title .njh-rules{display:grid;grid-template-columns:1fr 1fr}
+ .njh.njh.njh .njh-rules div{font-size:.7rem;padding:3px 7px;gap:6px;line-height:1.45}
+ .njh.njh.njh .njh-goal{gap:5px;margin-bottom:7px;font-size:.78rem}.njh.njh.njh .njh-goal .njb{padding:6px 9px;font-size:.74rem;min-height:32px}
+ .njh.njh.njh .njopts{grid-template-columns:repeat(3,1fr);gap:5px}
+ .njh.njh.njh .njopt{padding:5px 6px;gap:4px;display:block}.njh.njh.njh .njopt b{font-size:.74rem}.njh.njh.njh .njopt small{font-size:.62rem;line-height:1.4}
+ .njh.njh.njh .njh-title .go{position:sticky;bottom:8px;padding:8px;font-size:1rem;margin-bottom:8px;box-shadow:0 0 0 12px #13123a}
+ .njh.njh.njh .njh-tlabel{font-size:.68rem;margin-bottom:8px}
+ .njh.njh.njh .njh-end{padding:0 14px 12px;border-radius:16px;overflow:hidden auto;scrollbar-width:none;animation:njfade .4s}
+ .njh.njh.njh .njh-end h2{font-size:2rem;margin:0}.njh.njh.njh .njh-end p{font-size:.84rem;margin:4px 0}
+ .njh.njh.njh .njh-end>div{margin-top:6px;gap:6px;flex-wrap:wrap}.njh.njh.njh .njh-end .njb{padding:8px 11px;font-size:.84rem;white-space:nowrap}
+ .njh.njh.njh .rhtr{font-size:.78rem;padding:4px 9px;margin:4px 0 6px}
+ /* مكافأة النشاط والأحداث تطلع فوق اللوحة */
+ .njh.njh.njh .njh-bon{inset-inline:auto;left:auto;right:var(--lsr);bottom:var(--lsb);width:var(--lsw);box-sizing:border-box;max-height:calc(100% - 50px - var(--lsb));overflow:auto;padding:9px;gap:5px;z-index:6;background:#1b1a45}
+ .njh.njh.njh .njh-bon .njb.sm{padding:6px 8px;font-size:.74rem;min-height:32px;white-space:nowrap}
+ .njh.njh.njh .njh-bon>div b{font-size:.82rem}
+ .njh.njh.njh .mdevg .njb{padding:6px 4px;font-size:.84rem}
+ /* الكراج */
+ .njh.njh.njh .njg-panel{padding:0 12px 10px;border-radius:16px;display:block;overflow:hidden auto;scrollbar-width:none}
+ .njh.njh.njh .njg-panel::before{margin:0 -12px 7px;height:7px}
+ .njh.njh.njh .njg-who{margin-bottom:6px}.njh.njh.njh .njg-who b{font-size:1.2rem}.njh.njh.njh .njg-who span{display:none}
+ .njh.njh.njh .njg-models{display:flex;overflow:auto hidden;min-height:0;gap:6px;touch-action:pan-x pan-y;padding:2px 2px 4px}
+ .njh.njh.njh .njg-m{flex:0 0 104px;padding:2px 4px 5px;border-radius:11px;gap:0}
+ .njh.njh.njh .njg-m img{height:52px}.njh.njh.njh .njg-m b{font-size:.74rem;line-height:1.35}.njh.njh.njh .njg-m :is(small,.njg-cr){display:none}
+ .njh.njh.njh .njg-paint{margin-top:5px}.njh.njh.njh .njg-paint small{display:none}.njh.njh.njh .njg-paint>span{font-size:.78rem}
+ .njh.njh.njh .njg-paint>div{gap:6px;margin:4px 0}.njh.njh.njh .njg-sw{width:28px;height:28px}
+ .njh.njh.njh .njg-ren{margin-top:4px}.njh.njh.njh .njg-ren .njb{padding:4px 9px;font-size:.72rem}.njh.njh.njh .njg-ren small{display:none}
+ .njh.njh.njh .njg-nav{margin-top:6px;gap:6px;position:sticky;bottom:0;flex-wrap:nowrap}.njh.njh.njh .njg-nav .njb{padding:8px;font-size:.8rem;white-space:nowrap}.njh.njh.njh .njg-nav .njb.ghost{background:#1b1a4b}
+ .njh.njh.njh .njg-teams{top:auto;bottom:var(--lsb);inset-inline:auto;left:var(--lsl);right:calc(var(--lsw) + var(--lsr) + 8px);gap:4px}
+ .njh.njh.njh .njg-tm{padding:4px 8px;border-radius:9px;gap:5px;border-bottom-width:3px;min-height:32px}.njh.njh.njh .njg-tm small{display:none}.njh.njh.njh .njg-tm b{font-size:.76rem}
+ /* المتجر */
+ .njh.njh.njh .njshp-in{width:calc(100vw - var(--lsl) - var(--lsr) - 8px);max-height:calc(100vh - 14px);padding:0 14px 10px;border-radius:16px;box-sizing:border-box}
+ .njh.njh.njh .njshp-in::before{margin:0 -14px 7px;height:7px}
+ .njh.njh.njh .njshp-h{gap:8px;margin-bottom:8px;flex-wrap:nowrap}
+ .njh.njh.njh .njshp-h>div:first-child b{font-size:1.35rem;white-space:nowrap}.njh.njh.njh .njshp-h>div:first-child small{font-size:.66rem}
+ .njh.njh.njh .njshp-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}.njh.njh.njh .njshp-tabs button{padding:5px 9px;font-size:.78rem;white-space:nowrap;min-height:32px}
+ .njh.njh.njh .njshp-cash{font-size:.92rem;padding:3px 9px;white-space:nowrap}
+ .njh.njh.njh .njshp-g{display:flex;overflow:auto hidden;gap:8px;padding-bottom:4px;scrollbar-width:thin}
+ .njh.njh.njh .njsi{flex:0 0 136px;padding:8px;border-radius:13px;gap:2px}
+ .njh.njh.njh .njsi-art{width:66px;height:66px;border-radius:15px}.njh.njh.njh .njsi-art svg{width:50px;height:50px}.njh.njh.njh .njsi-art.mdart{font-size:38px}
+ .njh.njh.njh .njsi b{font-size:.9rem;margin-top:2px}.njh.njh.njh .njsi small{font-size:.66rem;min-height:2.9em}
+ .njh.njh.njh .njsi-f{gap:4px;margin-top:auto}.njh.njh.njh .njsi-p{font-size:.95rem}.njh.njh.njh .njsi-f .njb{padding:6px 9px;font-size:.76rem;min-height:32px}
+ /* وقت البناء: على اليمين بنفس مكان اللوحة */
+ .njh.njh.njh .mdshp.bld{position:absolute;inset:auto;right:var(--lsr);top:50px;bottom:var(--lsb);left:auto;width:var(--lsw);display:flex;align-items:stretch}
+ .njh.njh.njh .mdshp.bld .njshp-in{width:100%;max-height:none;margin:0;padding:0 10px 8px;display:flex;flex-direction:column;overflow:hidden;border-radius:14px}
+ .njh.njh.njh .mdshp.bld .njshp-in::before{margin:0 -10px 6px}
+ .njh.njh.njh .mdshp.bld .njshp-h{gap:6px;margin-bottom:5px;flex:none}
+ .njh.njh.njh .mdshp.bld .njshp-h>div:first-child{min-width:0;overflow:hidden}.njh.njh.njh .mdshp.bld .njshp-h>div:first-child small{display:none}
+ .njh.njh.njh .mdshp.bld .njshp-h>div:first-child b{font-size:1.1rem;overflow:hidden;text-overflow:ellipsis}
+ .njh.njh.njh .mdshp.bld .njshp-cash{font-size:.76rem;padding:2px 7px}
+ .njh.njh.njh .mdshp.bld .njshp-h .njb.go{padding:6px 9px;font-size:.8rem;white-space:nowrap}
+ .njh.njh.njh .mdshp-log{font-size:.7rem;margin:0 0 5px;flex:none}
+ .njh.njh.njh .mdshp.bld .njshp-g{display:grid;grid-template-columns:1fr 1fr;overflow:hidden auto;gap:6px;flex:1;min-height:0;align-content:start}
+ .njh.njh.njh .mdshp.bld .njsi{padding:6px;display:grid;grid-template-columns:auto 1fr;gap:2px 7px;text-align:start;align-items:center;flex:none}
+ .njh.njh.njh .mdshp.bld .njsi-art{width:38px;height:38px;font-size:24px;border-radius:10px}
+ .njh.njh.njh .mdshp.bld .njsi>b{font-size:.8rem;margin:0}.njh.njh.njh .mdshp.bld .njsi>small{display:none}
+ .njh.njh.njh .mdshp.bld :is(.njsi-f,.njb.up,.mdup){grid-column:1/-1;margin-top:1px}
+ .njh.njh.njh .mdshp.bld .njsi-f .njb{padding:5px 7px;font-size:.7rem;min-height:30px}.njh.njh.njh .mdshp.bld .njsi-p{font-size:.86rem}
+ .njh.njh.njh .mdart em{top:-4px;inset-inline-end:-6px;font-size:.6rem;padding:0 5px;line-height:1.7}
+ .njh.njh.njh .mdrq{font-size:.72rem;margin:6px 0 0;padding:3px 8px;gap:2px 6px;border-inline-start-width:5px;flex:none}.njh.njh.njh .mdshp .mdrq{margin:0 0 5px}
+ .njh.njh.njh .mdrq i{font-size:.95rem}.njh.njh.njh .mdrq small{font-size:.64rem;padding:0 7px}
+ /* المزاد والسوق */
+ .njh.njh.njh .mdauc-h{gap:7px}.njh.njh.njh .mdauc-h>i{width:36px;height:36px;font-size:1.35rem;border-radius:9px;border-width:2px}
+ .njh.njh.njh .mdauc-h b{font-size:1rem}.njh.njh.njh .mdauc-h small{font-size:.62rem}.njh.njh.njh .mdauc-h span{font-size:.66rem;display:block}
+ .njh.njh.njh .mdauc-p{padding:2px 8px;border-radius:9px}.njh.njh.njh .mdauc-p b{font-size:1.15rem}.njh.njh.njh .mdauc-p small{font-size:.62rem}
+ .njh.njh.njh .mdauc-g{grid-template-columns:1fr 1fr;gap:4px;margin:5px 0}
+ .njh.njh.njh .mdauc-g>div{padding:1px 6px 4px;border-top-width:3px;border-radius:9px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 5px;text-align:start}
+ .njh.njh.njh .mdauc-g b{font-size:.76rem}.njh.njh.njh .mdauc-g small{font-size:.62rem}
+ .njh.njh.njh .mdauc-g span{grid-column:1/-1;margin-top:1px;min-height:30px}.njh.njh.njh .mdauc-g span button{font-size:.8rem;padding:4px;min-height:30px}
+ .njh.njh.njh .mdauc>.go{position:sticky;bottom:0;padding:7px;font-size:.9rem}
+ .njh.njh.njh .rhmk p{flex:1 1 100px;font-size:.72rem;line-height:1.5}.njh.njh.njh .rhmk{gap:4px 9px}
+ .njh.njh.njh .rhmk-p{padding:3px 9px;gap:6px;border-radius:10px}.njh.njh.njh .rhmk-p i{font-size:1.3rem}.njh.njh.njh .rhmk-p span{font-size:.64rem}.njh.njh.njh .rhmk-p b{font-size:1.1rem}
+ /* الاختيارات قبل الشرح، عشان تبان بدون سحب */
+ .njh.njh.njh .njh-title{display:flex;flex-direction:column}.njh.njh.njh .njh-title>*{flex:none}
+ .njh.njh.njh .njh-title .njh-rules{order:1}.njh.njh.njh .njh-title .go{order:2}.njh.njh.njh .njh-tlabel{display:none}
+ .njh.njh.njh .njg-who{display:flex;align-items:center;gap:8px}.njh.njh.njh .njg-paint>span{display:none}
+ .njh.njh.njh:has(.njh-bon) .njh-bottom{visibility:hidden}
+ .njh.njh.njh .njg-panel{display:flex}.njh.njh.njh .njg-panel>*{flex:none}.njh.njh.njh .njg-nav{order:1}.njh.njh.njh .njg-ren{order:2}
+ .njh.njh.njh .njg-paint>div{gap:5px}.njh.njh.njh .njg-sw{width:26px;height:26px;border-width:2px}
+ .njh.njh.njh .njh-bon>.mdevg{display:grid;grid-template-columns:repeat(3,1fr);border:0;padding:0;gap:5px}
+ .njh.njh.njh .njh-qa .njb{white-space:nowrap}
+ .njh.njh.njh .mdevg{align-items:stretch}.njh.njh.njh .mdevg .njb{margin:0}
+ .njh.njh.njh .njh-q .qimg img{max-height:30vh}
+ /* سبع فرق أو ثمان: صفوف أنحف */
+ .njh.njh.njh .njh-board:has(.njr:nth-child(8)){gap:2px}.njh.njh.njh .njh-board:has(.njr:nth-child(8)) .njr{padding-block:0}.njh.njh.njh .njh-board:has(.njr:nth-child(8)) .njr-n b{line-height:1.45;font-size:.7rem}
+ .njh.njh.njh .njh-board:has(.njr:nth-child(8)) :is(.njr em,.njr-k b){font-size:.78rem;line-height:1.2}
+}
+/* أصغر الجوالات */
+@media (orientation:landscape) and (min-width:540px) and (max-height:345px){
+ .njh.njh.njh .njh-title p{display:none}
+ .njh.njh.njh .njh-q h2{font-size:.92rem;margin:4px 0}.njh.njh.njh .njh-qa .njb{font-size:.82rem}
+ .njh.njh.njh .njh-ans{font-size:1rem;padding:3px 8px}
+ .njh.njh.njh .njg-paint>div{gap:4px}.njh.njh.njh .njg-sw{width:21px;height:21px}
+}

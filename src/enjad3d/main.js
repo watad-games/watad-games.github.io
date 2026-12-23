@@ -6,7 +6,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { audioInit, audioFrame, sfx, audioMute, audioMuted } from './audio.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { fbm, hash, sstep, nafud, nafudShader, cnv, sandTex, dotTex, WIND, saduBand, bannerTex, woolTex } from './sand.js';
+import { fbm, hash, sstep, nafud, nafudShader, cnv, sandTex, dotTex, WIND, saduBand, bannerTex, woolTex, sideView } from './sand.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
 
@@ -629,7 +629,7 @@ function mount(host) {
   loop();
   return R;
 }
-function resize() { if (!R) return; const w = R.host.clientWidth || innerWidth, h = R.host.clientHeight || innerHeight; R.renderer.setSize(w, h, false); R.renderer.domElement.style.width = '100%'; R.renderer.domElement.style.height = '100%'; R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); }
+function resize() { if (!R) return; const w = R.host.clientWidth || innerWidth, h = R.host.clientHeight || innerHeight; R.renderer.setSize(w, h, false); R.renderer.domElement.style.width = '100%'; R.renderer.domElement.style.height = '100%'; R.camera.clearViewOffset(); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); }
 function setEnv(kind) {
   if (R.env === kind) return; R.env = kind;
   const { su, sun, hemi, scene, renderer, sky, stars } = R;
@@ -870,7 +870,7 @@ function camFrame(dt) {
     const t9 = TT[NS], a = Math.sin(ang * 1.4) * .5 + .35, d = R.camera.aspect < .8 ? 62 : 44; look = new THREE.Vector3(CTR.x, TY[NS] + 3.5, CTR.z);
     want = new THREE.Vector3(CTR.x + (-t9.x * Math.cos(a) - t9.z * Math.sin(a)) * d, look.y + 7, CTR.z + (-t9.z * Math.cos(a) + t9.x * Math.sin(a)) * d);
     const gy = height(want.x, want.z) + 3; if (want.y < gy) want.y = gy;
-    const w = R.host.clientWidth, h = R.host.clientHeight; if (w > 860) R.camera.setViewOffset(w, h, w * .2, 0, w, h); else R.camera.clearViewOffset();
+    const w = R.host.clientWidth, h = R.host.clientHeight; if (sideView(w, h)) R.camera.setViewOffset(w, h, w * .27, 0, w, h); else if (w > 860) R.camera.setViewOffset(w, h, w * .2, 0, w, h); else R.camera.clearViewOffset();
   } else {
     let fi = S.mode === 'end' && S.win >= 0 ? S.win : (R.t < R.moveUntil && R.moving >= 0 ? R.moving : S.focus);
     const p = carPos(fi);
@@ -891,6 +891,7 @@ function camFrame(dt) {
   R.camPos.lerp(want, k); R.camLook.lerp(look, 1 - Math.exp(-dt * 2.6));
   { const g8 = height(R.camPos.x, R.camPos.z) + 1.3; if (R.camPos.y < g8) R.camPos.y = g8; }
   R.camera.position.copy(R.camPos); R.camera.lookAt(R.camLook);
+  if (mode !== 'title') { const w = R.host.clientWidth, h = R.host.clientHeight; if (sideView(w, h)) R.camera.setViewOffset(w, h, w * .22, 0, w, h); }
 }
 /* ========== المعرض (اختيار السيارة) ========== */
 function garageFrame(dt) {
@@ -901,7 +902,7 @@ function garageFrame(dt) {
   }
   R.turn.rotation.y += dt * .35;
   R.labels.innerHTML = '';
-  const a = .62 + Math.sin(R.t * .2) * .06; R.camera.position.set(Math.cos(a) * 9.4, 2.3, Math.sin(a) * 9.4); R.camera.lookAt(0, .9, 0); const w = R.host.clientWidth, h = R.host.clientHeight; if (w > 860) R.camera.setViewOffset(w, h, w * .2, h * .04, w, h); else R.camera.setViewOffset(w, h, 0, h * .22, w, h);
+  const a = .62 + Math.sin(R.t * .2) * .06; R.camera.position.set(Math.cos(a) * 9.4, 2.3, Math.sin(a) * 9.4); R.camera.lookAt(0, .9, 0); const w = R.host.clientWidth, h = R.host.clientHeight; if (sideView(w, h)) R.camera.setViewOffset(w, h, w * .22, 0, w, h); else if (w > 860) R.camera.setViewOffset(w, h, w * .2, h * .04, w, h); else R.camera.setViewOffset(w, h, 0, h * .22, w, h);
   { /* بالمعرض: الكفرات الأمامية ملفوفة شوي */ const g9 = R.gcar && R.gcar.userData.body.userData.gw; if (g9) g9.forEach(w => { if (w.front) w.st.rotation.y = .32; }); }
   R.renderer.toneMappingExposure = 1.0;
   R.renderer.render(R.gscene, R.camera);

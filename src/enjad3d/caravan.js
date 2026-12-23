@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { signTex, particles, smoothIco } from './main.js';
-import { fbm, hash, sstep, cnv, sandTex, dotTex, nafud, nafudShader, WIND, saduBand, bannerTex, woolTex, tuft, rippleTex, pondTex } from './sand.js';
+import { fbm, hash, sstep, cnv, sandTex, dotTex, nafud, nafudShader, WIND, saduBand, bannerTex, woolTex, tuft, rippleTex, pondTex, sideView } from './sand.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { audioInit, caravanFrame, sfx, audioMute, audioMuted } from './audio.js';
 
@@ -567,6 +567,7 @@ function camFrame(dt, len) {
   const f = 1 - Math.exp(-dt * k);
   R.camPos.lerp(pos, f); R.camLook.lerp(look, f);
   cam.position.copy(R.camPos); cam.lookAt(R.camLook);
+  const w = R.host.clientWidth, h = R.host.clientHeight; if (sideView(w, h)) cam.setViewOffset(w, h, w * (S.mode === 'title' ? .27 : .22), 0, w, h); else if (cam.view && cam.view.enabled) cam.clearViewOffset();
 }
 function unmount() { if (!R) return; R.paused = true; }
 window.RH3D = { mount, setState, unmount, sfx: n => { try { sfx(n); } catch (e) { } }, mute: audioMute, muted: audioMuted };

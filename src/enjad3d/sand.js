@@ -95,4 +95,6 @@ function rippleTex() {
 }
 function pondTex() { const t = new THREE.CanvasTexture(cnv(256, 256, (g) => { const r = g.createRadialGradient(128, 128, 20, 128, 128, 128); r.addColorStop(0, 'rgba(10,66,78,.97)'); r.addColorStop(.5, 'rgba(20,104,110,.94)'); r.addColorStop(.7, 'rgba(64,150,140,.8)'); r.addColorStop(.8, 'rgba(130,180,150,.5)'); r.addColorStop(1, 'rgba(150,180,140,.25)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); })); t.colorSpace = THREE.SRGBColorSpace; return t; }
 
+/* الجوال ممسوك بالعرض: اللوحة على اليمين، فنزيح المشهد لليسار (نفس الشرط في style.css) */
+export const sideView = (w, h) => w > h && w >= 540 && h <= 520;
 export { hash, vnoise, fbm, sstep, duneH, WIND, nafud, nafudShader, cnv, sandTex, dotTex, saduBand, bannerTex, woolTex, tuft, rippleTex, pondTex };
