@@ -126,6 +126,26 @@ def questions(br):
     return cats, bank, wrong, grp
 
 
+def tiny(path):
+    """نسخة مصغّرة جداً من الغلاف (أقل من نص كيلو) تنحط داخل الصفحة وتبان لين يوصل الغلاف."""
+    cache = path[:-5] + '.tiny'
+    h = hashlib.sha1(rd(path, 'rb')).hexdigest()[:10]
+    if os.path.exists(cache):
+        old, data = rd(cache).split(' ', 1)
+        if old == h:
+            return data
+    import io
+    from PIL import Image
+    im = Image.open(path).convert('RGB')
+    im.thumbnail((28, 28), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, 'WEBP', quality=45, method=6)
+    data = 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
+    with open(cache, 'w') as f:
+        f.write(h + ' ' + data)
+    return data
+
+
 def build():
     br = json.loads(rd(os.path.join(BRAND, 'brand.json')))
     cats, bank, wrong, grp = questions(br)
@@ -179,15 +199,18 @@ def build():
             'c': '%s-assets' % br.get('cache', br['id'])}
     ef = os.path.join(OUT, 'edits.json')
     pube = 'var PUBE=%s;\n' % js(json.loads(rd(ef))) if os.path.exists(ef) else ''
+    covt = {k: tiny(os.path.join(covd, k + '.webp')) for k in covids}
     pages = {}
     for name, online in (('index.html', True), ('offline.html', False)):
-        covmap = {k: ('covers/%s.webp' % k if online else 'data:image/webp;base64,' + b64(os.path.join(covd, k + '.webp'))) for k in covids}
+        covmap = {k: ('covers/%s.webp?v=%s' % (k, assets['covers/%s.webp' % k]) if online else 'data:image/webp;base64,' + b64(os.path.join(covd, k + '.webp'))) for k in covids}
         catmap = {chr(int(k[1:], 16)): ('catimg/%s.webp' % k if online else 'data:image/webp;base64,' + b64(os.path.join(catd, k + '.webp'))) for k in catids}
-        body = ('var OFFA=%s;\n' % js(offa) if online else '') + pube + 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var BR=%s;\n' % js(BR) + ('' if online else 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + app.replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
+        body = ('var OFFA=%s;\nvar COVT=%s;\n' % (js(offa), js(covt)) if online else '') + pube + 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var BR=%s;\n' % js(BR) + ('' if online else 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + app.replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
         meta = ''
         if online:
             meta = (rd(head_extra) if os.path.exists(head_extra) else '') + \
                 '<link rel="manifest" href="manifest.json">\n<meta name="theme-color" content="#070a0d">\n<link rel="apple-touch-icon" href="icon-192.png">\n'
+            # أغلفة أول شاشة تنزل مع الصفحة نفسها، ما تنتظر لين تكتمل
+            meta += ''.join('<link rel="preload" as="image" fetchpriority="high" href="%s">\n' % covmap[k] for k in ('sj', 'hex', 'rank', 'sj_w') if k in covmap)
         pages[name] = ('<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
                        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
                        '<title>%s</title>\n'

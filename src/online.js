@@ -8,7 +8,7 @@
 (function(){
  if(window.claude&&window.claude.use)return;
  window.addEventListener("hashchange",function(){location.reload();});
- try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="127.0.0.1"))navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
+ try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="127.0.0.1"))setTimeout(function(){(window.covReady||function(f){f();})(function(){navigator.serviceWorker.register("sw.js").catch(function(){});});},0);}catch(e){}/* بعد أغلفة الألعاب، عشان ما يزاحمها على النت */
  var BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt","wss://test.mosquitto.org:8081/mqtt"];
  try{var qb=new URLSearchParams(location.search).get("broker");if(qb)BROKERS=qb.split(",");}catch(e){}
  /* فاير بيس: إذا الهوية فيها عنوان قاعدة (BR.fb) نستخدمها بدل الوسطاء العامين. ?fb=0 يرجّع القديم، و?fb=عنوان للتجربة */

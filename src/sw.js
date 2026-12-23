@@ -26,7 +26,7 @@ self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(func
 self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url);
  var p=u.origin===location.origin?rel(r.url):null;
  if(p!==null&&Object.prototype.hasOwnProperty.call(AH,p)){var key=SCOPE+p;e.respondWith(caches.open(A).then(function(a){return a.match(key).then(function(m){if(m&&m.headers.get("x-wh")===AH[p])return m;
-   return fetch(fresh(key)).then(function(res){if(res&&res.ok){var cp=res.clone();return putA(a,key,cp,AH[p]).catch(function(){}).then(function(){return res;});}return res;},function(){return m||Response.error();});});}));return;}
+   return fetch(key+"?v="+AH[p]).then(function(res){if(res&&res.ok){var w=putA(a,key,res.clone(),AH[p]).catch(function(){});/* الصور تنعرض فوراً وتتخزن على راحتها */if(r.destination==="image"){try{e.waitUntil(w);}catch(_){}return res;}return w.then(function(){return res;});}return res;},function(){return m||Response.error();});});}));return;}
  var EXT=/^api\.(alquran\.cloud|quran\.com)$/.test(u.hostname)||/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)||u.hostname==="cdnjs.cloudflare.com";
  if(EXT){e.respondWith(caches.open(A).then(function(a){return a.match(r).then(function(m){if(m)return m;return fetch(r).then(function(res){if(res&&(res.ok||res.type==="opaque"))a.put(r,res.clone());return res;});});}));return;}
  if(u.origin!==location.origin)return;
