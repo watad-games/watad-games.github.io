@@ -80,11 +80,11 @@ function paintMat(hex, g, mt) {
   m.onBeforeCompile = sh => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vLy;' + (g ? '\nattribute float carY;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvLy = ' + (g ? 'carY' : 'position.y') + ';');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLy;')
-      .replace('#include <color_fragment>', '#include <color_fragment>\nfloat dust = smoothstep(1.0, .4, vLy) * .45;\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62,.45,.29), dust);')
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .95, smoothstep(1.05, .42, vLy));')
+      .replace('#include <color_fragment>', '#include <color_fragment>\nfloat dust = smoothstep(.72, .28, vLy) * ' + (mt ? '.07' : '.2') + ';\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62,.45,.29), dust);')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .95, smoothstep(.72, .28, vLy) * .5);')
       .replace('#include <clearcoat_normal_fragment_begin>', '#include <clearcoat_normal_fragment_begin>');
   };
-  m.customProgramCacheKey = () => g ? 'dustg' : 'dust';
+  m.customProgramCacheKey = () => (g ? 'dustg' : 'dust') + (mt ? 'm' : '');
   return MAT[k] = m;
 }
 function baseMats() {
@@ -97,6 +97,13 @@ function baseMats() {
   const tt = treadTex(); tt.repeat.set(1, 6);
   MAT.tire = new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: .95, map: tt });
   MAT.tireSide = new THREE.MeshStandardMaterial({ color: 0x161616, roughness: .9 });
+  MAT.rubber = new THREE.MeshStandardMaterial({ color: 0x1d1d1e, roughness: .86, envMapIntensity: .5 });
+  MAT.rimIn = new THREE.MeshStandardMaterial({ color: 0x2b2d30, roughness: .6, metalness: .6, side: THREE.DoubleSide });
+  MAT.rimSil = new THREE.MeshStandardMaterial({ color: 0xb4b8bd, roughness: .34, metalness: .85 });
+  MAT.rimGun = new THREE.MeshStandardMaterial({ color: 0x5d6166, roughness: .36, metalness: .85 });
+  MAT.rimBlk = new THREE.MeshStandardMaterial({ color: 0x24262a, roughness: .38, metalness: .7 });
+  MAT.tailR = new THREE.MeshPhysicalMaterial({ color: 0x7d0b0e, emissive: 0x5a0508, emissiveIntensity: .35, roughness: .22, clearcoat: 1, clearcoatRoughness: .05 });
+  MAT.disc = new THREE.MeshStandardMaterial({ color: 0x55585c, roughness: .45, metalness: .85 });
   MAT.head = new THREE.MeshStandardMaterial({ color: 0xf4f1e6, emissive: 0xfff2c4, emissiveIntensity: .25, roughness: .1, metalness: .3 });
   MAT.tail = new THREE.MeshStandardMaterial({ color: 0x8a0d10, emissive: 0xff1a1a, emissiveIntensity: .35, roughness: .2 });
   MAT.amber = new THREE.MeshStandardMaterial({ color: 0xd98a1a, emissive: 0xff9a1a, emissiveIntensity: .2, roughness: .2 });
@@ -110,25 +117,25 @@ function baseMats() {
    كل موديل: طول، عرض، عجلات، شكل الهيكل السفلي، الكابينة، النوافذ، وإضافات. المحور x للأمام. */
 const MODELS = [
   /* موديلات حقيقية (GLB) يحمّلها اللاعب عند الحاجة: الطول 4.8 م، المقدمة نحو +x */
-  { id: 'patrol', glb: 'enjad-cars/patrol.glb', W: 1.85, r: .43, wx: [-1.4, 1.45], ar: .5, front: 2.4, rear: -2.4, wcut: { '@mesh_8': 'alloy' } },
-  { id: 'pajero', glb: 'enjad-cars/pajero.glb', mats: { '@mesh_0': 'tire', '@mesh_21': 'alloy' }, cut: { '@mesh_21': [.385, 'tireSide'] }, W: 1.88, r: .44, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'lc', glb: 'enjad-cars/lc200.glb', W: 1.95, r: 0.42, wx: [-1.27, 1.49], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'fortuner', glb: 'enjad-cars/fortuner.glb', sm: 60, mt: 1, W: 1.9, r: .45, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4,
+  { id: 'patrol', glb: 'enjad-cars/patrol.glb', mats: { '@mesh_0': 'chrome' }, whl: { s: 'six', ri: .62 }, W: 1.85, r: .43, wx: [-1.4, 1.45], ar: .5, front: 2.4, rear: -2.4, wcut: { '@mesh_8': 'alloy' } },
+  { id: 'pajero', glb: 'enjad-cars/pajero.glb', whl: { s: 'six2', ri: .66 }, W: 1.88, r: .415, wx: [-1.095, 1.63], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'lc', glb: 'enjad-cars/lc200.glb', whl: { s: 'five2', ri: .62 }, W: 1.95, r: 0.42, wx: [-1.27, 1.49], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'fortuner', glb: 'enjad-cars/fortuner.glb', mt: 1, whl: { s: 'six2', ri: .64, m: 'rimGun' }, W: 1.9, r: .45, wx: [-1.4, 1.4], ar: .5, front: 2.4, rear: -2.4,
     mats: {"Material.005":"paint","Material_20.001":"paint","Material_4.001":"trim","glass.003":"glass","Material_8.001":"glass","Aluminum Polished":"alloy","RimMaterial":"alloy","esr cs1 gloss black":"alloy","Car rubber wheel":"tire","paint":"alloy","paint.004":"alloy","glass":"head"} },
-  { id: 'hilux', glb: 'enjad-cars/hilux.glb', W: 1.85, r: .4, wx: [-1.4, 1.6], ar: .5, front: 2.55, rear: -2.55 },
+  { id: 'hilux', glb: 'enjad-cars/hilux.glb', whl: { s: 'six2', ri: .66 }, W: 1.85, r: .4, wx: [-1.4, 1.6], ar: .5, front: 2.55, rear: -2.55 },
   { id: 'fj', glb: 'enjad-cars/fj.glb', W: 1.95, r: .46, wx: [-1.44, 1.49], ar: .5, front: 2.3, rear: -2.3 },
-  { id: 'tacoma', glb: 'enjad-cars/tacoma.glb', W: 1.9, r: .4, wx: [-1.38, 1.72], ar: .5, front: 2.5, rear: -2.5 },
+  { id: 'tacoma', glb: 'enjad-cars/tacoma.glb', whl: { s: 'six2', ri: .63, m: 'rimBlk' }, W: 1.9, r: .4, wx: [-1.38, 1.72], ar: .5, front: 2.5, rear: -2.5 },
   { id: 'gclass', glb: 'enjad-cars/gclass.glb', W: 1.95, r: .43, wx: [-1.33, 1.6], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'prado', glb: 'enjad-cars/prado.glb', W: 1.95, r: 0.38, wx: [-1.3, 1.45], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'tahoe', glb: 'enjad-cars/tahoe.glb', W: 1.9, r: 0.38, wx: [-1.31, 1.45], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'prado', glb: 'enjad-cars/prado.glb', whl: { s: 'six', ri: .63 }, W: 1.95, r: 0.38, wx: [-1.3, 1.45], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'tahoe', glb: 'enjad-cars/tahoe.glb', whl: { s: 'five2', ri: .63, z: .8 }, W: 1.9, r: 0.38, wx: [-1.31, 1.45], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'raptor', glb: 'enjad-cars/raptor.glb', W: 1.95, r: 0.355, wx: [-1.37, 1.63], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'yukon', glb: 'enjad-cars/yukon.glb', W: 1.96, r: .45, wx: [-1.45, 1.42], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'suburban', glb: 'enjad-cars/suburban.glb', W: 1.7, r: 0.345, wx: [-1.23, 1.6], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'yukon', glb: 'enjad-cars/yukon.glb', mats: { tire_01: 'rubber' }, W: 1.96, r: .335, wx: [-1.27, 1.605], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'suburban', glb: 'enjad-cars/suburban.glb', whl: { s: 'five', ri: .6 }, W: 1.7, r: 0.345, wx: [-1.23, 1.6], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'sierra', glb: 'enjad-cars/sierra.glb', W: 1.64, r: 0.33, wx: [-1.53, 1.6], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'silverado', glb: 'enjad-cars/silverado.glb', W: 1.72, r: 0.36, wx: [-1.44, 1.63], ar: .5, front: 2.4, rear: -2.4 },
+  { id: 'silverado', glb: 'enjad-cars/silverado.glb', whl: { s: 'five2', ri: .62, m: 'rimGun', z: .73 }, W: 1.72, r: 0.36, wx: [-1.44, 1.63], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'defender', glb: 'enjad-cars/defender.glb', W: 1.89, r: 0.39, wx: [-1.3, 1.57], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'dargo', glb: 'enjad-cars/dargo.glb', W: 1.93, r: 0.38, wx: [-1.4, 1.425], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'pathfinder', glb: 'enjad-cars/pathfinder.glb', W: 1.9, r: 0.41, wx: [-1.29, 1.6], ar: .5, front: 2.4, rear: -2.4 }
+  { id: 'pathfinder', glb: 'enjad-cars/pathfinder.glb', whl: { s: 'six', ri: .64 }, W: 1.9, r: 0.41, wx: [-1.29, 1.6], ar: .5, front: 2.4, rear: -2.4 }
 ];
 /* تحميل الموديلات الحقيقية مرة واحدة والاحتفاظ بها */
 let AOT = null, AOM = null;
@@ -208,6 +215,8 @@ function skinGLB(root, hex, M) {
     if (k === 'paint' || (!k && nm === 'paint')) { carY(o, root); o.material = paintMat(hex, true, M && M.mt); const w = M && M.wcut && M.wcut['@' + o.name]; if (w) splitW(o, root, M, o.material, w); }
     else if (k && MAT[k]) { o.material = MAT[k]; const c = M.cut && M.cut['@' + o.name]; if (c) splitZ(o, c[0], k, c[1]); }
     else if (nm === 'glass') { o.material = MAT.glass; }
+    else if (nm === 'tire') { o.material = MAT.rubber; }
+    else if (nm === 'tail') { o.material = MAT.tailR; }
     else if (o.material) {
       const m = o.material; if (m.transmission) m.transmission = 0; if (m.opacity < 1 && m.transparent) { m.depthWrite = false; }
       if ('envMapIntensity' in m) m.envMapIntensity = 1;
@@ -243,14 +252,58 @@ function splitWheels(inst, M) {
     }
   }
   if (!M.wh) return out;
-  M.wh.forEach(c => { const st = new THREE.Group(), sp = new THREE.Group(); st.position.set(c.x, c.y, c.z); st.add(sp); out.push({ st, sp, front: c.front }); });
+  M.wh.forEach(c => { const st = new THREE.Group(), sp = new THREE.Group(); st.position.set(c.x, c.y, M.whl && M.whl.z ? M.whl.z * c.sg : c.z); st.add(sp); out.push({ st, sp, front: c.front }); if (M.whl) sp.add(wheelGLB(M, c)); });
   meshes.forEach(o => {
     const W4 = o.geometry.userData.wh; if (!W4 || !W4.slice(1).some(Boolean)) return;
     const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
-    for (let k = 0; k < 4; k++) if (W4[k + 1]) { const w = new THREE.Mesh(W4[k + 1], o.material), c = M.wh[k]; w.castShadow = o.castShadow; w.matrixAutoUpdate = false; w.matrix.makeTranslation(-c.x, -c.y, -c.z).multiply(m); out[k].sp.add(w); }
+    if (!M.whl) for (let k = 0; k < 4; k++) if (W4[k + 1]) { const w = new THREE.Mesh(W4[k + 1], o.material), c = M.wh[k]; w.castShadow = o.castShadow; w.matrixAutoUpdate = false; w.matrix.makeTranslation(-c.x, -c.y, -c.z).multiply(m); out[k].sp.add(w); }
     if (W4[0]) o.geometry = W4[0]; else o.visible = false;
   });
   return out;
+}
+/* عجلة كاملة (كفر وجنط وفحمات) للموديلات اللي عجلاتها الأصلية مكسّرة أو غير واقعية.
+   نصف القطر ١ والمركز في الصفر والوجه الظاهر نحو +z، ثم نكبّرها على مقاس السيارة */
+const WPART = {};
+function spokes(st, ri, z0) {
+  /* كل ذراع لوح مستوٍ له حواف مدوّرة، يبدأ من السرّة ويطلع مع ميلان خفيف لحافة الجنط */
+  const o = [], r0 = .1, r1 = ri - .02, T = Math.PI * 2;
+  const bar = (a, w0, w1, sk) => {
+    const s = new THREE.Shape(), tx = Math.cos(sk) * r1, ty = Math.sin(sk) * r1, L = Math.hypot(tx - r0, ty), ux = (tx - r0) / L, uy = ty / L, p = (d, w) => [r0 + ux * d - uy * w, uy * d + ux * w];
+    s.moveTo(...p(0, -w0)); s.lineTo(...p(L * .55, -(w0 * .55 + w1 * .45) * .86)); s.lineTo(...p(L, -w1)); s.lineTo(...p(L, w1)); s.lineTo(...p(L * .55, (w0 * .55 + w1 * .45) * .86)); s.lineTo(...p(0, w0)); s.closePath();
+    let g = new THREE.ExtrudeGeometry(s, { depth: .045, bevelEnabled: true, bevelThickness: .026, bevelSize: .015, bevelSegments: 3, steps: 1 });
+    g.deleteAttribute('uv'); g.translate(0, 0, z0 - .071); g.applyMatrix4(new THREE.Matrix4().makeShear(0, .1, 0, 0, 0, 0)); g.rotateZ(a); g.computeVertexNormals(); o.push(g.index ? g.toNonIndexed() : g);
+  };
+  const n = st === 'five' || st === 'five2' ? 5 : 6;
+  for (let k = 0; k < n; k++) { const a = k * T / n + T / 4;
+    if (st === 'five2') { bar(a, .036, .036, .2); bar(a, .036, .036, -.2); }
+    else if (st === 'six2') { bar(a, .032, .032, .16); bar(a, .032, .032, -.16); }
+    else if (st === 'five') bar(a, .075, .115, 0);
+    else bar(a, .06, .085, 0); }
+  return o;
+}
+function wheelParts(st, ri) {
+  const key = st + ri; if (WPART[key]) return WPART[key];
+  const V2 = THREE.Vector2, lathe = (pr, n) => new THREE.LatheGeometry(pr.map(p => new V2(p[0], p[1])), n).rotateX(Math.PI / 2), hw = .31, flat = g => { const q = g.index ? g.toNonIndexed() : g; Object.keys(q.attributes).forEach(k => { if (k !== 'position' && k !== 'normal') q.deleteAttribute(k); }); return q; };
+  /* الكفر: جدار منفوخ شوي، كتف مدوّر، ومداس فيه خطوط */
+  const pr = [[ri - .015, -hw * .8], [ri + .03, -hw * .92], [ri + (1 - ri) * .45, -hw], [.93, -hw * .97], [.975, -hw * .86], [.99, -hw * .72]];
+  [-.36, .02, .4].forEach(z => pr.push([.992, z * hw - .02 - hw * .03], [.965, z * hw - .015 - hw * .03], [.965, z * hw + .015 - hw * .03], [.992, z * hw + .02 - hw * .03]));
+  pr.push([.99, hw * .72], [.975, hw * .86], [.93, hw * .97], [ri + (1 - ri) * .45, hw], [ri + .03, hw * .92], [ri - .015, hw * .8]);
+  const tyre = [flat(lathe(pr, 56))];
+  for (let k = 0; k < 44; k++) [1, -1].forEach(sg => { const b = new THREE.BoxGeometry(.05, .085, hw * .34); b.translate(.957, 0, sg * hw * .8); b.rotateZ((k + (sg > 0 ? 0 : .5)) * Math.PI * 2 / 44); tyre.push(flat(b)); });
+  /* حافة الجنط والبرميل الداخلي */
+  const lip = flat(lathe([[ri - .075, hw * .66], [ri - .035, hw * .8], [ri - .02, hw * .93], [ri + .012, hw * .95], [ri + .018, hw * .86], [ri - .01, hw * .8]].reverse(), 56));
+  const barrel = flat(lathe([[ri - .01, hw * .85], [ri - .06, hw * .6], [ri - .08, -hw * .1], [ri - .05, -hw * .85]], 40));
+  const back = flat(new THREE.CircleGeometry(ri - .06, 40).translate(0, 0, -hw * .35));
+  const sp = spokes(st, ri, hw * .62);
+  const hub = flat(lathe([[0, hw * .62 + .062], [.075, hw * .62 + .06], [.095, hw * .62 + .045], [.1, hw * .62 + .02], [.17, hw * .62 + .016], [.195, hw * .62 - .005], [.2, hw * .3]].reverse(), 36));
+  const nuts = []; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + .5; nuts.push(flat(new THREE.CylinderGeometry(.017, .02, .03, 6).rotateX(Math.PI / 2).translate(Math.cos(a) * .138, Math.sin(a) * .138, hw * .62 + .028))); }
+  const disc = [flat(new THREE.CylinderGeometry(ri * .72, ri * .72, .03, 40).rotateX(Math.PI / 2).translate(0, 0, hw * .02))];
+  return WPART[key] = { tyre: mergeGeometries(tyre), dark: mergeGeometries([barrel, back]), rim: mergeGeometries([lip, ...sp, hub]), chrome: mergeGeometries(nuts), disc: mergeGeometries(disc) };
+}
+function wheelGLB(M, c) {
+  const w = M.whl, P = wheelParts(w.s, w.ri || .64), g = new THREE.Group(), R = w.r || c.R; g.scale.set(R, R, R * (w.w || 1)); if (c.sg < 0) g.rotation.y = Math.PI;
+  [['tyre', 'rubber'], ['dark', 'rimIn'], ['rim', w.m || 'rimSil'], ['chrome', 'chrome'], ['disc', 'disc']].forEach(([k, m]) => { const o = new THREE.Mesh(P[k], MAT[m]); o.castShadow = k === 'tyre' || k === 'rim'; g.add(o); });
+  return g;
 }
 function attachGLB(body, M, hex) {
   const put = () => { const e = GLB[M.id]; if (!e || !e.scene) return; const inst = e.scene.clone(true); skinGLB(inst, hex, M); const gw = splitWheels(inst, M); body.add(inst); gw.forEach(w => body.parent.add(w.st)); body.userData.gw = gw; };
