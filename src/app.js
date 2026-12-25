@@ -1003,6 +1003,7 @@ function flSave(){try{localStorage.setItem(FLK,JSON.stringify(FL));}catch(e){}}
 function qInfo(k,s){try{
  if(typeof s==="string"){var r=Q(s);return r?{q:r[1],a:r[2],id:s}:null;}
  if(!s||!s.length)return null;var p=k.charAt(0);
+ if(k.indexOf("sm")===0)return {q:s[0].replace("____","....."),a:s[1]};
  if(p==="t")return {q:s[0],a:s[1]?"صح":"خطأ"};
  if(p==="w")return {q:"من أنا؟ "+(s[2]||[]).join("، "),a:s[0]};
  if(p==="k")return {q:"وش يجمع: "+(s[1]||[]).join("، ")+"؟",a:s[0]};
@@ -1114,8 +1115,8 @@ function vLobby(){
 /* ===== المؤقت العام ===== */
 function hnow(){var w=window.WSHIM;return Date.now()+((w&&w.toff)?w.toff():0);}
 function secs(at,t){return Math.max(0,Math.round(t*(G.tmul||1))-Math.floor((hnow()-at)/1000));}
-function tActive(){return (G.v==="xmm"&&G.mm.st==="show")||(G.v==="sa"&&G.sa.phase==="day"&&G.sa.dt>0&&!(L.presenter&&!L.tv))||genActive()||(G.v==="ka"&&G.ka.q&&!G.ka.rev&&G.ka.t>0&&hnow()>=G.ka.qAt)||(G.v==="ld"&&G.ld.call&&G.ld.st==="q")||(G.v==="sj"&&G.sj.cur&&G.sj.phase!=="rev"&&sjT()>0)||(G.v==="tf"&&G.tf.on&&G.tf.i>=0&&!G.tf.rev&&G.tf.t>0)||(G.v==="ct"&&G.ct.st==="go"&&G.ct.t>0)||(G.v==="ih"&&G.ih.on&&!G.ih.rev&&G.ih.t>0)||(G.v==="tb"&&G.tb.st==="go"&&G.tb.t>0)||(G.v==="bl"&&G.bl.st==="go"&&G.bl.t>0);}
-function tLeft(){if(G.v==="xmm"&&G.mm.st==="show")return secs(G.mm.at,G.mm.t);if(G.v==="sa")return secs(G.sa.dayAt,G.sa.dt);if(genActive())return genLeft();if(G.v==="ka")return secs(G.ka.qAt,G.ka.t);if(G.v==="ld"&&G.ld.call)return secs(G.ld.qAt,30);if(G.v==="sj")return sjLeft();if(G.v==="tf")return secs(G.tf.qAt,G.tf.t);if(G.v==="ct")return secs(G.ct.qAt,G.ct.t);if(G.v==="ih")return secs(G.ih.qAt,G.ih.t);if(G.v==="tb")return secs(G.tb.qAt,G.tb.t);if(G.v==="bl")return secs(G.bl.qAt,G.bl.t);return 0;}
+function tActive(){return (G.v==="xmm"&&G.mm.st==="show")||(G.v==="sa"&&G.sa.phase==="day"&&G.sa.dt>0&&!(L.presenter&&!L.tv))||genActive()||(G.v==="ka"&&G.ka.q&&!G.ka.rev&&G.ka.t>0&&hnow()>=G.ka.qAt)||(G.v==="ld"&&G.ld.call&&G.ld.st==="q")||(G.v==="sj"&&G.sj.cur&&G.sj.phase!=="rev"&&sjT()>0)||(G.v==="tf"&&G.tf.on&&G.tf.i>=0&&!G.tf.rev&&G.tf.t>0)||(G.v==="ct"&&G.ct.st==="go"&&G.ct.t>0)||(G.v==="ih"&&G.ih.on&&!G.ih.rev&&G.ih.t>0)||(G.v==="tb"&&G.tb.st==="go"&&G.tb.t>0)||(G.v==="bl"&&G.bl.st==="go"&&G.bl.t>0)||(G.v==="xsm"&&smTick());}
+function tLeft(){if(G.v==="xmm"&&G.mm.st==="show")return secs(G.mm.at,G.mm.t);if(G.v==="sa")return secs(G.sa.dayAt,G.sa.dt);if(genActive())return genLeft();if(G.v==="ka")return secs(G.ka.qAt,G.ka.t);if(G.v==="ld"&&G.ld.call)return secs(G.ld.qAt,30);if(G.v==="sj")return sjLeft();if(G.v==="tf")return secs(G.tf.qAt,G.tf.t);if(G.v==="ct")return secs(G.ct.qAt,G.ct.t);if(G.v==="ih")return secs(G.ih.qAt,G.ih.t);if(G.v==="tb")return secs(G.tb.qAt,G.tb.t);if(G.v==="bl")return secs(G.bl.qAt,G.bl.t);if(G.v==="xsm")return secs(G.sm.qAt,smT());return 0;}
 function fmtClock(l){if(l<60)return ar(l);var mm=Math.floor(l/60),ss=l%60;return ar(mm)+":"+ar(ss<10?"0"+ss:ss);}
 function fmtDur(t){if(!t)return "بدون وقت";if(t<60)return ar(t)+" ثانية";var mm=Math.floor(t/60),ss=t%60;return (mm===1?"دقيقة":mm===2?"دقيقتين":ar(mm)+(mm<=10?" دقائق":" دقيقة"))+(ss?" و"+ar(ss)+" ثانية":"");}
 function tmHtml(){var l=tLeft();return '<div class="tl'+(l<=5?' hot':'')+'" id="tm">'+(l>0?fmtClock(l):"انتهى الوقت ⏰")+'</div>';}
@@ -1482,6 +1483,7 @@ function sayText(){var v=G.v,r;
  if(v==="ka"&&G.ka.q&&!G.ka.rev){r=Q(G.ka.q);return r?r[1]:"";}
  if(v==="ld"&&G.ld.on&&G.ld.q&&G.ld.st==="q"){r=Q(G.ld.q);return r?r[1]:"";}
  if(v==="rh"&&G.rh.q&&G.rh.st==="q"){r=Q(G.rh.q);return r?r[1]:"";}
+ if(v==="xsm"&&G.sm.on&&G.sm.st==="write"&&smQ())return smQ()[0].replace("____"," فراغ ");
  return "";}
 function ttsWatch(){if(!L.tts||L.mode==="player")return;var t=sayText();if(t&&t!==LASTSAY){LASTSAY=t;say(t);}else if(!t)LASTSAY="";}
 
@@ -1585,8 +1587,8 @@ function more2Act(a,el,v,t){
 var TMDEF={auction:30,mystery:30,luck:30,crime:30,lugha:45,sahaba:20,scramble:30,qcomplete:30,qsurah:30,qaround:30,rank:60,where:30,hex:20,feud:45,whoami:30,link:30,num:30,proverb:20};
 var TMOPT=[0,5,10,15,20,30,45,60,90,120,180,300,600];
 function tmStep(t,d){var st=t<60?5:t<180?15:30;if(d<0&&t<=60&&t>5)st=5;if(d<0&&t>60&&t<=180)st=15;var n=t+d*st;if(!t&&d>0)n=5;return Math.max(5,Math.min(600,n));}
-function gameOfView(){var v=G.v;return {au:"auction",mw:"mystery",qc:"qcomplete",qs:"qsurah",qa:"qaround",q:"rank",hub:"rank",wh:"where",hx:"hex",fd:"feud",wm:"whoami",lk:"link",nm:"num",pv:"proverb",xlg:"lugha",xsh:"sahaba",xsc:"scramble",xlc:"luck",xcr:"crime",sj:"sj",tf:"tf",ct:"count",ih:"ihj",tb:"taboo",bl:"blitz"}[v]||"";}
-function tmOwn(g){return {sj:[G.sj,"t"],tf:[G.tf,"t"],count:[G.ct,"t"],ihj:[G.ih,"t"],taboo:[G.tb,"t"],blitz:[G.bl,"t"]}[g]||null;}
+function gameOfView(){var v=G.v;return {au:"auction",mw:"mystery",qc:"qcomplete",qs:"qsurah",qa:"qaround",q:"rank",hub:"rank",wh:"where",hx:"hex",fd:"feud",wm:"whoami",lk:"link",nm:"num",pv:"proverb",xlg:"lugha",xsh:"sahaba",xsc:"scramble",xlc:"luck",xcr:"crime",sj:"sj",tf:"tf",ct:"count",ih:"ihj",tb:"taboo",bl:"blitz",xsm:smTick()?"sem":""}[v]||"";}
+function tmOwn(g){return {sj:[G.sj,"t"],tf:[G.tf,"t"],count:[G.ct,"t"],ihj:[G.ih,"t"],taboo:[G.tb,"t"],blitz:[G.bl,"t"],sem:[G.sm,G.sm&&G.sm.st==="vote"?"vt":"t"]}[g]||null;}
 function tmGet(g){var o=tmOwn(g);if(o)return o[0][o[1]]||0;G.tmx=G.tmx||{};return G.tmx[g]!=null?G.tmx[g]:(TMDEF[g]||0);}
 function tmSet(g,v){var o=tmOwn(g);if(o){o[0][o[1]]=v;return;}G.tmx=G.tmx||{};G.tmx[g]=v;G.tmat=Date.now();}
 function genKey(){var k=genKey0();if(!k)return "";var bz=G.bz&&G.bz.round?":b"+G.bz.round+(G.bz.open?"o":"c"):"";return k+bz;}
@@ -1613,7 +1615,7 @@ function genLeft(){return secs(G.tmat||0,tmGet(gameOfView()));}
 function tmTouch(){var k=genKey();if(k!==G.tmk){G.tmk=k;G.tmat=Date.now();}}
 function tmRestart(){var g=gameOfView(),o=tmOwn(g),now=Date.now();
  if(!o){G.tmat=now;G.tmk=genKey();return;}
- if(g==="sj"){if(G.sj.cur)G.sj.qAt=now;}else if(g==="tf")G.tf.qAt=now;else if(g==="count")G.ct.qAt=now;else if(g==="ihj")G.ih.qAt=now;else if(g==="taboo")G.tb.qAt=now;else if(g==="blitz")G.bl.qAt=now;}
+ if(g==="sj"){if(G.sj.cur)G.sj.qAt=now;}else if(g==="tf")G.tf.qAt=now;else if(g==="count")G.ct.qAt=now;else if(g==="ihj")G.ih.qAt=now;else if(g==="taboo")G.tb.qAt=now;else if(g==="blitz")G.bl.qAt=now;else if(g==="sem")G.sm.qAt=now;}
 function tmCtl(sheet){var g=gameOfView();if(!g||L.mode==="player")return "";var t=tmGet(g),h='<span class="tmctl"><button class="sm'+(t?' g':'')+'" data-a="tmpop" title="المؤقت">⏱ '+(t?fmtClock(Math.round(t*(G.tmul||1))):'مقفل')+'</button>';
  if(L.tmpop&&!(G.v==="hx"&&G.hx.q&&!sheet))h+='<span class="tmpop"><b>⏱ مؤقت هذي اللعبة</b><span class="tmcust"><button class="sm" data-a="tmstep" data-v="-1">−</button><b>'+fmtDur(t)+'</b><button class="sm" data-a="tmstep" data-v="1">+</button></span><span class="tmopts">'+TMOPT.map(function(s){return '<button class="sm'+(s===t?' g':'')+'" data-a="tmset" data-v="'+s+'">'+(s?fmtDur(s):'⛔ إيقاف')+'</button>';}).join('')+'</span><small class="muted">من ٥ ثواني إلى ١٠ دقائق</small>'+(t?'<button class="sm" data-a="tmre">⟲ ابدأ العدّ من جديد</button>':'')+'</span>';
  return h+'</span>';}
@@ -2655,7 +2657,7 @@ function vLanding(){
  return '<div class="L3">'+h+'</div>';}
 
 /* ---------- السهرة الجاهزة ---------- */
-var PEST={auction:12,surv:10,bomb:10,mystery:15,fast:10,lugha:6,sahaba:6,scramble:6,luck:12,crime:8,memory:8,rank:8,hex:12,sj:15,feud:8,whoami:6,link:6,tf:6,num:6,proverb:5,blitz:6,ka:8,ihj:8,taboo:8,count:6,journey:12,qcomplete:8,qsurah:6,where:6,ladder:10};
+var PEST={sem:12,auction:12,surv:10,bomb:10,mystery:15,fast:10,lugha:6,sahaba:6,scramble:6,luck:12,crime:8,memory:8,rank:8,hex:12,sj:15,feud:8,whoami:6,link:6,tf:6,num:6,proverb:5,blitz:6,ka:8,ihj:8,taboo:8,count:6,journey:12,qcomplete:8,qsurah:6,where:6,ladder:10};
 function progBuild(mins){var phones=players().length>=2,isW=BR.allQuran!==false,pick=function(a){a=a.filter(function(g){return GAMES.some(function(x){return x.id===g;})&&(phones||["tf","ka","ihj"].indexOf(g)<0);});return a[Math.floor(Math.random()*a.length)];};
  var steps=[{g:"lobby"}],used={},tot=0;function add(g){if(!g||used[g])return false;used[g]=1;steps.push({g:g});tot+=PEST[g]||6;return true;}
  add(pick(["whoami","fast","link","tf"]));
@@ -4012,6 +4014,7 @@ var GAMES=[
  {id:"rank",e:"🏆",name:"لعبة الترتيب",desc:"رتّب العناصر وافتح الأغطية واكسب نقاط كل مركز",tags:["أسئلة","جماعي"]},
  {id:"hex",e:"🔤",name:"خلية الحروف",desc:"حتى ٦ فرق، كل فريق يربط حدّيه بإجابات تبدأ بالحرف",tags:["حروف","جماعي","جرس"]},
  {id:"sj",e:"❓",name:"سين جيم",desc:"لوحة فئات بأسئلة ٢٠٠ و٤٠٠ و٦٠٠ ووسائل مساعدة لكل فريق",tags:["أسئلة","جماعي","جرس"]},
+ {id:"sem",name:"السم المدسوس",desc:"معلومة غريبة ناقصتها كلمة: كل أسرة تدس جواب مزيّف يقنع الباقين، وبعدها يدوّرون الجواب الصحيح بين السموم",tags:["أسئلة","تحدي","جماعي","جوال"]},
  {id:"feud",e:"👨‍👩‍👧‍👦",name:BR.feud,desc:"خمّن أكثر إجابات الناس شيوعاً",tags:["استبيان","جماعي"]},
  {id:"where",e:"📖",name:"أين ذُكر في القرآن؟",desc:"يطلع حيوان أو حشرة، وأول فريق يذكر الآية يكسب نقطة",tags:["أسئلة","جرس"]},
  {id:"whoami",name:"من أنا؟",desc:"خمس تلميحات تنكشف وحدة وحدة، وكل ما عرفتوها بدري زادت نقاطكم",tags:["أسئلة","جرس"]},
@@ -4043,7 +4046,7 @@ var GAMES=[
 /* ألعاب لشخص واحد ما تطلع في وضع الفرق، وألعاب لها فئة في سين جيم */
 var SOLOG=["saalu","ladder"],SJG={proverb:"ظ",whoami:"ئ",num:"ء",link:"ؤ",where:"إ"};
 /* ألعاب تحتاج فرق: في الوضع الفردي نقدر نقسّم اللاعبين فرق مؤقتة لها */
-var TEAMG=["auction","madina","mystery","fast","lugha","sahaba","scramble","luck","crime","memory","enjad","hex","sj","feud","taboo","blitz","journey","count","rank","link","whoami","proverb","where","num"];
+var TEAMG=["sem","auction","madina","mystery","fast","lugha","sahaba","scramble","luck","crime","memory","enjad","hex","sj","feud","taboo","blitz","journey","count","rank","link","whoami","proverb","where","num"];
 var FILTERS=["الكل","قرآن","أسئلة","حروف","استبيان","تحدي","جماعي","جرس","جوال"];
 var KC=BR.kc,COL=BR.col;
 var D="٠١٢٣٤٥٦٧٨٩";
@@ -4063,7 +4066,7 @@ function lmap(){if(LMAP)return LMAP;LMAP={};allIds().forEach(function(id){var r=
 function srcTag(id,r){if(id.charAt(0)==="c")return '<span class="chip" style="background:var(--c3)">من أسئلتك</span> ';if(r[4]==="w")return '<span class="chip" style="background:var(--c2)">من أسئلة '+BR.name+'</span> ';return "";}
 
 /* ===== الحالة المشتركة G والمحلية L ===== */
-function freshG(){return {v:"setup",game:"rank",teams:[],players:8,open:{},cat:0,
+function freshG(){return {sm:smFresh(),v:"setup",game:"rank",teams:[],players:8,open:{},cat:0,
  wh:{d:[],cur:-1,rev:false},
  hx:{on:false,parts:[],n:0,order:[],cells:[],letters:[],pos:0,cur:-1,q:null,rev:false,over:-1,used:{},lv:"all"},
  sj:{on:false,cats:["ق","ن","ص","ج","ح","ب"],tm:[],po:-1,steal:false,turn:0,board:[],cur:null,phase:"",t:60,st:30,qAt:0,helps:[{},{}],pit:-1,used:{},sc:[0,0]},
@@ -4142,7 +4145,7 @@ try{eApply();}catch(e){}try{eFetch();}catch(e){}try{visPing();}catch(e){}
   db.collection("bank").onSnapshot(function(snap){CUSTOM=snap.docs.map(function(d){var x=d.data()||{};return {id:"c"+d.id,doc:d.id,row:[CATN[x.c]?x.c:subcat(x.c||"ث",String(x.q||"")),String(x.q||""),String(x.a||""),x.l||undefined,"c",[200,400,600].indexOf(x.v)>=0?x.v:400],w:!!x.w};});LMAP=null;render();},function(){});
  }).catch(function(){});
  cl.use("room").then(function(r){if(!r)return;ROOM=r;
-  r.onPeers(function(){try{rmCheck();}catch(e){}if(L.rc&&!L.tv)render();try{autoJoin();}catch(e){}try{teamPrefApply();}catch(e){}scanBuzz();try{bzFastCheck();}catch(e){}try{rxScan();}catch(e){}if(L.bzPanel||L.mode==="player"||G.bz.open||G.v==="tf"||G.v==="lobby"||G.v==="ih"||G.v==="nm"||G.v==="ka"||G.v==="ld"||G.v==="sa"||WATCH)render();},function(){ROOM=null;render();});
+  r.onPeers(function(){try{rmCheck();}catch(e){}if(L.rc&&!L.tv)render();try{autoJoin();}catch(e){}try{teamPrefApply();}catch(e){}scanBuzz();try{bzFastCheck();}catch(e){}try{rxScan();}catch(e){}if(L.bzPanel||L.mode==="player"||G.bz.open||G.v==="tf"||G.v==="lobby"||G.v==="ih"||G.v==="nm"||G.v==="ka"||G.v==="ld"||G.v==="sa"||G.v==="xsm"||WATCH)render();},function(){ROOM=null;render();});
   if(L.myTeam>=0)r.presence({team:L.myTeam,buzz:null,name:L.pname||null}).catch(function(){});
   if(REMOTE)r.presence({cid:myCid(),rm:1}).catch(function(){});
   render();}).catch(function(){});
@@ -4203,7 +4206,7 @@ function tvBar(){return evtBanner()+'<div class="tvbar">'+G.teams.map(function(t
 
 function tname(i){var t=G.teams[i];return (t&&t.n||"").trim()||((G.indiv?"اللاعب ":"الفريق ")+ar(i+1));}
 function addPts(i,v){if(!G.teams[i])return;G.teams[i].s+=v;rvPts(v);byAdd(i,v);}
-function gv(){return {auction:"au",surv:"xsv",bomb:"xbm",mystery:"mw",rank:"hub",where:"wh",hex:"hx",sj:"sj",feud:"fd",whoami:"wm",tf:"tf",link:"lk",count:"ct",ihj:"ih",taboo:"tb",num:"nm",proverb:"pv",blitz:"bl",ka:"ka",journey:"rh",enjad:"nj",madina:"md",ladder:"ld",ko:"ko",qcomplete:"qc",fast:"fq",qsurah:"qs",qaround:"qa",saalu:"sa",lugha:"xlg",sahaba:"xsh",scramble:"xsc",luck:"xlc",crime:"xcr",memory:"xmm"}[G.game]||"hub";}
+function gv(){return {auction:"au",surv:"xsv",bomb:"xbm",mystery:"mw",rank:"hub",where:"wh",hex:"hx",sj:"sj",feud:"fd",whoami:"wm",tf:"tf",link:"lk",count:"ct",ihj:"ih",taboo:"tb",num:"nm",proverb:"pv",blitz:"bl",ka:"ka",journey:"rh",enjad:"nj",madina:"md",ladder:"ld",ko:"ko",qcomplete:"qc",fast:"fq",qsurah:"qs",qaround:"qa",saalu:"sa",lugha:"xlg",sahaba:"xsh",scramble:"xsc",luck:"xlc",crime:"xcr",memory:"xmm",sem:"xsm"}[G.game]||"hub";}
 var app=document.getElementById("app");
 var tick=null;
 function focusKey(el){if(!el||!app.contains(el)||!/^(INPUT|TEXTAREA)$/.test(el.tagName))return null;var s=el.tagName.toLowerCase();for(var i=0;i<el.attributes.length;i++){var at=el.attributes[i];if(at.name.indexOf("data-")===0&&at.name!=="data-keep")s+='['+at.name+'="'+String(at.value).replace(/"/g,'\\"')+'"]';}return s===el.tagName.toLowerCase()?null:s;}
@@ -4257,8 +4260,8 @@ if(FX.on){try{fxBg();}catch(_){}document.addEventListener("pointermove",fxTilt,{
 document.addEventListener("pointerdown",fxRipple,{passive:true});
 /* ===== مسرح الألعاب: كل لعبة تاخذ الشاشة كاملة بمشهدها =====
    الدوال فوق ترسم محتوى اللعبة، وهنا يترتب: عنوان صغير ومؤقت، ثم المسرح، ثم الأزرار، ثم نقاط الفرق */
-var GXV={hub:"rank",q:"rank",wh:"where",hx:"hex",fd:"feud",wm:"whoami",lk:"link",tf:"tf",ct:"count",ih:"ihj",tb:"taboo",nm:"num",pv:"fast",xlg:"fast",xsh:"fast",xsc:"fast",qc:"fast",fq:"fast",bl:"blitz",ka:"ka",xsv:"surv",xbm:"bomb",ko:"ko",ld:"ladder",sa:"saalu",qs:"qsurah",qa:"qaround",mw:"mystery",au:"auction",xlc:"luck",xcr:"crime",xmm:"memory"};
-var GXSET='[data-a="tfgo"],[data-a="iht"],[data-a="tbteam"],[data-a="blteam"],[data-a="kan"],[data-a="svhow"],[data-a="bmgo"],[data-a="kogo"],[data-a="qgo"],[data-a="mwn"],[data-a="aumd"],.lcleg,[data-a="crf"],.mmintro,[data-a="hxm"],[data-a="ldgo"],[data-a="samode"]';
+var GXV={hub:"rank",q:"rank",wh:"where",hx:"hex",fd:"feud",wm:"whoami",lk:"link",tf:"tf",ct:"count",ih:"ihj",tb:"taboo",nm:"num",pv:"fast",xlg:"fast",xsh:"fast",xsc:"fast",qc:"fast",fq:"fast",bl:"blitz",ka:"ka",xsv:"surv",xbm:"bomb",ko:"ko",ld:"ladder",sa:"saalu",qs:"qsurah",qa:"qaround",mw:"mystery",au:"auction",xlc:"luck",xcr:"crime",xmm:"memory",xsm:"sem"};
+var GXSET='[data-a="tfgo"],[data-a="iht"],[data-a="tbteam"],[data-a="blteam"],[data-a="kan"],[data-a="svhow"],[data-a="bmgo"],[data-a="kogo"],[data-a="qgo"],[data-a="mwn"],[data-a="aumd"],.lcleg,[data-a="crf"],.mmintro,[data-a="hxm"],[data-a="ldgo"],[data-a="samode"],[data-a="smgo"]';
 /* زر فريق مباشر بنفس قالب النقاط */
 function awB(i,at,pt){return '<button class="aw" style="--c:'+COL[i%8]+';--ci:'+inkOn(COL[i%8])+'" '+at+'>'+emb(i)+'<b>'+esc(tname(i))+(G.v!=="au"?' <small class="pts">'+ar(G.teams[i].s||0)+'</small>':'')+'</b>'+(pt?'<i>'+pt+'</i>':'')+'</button>';}
 /* الفريق اللي عليه الدور الحين */
@@ -4349,7 +4352,7 @@ function renderInner(){
  var h="",v=G.v;
  if(v==="setup")h=vSetup();else if(v==="home")h=vHome();else if(v==="hub")h=vHub();else if(v==="q")h=vQ();
  else if(v==="win")h=vWin();else if(v==="wh")h=vWH();else if(v==="hx")h=vHX();else if(v==="sj")h=vSJ();else if(v==="fd")h=vFD();
- else if(v==="xlg")h=vLG();else if(v==="xsh")h=vSH();else if(v==="xsc")h=vSC();else if(v==="xlc")h=vLC();else if(v==="au")h=vAU();else if(v==="mw")h=vMW();else if(v==="xcr")h=vCR();else if(v==="xmm")h=vMM();else if(v==="xsv")h=vSV();else if(v==="xbm")h=vBM();
+ else if(v==="xlg")h=vLG();else if(v==="xsh")h=vSH();else if(v==="xsc")h=vSC();else if(v==="xlc")h=vLC();else if(v==="au")h=vAU();else if(v==="mw")h=vMW();else if(v==="xcr")h=vCR();else if(v==="xmm")h=vMM();else if(v==="xsv")h=vSV();else if(v==="xbm")h=vBM();else if(v==="xsm")h=vSM();
  else if(v==="wm")h=vWM();else if(v==="lk")h=vLK();else if(v==="tf")h=vTF();else if(v==="ct")h=vCT();else if(v==="lobby")h=vLobby();
  else if(v==="ih")h=vIH();else if(v==="tb")h=vTB();else if(v==="nm")h=vNM();else if(v==="pv")h=vPV();else if(v==="bl")h=vBL();
  else if(v==="qc"||v==="qs"||v==="qa")h=vQK(v);else if(v==="fq")h=vFQ();
@@ -4398,12 +4401,12 @@ function hero(sub){return '<div class="hero">'+logo()+'<h1 data-a="devtap">'+BR.
 function canLand(){return !!(window.WSHIM||(window.WSOLO&&!window.WOFFILE));}
 function startGame(id){swGame(id);G.v=gv();if(G.game==="where"&&G.wh.cur<0)wdraw();if(G.game==="feud"&&G.fd.cur<0)fdNext();if(G.game==="whoami"&&G.wm.cur<0)wmNext();if(G.game==="link"&&G.lk.cur<0)lkNext();if(G.game==="count"&&G.ct.cur<0)ctNext();if(G.game==="num"&&G.nm.cur<0)nmNext();if(G.game==="proverb"&&G.pv.cur<0)pvNext();}
 /* ---------- بطاقات الألعاب (ملصقات) ---------- */
-var GMETA={auction:["٢–٨ فرق",15,"#c08a2d","#3a1f0c","زايد واكسب"],surv:["أفراد أو أسر",10,"#0ea5e9","#0c4a6e","آخر واحد يبقى"],bomb:["أفراد أو أسر",10,"#ef4444","#450a0a","مرّرها قبل تنفجر"],madina:["٢–٨ فرق",25,"#d4a24c","#5b3a1a","ابنِ مدينتك"],mystery:["٢–٨ فرق",20,"#0e7490","#083344","كلمة سرية لكل أسرة"],fast:["فرق",10,"#f59e0b","#7c2d12","٥ أنواع في مسابقة"],lugha:["فرق",6,"#0d9488","#134e4a","صحّح الجملة"],sahaba:["فرق",6,"#b45309","#451a03","من القائل؟"],scramble:["فرق",6,"#2563eb","#1e3a8a","رتّب الحروف"],luck:["٢–٦ فرق",12,"#16a34a","#14532d","٣٠ إلى ٦٠ ورقة"],crime:["فرق",15,"#334155","#0f172a","٥١ قضية"],memory:["فرق",8,"#e11d48","#7f1d1d","احفظ الصورة"],enjad:["٢–٨ فرق",25,"#e0892e","#7a3b1c","سيارات ومتجر"],rank:["٢–٦ فرق",8,"#f2a93b","#c2410c","فئات ترتيب مكشوفة"],hex:["٢–٦ فرق",12,"#16a34a","#065f46","شبكة حروف"],sj:["٢–٦ فرق",15,"#e11d48","#7f1d1d","لوحة ٢٠٠·٤٠٠·٦٠٠"],feud:["٢–٤ فرق",8,"#0ea5e9","#1e3a8a","أشهر الإجابات"],where:["فرق",6,"#0f766e","#134e4a","حيوانات القرآن"],whoami:["فرق",6,"#d97706","#78350f","٥ تلميحات"],tf:["حتى ٣٠",6,"#2563eb","#1e293b","بضغطة من الجوال"],link:["فرق",6,"#0891b2","#164e63","٤ كلمات وشي واحد"],count:["فرق",6,"#ea580c","#7c2d12","كم تذكرون؟"],ihj:["فرق",8,"#65a30d","#365314","حرف وخمس خانات"],taboo:["فرق",8,"#dc2626","#450a0a","اشرح بدون الممنوع"],num:["حتى ٣٠",6,"#ca8a04","#713f12","الأقرب يكسب"],proverb:["فرق",5,"#b45309","#451a03","أمثال عربية"],blitz:["فرق",6,"#facc15","#854d0e","دقيقة لكل فريق"],ka:["حتى ٥٠",8,"#06b6d4","#0c4a6e","الأسرع يتصدّر"],journey:["٢–٦ فرق",12,"#a16207","#422006","سباق على الخريطة"],ladder:["متسابق",10,"#f59e0b","#7c2d12","١٥ سؤال"],ko:["٤–١٦",20,"#475569","#0f172a","قرعة لين النهائي"],saalu:["٥–٢٠",20,"#7c2d12","#1c0a04","اكشف المتخفّي"],qcomplete:["فرق",8,"#059669","#022c22","من المقرر"],qsurah:["فرق",6,"#047857","#064e3b","من المقرر"],qaround:["فرق",6,"#10b981","#064e3b","من المقرر"]};
+var GMETA={sem:["٢–٨ فرق",12,"#c58a1f","#3d0b06","اخدعهم واكشفهم"],auction:["٢–٨ فرق",15,"#c08a2d","#3a1f0c","زايد واكسب"],surv:["أفراد أو أسر",10,"#0ea5e9","#0c4a6e","آخر واحد يبقى"],bomb:["أفراد أو أسر",10,"#ef4444","#450a0a","مرّرها قبل تنفجر"],madina:["٢–٨ فرق",25,"#d4a24c","#5b3a1a","ابنِ مدينتك"],mystery:["٢–٨ فرق",20,"#0e7490","#083344","كلمة سرية لكل أسرة"],fast:["فرق",10,"#f59e0b","#7c2d12","٥ أنواع في مسابقة"],lugha:["فرق",6,"#0d9488","#134e4a","صحّح الجملة"],sahaba:["فرق",6,"#b45309","#451a03","من القائل؟"],scramble:["فرق",6,"#2563eb","#1e3a8a","رتّب الحروف"],luck:["٢–٦ فرق",12,"#16a34a","#14532d","٣٠ إلى ٦٠ ورقة"],crime:["فرق",15,"#334155","#0f172a","٥١ قضية"],memory:["فرق",8,"#e11d48","#7f1d1d","احفظ الصورة"],enjad:["٢–٨ فرق",25,"#e0892e","#7a3b1c","سيارات ومتجر"],rank:["٢–٦ فرق",8,"#f2a93b","#c2410c","فئات ترتيب مكشوفة"],hex:["٢–٦ فرق",12,"#16a34a","#065f46","شبكة حروف"],sj:["٢–٦ فرق",15,"#e11d48","#7f1d1d","لوحة ٢٠٠·٤٠٠·٦٠٠"],feud:["٢–٤ فرق",8,"#0ea5e9","#1e3a8a","أشهر الإجابات"],where:["فرق",6,"#0f766e","#134e4a","حيوانات القرآن"],whoami:["فرق",6,"#d97706","#78350f","٥ تلميحات"],tf:["حتى ٣٠",6,"#2563eb","#1e293b","بضغطة من الجوال"],link:["فرق",6,"#0891b2","#164e63","٤ كلمات وشي واحد"],count:["فرق",6,"#ea580c","#7c2d12","كم تذكرون؟"],ihj:["فرق",8,"#65a30d","#365314","حرف وخمس خانات"],taboo:["فرق",8,"#dc2626","#450a0a","اشرح بدون الممنوع"],num:["حتى ٣٠",6,"#ca8a04","#713f12","الأقرب يكسب"],proverb:["فرق",5,"#b45309","#451a03","أمثال عربية"],blitz:["فرق",6,"#facc15","#854d0e","دقيقة لكل فريق"],ka:["حتى ٥٠",8,"#06b6d4","#0c4a6e","الأسرع يتصدّر"],journey:["٢–٦ فرق",12,"#a16207","#422006","سباق على الخريطة"],ladder:["متسابق",10,"#f59e0b","#7c2d12","١٥ سؤال"],ko:["٤–١٦",20,"#475569","#0f172a","قرعة لين النهائي"],saalu:["٥–٢٠",20,"#7c2d12","#1c0a04","اكشف المتخفّي"],qcomplete:["فرق",8,"#059669","#022c22","من المقرر"],qsurah:["فرق",6,"#047857","#064e3b","من المقرر"],qaround:["فرق",6,"#10b981","#064e3b","من المقرر"]};
 var GMODE={"الكل":"🎲","قرآن":"📖","أسئلة":"❓","حروف":"🔤","جوال":"📱","جرس":"🔔","تحدي":"⚡","استبيان":"📊","جماعي":"👥"};
 function gList(){var FEAT="sj";return GAMES.slice().sort(function(x,y){return (y.id===FEAT)-(x.id===FEAT);}).filter(function(g){if(L.filter&&L.filter!=="الكل"&&g.tags.indexOf(L.filter)<0)return false;return true;});}
-var GBADGE={luck:["🆕","جديدنا"],enjad:["🆕","جديدنا"],sj:["🔥","الأكثر لعباً"],hex:["⭐","مميّزة"],ka:["📱","من الجوال"],feud:["👑","الأشهر"]};
+var GBADGE={sem:["🆕","جديدنا"],luck:["🆕","جديدنا"],enjad:["🆕","جديدنا"],sj:["🔥","الأكثر لعباً"],hex:["⭐","مميّزة"],ka:["📱","من الجوال"],feud:["👑","الأشهر"]};
 /* لون ليل كل لعبة، يكمّل صورتها تحت الاسم */
-var GSH={sj:"#3d0b06",rank:"#121140",hex:"#2a0a20",feud:"#3b1d03",where:"#06302a",bomb:"#3d0b06",num:"#121140",whoami:"#3d0b06",tf:"#121140",link:"#06302a",count:"#2a0a20",ihj:"#3b1d03",taboo:"#121140",fast:"#06302a",blitz:"#2a0a20",ka:"#3d0b06",surv:"#121140",madina:"#06302a",enjad:"#2a0a20",journey:"#06302a",ladder:"#3b1d03",ko:"#121140",saalu:"#2a0a20",qsurah:"#06302a",qaround:"#121140",mystery:"#3d0b06",auction:"#06302a",luck:"#3b1d03",crime:"#121140",memory:"#2a0a20"};
+var GSH={sem:"#3d0b06",sj:"#3d0b06",rank:"#121140",hex:"#2a0a20",feud:"#3b1d03",where:"#06302a",bomb:"#3d0b06",num:"#121140",whoami:"#3d0b06",tf:"#121140",link:"#06302a",count:"#2a0a20",ihj:"#3b1d03",taboo:"#121140",fast:"#06302a",blitz:"#2a0a20",ka:"#3d0b06",surv:"#121140",madina:"#06302a",enjad:"#2a0a20",journey:"#06302a",ladder:"#3b1d03",ko:"#121140",saalu:"#2a0a20",qsurah:"#06302a",qaround:"#121140",mystery:"#3d0b06",auction:"#06302a",luck:"#3b1d03",crime:"#121140",memory:"#2a0a20"};
 function posterCard(g,i,act,feat){var m=GMETA[g.id]||["فرق",8,"#19e39b","#065f46",""],bd=GBADGE[g.id]||(SJG[g.id]?["🎯","موجودة في سين جيم"]:null);var lk=gLock(g.id);return '<button class="gc'+(feat?' gfeat':'')+(lk?' glocked':'')+'" style="--a:'+m[2]+';--b:'+m[3]+';--s:'+(GSH[g.id]||m[3])+'" data-a="'+(lk?'glock':act)+'" data-id="'+g.id+'"><span class="gccov'+(window.COVER&&COVER[g.id]?' scene':'')+'">'+(window.COVER&&COVER[g.id]?'<img class="gcscene" src="'+covU(feat&&COVER[g.id+"_w"]?g.id+"_w":g.id)+'" alt="" loading="lazy" decoding="async" width="'+(feat?1240:600)+'" height="780"'+'>':'<span class="gcpat"></span><span class="gcart">'+(ART[g.id]||'')+'</span>')+''+(bd?'<span class="gcbadge">'+bd[0]+' '+bd[1]+'</span>':'')+'<span class="gcwm" aria-hidden="true">'+g.name+'</span>'+(lk?'<span class="gclock"><b>🔒</b><em>للأفراد فقط</em></span>':'')+'</span><span class="gcbody"><b class="gctl">'+g.name+'</b><span class="gckick">'+esc(m[4])+'</span><small class="gcd">'+g.desc+'</small><span class="gcmeta"><i>👥 '+m[0]+'</i><i>⏱ '+ar(m[1])+' د</i>'+(g.tags.indexOf("جوال")>=0?'<i>📱 جوال</i>':'')+(g.tags.indexOf("جرس")>=0?'<i>🔔 جرس</i>':'')+'</span><span class="gcplay">'+(lk?'🔒 مقفلة بالوضع الأسري':'العب')+'</span></span></button>';}
 var HM_LAND=false;
 function hmGet(){var v="";try{v=localStorage.getItem("wd_hm")||"";}catch(e){}return v==="ind"||v==="fam"?v:(G.indiv?"ind":"fam");}
@@ -4666,7 +4669,7 @@ function sjT(){return G.sj.phase==="steal"?G.sj.st:G.sj.t;}
 function sjLeft(){var s=G.sj;return Math.max(0,Math.round(sjT()*(G.tmul||1))-Math.floor((hnow()-s.qAt)/1000));}
 function sjTick(){var el=document.getElementById("tm");if(!el){clearInterval(tick);tick=null;return;}var l=tLeft(),rg=document.getElementById('tmr');if(rg&&tTot()>0)rg.setAttribute('stroke-dasharray',(Math.max(0,Math.min(1,l/tTot()))*100).toFixed(1)+' 200');el.textContent=l>0?fmtClock(l):"انتهى الوقت ⏰";el.className="tl"+(l<=5?" hot":"");if(l<=0){clearInterval(tick);tick=null;sfx("end");}}
 function sjNorm(){var s=G.sj,n=G.teams.length;if(!s.tm||!s.tm.length)s.tm=G.teams.map(function(_,i){return i;});s.tm=s.tm.filter(function(t){return t<n;});if(s.tm.length<2)s.tm=G.teams.map(function(_,i){return i;}).slice(0,Math.max(2,n));return s.tm;}
-function tTot(){var v=G.v;if(v==="sj")return sjT();if(genActive())return Math.round(tmGet(gameOfView())*(G.tmul||1));if(v==="ld")return 30;var o={ka:G.ka,tf:G.tf,ct:G.ct,ih:G.ih,tb:G.tb,bl:G.bl}[v];return o&&o.t||0;}
+function tTot(){var v=G.v;if(v==="sj")return sjT();if(genActive())return Math.round(tmGet(gameOfView())*(G.tmul||1));if(v==="ld")return 30;if(v==="xsm")return smT();var o={ka:G.ka,tf:G.tf,ct:G.ct,ih:G.ih,tb:G.tb,bl:G.bl}[v];return o&&o.t||0;}
 function sjTeam(k){return G.sj.tm[k];}
 function sjDone(){var s=G.sj;return s.board.length&&s.board.every(function(col){return col.every(function(c){return c.d;});});}
 function vSJS(){
@@ -4804,6 +4807,7 @@ function vPlayer(){
  pvLogTick();var o=bzList(),meIn=ORD.list.some(function(x){return x.me;}),pos=o.indexOf(L.myTeam);
  h+='<div class="card pvme" style="text-align:center;border-color:'+COL[L.myTeam%8]+';--tc:'+COL[L.myTeam%8]+'"><div class="muted">'+(G.indiv?'أنت':'فريقك')+'</div>'+emb(L.myTeam,"emb lg")+'<h2 style="color:'+tc(COL[L.myTeam%8])+';font-size:1.6rem;margin:4px 0">'+esc(tname(L.myTeam))+'</h2>'+(G.tlock?'<div class="muted" style="font-size:.85rem">🔒 المقدم ثبّت الأفرقة</div>':'<button class="sm" data-a="unpick">تغيير الفريق</button> ')+'<button class="sm" data-a="ppick">🎨 '+(G.indiv?'لونك وشعارك':'لون وشعار فريقك')+'</button></div>'+ppickSheet();
  if(G.v==="mw"&&G.mw.st==="words")return h+vPlayerMW()+'<div style="height:60px"></div>';
+ if(G.v==="xsm")return h+vPlayerSM()+pvBoard()+'<div style="height:60px"></div>';
  if(G.v==="mw"&&G.mw.st!=="idle")h+=mwMine();
  if(G.v==="au"&&G.au&&G.au.on&&G.au.st!=="bid")h+=auPlayerInfo();
  if(G.v==="xcr"&&G.cr.st!=="setup"&&crCase())return h+vPlayerCR()+'<div style="height:60px"></div>';
@@ -4986,7 +4990,7 @@ function vAward(){
  return h+'<button style="width:100%" data-a="closeaward">إلغاء</button></div></div>';
 }
 function mk(keep){var old=G.teams;G.teams=[];for(var i=0;i<L.nTeams;i++)G.teams.push({n:(L.names[i]||"").trim(),s:keep&&old[i]?old[i].s:0,w:keep&&old[i]?old[i].w||0:0,em:L.embs[i]!=null?L.embs[i]:i,col:(L.cols&&L.cols[i])||null});if(!keep)G.by={};}
-function resetGames(){G.wh={d:[],cur:-1,rev:false};G.hx=freshG().hx;var c=G.sj.cats;G.sj=freshG().sj;G.sj.cats=c;G.fd=freshG().fd;G.bz={round:null,open:false};var F=freshG();G.wm=F.wm;G.lk=F.lk;var tf=G.tf;G.tf=F.tf;G.tf.n=tf.n||10;G.tf.t=tf.t;var ct=G.ct;G.ct=F.ct;G.ct.t=ct.t;var ih=G.ih;G.ih=F.ih;G.ih.t=ih.t;var mwn=G.mw&&G.mw.n;G.mw=F.mw;if(mwn)G.mw.n=mwn;G.tb=F.tb;G.nm=F.nm;G.pv=F.pv;G.bl=F.bl;G.sv=null;G.bm=null;}
+function resetGames(){G.wh={d:[],cur:-1,rev:false};G.hx=freshG().hx;var c=G.sj.cats;G.sj=freshG().sj;G.sj.cats=c;G.fd=freshG().fd;G.bz={round:null,open:false};var F=freshG();G.wm=F.wm;G.lk=F.lk;var tf=G.tf;G.tf=F.tf;G.tf.n=tf.n||10;G.tf.t=tf.t;var ct=G.ct;G.ct=F.ct;G.ct.t=ct.t;var ih=G.ih;G.ih=F.ih;G.ih.t=ih.t;var mwn=G.mw&&G.mw.n;G.mw=F.mw;if(mwn)G.mw.n=mwn;G.tb=F.tb;G.nm=F.nm;G.pv=F.pv;G.bl=F.bl;G.sv=null;G.bm=null;smReset();}
 function bzOpen(){G.bz={round:"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),open:true,at:Date.now()};resetOrder();}
 function qAdd(){
  var f=L.qf;if(!f.q.trim()||!f.a.trim()){L.qmsg="اكتب السؤال والجواب";render();return;}
@@ -5147,7 +5151,7 @@ app.addEventListener("click",function(e){
  else if(a==="toland"){location.hash="";location.reload();return;}
  else if(a==="solo"){location.hash="solo";location.reload();return;}
  else if(a==="online"){e.preventDefault();location.hash="";location.reload();return;}
- else{var mr=moreAct(a,el,v,t);if(!mr)mr=more2Act(a,el,v,t);if(!mr)mr=more3Act(a,el,v,t);if(!mr)mr=quranAct(a,el,v,t);if(!mr)mr=more4Act(a,el,v,t);if(!mr)mr=devAct(a,el,v,t);if(!mr)mr=saAct(a,el,v,t);if(!mr)mr=njAct(a,el,v,t);if(!mr)mr=mdAct(a,el,v,t);if(!mr)mr=auAct(a,el,v,t);if(!mr)mr=mwAct(a,el,v,t);if(!mr)mr=xAct(a,el,v,t);if(!mr)mr=sbAct(a,el,v,t);if(!mr)mr=refAct(a,el,v,t);if(!mr)mr=crAct(a,el,v,t);if(mr==="local")return;if(!mr)ch=false;}
+ else{var mr=moreAct(a,el,v,t);if(!mr)mr=more2Act(a,el,v,t);if(!mr)mr=more3Act(a,el,v,t);if(!mr)mr=quranAct(a,el,v,t);if(!mr)mr=more4Act(a,el,v,t);if(!mr)mr=devAct(a,el,v,t);if(!mr)mr=saAct(a,el,v,t);if(!mr)mr=njAct(a,el,v,t);if(!mr)mr=mdAct(a,el,v,t);if(!mr)mr=auAct(a,el,v,t);if(!mr)mr=mwAct(a,el,v,t);if(!mr)mr=smAct(a,el,v,t);if(!mr)mr=xAct(a,el,v,t);if(!mr)mr=sbAct(a,el,v,t);if(!mr)mr=refAct(a,el,v,t);if(!mr)mr=crAct(a,el,v,t);if(mr==="local")return;if(!mr)ch=false;}
  if(ch){if(PRE&&PRE!==JSON.stringify(G)){UNDO.push(PRE);if(UNDO.length>25)UNDO.shift();}try{tmTouch();}catch(_){}commit();}else saveLocal();
  render();
 });
