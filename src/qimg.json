@@ -1128,7 +1128,7 @@
    "a": "shark.webp"
   },
   "q2134": {
-   "a": "dhow.webp"
+   "a": "gulfdhow.webp"
   },
   "q2135": {
    "a": "coral.webp"
@@ -2370,7 +2370,7 @@
    "a": "tarantula.webp"
   },
   "q8282": {
-   "a": "crane.webp"
+   "a": "whitecrane.webp"
   },
   "q8432": {
    "a": "tick.webp"
@@ -8110,7 +8110,7 @@
    "a": "heart.webp"
   },
   "q0634": {
-   "a": "bone.webp"
+   "a": "skeleton.webp"
   },
   "q0638": {
    "a": "chlorophyll.webp"
@@ -8146,7 +8146,7 @@
    "a": "bigdipper.webp"
   },
   "q0879": {
-   "a": "tent.webp"
+   "a": "hairtent.webp"
   },
   "q0890": {
    "a": "arafat.webp"
@@ -8395,13 +8395,13 @@
    "a": "dates.webp"
   },
   "q2165": {
-   "a": "dates.webp"
+   "a": "yellowdates.webp"
   },
   "q2177": {
    "a": "dates.webp"
   },
   "q2183": {
-   "a": "dates.webp"
+   "a": "yellowdates.webp"
   },
   "q2188": {
    "a": "knafeh.webp"
@@ -10849,7 +10849,7 @@
    "a": "thawr.webp"
   },
   "q8343": {
-   "a": "coal.webp"
+   "a": "charcoal.webp"
   },
   "q8360": {
    "a": "cork.webp"
@@ -11024,6 +11024,15 @@
   },
   "q3287": {
    "a": "kaaba.webp"
+  },
+  "q1872": {
+   "a": "ghutra.webp"
+  },
+  "q1840": {
+   "a": "ghutra.webp"
+  },
+  "q3527": {
+   "a": "anopheles.webp"
   }
  },
  "credits": {
@@ -13196,11 +13205,6 @@
    "t": "Canopus",
    "by": "NASA",
    "lic": "Public domain"
-  },
-  "crane.webp": {
-   "t": "Common crane",
-   "by": "Andreas Trepte",
-   "lic": "CC BY-SA 2.5"
   },
   "hay.webp": {
    "t": "Straw",
@@ -22672,11 +22676,6 @@
    "by": "AndreHolz",
    "lic": "CC BY-SA 3.0"
   },
-  "coal.webp": {
-   "t": "Bituminous_Coal",
-   "by": "Amcyrus2012",
-   "lic": "CC BY 4.0"
-  },
   "cork.webp": {
    "t": "Cork",
    "by": "Wikimedia Commons",
@@ -22986,6 +22985,46 @@
    "t": "Meeqat Qarn al Manazil",
    "by": "King Eliot",
    "lic": "CC BY-SA 4.0"
+  },
+  "ghutra.webp": {
+   "t": "Arab Man using computer",
+   "by": "uak_rock",
+   "lic": "CC BY 2.0"
+  },
+  "hairtent.webp": {
+   "t": "Bedouin of Wadi Dana",
+   "by": "jcookfisher",
+   "lic": "CC BY 2.0"
+  },
+  "yellowdates.webp": {
+   "t": "Dates - رطب",
+   "by": "Abdulla Al Muhairi",
+   "lic": "CC BY 2.0"
+  },
+  "whitecrane.webp": {
+   "t": "Whooping crane (Federally endangered) pair feed and rest at Patokah River Nation",
+   "by": "USFWSmidwest",
+   "lic": "CC BY 2.0"
+  },
+  "skeleton.webp": {
+   "t": "Skeleton",
+   "by": "Chris Yarzab",
+   "lic": "CC BY 2.0"
+  },
+  "gulfdhow.webp": {
+   "t": "Madinat Jumeirah dhow",
+   "by": "Peter Dowley",
+   "lic": "CC BY 2.0"
+  },
+  "anopheles.webp": {
+   "t": "Anopheles darlingi - macho",
+   "by": "Fábio Costa",
+   "lic": "CC BY 2.0"
+  },
+  "charcoal.webp": {
+   "t": "Grillanzünder",
+   "by": "Oliver Hallmann",
+   "lic": "CC BY 2.0"
   }
  },
  "an": {
