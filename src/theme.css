@@ -1219,3 +1219,8 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 @media (min-width:900px) and (min-height:560px){.wide .gx.v-hx.many .hxov .sheet{padding:32px 24px 34px}}
 @media (min-width:900px) and (min-height:560px){.wide .gx.v-hx .hxov .sheet{padding-inline:36px}.wide .gx.v-hx.many .hxov .sheet{padding:48px 24px 50px;gap:7px}}
 @media (min-width:900px) and (max-width:1180px) and (min-height:560px){.wide .gx.v-hx.many .hxov .sheet{padding:44px 14px 46px}.gx.v-hx.many .hxov .gaws{font-size:.8em}}
+
+/* الصفحة الأولى: بحث وزر كل الألعاب، وواجهة أقصر على الجوال */
+.gsrch{width:100%;box-sizing:border-box;padding:13px 16px;margin:2px 0 6px;font:inherit;font-weight:700;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--text)}
+.gmore{display:block;width:100%;margin:16px 0 6px;padding:15px;font-size:1.1rem;font-weight:900}
+@media (max-width:699px){.l3hero h1{font-size:2rem;margin:4px 0}.l3hero h1 em{display:inline;margin-inline-start:8px}.l3hero p{margin:4px 0 8px}.l3feat{grid-template-columns:1fr 1fr 1fr}.l3feat div{padding:10px 8px;text-align:center;align-items:center}.l3feat small{display:none}}
