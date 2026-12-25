@@ -3120,11 +3120,16 @@ function vSC(){var x=G.scw;if(!x.q||!Q(x.q))scNext();var r=Q(x.q);if(!r)return t
  else h+='<button class="g" style="width:100%;padding:14px" data-a="scn">التالي ⬅️</button>';
  return h+'<div style="height:80px"></div>';}
 /* ----- أنت وحظك ----- */
-/* ٢٤ ورقة أساسية، و٦ أوراق مفاجآت (كل نوع ورقتين). اللي يطفّيه المقدم ترجع مكانه أوراق عادية، والمجموع دايم ٣٠ */
+/* الأساس ٣٠: ٢٤ ورقة عادية و٦ مفاجآت (كل نوع ورقتين). اللي يطفّيه المقدم ترجع مكانه أوراق عادية، ولو زاد العدد تزيد كل الأنواع بنفس النسبة */
+var LCNS=[30,40,50,60];
+function lcN(){var n=+G.lc.n;return LCNS.indexOf(n)>=0?n:30;}
 var LCBASE=[["g",1,5],["g",2,4],["g",3,3],["g",5,2],["r",1,2],["r",2,2],["r",3,2],["b",4,2],["b",-2,1],["b",-3,1]];
 var LCOPT=[["d","×٢","دبل","الورقة الجاية لكم تتضاعف",[["d",0,2]],[["g",1,1],["g",2,1]]],["s","🧲","سرقة نقاط","تاخذون نقطتين من فريق تختارونه",[["s",2,2]],[["r",1,1],["r",2,1]]],["h","🛡️","درع","يحميكم مرة من الحمراء والسرقة",[["h",0,2]],[["r",1,1],["b",-2,1]]]];
 function lcOpt(k){var o=G.lc.opt;return !o||o[k]!==false;}
-function lcDeck(){return LCOPT.reduce(function(a,o){return a.concat(lcOpt(o[0])?o[4]:o[5]);},LCBASE);}
+function lcDeck(){var n=lcN(),d=LCOPT.reduce(function(a,o){return a.concat(lcOpt(o[0])?o[4]:o[5]);},LCBASE).map(function(c){var e=c[2]*n/30;return [c[0],c[1],Math.floor(e),e%1];}),left=n-d.reduce(function(a,c){return a+c[2];},0);
+ d.map(function(_,i){return i;}).sort(function(a,b){return d[b][3]-d[a][3]||a-b;}).slice(0,left).forEach(function(i){d[i][2]++;});return d;}
+function lcNH(big){return big?'<div class="lkn"><b>عدد الأوراق</b>'+LCNS.map(function(n){return '<button class="njb'+(n===lcN()?' on':'')+'" aria-pressed="'+(n===lcN())+'" data-a="lcn" data-v="'+n+'">'+ar(n)+'</button>';}).join('')+'</div>'
+ :'<div class="card"><h2>عدد الأوراق</h2><div class="chips">'+LCNS.map(function(n){return '<button class="'+(n===lcN()?'on':'')+'" data-a="lcn" data-v="'+n+'">'+ar(n)+'</button>';}).join('')+'</div></div>';}
 function lcCnt(k){return lcDeck().reduce(function(a,d){return a+(d[0]===k?d[2]:0);},0);}
 /* d: عنده دبل ينتظر، s: عنده درع */
 function lcTm(t){var x=G.lc;if(!x.tm)x.tm=[];return x.tm[t]||(x.tm[t]={d:0,s:0});}
@@ -3145,9 +3150,9 @@ var LCNM={g:"🟢 ورقة خضراء",r:"🔴 ورقة حمراء",b:"⚫ ور�
 function lcRes(){var x=G.lc,c=x.last;return c.blk?'🛡️ '+esc(tname(x.tg))+' صدّها الدرع':c.k==="r"?'−'+ar(c.v)+' على '+esc(tname(x.tg)):c.k==="s"?ar(c.v)+' من '+esc(tname(x.tg))+' لكم':lcTxt(c);}
 function lcOptH(big){var on=function(o){return lcOpt(o[0]);};return big?'<div class="njopts">'+LCOPT.map(function(o,i){return '<button class="njopt'+(on(o)?' on':'')+'" aria-pressed="'+on(o)+'" data-a="lcopt" data-v="'+i+'"><i>'+o[1]+'</i><span><b>'+o[2]+'</b><small>'+o[3]+'</small></span><em>'+(on(o)?'✓':'')+'</em></button>';}).join('')+'</div>'
  :'<div class="card"><h2>أوراق المفاجآت</h2><div class="chips">'+LCOPT.map(function(o,i){return '<button class="'+(on(o)?'on':'')+'" data-a="lcopt" data-v="'+i+'" title="'+o[3]+'">'+o[1]+' '+o[2]+'</button>';}).join('')+'</div></div>';}
-function vLC(){var x=G.lc;if(lkFSon())return vLKFS();if(!x.on||!x.cards||!x.cards.length){var h0=topbar()+'<h1>🍀 أنت وحظك</h1><p class="muted">لوحة فيها ٣٠ ورقة مقلوبة. الفريق اللي يجاوب صح يختار ورقة: الخضراء نقاط له، والحمراء ينقّص فيها من فريق ثاني يختاره، والسوداء على نفسه، يا تزيده يا تنقصه.</p>';var LG=[["g","+٣","ورقة خضراء","نقاط لفريقكم (+١ إلى +٥)"],["r","−٢","ورقة حمراء","تنقصون نقاط من فريق تختارونه"],["b","؟","ورقة سوداء","حظ: يا تزيدكم يا تنقصكم"]];
+function vLC(){var x=G.lc;if(lkFSon())return vLKFS();if(!x.on||!x.cards||!x.cards.length){var h0=topbar()+'<h1>🍀 أنت وحظك</h1><p class="muted">لوحة فيها '+ar(lcN())+' ورقة مقلوبة. الفريق اللي يجاوب صح يختار ورقة: الخضراء نقاط له، والحمراء ينقّص فيها من فريق ثاني يختاره، والسوداء على نفسه، يا تزيده يا تنقصه.</p>';var LG=[["g","+٣","ورقة خضراء","نقاط لفريقكم (+١ إلى +٥)"],["r","−٢","ورقة حمراء","تنقصون نقاط من فريق تختارونه"],["b","؟","ورقة سوداء","حظ: يا تزيدكم يا تنقصكم"]];
  h0+='<div class="card"><h2>🃏 أوراق اللوحة</h2>'+LG.map(function(l){var n=lcCnt(l[0]);return '<div class="lcleg"><span class="lccard o '+l[0]+'">'+l[1]+'</span><span class="n"><b>'+l[2]+' <small class="muted">('+ar(n)+')</small></b><small class="muted">'+l[3]+'</small></span></div>';}).join('')+'</div>';
- return (lc3On()?h0.replace('<div class="card"><h2>🃏','<div class="card">'+lc3Fan()+'<h2>🃏'):h0)+lcOptH()+bigBtn("lcgo","🍀 ابدأ اللوحة")+lk3Btn()+lc3Tog()+'<div style="height:80px"></div>';}
+ return (lc3On()?h0.replace('<div class="card"><h2>🃏','<div class="card">'+lc3Fan()+'<h2>🃏'):h0)+lcNH()+lcOptH()+bigBtn("lcgo","🍀 ابدأ اللوحة")+lk3Btn()+lc3Tog()+'<div style="height:80px"></div>';}
  var h=topbar()+'<h1>🍀 أنت وحظك</h1>',r=Q(x.q);
  if(x.st==="q"||x.st==="rev"){h+='<div class="card" style="text-align:center">'+(r?'<span class="chip">'+esc(CATN[r[0]]||"")+'</span><h2 style="font-size:1.5rem;margin:12px 0">'+esc(r[1])+'</h2>'+qPicH(x.q,x.st==="rev")+'':'')+(x.st==="rev"&&r?'<div class="win" style="margin:10px 0 0"><b style="font-size:1.5rem">'+esc(r[2])+'</b></div>':(r?peekBox(esc(r[2])):''))+'</div>'+bzStrip();
   if(x.st==="q")h+=bigBtn("lcrv","👀 اعرض الجواب")+'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="lcnq">🔁 غيّر السؤال</button>';
@@ -3155,7 +3160,7 @@ function vLC(){var x=G.lc;if(lkFSon())return vLKFS();if(!x.on||!x.cards||!x.card
  else if(x.st==="pick")h+='<div class="card crturn" style="--c:'+COL[x.t%8]+';text-align:center"><div class="muted">الدور على</div><b style="font-size:1.3rem;color:'+tc(COL[x.t%8])+'">'+emb(x.t)+esc(tname(x.t))+'</b><div class="muted">يختار ورقة من اللوحة 👇</div></div>';
  else if(x.st==="tgt")h+='<div class="card" style="text-align:center">'+(lc3On()?'':'<div class="win"><span>'+LCNM[x.last.k]+'</span><b>'+(x.last.k==="s"?'':'−')+ar(x.last.v)+'</b></div>')+'<p class="muted">'+esc(tname(x.t))+(x.last.k==="s"?' يختار الفريق اللي ياخذ منه النقاط:':' يختار الفريق اللي تنقص منه النقاط:')+'</p><div class="sjacts gaws">'+G.teams.map(function(t,i){return i===x.t?'':awB(i,'data-a="lctg" data-t="'+i+'"','');}).join('')+'</div></div>';
  else if(x.st==="res"&&x.last)h+='<div class="win'+(lc3On()?' lc3win':'')+'"><span>'+esc(tname(x.t))+' '+LCNM[x.last.k]+(x.last.m===2?' (دبل)':'')+'</span><b>'+lcRes()+'</b></div>'+(lcLeft()?bigBtn("lcnq","السؤال التالي ⬅️"):'<p class="muted" style="text-align:center">خلصت أوراق اللوحة 🎉</p>'+bigBtn("lcgo","🍀 لوحة جديدة"));
- if(lc3On())h+=lc3Grid(x);else h+='<div class="lcgrid">'+x.cards.map(function(c,i){return c.o?'<div class="lccard o '+c.k+'">'+lcVal(c)+'</div>':'<button class="lccard'+(x.st==="pick"?' can':'')+'" data-a="lcpk" data-v="'+i+'" '+(x.st==="pick"?'':'disabled')+'><span>'+ar(i+1)+'</span></button>';}).join('')+'</div>';
+ if(lc3On())h+=lc3Grid(x);else h+='<div class="lcgrid'+(x.cards.length>30?' lcm':'')+'">'+x.cards.map(function(c,i){return c.o?'<div class="lccard o '+c.k+'">'+lcVal(c)+'</div>':'<button class="lccard'+(x.st==="pick"?' can':'')+'" data-a="lcpk" data-v="'+i+'" '+(x.st==="pick"?'':'disabled')+'><span>'+ar(i+1)+'</span></button>';}).join('')+'</div>';
  return h+'<p class="muted" style="text-align:center">باقي '+ar(lcLeft())+' ورقة</p>'+lk3Btn()+lc3Tog()+teamStrip()+'<div style="height:80px"></div>';}
 /* ----- أنت وحظك: الأوراق ثلاثية الأبعاد (بدون مكتبات، تنقلب على طاولة مائلة) ----- */
 var LC3K=BR.sp+"lc3d",LCFX={};
@@ -3167,7 +3172,7 @@ function lcCap(c){return c.k==="d"?'دبل':c.k==="h"?'درع':c.k==="s"?'سرق
 function lcAge(id,dur){if(!id)return -1;var n=Date.now();if(!LCFX[id])LCFX[id]=n;var e=n-LCFX[id];return e<dur?e:-1;}
 function lc3Face(c,num){return '<i class="lc3in"><b class="bk">'+(num?'<span>'+num+'</span>':'')+'</b><b class="fr">'+(c?'<em>'+lcVal(c)+'</em><small>'+lcCap(c)+'</small>':'')+'</b></i>';}
 function lc3Grid(x){var fl=x.fl&&x.cards[x.fl.i]&&x.cards[x.fl.i].o?x.fl:null,age=fl?lcAge(fl.id,1300):-1,pick=x.st==="pick";
- return '<div class="lc3'+(pick?' pick':'')+'">'+((x.st==="res"||x.st==="tgt")&&x.last?lc3Big(x):'')+'<div class="lc3t">'+x.cards.map(function(c,i){var an=c.o&&fl&&fl.i===i&&age>=0,cls='lc3c'+(c.o?' o '+c.k:'')+(an?' fl':''),st='--i:'+i+(an?';--d:-'+age+'ms':''),f=lc3Face(c.o?c:null,ar(i+1));
+ return '<div class="lc3'+(pick?' pick':'')+'">'+((x.st==="res"||x.st==="tgt")&&x.last?lc3Big(x):'')+'<div class="lc3t'+(x.cards.length>30?' lcm':'')+'">'+x.cards.map(function(c,i){var an=c.o&&fl&&fl.i===i&&age>=0,cls='lc3c'+(c.o?' o '+c.k:'')+(an?' fl':''),st='--i:'+i+(an?';--d:-'+age+'ms':''),f=lc3Face(c.o?c:null,ar(i+1));
   return c.o?'<div class="'+cls+'" style="'+st+'">'+f+'</div>':'<button class="'+cls+(pick?' can':'')+'" style="'+st+'" data-a="lcpk" data-v="'+i+'" aria-label="ورقة '+ar(i+1)+'"'+(pick?'':' disabled')+'>'+f+'</button>';}).join('')+'</div></div>';}
 function lc3Big(x){var c=x.last;if(!c)return '';var age=x.fl?lcAge(x.fl.id,2600):-1;
  return '<div class="lc3big'+(age>=0?' an':'')+'"'+(age>=0?' style="--d:-'+age+'ms"':'')+'><div class="lc3rays '+c.k+'"></div><div class="lc3c o '+c.k+'">'+lc3Face(c)+'</div></div>';}
@@ -3177,7 +3182,7 @@ function lkCan(){return !REMOTE&&!window.WOFFILE&&njGL();}
 function lkFSon(){return G.v==="xlc"&&lkCan()&&!L.lk2d&&lc3On();}
 function lk3Btn(){return lkCan()&&!lkFSon()?'<div class="lc3tog"><button class="sm g" data-a="lk3d">🎮 العرض ثلاثي الأبعاد</button></div>':'';}
 function lkState(){var x=G.lc,on=!!(x.on&&x.cards&&x.cards.length);
- return {mode:on?"play":"title",st:x.st,bd:x.bd||0,fl:x.fl||null,ev:x.ev||null,turn:on&&/^(pick|tgt|res)$/.test(x.st)?x.t:-1,cards:on?x.cards.map(function(c){return c.o?{o:1,k:c.k,v:c.v}:{o:0};}):[],teams:G.teams.map(function(_,t){var m=(x.tm||[])[t]||{};return {name:tname(t),col:COL[t%8],sh:!!m.s,db:!!m.d};})};}
+ return {mode:on?"play":"title",st:x.st,n:on?x.cards.length:lcN(),bd:x.bd||0,fl:x.fl||null,ev:x.ev||null,turn:on&&/^(pick|tgt|res)$/.test(x.st)?x.t:-1,cards:on?x.cards.map(function(c){return c.o?{o:1,k:c.k,v:c.v}:{o:0};}):[],teams:G.teams.map(function(_,t){var m=(x.tm||[])[t]||{};return {name:tname(t),col:COL[t%8],sh:!!m.s,db:!!m.d};})};}
 function lkPick(i){var b=document.querySelector(".lkh .lkhid");if(b){b.setAttribute("data-v",i);b.click();}}
 function lkSync(shown){
  var on=!!shown&&lkFSon(),host=document.getElementById("lk3d");
@@ -3195,9 +3200,9 @@ function vLKFS(){
  var x=G.lc,on=x.on&&x.cards&&x.cards.length,h='<div class="njh lkh">';
  if(!window.LK3D)h+='<div class="njh-load"><div class="njspin"></div><b>نجهّز لكم المجلس…</b><span>أول مرة ياخذ ثواني</span></div>';
  if(!on){
-  h+=lkTop("٣٠ ورقة وحظكم")+'<div class="njh-title"><small>🃏 جاوب صح واختر ورقة</small><h1>أنت وحظك</h1><p>على الطاولة ٣٠ ورقة مقلوبة. الفريق اللي يجاوب صح يختار ورقة، وتنكشف قدامكم.</p>';
+  h+=lkTop(ar(lcN())+' ورقة وحظكم')+'<div class="njh-title"><small>🃏 جاوب صح واختر ورقة</small><h1>أنت وحظك</h1><p>على الطاولة '+ar(lcN())+' ورقة مقلوبة. الفريق اللي يجاوب صح يختار ورقة، وتنكشف قدامكم.</p>';
   h+='<div class="njh-rules lkr">'+[["g","خضراء","نقاط لكم"],["r","حمراء","تنقص من خصم"],["b","سوداء","يا لكم يا عليكم"]].map(function(r){return '<div><i class="'+r[0]+'">'+ar(lcCnt(r[0]))+'</i><span><b>'+r[1]+'</b> '+r[2]+'</span></div>';}).join('')+'</div>';
-  return h+'<div class="njh-tlabel">أوراق المفاجآت: ورقتين من كل نوع، واضغط على اللي ما تبيه</div>'+lcOptH(1)+'<button class="njb big go" data-a="lcgo">🍀 وزّع الأوراق</button></div></div>';}
+  return h+lcNH(1)+'<div class="njh-tlabel">أوراق المفاجآت، واضغط على اللي ما تبيه منها</div>'+lcOptH(1)+'<button class="njb big go" data-a="lcgo">🍀 وزّع الأوراق</button></div></div>';}
  /* أول ما تنسحب الورقة ما نكتب النتيجة ولا نغيّر النقاط لين تنقلب قدامهم */
  var wt=/^(tgt|res)$/.test(x.st)&&x.fl&&window.LK3D?lcAge(x.fl.id,1250):-1,sc=function(t){return (G.teams[t].s||0)-(wt>=0?lcDl(t):0);};
  if(wt>=0){clearTimeout(L.lkw);L.lkw=setTimeout(function(){if(G.v==="xlc")render();},1270-wt);}
@@ -3809,7 +3814,7 @@ function refAct(a,el,v,t){
  else if(a==="sch"){G.scw.hint=true;}else if(a==="scr"){G.scw.rev=true;}else if(a==="scn"){scNext();}
  else if(a==="lcgo"){lcBoard();}else if(a==="lcrv"){if(G.lc.st==="q")G.lc.st="rev";}else if(a==="lcnq"){lcQ();}
  else if(a==="lcwin"){if(G.lc.st==="rev"){G.lc.t=t;G.lc.st="pick";}}
- else if(a==="lcpk"){lcPick(v);}else if(a==="lcopt"){var lo=LCOPT[v][0],lp=Object.assign({},G.lc.opt||{});lp[lo]=!lcOpt(lo);G.lc.opt=lp;}
+ else if(a==="lcpk"){lcPick(v);}else if(a==="lcn"){if(LCNS.indexOf(v)>=0)G.lc.n=v;}else if(a==="lcopt"){var lo=LCOPT[v][0],lp=Object.assign({},G.lc.opt||{});lp[lo]=!lcOpt(lo);G.lc.opt=lp;}
  else if(a==="lc3t"){L.lc3=!lc3On();try{localStorage.setItem(LC3K,L.lc3?"1":"0");}catch(e){}render();return "local";}
  else if(a==="lctg"){if(G.lc.st==="tgt"&&t!==G.lc.t)lcHit(t);}else if(a==="lk2d"){L.lk2d=true;render();return "local";}else if(a==="lk3d"){L.lk2d=false;if(!lc3On()){L.lc3=true;try{localStorage.setItem(LC3K,"1");}catch(e){}}render();return "local";}else if(a==="lkmute"){if(window.LK3D)LK3D.mute();render();return "local";}
  else if(a==="mmt"){G.mm.t=cyc(G.mm.t,[30,45,60,90,120,20]);}else if(a==="mmn"){G.mm.n=cyc(G.mm.n||20,MMNS);}else if(a==="mmgo"){mmBuild();}else if(a==="mmhide"){G.mm.st="q";G.mm.k=0;G.mm.rev=false;G.mm.hid=Date.now();}

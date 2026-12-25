@@ -1171,6 +1171,9 @@ button.svchip.on{background:#dc2626!important;border-color:#991b1b!important;col
 .njh.njh.njh.lkh .njh-q img{max-height:min(26vh,260px)}
 .njh.njh.njh.lkh .njopt i{font-family:Lalezar,inherit;color:#f2c46a}
 .njh.njh.njh.lkh .njh-rules{grid-template-columns:repeat(3,1fr)}
+.lkn{display:flex;align-items:center;gap:8px;margin-bottom:10px}.lkn b{flex:none;font-size:.95rem}
+.njh.njh.njh .lkn .njb{flex:1;padding:7px 4px;font-family:Lalezar,inherit;font-weight:400;font-size:1.2rem;line-height:1.2}
+.njh.njh.njh .lkn .njb.on{background:#f2a93b;border-color:#f2a93b;color:#2a1204}
 .lkr i{flex:none;font-style:normal;font-family:Lalezar,inherit;font-size:1.15rem;line-height:1;width:30px;height:40px;display:grid;place-items:center;border-radius:6px;border:2px solid #f4e6cf;color:#fff}
 .lkr i.g{background:#1d8a58}.lkr i.r{background:#b8381f}.lkr i.b{background:#171636;color:#f2c46a}.lkr b{display:block}
 .njh.njh.njh.lkh .njh-board{width:min(250px,30vw);top:78px}

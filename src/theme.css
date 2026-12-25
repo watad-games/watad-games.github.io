@@ -353,6 +353,7 @@ h2{font-weight:700}
 /* ===== الألعاب الجديدة على قوالب الموقع (لوحات الكشف) ===== */
 /* أنت وحظك: الأوراق المقلوبة نفس لوحات الكشف */
 .lcgrid{gap:8px}
+@media (min-width:700px){.lcgrid.lcm,.lc3t.lcm{grid-template-columns:repeat(10,1fr)}}
 .lccard{position:relative;overflow:hidden;border:0!important;border-radius:14px;background:linear-gradient(180deg,var(--pn2),var(--pn))!important;color:var(--pnk)!important;font-family:Lalezar,Readex Pro,sans-serif;font-weight:400;font-size:1.45rem;border-bottom:4px solid rgba(0,0,0,.35)!important;box-shadow:var(--shb);backdrop-filter:none}
 .lccard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 12px,transparent 12px 24px);pointer-events:none}
 .lccard span{position:relative}

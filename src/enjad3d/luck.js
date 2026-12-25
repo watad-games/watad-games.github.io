@@ -1,4 +1,4 @@
-/* أنت وحظك ثلاثية الأبعاد: مجلس ليلي، وطاولة عليها ٣٠ ورقة، والورقة المختارة تطير وتنقلب قدام الكاميرا */
+/* أنت وحظك ثلاثية الأبعاد: مجلس ليلي، وطاولة عليها الأوراق (٣٠ إلى ٦٠)، والورقة المختارة تطير وتنقلب قدام الكاميرا */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -56,11 +56,11 @@ function drawFace(g, w, h, c) {
 }
 const FT = {};
 function faceTex(c) { const k = c.k + c.v; if (!FT[k]) { const t = FT[k] = new THREE.CanvasTexture(cnv(384, 534, (g, w, h) => drawFace(g, w, h, c))); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; } return FT[k]; }
-/* ظهر الأوراق: نقشة سدو على نيلي ورقم الورقة، كلها في صورة وحدة ٦×٥ */
+/* ظهر الأوراق: نقشة سدو على نيلي ورقم الورقة، كلها في صورة وحدة ١٠×٦ */
 function backAtlas() {
-  const w = 220, h = 306, t = new THREE.CanvasTexture(cnv(w * 6, h * 5, g => {
-    for (let i = 0; i < 30; i++) {
-      g.save(); g.translate(i % 6 * w, (i / 6 | 0) * h); g.beginPath(); g.rect(0, 0, w, h); g.clip();
+  const w = 220, h = 306, t = new THREE.CanvasTexture(cnv(w * 10, h * 6, g => {
+    for (let i = 0; i < 60; i++) {
+      g.save(); g.translate(i % 10 * w, (i / 10 | 0) * h); g.beginPath(); g.rect(0, 0, w, h); g.clip();
       g.fillStyle = '#f4e6cf'; g.fillRect(0, 0, w, h); g.beginPath(); g.roundRect(8, 8, w - 16, h - 16, 15); g.clip();
       const r = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, h * .6); r.addColorStop(0, '#3a389a'); r.addColorStop(1, '#1a1950'); g.fillStyle = r; g.fillRect(0, 0, w, h);
       g.strokeStyle = 'rgba(242,169,59,.3)'; g.lineWidth = 2.5; for (let y = 50; y < h - 40; y += 26) for (let x = 8 + (y / 26 & 1) * 13; x < w; x += 26) { g.beginPath(); g.moveTo(x, y - 9); g.lineTo(x + 9, y); g.lineTo(x, y + 9); g.lineTo(x - 9, y); g.closePath(); g.stroke(); }
@@ -75,7 +75,7 @@ function roundShape(w, h, r) { const s = new THREE.Shape(), x = -w / 2, y = -h /
 function faceGeo(u0, v0, du, dv) { const g = new THREE.ShapeGeometry(roundShape(CW, CH, .035), 5), p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u0 + (p.getX(i) / CW + .5) * du, v0 + (p.getY(i) / CH + .5) * dv); g.translate(0, 0, CT / 2 + .0012); return g; }
 function makeCard(i) {
   const K = R.ck, o = new THREE.Group(), body = new THREE.Mesh(K.body, K.edge); body.castShadow = true; body.receiveShadow = true;
-  const bk = new THREE.Mesh(faceGeo(i % 6 / 6, 1 - ((i / 6 | 0) + 1) / 5, 1 / 6, 1 / 5).rotateY(Math.PI), K.back), fr = new THREE.Mesh(K.front, new THREE.MeshStandardMaterial({ color: 0x8a7a66, roughness: .55 }));
+  const bk = new THREE.Mesh(faceGeo(i % 10 / 10, 1 - ((i / 10 | 0) + 1) / 6, 1 / 10, 1 / 6).rotateY(Math.PI), K.back), fr = new THREE.Mesh(K.front, new THREE.MeshStandardMaterial({ color: 0x8a7a66, roughness: .55 }));
   bk.receiveShadow = fr.receiveShadow = true; o.add(body, bk, fr); o.userData = { fr, bk }; return o;
 }
 function setFace(o, c) { const m = o.userData.fr.material; if (o.userData.key === c.k + c.v) return; o.userData.key = c.k + c.v; m.map = m.emissiveMap = faceTex(c); m.color.set(0xb4b4b4); m.emissive.set(0xffffff); m.emissiveIntensity = .03; m.needsUpdate = true; }
@@ -89,16 +89,19 @@ function feltTex(w, d) {
     g.strokeStyle = '#f2a93b'; g.lineWidth = 4; g.strokeRect(m + e + 3, m + e + 3, a - (m + e + 3) * 2, b - (m + e + 3) * 2);
   })); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-function slotPos(i, out) { const c = i % R.cols, r = i / R.cols | 0; return out.set(((R.cols - 1) / 2 - c) * GX, TY + CT / 2 + .004, (r - (R.rows - 1) / 2) * GZ); }
-function layout(wide) {
-  if (R.wide === wide) return; R.wide = wide; R.cols = wide ? 10 : 6; R.rows = wide ? 3 : 5;
+function slotPos(i, out) { const c = i % R.cols, r = i / R.cols | 0, k = Math.min(R.cols, R.n - r * R.cols); /* آخر صف ناقص يتوسّط */ return out.set(((k - 1) / 2 - c) * GX, TY + CT / 2 + .004, (r - (R.rows - 1) / 2) * GZ); }
+/* الشاشة العريضة ١٠ أو ١٢ عمود، والجوال بالطول ٦، والجوال بالعرض حسب العدد */
+function layout(wide, n, side) {
+  if (R.wide === wide && R.n === n && R.side === side) return; R.wide = wide; R.n = n; R.side = side; R.cols = wide ? (n > 50 ? 12 : 10) : side && n > 30 ? (n > 40 ? 10 : 8) : 6; R.rows = Math.ceil(n / R.cols);
   const w = R.tw = R.cols * GX + .42, d = R.td = R.rows * GZ + .42;
   R.table.traverse(o => { if (o.isMesh) { o.geometry.dispose(); if (o.material.map && o.material !== R.woodM) { o.material.map.dispose(); o.material.dispose(); } } }); R.table.clear();
   const slab = new THREE.Mesh(new RoundedBoxGeometry(w + .16, .13, d + .16, 3, .05), R.woodM); slab.position.y = TY - .072; slab.castShadow = slab.receiveShadow = true;
   const top = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: feltTex(w, d), roughness: 1 })); top.position.y = TY; top.receiveShadow = true;
   R.table.add(slab, top);
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(p => { const l = new THREE.Mesh(new THREE.CylinderGeometry(.1, .065, TY - .2, 12), R.woodM); l.position.set(p[0] * (w / 2 - .12), (TY - .13) / 2 + .1, p[1] * (d / 2 - .12)); l.castShadow = true; R.table.add(l); });
-  R.cards.forEach((c, i) => { slotPos(i, c.slot); });
+  /* كل ما كبرت الطاولة نصغّر المجلس كله عشان تبقى على الفرشة */
+  R.sc = Math.min(1, 6.4 / Math.hypot(w, d)); R.tb.scale.setScalar(R.sc);
+  R.cards.forEach((c, i) => { if (i < n) slotPos(i, c.slot); });
   placeSeats();
 }
 /* الدلة والفناجيل والمبخرة على صينية جنب الطاولة */
@@ -150,12 +153,12 @@ function mount(host, onPick) {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; host.appendChild(renderer.domElement);
   const labels = el('div', 'nj3l', host), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 6000), tb = new THREE.Group();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .24;
-  R = { host, renderer, labels, scene, camera, tb, onPick, cards: [], seats: [], state: null, t: 0, last: performance.now(), paused: false, table: new THREE.Group(), cam: null, view: [0, 0], hov: -1, coins: [], fl: null, big: null, free: null, freeT: 0, glow: 0 };
+  R = { host, renderer, labels, scene, camera, tb, onPick, cards: [], seats: [], state: null, t: 0, last: performance.now(), paused: false, table: new THREE.Group(), cam: null, view: [0, 0], hov: -1, coins: [], fl: null, big: null, free: null, freeT: 0, glow: 0, n: 0, sc: 1 };
   R.fire = buildGarage(scene); tb.rotation.y = Math.PI / 2 - AZ; tb.position.y = .12; scene.add(tb); tb.add(R.table);
   R.woodM = new THREE.MeshStandardMaterial({ color: 0x5a3216, roughness: .5 }); R.brass = new THREE.MeshStandardMaterial({ color: 0xd9a441, metalness: 1, roughness: .3 });
   R.ck = { body: new THREE.ExtrudeGeometry(roundShape(CW, CH, .035), { depth: CT, bevelEnabled: false, curveSegments: 5 }).translate(0, 0, -CT / 2), edge: new THREE.MeshStandardMaterial({ color: 0xb8a988, roughness: .8 }), back: new THREE.MeshStandardMaterial({ color: 0xc4c4c4, map: backAtlas(), roughness: .5 }), front: faceGeo(0, 0, 1, 1) };
   R.ck.back.emissive.set(0xffffff); R.ck.back.emissiveMap = R.ck.back.map; R.ck.back.emissiveIntensity = .07;
-  for (let i = 0; i < 30; i++) { const o = makeCard(i); tb.add(o); R.cards.push({ o, slot: new THREE.Vector3(), open: 0, up: 0, deal: -1, back: -1, from: new THREE.Vector3(), fq: new THREE.Quaternion() }); }
+  for (let i = 0; i < 60; i++) { const o = makeCard(i); tb.add(o); R.cards.push({ o, slot: new THREE.Vector3(), open: 0, up: 0, deal: -1, back: -1, from: new THREE.Vector3(), fq: new THREE.Quaternion() }); }
   /* أوراق العرض في شاشة البداية */
   R.fan = [{ k: 'r', v: 2 }, { k: 'h', v: 0 }, { k: 'd', v: 0 }, { k: 's', v: 2 }, { k: 'g', v: 5 }].map((c, i) => { const o = makeCard(i); setFace(o, c); tb.add(o); return o; });
   /* نور دافي فوق الطاولة، ونور القمر من ورا */
@@ -170,7 +173,7 @@ function mount(host, onPick) {
   const cg = new THREE.CylinderGeometry(.062, .062, .016, 20); R.cm = new THREE.InstancedMesh(cg, new THREE.MeshStandardMaterial({ color: 0xffc84a, metalness: 1, roughness: .25, emissive: 0x7a4a00, emissiveIntensity: .5 }), 28); R.cm.frustumCulled = false; R.cm.castShadow = true; R.cm.count = 0; scene.add(R.cm);
   R.dome = new THREE.Mesh(new THREE.SphereGeometry(.8, 28, 18, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { o: { value: 0 } }, vertexShader: 'varying float f;void main(){vec4 m=modelViewMatrix*vec4(position,1.);f=pow(1.-abs(dot(normalize(normalMatrix*normal),normalize(-m.xyz))),2.);gl_Position=projectionMatrix*m;}', fragmentShader: 'varying float f;uniform float o;void main(){gl_FragColor=vec4(vec3(.35,.75,1.)*(.08+f)*o,1.);}' })); scene.add(R.dome); R.domeT = 0;
   new ResizeObserver(() => resize()).observe(host); resize();
-  const cv = renderer.domElement, ray = new THREE.Raycaster(), at = e => { const b = cv.getBoundingClientRect(); ray.setFromCamera({ x: (e.clientX - b.left) / b.width * 2 - 1, y: 1 - (e.clientY - b.top) / b.height * 2 }, R.camera); let bi = -1, bd = 1e9; R.cards.forEach((c, i) => { if (c.open) return; const h = ray.intersectObject(c.o.children[0], false)[0]; if (h && h.distance < bd) { bd = h.distance; bi = i; } }); return bi; };
+  const cv = renderer.domElement, ray = new THREE.Raycaster(), at = e => { const b = cv.getBoundingClientRect(); ray.setFromCamera({ x: (e.clientX - b.left) / b.width * 2 - 1, y: 1 - (e.clientY - b.top) / b.height * 2 }, R.camera); let bi = -1, bd = 1e9; R.cards.forEach((c, i) => { if (c.open || i >= R.n) return; const h = ray.intersectObject(c.o.children[0], false)[0]; if (h && h.distance < bd) { bd = h.distance; bi = i; } }); return bi; };
   const can = () => R.state && R.state.st === 'pick';
   let dn = null;
   cv.addEventListener('pointerdown', e => { try { audioInit(); } catch (x) { } dn = [e.clientX, e.clientY]; });
@@ -185,11 +188,11 @@ function mount(host, onPick) {
 }
 function resize() {
   if (!R) return; const w = R.host.clientWidth || innerWidth, h = R.host.clientHeight || innerHeight; R.renderer.setSize(w, h, false); R.renderer.domElement.style.width = R.renderer.domElement.style.height = '100%'; R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); R.freeT = 0;
-  layout(w / h > 1.25 && !sideView(w, h)); sideProps();
+  layout(w / h > 1.25 && !sideView(w, h), R.state && R.state.n || 30, sideView(w, h)); sideProps();
 }
 function sideProps() { const s = R.wide ? 1 : .8; R.cf.position.set(-(R.tw / 2 + .85), .02, R.wide ? .75 : .2); R.cf.scale.setScalar(s * 1.15); R.mb.position.set(R.tw / 2 + .7, .02, R.wide ? .7 : .2); R.mb.scale.setScalar(s * 1.3); }
 function setState(s) {
-  if (!R) return; const p = R.state; R.state = s; syncSeats();
+  if (!R) return; const p = R.state; R.state = s; if (R.n !== s.n) { layout(R.wide, s.n, R.side); sideProps(); } syncSeats();
   if (s.mode === 'play') {
     const deal = p && s.bd && s.bd !== R.bd; R.bd = s.bd;
     s.cards.forEach((c, i) => {
@@ -223,14 +226,15 @@ function frame(dt) {
   /* الكاميرا: تقرب وتعلى وقت الاختيار، وتنزل وقت السؤال عشان يبان المجلس */
   const e = title ? .5 : pick ? 1.02 : S.st === 'q' || S.st === 'rev' ? .66 : .72, tn = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), pad = title ? 1.12 : pick ? 1.04 : 1.16;
   const D = clamp(Math.max(R.tw * pad / 2 / (tn * cam.aspect * fw) + R.td / 2 * Math.cos(e), (R.td * Math.sin(e) + (title ? 1.1 : pick ? .1 : .5)) * pad / 2 / (tn * fh)), 3, 15);
-  const yaw = Math.sin(t * .16) * (title ? .16 : pick ? .01 : .025), goal = [Math.sin(yaw) * Math.cos(e) * D, TY + Math.sin(e) * D + 0, Math.cos(yaw) * Math.cos(e) * D, title ? .42 : pick ? 0 : .12, (F.l + F.r) / 2 / w - .5, (F.t + F.b) / 2 / h - .5, fw, fh];
+  /* النص القريب يبان أكبر، فنزيح الهدف له عشان تتوسّط الطاولة */ const z0 = title ? 0 : R.td * R.td / 4 * Math.cos(e) / D;
+  const yaw = Math.sin(t * .16) * (title ? .16 : pick ? .01 : .025), goal = [Math.sin(yaw) * Math.cos(e) * D, TY + Math.sin(e) * D + 0, Math.cos(yaw) * Math.cos(e) * D + z0, title ? .42 : pick ? 0 : .12, (F.l + F.r) / 2 / w - .5, (F.t + F.b) / 2 / h - .5, fw, fh, z0];
   if (!R.cam) R.cam = goal.slice(); const k0 = 1 - Math.exp(-dt * 2.6); R.cam = R.cam.map((v, i) => v + (goal[i] - v) * k0); const C = R.cam;
-  cam.position.copy(R.tb.localToWorld(V.set(C[0], C[1], C[2]))); cam.lookAt(R.tb.localToWorld(W.set(0, TY + C[3], 0))); cam.setViewOffset(w, h, -C[4] * w, -C[5] * h, w, h); cam.updateMatrixWorld();
+  cam.position.copy(R.tb.localToWorld(V.set(C[0], C[1], C[2]))); cam.lookAt(R.tb.localToWorld(W.set(0, TY + C[3], C[8]))); cam.setViewOffset(w, h, -C[4] * w, -C[5] * h, w, h); cam.updateMatrixWorld();
   /* مكان الورقة المكشوفة قدام الكاميرا */
-  const dist = Math.max(CH / (2 * tn * C[7] * .74), CW / (2 * tn * cam.aspect * C[6] * .7), .5), cx = C[4] * 2, cy = -C[5] * 2, hp = new THREE.Vector3(cx, cy, .5).unproject(cam).sub(cam.position).normalize(); const fwd = cam.getWorldDirection(W); hp.multiplyScalar(dist / hp.dot(fwd)).add(cam.position);
+  const dist = R.sc * Math.max(CH / (2 * tn * C[7] * .74), CW / (2 * tn * cam.aspect * C[6] * .7), .5), cx = C[4] * 2, cy = -C[5] * 2, hp = new THREE.Vector3(cx, cy, .5).unproject(cam).sub(cam.position).normalize(); const fwd = cam.getWorldDirection(W); hp.multiplyScalar(dist / hp.dot(fwd)).add(cam.position);
   const inv = Q1.copy(R.tb.quaternion).invert().clone(), hq = cam.quaternion.clone().premultiply(inv), hl = R.tb.worldToLocal(hp.clone());
   R.cards.forEach((c, i) => {
-    const o = c.o, B = R.big && R.big.i === i ? R.big : null; o.visible = true;
+    const o = c.o, B = R.big && R.big.i === i ? R.big : null; o.visible = i < R.n; if (!o.visible) return;
     const fl = c.open ? 0 : Math.PI, rest = Q2.setFromAxisAngle(AY, fl).premultiply(FLAT);
     o.userData.fr.material.emissiveIntensity = B ? .28 : .03;
     if (B) {
@@ -248,9 +252,9 @@ function frame(dt) {
   });
   R.fan.forEach((o, i) => { o.visible = title; if (!title) return; const a = i - 2; o.scale.setScalar(1.7); o.position.set(a * .66, TY + 1.02 - Math.abs(a) * .09 + Math.sin(t * 1.3 + i) * .03, .35 - Math.abs(a) * .12); o.rotation.set(-.12, Math.sin(t * .7 + i * .8) * .32, -a * .13); });
   /* الهالة */
-  R.glow = Math.max(0, R.glow - dt * .8); const on = R.big && R.big.t > .9 ? Math.min(1, (R.big.t - .9) * 2.5) : 0, gl = on ? KIND[R.big.c.k].glow : 0xffffff, sz = CH * 2.6;
+  R.glow = Math.max(0, R.glow - dt * .8); const on = R.big && R.big.t > .9 ? Math.min(1, (R.big.t - .9) * 2.5) : 0, gl = on ? KIND[R.big.c.k].glow : 0xffffff, sz = CH * 2.6 * R.sc;
   [R.halo, R.rays].forEach((s, i) => { s.visible = on > 0; if (!on) return; s.position.copy(hp).addScaledVector(fwd, .16); s.quaternion.copy(cam.quaternion); if (i) s.rotateZ(t * .22); s.scale.setScalar(sz * (i ? 1.05 : 1.3) * (.6 + on * .4)); s.material.color.set(gl); s.material.opacity = on * (i ? .2 : .26) + R.glow * .12; });
-  R.cl.position.copy(hp).addScaledVector(fwd, -.35); R.cl.position.y += .3; R.cl.color.set(on ? gl : 0xffffff); R.cl.intensity = on * .4 + R.glow * 1.6; R.key.intensity += ((on ? 24 : title ? 48 : 58) - R.key.intensity) * k0;
+  R.cl.position.copy(hp).addScaledVector(fwd, -.35); R.cl.position.y += .3; R.cl.color.set(on ? gl : 0xffffff); R.cl.intensity = on * .4 + R.glow * 1.6; R.key.intensity += ((on ? 24 : title ? 48 : 58) * Math.pow(R.sc, 1.5) - R.key.intensity) * k0;
   /* مركى صاحب الدور ينوّر */
   R.seats.forEach((s, i) => { s.g.userData.m.emissiveIntensity = S.turn === i && !title ? .3 + .14 * Math.sin(t * 3.2) : .03; s.g.localToWorld(V.set(0, .95, -.7)); V.project(cam); const x = (V.x * .5 + .5) * w, y = (-V.y * .5 + .5) * h, vis = !title && !R.big && V.z < 1 && w > 860 && fh > .5 && x > F.l + 50 && x < F.r - 50 && y > F.t + 24 && y < F.b; s.lab.style.opacity = vis ? 1 : 0; s.lab.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-100%)'; });
   if (R.pend && (R.pend.t -= dt) <= 0) { const v = R.pend.ev; R.pend = null; fly(v, hp); }
