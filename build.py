@@ -80,7 +80,7 @@ def credits_page(title, cr, used):
     return ('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>مصادر الصور - %s</title><style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;padding:16px;line-height:1.6}'
             'table{border-collapse:collapse;width:100%%;font-size:.9rem}td{border-bottom:1px solid #333;padding:6px;vertical-align:top}</style></head><body>'
-            '<h1>مصادر الصور</h1><p>صور الأسئلة مأخوذة من ويكيميديا كومنز وفليكر وأنسبلاش بتراخيص تسمح باستخدامها، وبعضها معدّل (قص وتصغير). الأعلام من مكتبة flag-icons (ترخيص MIT). بطاقات الآيات من نص مصحف مجمع الملك فهد لطباعة المصحف الشريف (رواية حفص) بخط أميري قرآن، وبطاقات التفسير من التفسير الميسر.</p>'
+            '<h1>مصادر الصور</h1><p>صور الأسئلة مأخوذة من ويكيميديا كومنز وفليكر وأنسبلاش وبيكساباي بتراخيص تسمح باستخدامها، وبعضها معدّل (قص وتصغير). الأعلام من مكتبة flag-icons (ترخيص MIT). بطاقات الآيات من نص مصحف مجمع الملك فهد لطباعة المصحف الشريف (رواية حفص) بخط أميري قرآن، وبطاقات التفسير من التفسير الميسر.</p>'
             '<table><tr><td><b>الملف</b></td><td><b>المصوّر</b></td><td><b>الترخيص</b></td></tr>%s</table></body></html>') % (html.escape(title), rows)
 
 

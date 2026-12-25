@@ -4978,7 +4978,7 @@
    "a": "sobia.webp"
   },
   "q2173": {
-   "a": "licorice.webp"
+   "a": "licoriceroot.webp"
   },
   "q2301": {
    "a": "madagascar.webp"
@@ -11033,6 +11033,12 @@
   },
   "q3527": {
    "a": "anopheles.webp"
+  },
+  "q0904": {
+   "a": "masaa.webp"
+  },
+  "q6783": {
+   "a": "masaa.webp"
   }
  },
  "credits": {
@@ -15825,11 +15831,6 @@
    "t": "Sobia",
    "by": "موسى",
    "lic": "CC BY-SA 3.0"
-  },
-  "licorice.webp": {
-   "t": "Liquorice",
-   "by": "Unknown author",
-   "lic": "Public domain"
   },
   "madagascar.webp": {
    "t": "Madagascar",
@@ -23030,6 +23031,16 @@
    "t": "Brass mortar and pestle",
    "by": "Pretty Drugthings / Unsplash",
    "lic": "Unsplash License"
+  },
+  "masaa.webp": {
+   "t": "Sa'i at the Grand Mosque, Mecca",
+   "by": "Mohammad Mubasher / Unsplash",
+   "lic": "Unsplash License"
+  },
+  "licoriceroot.webp": {
+   "t": "Liquorice root",
+   "by": "psaguer / Pixabay",
+   "lic": "Pixabay Content License"
   }
  },
  "an": {
