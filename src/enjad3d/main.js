@@ -1096,5 +1096,6 @@ window.addEventListener('keydown', () => { try { audioInit(); } catch (e) { } },
 window.NJ3D = { freeCam: fcOn, freeOn: () => !!(R && R.free), sfx, mute: audioMute, muted: audioMuted, mount, setState, unmount, thumb, models: MODELS.length, preload: () => Promise.all(MODELS.filter(m => m.glb).map(loadGLB)) };
 
 /* رحلة القافلة ثلاثية الأبعاد (caravan.js) تشارك نفس الملف عشان three والصحراء ما يتحمّلون مرتين */
-export { signTex, particles, smoothIco };
+export { signTex, particles, smoothIco, buildGarage };
 import './caravan.js';
+import './luck.js';

@@ -1163,3 +1163,45 @@ button.svchip.on{background:#dc2626!important;border-color:#991b1b!important;col
  .njh.njh.njh.nji .njg-paint>div{gap:clamp(4px,1.4vw,8px)}.njh.njh.njh.nji .njg-sw{width:min(30px,7.6vw);height:min(30px,7.6vw);border-width:2px}
  .njh.njh.njh.nji .njg-nav{margin-top:9px;gap:6px;flex-wrap:nowrap}.njh.njh.njh.nji .njg-nav .njb{padding:10px 8px;font-size:.88rem;white-space:nowrap}
 }
+/* ===== أنت وحظك: المجلس ثلاثي الأبعاد ===== */
+#lk3d{position:fixed;inset:0;z-index:0;background:#120d24}#lk3d canvas{display:block;touch-action:manipulation}
+.lkhid{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none!important;inset-inline-start:0;top:0;padding:0;border:0}
+.lk3lab b{font-size:14px}.lkfx{font-style:normal;font-size:.85em;color:#f2c46a}
+.njh.njh.njh.lkh .njh-q{max-height:calc(100vh - 88px);overflow:hidden auto;scrollbar-width:none}
+.njh.njh.njh.lkh .njh-q img{max-height:min(26vh,260px)}
+.njh.njh.njh.lkh .njopt i{font-family:Lalezar,inherit;color:#f2c46a}
+.njh.njh.njh.lkh .njh-rules{grid-template-columns:repeat(3,1fr)}
+.lkr i{flex:none;font-style:normal;font-family:Lalezar,inherit;font-size:1.15rem;line-height:1;width:30px;height:40px;display:grid;place-items:center;border-radius:6px;border:2px solid #f4e6cf;color:#fff}
+.lkr i.g{background:#1d8a58}.lkr i.r{background:#b8381f}.lkr i.b{background:#171636;color:#f2c46a}.lkr b{display:block}
+.njh.njh.njh.lkh .njh-board{width:min(250px,30vw);top:78px}
+.njh.njh.njh.lkh .njr{padding:4px 10px;grid-template-areas:"e n k"}
+.njh.njh.njh.lkh .njr-k{display:flex;align-items:baseline;gap:4px}
+.lkts{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px;margin-bottom:8px}
+.njh.njh.njh .lkt{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:10px 8px;background:color-mix(in srgb,var(--c) 38%,#16143a);border:2px solid var(--c);font-size:1.02rem}
+.lkt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.lkt i{font-style:normal;font-size:.85em}
+.njh.njh.njh.lkh .lkp{padding-bottom:4px}
+.njh.njh.njh .lka{font-family:Lalezar,inherit;font-weight:400;font-size:1.7rem;line-height:1.3;padding:8px}
+.njh.njh.njh .lka.r{background:#a8281c}.njh.njh.njh .lka.h{background:#1f6685}
+.njh.njh.njh.lkh .bzstrip{margin:0 0 8px;background:rgba(255,255,255,.08);border-color:var(--line2);color:#fff;padding:6px 10px}
+@media (max-width:860px) and (orientation:portrait){
+ .njh.njh.njh.lkh .njh-board{top:52px;inset-inline:8px;width:auto;max-height:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .njh.njh.njh.lkh .njr{grid-template-columns:1fr auto;grid-template-areas:"n k";padding:2px 6px;gap:0 4px;border-inline-start-width:4px;border-radius:9px;transform:none}
+ .njh.njh.njh.lkh .njr em,.njh.njh.njh.lkh .njr-k small{display:none}
+ .njh.njh.njh.lkh .njr-n b{font-size:.72rem}.njh.njh.njh.lkh .njr-k b{font-size:1rem}
+ .njh.njh.njh.lkh .njh-bottom{inset-inline:8px;width:auto;bottom:8px}
+ .njh.njh.njh.lkh :is(.njh-turn,.njh-q){padding:0 12px 10px}.njh.njh.njh.lkh :is(.njh-turn,.njh-q)::before{margin:0 -12px 8px;height:7px}
+ .lkts{grid-template-columns:repeat(min(2,var(--n,2)),minmax(0,1fr));gap:6px}.njh.njh.njh .lkt{padding:8px 6px;font-size:.92rem}
+ .njh.njh.njh.lkh .njh-title{top:auto;bottom:8px;transform:none;inset-inline:8px;width:auto;max-height:64vh;padding:0 16px 14px}.njh.njh.njh.lkh .njh-title::before{margin:0 -16px 10px}
+ .njh.njh.njh.lkh .njh-rules div{flex-direction:column;text-align:center;gap:3px;padding:6px 3px;font-size:.74rem}
+ .njh.njh.njh.lkh .njopts{grid-template-columns:repeat(3,1fr)}.njh.njh.njh.lkh .njopt{display:block;padding:5px 6px}.njh.njh.njh.lkh .njopt small{font-size:.64rem;line-height:1.4}
+ .njh.njh.njh .lka{font-size:1.35rem}
+}
+@media (orientation:landscape) and (min-width:540px) and (max-height:520px){
+ .njh.njh.njh.lkh .njh-board{top:50px;width:128px;max-height:calc(100% - 60px)}
+ .njh.njh.njh.lkh .njr{padding:1px 7px}.njh.njh.njh.lkh .njr-k small{display:none}
+ .lkts{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:6px}.njh.njh.njh .lkt{padding:5px 6px;font-size:.84rem}
+ .njh.njh.njh .lka{font-size:1.2rem;padding:5px}
+ .lkts.many{grid-template-columns:repeat(4,minmax(0,1fr))}.njh.njh.njh .many .lkt{font-size:.68rem;padding:7px 3px}.many .lkt :is(svg,img,.emb){display:none}
+ .njh.njh.njh.lkh .njh-qa{position:static}
+ .njh.njh.njh.lkh .njh-rules{grid-template-columns:repeat(3,1fr)}.lkr i{width:22px;height:29px;font-size:.9rem}
+}

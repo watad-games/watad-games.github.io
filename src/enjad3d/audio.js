@@ -294,6 +294,13 @@ export function sfx(name) {
     case 'sold': [0, .22].forEach(w => { burst(.06, 1.35, 'bandpass', 560, 4, w); burst(.09, .9, 'lowpass', 240, .8, w, 100, BN); }); setTimeout(() => sfx('gold'), 420); break;
     case 'camels': for (let i = 0; i < 9; i++) setTimeout(() => sfx('pad'), i * 380 + Math.random() * 90); break;
     case 'fireworks': for (let i = 0; i < 6; i++) { const w = i * .55 + Math.random() * .2; burst(.4, .06, 'bandpass', 1300, 5, w, 2600); burst(.5, .85, 'lowpass', 260, .8, w + .4, 70, BN); for (let k = 0; k < 14; k++) burst(.03, .119 * Math.random(), 'highpass', 3000, .7, w + .5 + Math.random() * .7); } break;
+    /* أنت وحظك: ورقة تنسحب، تنقلب، وتنحط على الطاولة */
+    case 'card': burst(.09, .3, 'highpass', 2600, .7, 0, 5200); burst(.05, .22, 'bandpass', 1500, 1.4, .05); break;
+    case 'flip': burst(.42, .26, 'bandpass', 700, .8, 0, 2600, PN); burst(.05, .5, 'bandpass', 1900, 1.6, .38); break;
+    case 'land': burst(.05, .5, 'bandpass', 900, 1.6); burst(.08, .4, 'lowpass', 260, .8, 0, 120, BN); break;
+    case 'dbl': strike([1580, 4361, 8532], [.7, .4, .2], [1, .35, .12], .12); strike([2100, 5790, 9100], [.9, .45, .2], [1, .35, .12], .12, .2); break;
+    case 'swipe': burst(.3, .5, 'bandpass', 600, .7, 0, 3400, PN); burst(.26, .4, 'bandpass', 3000, .8, .22, 700, PN); break;
+    case 'shield': strike([410, 1130, 2210, 3650], [1.1, .7, .4, .2], [1, .7, .45, .3], .2); burst(.05, .4, 'bandpass', 2400, 1.5); break;
     case 'horn': honk(0, .45, 415, 498, .07); break;
   }
 }
@@ -335,6 +342,16 @@ export function madinaFrame(dt, s) {
   if (s.rain > .05 || wet) { const w = ensureRain(); tw(w.rg.gain, .22 * s.rain, 1); tw(w.rg2.gain, .09 * s.rain, 1.2); tw(w.rg3.gain, .015 * s.rain, 1); }
   if (s.night > .3 || nite) tw(ensureNight().cg.gain, .045 * s.night * (1 - s.rain), 1.5);
 }
+/* طقطقة الحطب */
+function crackle(dt, k) {
+  crT -= dt; if (crT < 0) { crT = .04 + Math.random() * .2; if (k > 0) { const t = ctx.currentTime, src = ctx.createBufferSource(); src.buffer = WN; const f = filt('bandpass', 1800 + Math.random() * 3500, 3), gg = ctx.createGain(); gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(.05 * k * Math.random(), t + .004); gg.gain.exponentialRampToValueAtTime(.0001, t + .03 + Math.random() * .05); src.connect(f); f.connect(gg); gg.connect(master); src.start(t, Math.random() * 2); src.stop(t + .12); } }
+}
+/* أصوات مجلس «أنت وحظك»: نار هادية وصراصير الليل ونسمة خفيفة */
+export function majlisFrame(dt) {
+  if (!ctx || ctx.state !== 'running') return;
+  caravanFrame(dt, { storm: 0, oasis: 0 }); tw(amb.wg.gain, .03, .8); tw(amb.hg.gain, 0, .6);
+  if (camp) tw(camp.fg.gain, .03, .5); tw(ensureNight().cg.gain, .03, 1.5); crackle(dt, .9);
+}
 /* كل إطار: يضبط الأصوات الدائمة حسب المشهد */
 export function audioFrame(dt, s) {
   if (!ctx || ctx.state !== 'running') return;
@@ -367,5 +384,5 @@ export function audioFrame(dt, s) {
   if (roll && Math.random() < dt * .9) squeak(.02 + Math.random() * .025);
   /* نار المخيم: هدير وطقطقة */
   tw(camp.fg.gain, s.campNear > 0 && env !== 'rain' ? .035 * s.campNear : 0, .5);
-  crT -= dt; if (crT < 0) { crT = .04 + Math.random() * .2; if (s.campNear > 0 && env !== 'rain') { const k = s.campNear, t = now, src = ctx.createBufferSource(); src.buffer = WN; const f = filt('bandpass', 1800 + Math.random() * 3500, 3), gg = ctx.createGain(); gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(.05 * k * Math.random(), t + .004); gg.gain.exponentialRampToValueAtTime(.0001, t + .03 + Math.random() * .05); src.connect(f); f.connect(gg); gg.connect(master); src.start(t, Math.random() * 2); src.stop(t + .12); } }
+  crackle(dt, env !== 'rain' ? s.campNear : 0);
 }

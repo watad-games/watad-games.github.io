@@ -364,6 +364,9 @@ h2{font-weight:700}
 .lccard.o.g{background:linear-gradient(180deg,#22c55e,#15803d)!important}
 .lccard.o.r{background:linear-gradient(180deg,#ef4444,#b91c1c)!important}
 .lccard.o.b{background:linear-gradient(180deg,#374151,#111827)!important}
+.lccard.o.d{background:linear-gradient(180deg,#f7c566,#c9780f)!important;color:#2a1204!important}
+.lccard.o.s{background:linear-gradient(180deg,#8a3f7d,#3f1540)!important}
+.lccard.o.h{background:linear-gradient(180deg,#3f8fb0,#123f58)!important}
 .lcleg{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 .lcleg:first-of-type{border-top:0}
 .lcleg .lccard{width:46px;flex:none;aspect-ratio:3/4;display:grid;place-items:center;animation:none}
@@ -417,6 +420,9 @@ button.crspot{animation:crp2 1.6s ease-in-out infinite}
 .lc3c.g .fr{background:radial-gradient(90% 70% at 50% 20%,#4ade80,#16a34a 60%,#14532d)}
 .lc3c.r .fr{background:radial-gradient(90% 70% at 50% 20%,#f87171,#dc2626 60%,#7f1d1d)}
 .lc3c.b .fr{background:radial-gradient(90% 70% at 50% 20%,#4b5563,#1f2937 60%,#030712);color:#fde68a}
+.lc3c.d .fr{background:radial-gradient(90% 70% at 50% 20%,#fbd98a,#e09a2a 60%,#a95f10);color:#2a1204}.lc3c.d .fr em{text-shadow:none}
+.lc3c.s .fr{background:radial-gradient(90% 70% at 50% 20%,#b565a5,#7a3470 60%,#3f1540)}
+.lc3c.h .fr{background:radial-gradient(90% 70% at 50% 20%,#6fb8d6,#2f7594 60%,#123f58)}
 .lc3c.b .fr::before{border-color:rgba(251,191,36,.6)}
 .lc3c.o .lc3in{transform:rotateY(180deg)}
 .lc3.pick .lc3c.can{cursor:pointer}
@@ -439,7 +445,7 @@ button.crspot{animation:crp2 1.6s ease-in-out infinite}
 .lc3big.an>.lc3c .lc3in{animation:lc3show 1.5s cubic-bezier(.2,.8,.25,1.08) both;animation-delay:calc(.55s + var(--d))}
 .lc3rays{position:absolute;left:50%;top:50%;width:min(92vw,440px);aspect-ratio:1;margin:calc(min(92vw,440px) / -2) 0 0 calc(min(92vw,440px) / -2);border-radius:50%;--rc:rgba(74,222,128,.55);
  background:repeating-conic-gradient(from 0deg,var(--rc) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 66%);mask:radial-gradient(circle,#000 18%,transparent 66%);opacity:.5;animation:lc3spin 16s linear infinite}
-.lc3rays.r{--rc:rgba(248,113,113,.55)}.lc3rays.b{--rc:rgba(251,191,36,.5)}
+.lc3rays.r{--rc:rgba(248,113,113,.55)}.lc3rays.s{--rc:rgba(224,138,214,.5)}.lc3rays.h{--rc:rgba(127,212,255,.5)}.lc3rays.d{--rc:rgba(255,211,106,.5)}.lc3rays.b{--rc:rgba(251,191,36,.5)}
 .lc3big.an .lc3rays{animation:lc3pop .7s ease-out both,lc3spin 16s linear infinite;animation-delay:calc(1.3s + var(--d)),0s}
 @keyframes lc3show{0%{transform:translateY(150px) translateZ(-260px) rotateX(35deg) rotateY(0) scale(.35)}55%{transform:translateY(-12px) translateZ(50px) rotateX(-8deg) rotateY(540deg) scale(1.08)}100%{transform:translateY(0) translateZ(0) rotateX(0) rotateY(540deg) scale(1)}}
 @keyframes lc3spin{to{transform:rotate(360deg)}}
