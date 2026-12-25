@@ -2052,13 +2052,13 @@
    "a": "camel.webp"
   },
   "q0259": {
-   "a": "camel.webp"
+   "a": "camelcalf.webp"
   },
   "q7529": {
-   "a": "camel.webp"
+   "a": "camelcalf.webp"
   },
   "q8339": {
-   "a": "camel.webp"
+   "a": "camelcalf.webp"
   },
   "q7793": {
    "a": "camel.webp"
@@ -2163,7 +2163,7 @@
    "a": "horse.webp"
   },
   "q0402": {
-   "a": "horse.webp"
+   "a": "foal.webp"
   },
   "q1070": {
    "a": "elephant.webp"
@@ -2967,7 +2967,7 @@
    "a": "kleicha.webp"
   },
   "q1616": {
-   "a": "dal.webp"
+   "a": "daal.webp"
   },
   "q2170": {
    "a": "kofta.webp"
@@ -5080,7 +5080,7 @@
    "a": "farasan.webp"
   },
   "q8382": {
-   "a": "mosaic.webp"
+   "a": "mosaicglass.webp"
   },
   "q8389": {
    "a": "pen.webp"
@@ -10762,7 +10762,7 @@
    "a": "olive.webp"
   },
   "q7807": {
-   "a": "dhow.webp"
+   "a": "rowboat.webp"
   },
   "q7833": {
    "a": "glass.webp"
@@ -10885,7 +10885,7 @@
    "a": "kaaba.webp"
   },
   "q8595": {
-   "a": "anchor.svg"
+   "a": "port.webp"
   },
   "q8597": {
    "a": "track.webp"
@@ -10918,7 +10918,7 @@
    "a": "bone.webp"
   },
   "q8714": {
-   "a": "hockey.webp"
+   "a": "icehockey.webp"
   },
   "q8724": {
    "a": "camel.webp"
@@ -10961,6 +10961,69 @@
   },
   "q8843": {
    "a": "chlorophyll.webp"
+  },
+  "q1321": {
+   "a": "lamb.webp"
+  },
+  "q0858": {
+   "a": "blossom.webp"
+  },
+  "q2708": {
+   "a": "dusk.webp"
+  },
+  "q7943": {
+   "a": "dusk.webp"
+  },
+  "q2181": {
+   "a": "grapeleaves.webp"
+  },
+  "q0594": {
+   "a": "goatkid.webp"
+  },
+  "q7476": {
+   "a": "goatkid.webp"
+  },
+  "q7350": {
+   "a": "billygoat.webp"
+  },
+  "q3117": {
+   "a": "claypitcher.webp"
+  },
+  "q7812": {
+   "a": "clayjars.webp"
+  },
+  "q1605": {
+   "a": "ramen.webp"
+  },
+  "q8712": {
+   "a": "mortar.webp"
+  },
+  "q1793": {
+   "a": "iphone.webp"
+  },
+  "q1809": {
+   "a": "iphone.webp"
+  },
+  "q3332": {
+   "a": "glucometer.webp"
+  },
+  "q3169": {
+   "a": "gavel.webp"
+  },
+  "q7472": {
+   "a": "juhfah.webp"
+  },
+  "q7685": {
+   "a": "dhatirq.webp"
+  },
+  "q7717": {
+   "a": "dhatirq.webp"
+  },
+  "q8388": {
+   "a": "qarnmanazil.webp"
+  },
+  "q3287": {
+   "a": "kaaba.webp"
   }
  },
  "credits": {
@@ -11751,8 +11814,8 @@
   },
   "paella.webp": {
    "t": "Paella",
-   "by": "Jan Harenburg",
-   "lic": "CC BY-SA 4.0"
+   "by": "Maria Keays",
+   "lic": "CC BY 2.0"
   },
   "taco.webp": {
    "t": "Taco",
@@ -12898,11 +12961,6 @@
    "t": "Chili pepper",
    "by": "Takeaway",
    "lic": "CC BY-SA 4.0"
-  },
-  "dal.webp": {
-   "t": "Dal",
-   "by": "Justinc",
-   "lic": "CC BY-SA 2.5"
   },
   "gold.webp": {
    "t": "Gold",
@@ -15898,11 +15956,6 @@
    "t": "Farasan Islands",
    "by": "Wajahat Mahmood",
    "lic": "CC BY-SA 2.0"
-  },
-  "mosaic.webp": {
-   "t": "Mosaic",
-   "by": "Jane Fresco",
-   "lic": "CC BY 2.0"
   },
   "coriander.webp": {
    "t": "Coriander",
@@ -22818,6 +22871,121 @@
    "t": "بطاقة تفسير: سورة سبأ، الآية 12",
    "by": "التفسير الميسر (مجمع الملك فهد)",
    "lic": "نص منشور للانتفاع"
+  },
+  "lamb.webp": {
+   "t": "Lamb of God 01",
+   "by": "Waiting For The Word",
+   "lic": "CC BY 2.0"
+  },
+  "blossom.webp": {
+   "t": "Peach Tree Blossoms",
+   "by": "Rodney Campbell",
+   "lic": "CC BY 2.0"
+  },
+  "dusk.webp": {
+   "t": "PICT1465.JPG",
+   "by": "PabloEvans",
+   "lic": "CC BY 2.0"
+  },
+  "grapeleaves.webp": {
+   "t": "maḥshi",
+   "by": "F_A",
+   "lic": "CC BY 2.0"
+  },
+  "goatkid.webp": {
+   "t": "New Kid",
+   "by": "j.e.mcgowan",
+   "lic": "CC BY 2.0"
+  },
+  "billygoat.webp": {
+   "t": "Feral goat",
+   "by": "Einir Pritchard",
+   "lic": "CC BY 2.0"
+  },
+  "foal.webp": {
+   "t": "Cavalla e puledro",
+   "by": "Monica Arellano-Ongpin",
+   "lic": "CC BY 2.0"
+  },
+  "mosaicglass.webp": {
+   "t": "Mosaic Bird Bath",
+   "by": "OakleyOriginals",
+   "lic": "CC BY 2.0"
+  },
+  "icehockey.webp": {
+   "t": "Eagklebrook's Hockey Rink In Use.",
+   "by": "EaglebrookSchool",
+   "lic": "CC BY 2.0"
+  },
+  "rowboat.webp": {
+   "t": "Boats in the harbour",
+   "by": "Brian O'Donovan",
+   "lic": "CC BY 2.0"
+  },
+  "port.webp": {
+   "t": "Container Terminal Altenwerder",
+   "by": "Mathias Kröning",
+   "lic": "CC BY 2.0"
+  },
+  "claypitcher.webp": {
+   "t": "15535 Grand Canyon_ Black on White Pottery",
+   "by": "Grand Canyon National Park",
+   "lic": "CC BY 2.0"
+  },
+  "clayjars.webp": {
+   "t": "Vigan-Curved pots",
+   "by": "MicahPiosDad",
+   "lic": "CC BY 2.0"
+  },
+  "camelcalf.webp": {
+   "t": "Baby Camels!",
+   "by": "Step",
+   "lic": "CC BY 2.0"
+  },
+  "daal.webp": {
+   "t": "Tarka style daal",
+   "by": "frank saptel",
+   "lic": "CC BY 2.0"
+  },
+  "ramen.webp": {
+   "t": "Ramen noodles at Mura on Broadway",
+   "by": "Gary Stevens",
+   "lic": "CC BY 2.0"
+  },
+  "mortar.webp": {
+   "t": "Mortar round",
+   "by": "The U.S. Army",
+   "lic": "CC BY 2.0"
+  },
+  "iphone.webp": {
+   "t": "IPhone 15",
+   "by": "Ka Kit Pang",
+   "lic": "CC BY-SA 4.0"
+  },
+  "glucometer.webp": {
+   "t": "Glucose meters",
+   "by": "Christidy at English Wikipedia",
+   "lic": "Public domain"
+  },
+  "gavel.webp": {
+   "t": "CourtGavel",
+   "by": "Jonathunder",
+   "lic": "CC BY-SA 4.0"
+  },
+  "juhfah.webp": {
+   "t": "Mosque at Johfa",
+   "by": "Md iet (talk)",
+   "lic": "CC BY-SA 3.0"
+  },
+  "dhatirq.webp": {
+   "t": "ذات عرق",
+   "by": "المؤرخ اسماعيل",
+   "lic": "CC BY-SA 4.0"
+  },
+  "qarnmanazil.webp": {
+   "t": "Meeqat Qarn al Manazil",
+   "by": "King Eliot",
+   "lic": "CC BY-SA 4.0"
   }
  },
  "an": {
