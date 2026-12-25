@@ -792,12 +792,12 @@ function placeCar(car, x, z, yaw, sink) {
 }
 function syncCars() {
   const S = R.state, T = S.teams;
-  while (R.cars.length > T.length) { const c = R.cars.pop(); R.scene.remove(c.obj); if (c.tr) { R.scene.remove(c.tr.m); c.tr.m.geometry.dispose(); } if (c.spot) R.scene.remove(c.spot, c.spot.target); c.lab.remove(); if (c.pop) c.pop.d.remove(); }
+  while (R.cars.length > T.length) { const c = R.cars.pop(); R.scene.remove(c.obj); if (c.tr) c.tr.forEach(t => { R.scene.remove(t.m); t.m.geometry.dispose(); }); if (c.spot) R.scene.remove(c.spot, c.spot.target); c.lab.remove(); if (c.pop) c.pop.d.remove(); }
   T.forEach((tm, i) => {
     let c = R.cars[i];
     const key = tm.model + '|' + tm.paint;
     if (!c || c.key !== key) {
-      if (c) { R.scene.remove(c.obj); if (c.tr) { R.scene.remove(c.tr.m); c.tr.m.geometry.dispose(); } if (c.spot) R.scene.remove(c.spot, c.spot.target); c.lab.remove(); if (c.pop) c.pop.d.remove(); }
+      if (c) { R.scene.remove(c.obj); if (c.tr) c.tr.forEach(t => { R.scene.remove(t.m); t.m.geometry.dispose(); }); if (c.spot) R.scene.remove(c.spot, c.spot.target); c.lab.remove(); if (c.pop) c.pop.d.remove(); }
       const obj = makeCar(tm.model, tm.paint); R.scene.add(obj);
       c = R.cars[i] = { obj, key, df: tm.frac, tf: tm.frac, lane: 0, lab: el('div', 'nj3lab', R.labels), lost: tm.lost || 0, spin: 0, sink: tm.stuck ? .38 : 0, exitAnim: 0, heave: 0, off: 0, tow: -1, held: 0, ex: tm.ex || 0, stk: tm.stuck, steer: 0, wasStuck: !!tm.stuck, slot: i, fxn: (tm.fx && tm.fx.n) || 0, v: 0, air: 0 };
     }
@@ -885,8 +885,8 @@ function frame(dt) {
     c.pyaw = yaw; if (wasMoving) c.last9 = 1; else if (c.last9) { c.last9 = 0; if (R.moving === i && !c.fxq) R.moveUntil = Math.min(R.moveUntil, R.t + 1.4); } /* وصلت: الكاميرا ترجع لصاحب الدور */
     const fx = Math.cos(yaw), fz = -Math.sin(yaw), rx = ud.M.wx[0];
     /* أثر الكفرات */
-    if (!c.tr) c.tr = makeTrail(R.scene);
-    if (moving && c.air < .05) c.tr.step(x + fx * rx, z + fz * rx, ud.M.W * .41); else if (c.air >= .05) c.tr.lift();
+    if (!c.tr) { c.tr = [makeTrail(R.scene), makeTrail(R.scene)]; c.tr[1].m.renderOrder = 1; } /* [الكفرات الأمامية، الخلفية]: باللفات يبان لكل زوج خطه */
+    if (moving && c.air < .05) { const f9 = ud.M.wx[1], q9 = Math.sin(c.steer) * .32; c.tr[0].step(x + fx * f9 + fz * -q9, z + fz * f9 - fx * -q9, ud.M.W * .415); c.tr[1].step(x + fx * rx, z + fz * rx, ud.M.W * .41); } else if (c.air >= .05) c.tr.forEach(t => t.lift());
     ud.body.position.y = (moving ? Math.sin(R.t * 18 + i) * .02 + Math.sin(R.t * 5.3 + i) * .025 : 0) + (spinning ? Math.sin(R.t * 40) * .03 : 0) - Math.sin((c.land || 0) * Math.PI) * .13;
     ud.body.rotation.x = spinning ? Math.sin(R.t * 31) * .015 : moving ? Math.sin(R.t * 3.7 + i) * .018 : 0; ud.body.rotation.z = moving ? Math.sin(R.t * 4.6 + i * 2) * .014 : 0;
     /* رمل */
@@ -1070,7 +1070,7 @@ function setState(s) {
   if (s.mode === 'garage') { R.cars.forEach(c => c.lab.style.display = 'none'); return; }
   if (prev && prev.mode === 'garage') R.env = '';
   if (s.mode !== 'title') R.camera.clearViewOffset();
-  if (prev && prev.mode === 'garage') R.cars.forEach(c => { if (c.tr) c.tr.reset(); });
+  if (prev && prev.mode === 'garage') R.cars.forEach(c => { if (c.tr) c.tr.forEach(t => t.reset()); });
   if (!prev || prev.mode === 'garage') R.snap = 1;
   const hr = s.mode === 'title' || s.mode === 'end' ? 3 : s.hr == null ? 2 : s.hr; setEnv(s.night ? 'night' : s.rain ? 'rain' : 'day' + hr); R.renderer.toneMappingExposure = s.night ? 1.25 : s.rain ? .95 : [.62, .4, .5, .72][hr];
   const sk = s.goal + (s.sur ? 's' : ''); if (R.signGoal !== sk) { if (R.signs) R.scene.remove(R.signs); R.signs = signs(R.scene, s.goal, s.sur); R.signGoal = sk; }
