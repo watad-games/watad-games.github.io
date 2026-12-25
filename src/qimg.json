@@ -1329,7 +1329,7 @@
    "a": "ford.webp"
   },
   "q3271": {
-   "a": "wright.webp"
+   "a": "wrightflyer.webp"
   },
   "q2995": {
    "a": "nobel.webp"
@@ -2970,7 +2970,7 @@
    "a": "daal.webp"
   },
   "q2170": {
-   "a": "kofta.webp"
+   "a": "koftagrill.webp"
   },
   "q1050": {
    "a": "onion.webp"
@@ -3396,7 +3396,7 @@
    "a": "saj.webp"
   },
   "q1302": {
-   "a": "mortar2.webp"
+   "a": "brassmortar.webp"
   },
   "q7337": {
    "a": "hay.webp"
@@ -8383,7 +8383,7 @@
    "a": "pearl.webp"
   },
   "q2140": {
-   "a": "anchor.svg"
+   "a": "ropeknot.webp"
   },
   "q2141": {
    "a": "flag-bh.svg"
@@ -10837,7 +10837,7 @@
    "a": "tabuk.webp"
   },
   "q8253": {
-   "a": "anchor.svg"
+   "a": "ropeknot.webp"
   },
   "q8255": {
    "a": "arafat.webp"
@@ -11605,11 +11605,6 @@
    "t": "Compass",
    "by": "Jacek Halicki",
    "lic": "CC BY-SA 4.0"
-  },
-  "wright.webp": {
-   "t": "Wright brothers",
-   "by": "Orville and Wilbur Wright",
-   "lic": "Public domain"
   },
   "colosseum.webp": {
    "t": "Colosseum",
@@ -12496,11 +12491,6 @@
    "by": "عباد ديرانية",
    "lic": "CC BY-SA 3.0"
   },
-  "mortar2.webp": {
-   "t": "Mortar and pestle",
-   "by": "Evan-Amos",
-   "lic": "Public domain"
-  },
   "baghdad.webp": {
    "t": "Baghdad",
    "by": "USACE, Jim Gordan",
@@ -12750,11 +12740,6 @@
    "t": "Bill Gates",
    "by": "Bogdan Hoyaux / European Union",
    "lic": "CC BY 4.0"
-  },
-  "kofta.webp": {
-   "t": "Kofta",
-   "by": "Fabienkhan",
-   "lic": "CC BY-SA 2.5"
   },
   "asia.webp": {
    "t": "Asia",
@@ -23025,6 +23010,26 @@
    "t": "Grillanzünder",
    "by": "Oliver Hallmann",
    "lic": "CC BY 2.0"
+  },
+  "wrightflyer.webp": {
+   "t": "Wright Flyer first flight 1903",
+   "by": "History in HD / Unsplash",
+   "lic": "Unsplash License"
+  },
+  "koftagrill.webp": {
+   "t": "Kofta skewers on a grill",
+   "by": "Cemrecan Yurtman / Unsplash",
+   "lic": "Unsplash License"
+  },
+  "ropeknot.webp": {
+   "t": "Rope knot",
+   "by": "A.Rahmat MN / Unsplash",
+   "lic": "Unsplash License"
+  },
+  "brassmortar.webp": {
+   "t": "Brass mortar and pestle",
+   "by": "Pretty Drugthings / Unsplash",
+   "lic": "Unsplash License"
   }
  },
  "an": {
