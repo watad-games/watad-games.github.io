@@ -1099,3 +1099,67 @@ button.svchip.on{background:#dc2626!important;border-color:#991b1b!important;col
  .njh.njh.njh .njh-ans{font-size:1rem;padding:3px 8px}
  .njh.njh.njh .njg-paint>div{gap:4px}.njh.njh.njh .njg-sw{width:21px;height:21px}
 }
+
+/* ===== إنجاد: قوائم أصغر عشان تبان السيارة والبر (كمبيوتر وشاشة) ===== */
+@media (min-width:861px) and (min-height:521px){
+ .njh.njh.njh.nji .njh-board{width:226px;top:80px;gap:4px}
+ .njh.njh.njh.nji .njr{padding:3px 9px 4px;gap:0 7px;grid-template-columns:20px 1fr auto;border-radius:10px}
+ .njh.njh.njh.nji .njr em{font-size:1.15rem}
+ .njh.njh.njh.nji .njr-n b{font-size:.86rem;line-height:1.5}
+ .njh.njh.njh.nji .njr-k{display:flex;align-items:baseline;gap:3px}.njh.njh.njh.nji .njr-k b{font-size:1.15rem}
+ .njh.njh.njh.nji .njr:not(.cur) :is(.njr-n small,.njr-inv){display:none}
+ .njh.njh.njh.nji .njr-bar{height:3px;margin-top:1px}
+ .njh.njh.njh.nji .njr-i{font-size:.68rem;gap:7px;line-height:1.5}
+ .njh.njh.njh.nji .njmap{width:min(520px,calc(100vw - 620px));height:56px}
+ .njh.njh.njh.nji .njh-bottom:has(.njh-q){width:min(760px,calc(100vw - 400px))}
+ .njh.njh.njh.nji .njh-q .qimg img{max-height:25vh}
+ .njh.njh.njh.nji .njh-q{max-height:calc(100vh - 90px);overflow:hidden auto;scrollbar-width:none}
+ .njh.njh.njh.nji .njh-bottom{width:min(640px,calc(100vw - 420px));bottom:12px}
+ .njh.njh.njh.nji .njh-turn{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;padding:0 14px 12px;border-radius:16px}
+ .njh.njh.njh.nji .njh-turn::before{grid-column:1/-1;margin:0 -14px 0;height:8px}
+ .njh.njh.njh.nji .njh-turn>.njh-who{margin:0;min-width:0;align-self:center;gap:2px 10px}
+ .njh.njh.njh.nji .njh-who b{font-size:1.35rem;line-height:1.3}
+ .njh.njh.njh.nji .njacts{grid-row:2;grid-column:2;margin:0;justify-content:flex-end}
+ .njh.njh.njh.nji .njacts .njb{padding:5px 9px;font-size:.78rem}
+ .njh.njh.njh.nji .njh-turn>.njh-lv{grid-column:1/-1;margin:0}
+ .njh.njh.njh.nji .njh-lv .lv{padding:5px 8px 4px}
+ .njh.njh.njh.nji .njh-lv .lv b{font-size:1.15rem;line-height:1.35}
+ .njh.njh.njh.nji .njb.tool{width:54px;padding:4px 2px;font-size:1.1rem;border-radius:11px}
+ .njh.njh.njh.nji .njb.tool span{font-size:.62rem}
+ .njh.njh.njh.nji .njh-tools{gap:5px;bottom:12px}
+ .njh.njh.njh.nji .njg-panel{width:min(440px,40vw)}.njh.njh.njh.nji .njg-paint>div{gap:6px}.njh.njh.njh.nji .njg-sw{width:32px;height:32px}
+}
+/* إنجاد على الجوال بالطول */
+@media (max-width:860px) and (orientation:portrait){
+ .njh.njh.njh.nji .njh-board{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .njh.njh.njh.nji .njr{grid-template-columns:auto 1fr;grid-template-areas:"n n" "e k";padding:1px 6px 2px;gap:0 4px;border-inline-start-width:4px;border-radius:9px}
+ .njh.njh.njh.nji .njr-n b{font-size:.72rem;line-height:1.6}
+ .njh.njh.njh.nji .njr em{font-size:.8rem;line-height:1.2;opacity:.75}
+ .njh.njh.njh.nji .njr-k{justify-content:flex-end;white-space:nowrap}.njh.njh.njh.nji .njr-k b{font-size:.95rem}.njh.njh.njh.nji .njr-k small{font-size:.55rem}
+ .njh.njh.njh.nji .njh-evt{top:calc(121px + (var(--rows,2) + 1)*22px)}
+ .njh.njh.njh.nji .njh-turn{padding:0 12px 10px}
+ .njh.njh.njh.nji .njh-turn::before{margin:0 -12px 6px;height:7px}
+ .njh.njh.njh.nji .njh-turn>.njh-who{margin-bottom:6px}
+ .njh.njh.njh.nji .njh-who b{font-size:1.3rem;line-height:1.3}
+ .njh.njh.njh.nji .njh-lv .lv{padding:5px 2px 4px;min-width:0}
+ .njh.njh.njh.nji .njh-lv .lv b{font-size:1.15rem;line-height:1.35}.njh.njh.njh.nji .njh-lv .lv small{font-size:.62rem;line-height:1.4}
+ .njh.njh.njh.nji .njacts{margin-top:6px;gap:5px;flex-wrap:wrap}
+ .njh.njh.njh.nji .njacts .njb{font-size:.72rem!important;padding:6px 6px!important;white-space:nowrap}
+ .njh.njh.njh.nji .njseg{flex:2 1 auto}
+ .njh.njh.njh.nji .njb.tool{padding:3px 1px;font-size:1rem}
+ /* الكراج: السيارة فوق كاملة، والاختيار شريط تحت */
+ .njh.njh.njh.nji .njg-teams{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;inset-inline:0;padding:3px 8px;pointer-events:auto;gap:6px}
+ .njh.njh.njh.nji .njg-tm{flex:none;padding:4px 10px;border-radius:10px}.njh.njh.njh.nji .njg-tm small{display:none}
+ .njh.njh.njh.nji .njg-panel{inset-inline:6px;width:auto;bottom:6px;max-height:54vh;padding:0 12px 10px;border-radius:18px;overflow:hidden auto;scrollbar-width:none}
+ .njh.njh.njh.nji .njg-panel>*{flex:none}
+ .njh.njh.njh.nji .njg-panel::before{margin:0 -12px 7px;height:7px}
+ .njh.njh.njh.nji .njg-who{display:flex;align-items:center;gap:8px;margin-bottom:6px}.njh.njh.njh.nji .njg-who b{font-size:1.35rem}.njh.njh.njh.nji .njg-who span{display:none}
+ .njh.njh.njh.nji .njg-models{display:flex;overflow:auto hidden;min-height:0;gap:7px;touch-action:pan-x pan-y;padding:2px 2px 6px}
+ .njh.njh.njh.nji .njg-m{flex:0 0 122px;padding:3px 5px 6px;border-radius:12px;gap:0}
+ .njh.njh.njh.nji .njg-m img{height:64px}.njh.njh.njh.nji .njg-m b{font-size:.8rem;line-height:1.4}.njh.njh.njh.nji .njg-m small{display:none}
+ .njh.njh.njh.nji .njg-m:not(.on) .njg-cr{display:none}.njh.njh.njh.nji .njg-cr{font-size:8px;margin-top:0}
+ .njh.njh.njh.nji .njg-ren{margin-top:6px}.njh.njh.njh.nji .njg-ren small{display:none}.njh.njh.njh.nji .njg-ren .njb{padding:5px 10px;font-size:.76rem}
+ .njh.njh.njh.nji .njg-paint{margin-top:7px}.njh.njh.njh.nji .njg-paint small{display:none}.njh.njh.njh.nji .njg-paint>div{margin:5px 0 0}
+ .njh.njh.njh.nji .njg-paint>div{gap:clamp(4px,1.4vw,8px)}.njh.njh.njh.nji .njg-sw{width:min(30px,7.6vw);height:min(30px,7.6vw);border-width:2px}
+ .njh.njh.njh.nji .njg-nav{margin-top:9px;gap:6px;flex-wrap:nowrap}.njh.njh.njh.nji .njg-nav .njb{padding:10px 8px;font-size:.88rem;white-space:nowrap}
+}
