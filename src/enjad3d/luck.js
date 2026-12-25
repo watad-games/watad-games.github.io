@@ -90,9 +90,11 @@ function feltTex(w, d) {
   })); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 function slotPos(i, out) { const c = i % R.cols, r = i / R.cols | 0, k = Math.min(R.cols, R.n - r * R.cols); /* آخر صف ناقص يتوسّط */ return out.set(((k - 1) / 2 - c) * GX, TY + CT / 2 + .004, (r - (R.rows - 1) / 2) * GZ); }
-/* الشاشة العريضة ١٠ أو ١٢ عمود، والجوال بالطول ٦، والجوال بالعرض حسب العدد */
-function layout(wide, n, side) {
-  if (R.wide === wide && R.n === n && R.side === side) return; R.wide = wide; R.n = n; R.side = side; R.cols = wide ? (n > 50 ? 12 : 10) : side && n > 30 ? (n > 40 ? 10 : 8) : 6; R.rows = Math.ceil(n / R.cols);
+/* ترتيب الأوراق: dir يختاره المقدم (w بالعرض، t بالطول)، وغيره حسب الشاشة */
+function layout() {
+  const w0 = R.host.clientWidth || innerWidth, h0 = R.host.clientHeight || innerHeight, side = sideView(w0, h0), S = R.state || {}, n = S.n || 30, wd = n > 50 ? 12 : 10;
+  const cols = S.dir === 'w' ? wd : S.dir === 't' ? (n > 50 ? 6 : 5) : side ? (n > 40 ? 10 : n > 30 ? 8 : 6) : w0 / h0 > 1.25 ? wd : 6;
+  if (R.cols === cols && R.n === n) return; R.cols = cols; R.n = n; R.wide = cols > 9 && !side; R.rows = Math.ceil(n / R.cols);
   const w = R.tw = R.cols * GX + .42, d = R.td = R.rows * GZ + .42;
   R.table.traverse(o => { if (o.isMesh) { o.geometry.dispose(); if (o.material.map && o.material !== R.woodM) { o.material.map.dispose(); o.material.dispose(); } } }); R.table.clear();
   const slab = new THREE.Mesh(new RoundedBoxGeometry(w + .16, .13, d + .16, 3, .05), R.woodM); slab.position.y = TY - .072; slab.castShadow = slab.receiveShadow = true;
@@ -188,11 +190,11 @@ function mount(host, onPick) {
 }
 function resize() {
   if (!R) return; const w = R.host.clientWidth || innerWidth, h = R.host.clientHeight || innerHeight; R.renderer.setSize(w, h, false); R.renderer.domElement.style.width = R.renderer.domElement.style.height = '100%'; R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); R.freeT = 0;
-  layout(w / h > 1.25 && !sideView(w, h), R.state && R.state.n || 30, sideView(w, h)); sideProps();
+  layout(); sideProps();
 }
 function sideProps() { const s = R.wide ? 1 : .8; R.cf.position.set(-(R.tw / 2 + .85), .02, R.wide ? .75 : .2); R.cf.scale.setScalar(s * 1.15); R.mb.position.set(R.tw / 2 + .7, .02, R.wide ? .7 : .2); R.mb.scale.setScalar(s * 1.3); }
 function setState(s) {
-  if (!R) return; const p = R.state; R.state = s; if (R.n !== s.n) { layout(R.wide, s.n, R.side); sideProps(); } syncSeats();
+  if (!R) return; const p = R.state; R.state = s; layout(); sideProps(); syncSeats();
   if (s.mode === 'play') {
     const deal = p && s.bd && s.bd !== R.bd; R.bd = s.bd;
     s.cards.forEach((c, i) => {
@@ -225,7 +227,7 @@ function frame(dt) {
   const F = R.free, fw = (F.r - F.l) / w, fh = (F.b - F.t) / h, title = S.mode === 'title', pick = S.st === 'pick';
   /* الكاميرا: تقرب وتعلى وقت الاختيار، وتنزل وقت السؤال عشان يبان المجلس */
   const e = title ? .5 : pick ? 1.02 : S.st === 'q' || S.st === 'rev' ? .66 : .72, tn = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), pad = title ? 1.12 : pick ? 1.04 : 1.16;
-  const D = clamp(Math.max(R.tw * pad / 2 / (tn * cam.aspect * fw) + R.td / 2 * Math.cos(e), (R.td * Math.sin(e) + (title ? 1.1 : pick ? .1 : .5)) * pad / 2 / (tn * fh)), 3, 15);
+  const D = clamp(Math.max(R.tw * pad / 2 / (tn * cam.aspect * fw) + R.td / 2 * Math.cos(e), (R.td * Math.sin(e) + (title ? 1.1 : pick ? .1 : .5)) * pad / 2 / (tn * fh)), 3, 34);
   /* النص القريب يبان أكبر، فنزيح الهدف له عشان تتوسّط الطاولة */ const z0 = title ? 0 : R.td * R.td / 4 * Math.cos(e) / D;
   const yaw = Math.sin(t * .16) * (title ? .16 : pick ? .01 : .025), goal = [Math.sin(yaw) * Math.cos(e) * D, TY + Math.sin(e) * D + 0, Math.cos(yaw) * Math.cos(e) * D + z0, title ? .42 : pick ? 0 : .12, (F.l + F.r) / 2 / w - .5, (F.t + F.b) / 2 / h - .5, fw, fh, z0];
   if (!R.cam) R.cam = goal.slice(); const k0 = 1 - Math.exp(-dt * 2.6); R.cam = R.cam.map((v, i) => v + (goal[i] - v) * k0); const C = R.cam;

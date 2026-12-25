@@ -3128,6 +3128,11 @@ var LCOPT=[["d","×٢","دبل","الورقة الجاية لكم تتضاعف",
 function lcOpt(k){var o=G.lc.opt;return !o||o[k]!==false;}
 function lcDeck(){var n=lcN(),d=LCOPT.reduce(function(a,o){return a.concat(lcOpt(o[0])?o[4]:o[5]);},LCBASE).map(function(c){var e=c[2]*n/30;return [c[0],c[1],Math.floor(e),e%1];}),left=n-d.reduce(function(a,c){return a+c[2];},0);
  d.map(function(_,i){return i;}).sort(function(a,b){return d[b][3]-d[a][3]||a-b;}).slice(0,left).forEach(function(i){d[i][2]++;});return d;}
+/* ترتيب الطاولة: a حسب الشاشة، w بالعرض، t بالطول */
+var LCDIR=[["a","تلقائي"],["w","بالعرض"],["t","بالطول"]];
+function lcDir(){var d=G.lc.dir;return d==="w"||d==="t"?d:"a";}
+function lcDirNow(){var d=lcDir();return d!=="a"?d:innerWidth/innerHeight>1.25?"w":"t";}
+function lcDirH(){return '<div class="lkn"><b>ترتيب الأوراق</b>'+LCDIR.map(function(o,i){return '<button class="njb'+(o[0]===lcDir()?' on':'')+'" aria-pressed="'+(o[0]===lcDir())+'" data-a="lcdir" data-v="'+i+'">'+o[1]+'</button>';}).join('')+'</div>';}
 function lcNH(big){return big?'<div class="lkn"><b>عدد الأوراق</b>'+LCNS.map(function(n){return '<button class="njb'+(n===lcN()?' on':'')+'" aria-pressed="'+(n===lcN())+'" data-a="lcn" data-v="'+n+'">'+ar(n)+'</button>';}).join('')+'</div>'
  :'<div class="card"><h2>عدد الأوراق</h2><div class="chips">'+LCNS.map(function(n){return '<button class="'+(n===lcN()?'on':'')+'" data-a="lcn" data-v="'+n+'">'+ar(n)+'</button>';}).join('')+'</div></div>';}
 function lcCnt(k){return lcDeck().reduce(function(a,d){return a+(d[0]===k?d[2]:0);},0);}
@@ -3182,7 +3187,7 @@ function lkCan(){return !REMOTE&&!window.WOFFILE&&njGL();}
 function lkFSon(){return G.v==="xlc"&&lkCan()&&!L.lk2d&&lc3On();}
 function lk3Btn(){return lkCan()&&!lkFSon()?'<div class="lc3tog"><button class="sm g" data-a="lk3d">🎮 العرض ثلاثي الأبعاد</button></div>':'';}
 function lkState(){var x=G.lc,on=!!(x.on&&x.cards&&x.cards.length);
- return {mode:on?"play":"title",st:x.st,n:on?x.cards.length:lcN(),bd:x.bd||0,fl:x.fl||null,ev:x.ev||null,turn:on&&/^(pick|tgt|res)$/.test(x.st)?x.t:-1,cards:on?x.cards.map(function(c){return c.o?{o:1,k:c.k,v:c.v}:{o:0};}):[],teams:G.teams.map(function(_,t){var m=(x.tm||[])[t]||{};return {name:tname(t),col:COL[t%8],sh:!!m.s,db:!!m.d};})};}
+ return {mode:on?"play":"title",st:x.st,n:on?x.cards.length:lcN(),dir:lcDir(),bd:x.bd||0,fl:x.fl||null,ev:x.ev||null,turn:on&&/^(pick|tgt|res)$/.test(x.st)?x.t:-1,cards:on?x.cards.map(function(c){return c.o?{o:1,k:c.k,v:c.v}:{o:0};}):[],teams:G.teams.map(function(_,t){var m=(x.tm||[])[t]||{};return {name:tname(t),col:COL[t%8],sh:!!m.s,db:!!m.d};})};}
 function lkPick(i){var b=document.querySelector(".lkh .lkhid");if(b){b.setAttribute("data-v",i);b.click();}}
 function lkSync(shown){
  var on=!!shown&&lkFSon(),host=document.getElementById("lk3d");
@@ -3192,7 +3197,7 @@ function lkSync(shown){
  host.style.display="";
  if(!window.LK3D){if(window.NJ3D){L.lk2d=true;setTimeout(render,0);return;}if(!NJL){NJL=document.createElement("script");NJL.src="enjad3d.js";NJL.onload=function(){render();};NJL.onerror=function(){njGL.v=false;render();};document.head.appendChild(NJL);}return;}
  try{LK3D.mount(host,lkPick);LK3D.setState(lkState());}catch(e){njGL.v=false;render();}}
-function lkTop(sub){return '<div class="njh-top"><div class="njh-brand"><b>أنت وحظك</b><span>'+sub+'</span></div><div class="sp"></div>'+(!L.tv&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱<i class="njtx"> تحكم من الجوال</i></button>':'')+'<button class="njb ghost" data-a="lkmute" title="الصوت">'+(window.LK3D&&LK3D.muted()?'🔇':'🔊')+'</button><button class="njb ghost" data-a="lk2d">🎴<i class="njtx"> عرض مبسّط</i></button><button class="njb ghost" data-a="home">✕<i class="njtx"> خروج</i></button></div>';}
+function lkTop(sub){return '<div class="njh-top"><div class="njh-brand"><b>أنت وحظك</b><span>'+sub+'</span></div><div class="sp"></div>'+(!L.tv&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱<i class="njtx"> تحكم من الجوال</i></button>':'')+''+(G.lc.on&&CANEDIT!==false?'<button class="njb ghost" data-a="lcturn" title="'+(lcDirNow()==="w"?"رتّبها بالطول":"رتّبها بالعرض")+'">'+(lcDirNow()==="w"?"↕️<i class=\"njtx\"> بالطول</i>":"↔️<i class=\"njtx\"> بالعرض</i>")+'</button>':'')+'<button class="njb ghost" data-a="lkmute" title="الصوت">'+(window.LK3D&&LK3D.muted()?'🔇':'🔊')+'</button><button class="njb ghost" data-a="lk2d">🎴<i class="njtx"> عرض مبسّط</i></button><button class="njb ghost" data-a="home">✕<i class="njtx"> خروج</i></button></div>';}
 function lkTeams(a,no){return '<div class="lkts'+(G.teams.length>4?' many':'')+'" style="--n:'+Math.min(4,G.teams.length-(no>=0?1:0))+'">'+G.teams.map(function(_,i){return i===no?'':'<button class="njb lkt" style="--c:'+COL[i%8]+'" data-a="'+a+'" data-t="'+i+'">'+emb(i)+'<b>'+esc(tname(i))+'</b>'+(lcFx(i)?'<i>'+lcFx(i)+'</i>':'')+'</button>';}).join('')+'</div>';}
 /* وش غيّرت آخر ورقة في نقاط الفريق t */
 function lcDl(t){var e=G.lc.ev;if(G.lc.st!=="res"||!e||e.blk)return 0;return /[gb]/.test(e.k)?(t===e.t?e.v:0):/[rs]/.test(e.k)?(t===e.tg?-e.v:t===e.t&&e.k==="s"?e.v:0):0;}
@@ -3202,7 +3207,7 @@ function vLKFS(){
  if(!on){
   h+=lkTop(ar(lcN())+' ورقة وحظكم')+'<div class="njh-title"><small>🃏 جاوب صح واختر ورقة</small><h1>أنت وحظك</h1><p>على الطاولة '+ar(lcN())+' ورقة مقلوبة. الفريق اللي يجاوب صح يختار ورقة، وتنكشف قدامكم.</p>';
   h+='<div class="njh-rules lkr">'+[["g","خضراء","نقاط لكم"],["r","حمراء","تنقص من خصم"],["b","سوداء","يا لكم يا عليكم"]].map(function(r){return '<div><i class="'+r[0]+'">'+ar(lcCnt(r[0]))+'</i><span><b>'+r[1]+'</b> '+r[2]+'</span></div>';}).join('')+'</div>';
-  return h+lcNH(1)+'<div class="njh-tlabel">أوراق المفاجآت، واضغط على اللي ما تبيه منها</div>'+lcOptH(1)+'<button class="njb big go" data-a="lcgo">🍀 وزّع الأوراق</button></div></div>';}
+  return h+lcNH(1)+lcDirH()+'<div class="njh-tlabel">أوراق المفاجآت، واضغط على اللي ما تبيه منها</div>'+lcOptH(1)+'<button class="njb big go" data-a="lcgo">🍀 وزّع الأوراق</button></div></div>';}
  /* أول ما تنسحب الورقة ما نكتب النتيجة ولا نغيّر النقاط لين تنقلب قدامهم */
  var wt=/^(tgt|res)$/.test(x.st)&&x.fl&&window.LK3D?lcAge(x.fl.id,1250):-1,sc=function(t){return (G.teams[t].s||0)-(wt>=0?lcDl(t):0);};
  if(wt>=0){clearTimeout(L.lkw);L.lkw=setTimeout(function(){if(G.v==="xlc")render();},1270-wt);}
@@ -3814,7 +3819,7 @@ function refAct(a,el,v,t){
  else if(a==="sch"){G.scw.hint=true;}else if(a==="scr"){G.scw.rev=true;}else if(a==="scn"){scNext();}
  else if(a==="lcgo"){lcBoard();}else if(a==="lcrv"){if(G.lc.st==="q")G.lc.st="rev";}else if(a==="lcnq"){lcQ();}
  else if(a==="lcwin"){if(G.lc.st==="rev"){G.lc.t=t;G.lc.st="pick";}}
- else if(a==="lcpk"){lcPick(v);}else if(a==="lcn"){if(LCNS.indexOf(v)>=0)G.lc.n=v;}else if(a==="lcopt"){var lo=LCOPT[v][0],lp=Object.assign({},G.lc.opt||{});lp[lo]=!lcOpt(lo);G.lc.opt=lp;}
+ else if(a==="lcpk"){lcPick(v);}else if(a==="lcn"){if(LCNS.indexOf(v)>=0)G.lc.n=v;}else if(a==="lcdir"){G.lc.dir=LCDIR[v][0];}else if(a==="lcturn"){G.lc.dir=lcDirNow()==="w"?"t":"w";}else if(a==="lcopt"){var lo=LCOPT[v][0],lp=Object.assign({},G.lc.opt||{});lp[lo]=!lcOpt(lo);G.lc.opt=lp;}
  else if(a==="lc3t"){L.lc3=!lc3On();try{localStorage.setItem(LC3K,L.lc3?"1":"0");}catch(e){}render();return "local";}
  else if(a==="lctg"){if(G.lc.st==="tgt"&&t!==G.lc.t)lcHit(t);}else if(a==="lk2d"){L.lk2d=true;render();return "local";}else if(a==="lk3d"){L.lk2d=false;if(!lc3On()){L.lc3=true;try{localStorage.setItem(LC3K,"1");}catch(e){}}render();return "local";}else if(a==="lkmute"){if(window.LK3D)LK3D.mute();render();return "local";}
  else if(a==="mmt"){G.mm.t=cyc(G.mm.t,[30,45,60,90,120,20]);}else if(a==="mmn"){G.mm.n=cyc(G.mm.n||20,MMNS);}else if(a==="mmgo"){mmBuild();}else if(a==="mmhide"){G.mm.st="q";G.mm.k=0;G.mm.rev=false;G.mm.hid=Date.now();}
