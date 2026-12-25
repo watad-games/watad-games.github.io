@@ -126,6 +126,23 @@ def questions(br):
     return cats, bank, wrong, grp
 
 
+def games():
+    """ألعاب كل وحدة في مجلدها: src/games/<اسم>/ فيه ملفات js و css، و facts.json للي أسئلتها معها (المصدر برابطه يبقى في الملف وما ينزل للصفحة)"""
+    d = os.path.join(SRC, 'games')
+    code, css = '', ''
+    for g in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        fp = os.path.join(d, g, 'facts.json')
+        if os.path.exists(fp):
+            rows = [[x['q'], x['a'], x.get('alt', []), x['w'], x['x'], x['s']] for x in json.loads(rd(fp))]
+            code += 'var %sQ=%s;\n' % (g.upper(), js(rows))
+        for f in sorted(os.listdir(os.path.join(d, g))):
+            if f.endswith('.js'):
+                code += rd(os.path.join(d, g, f)) + '\n'
+            elif f.endswith('.css'):
+                css += re.sub(r'/\*.*?\*/', '', rd(os.path.join(d, g, f)), flags=re.S) + '\n'
+    return code, css
+
+
 def light(path):
     """نسخة خفيفة واضحة من الغلاف تنحط داخل الصفحة نفسها فتطلع معها على طول، وبعدها تتبدل بالأصلية."""
     cache = path[:-5] + '.light'
@@ -168,7 +185,9 @@ def build():
     if os.path.exists(kf):
         kd = json.loads(rd(kf))
         kids = {g: [pos[q] for q in kd.get(g, []) if q in pos] for g in ('w', 'o')}
-    data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\nvar QGRP=%s;\nvar NOMC=%s;\nvar KIDQ=%s;\nvar QIDS=%s;\n' % (js(cats), js(bank), js(wrong), js(grp), js(NOMC), js(kids), js(BANKIDS))
+    gjs, gcss = games()
+    data = 'var CATN=%s;\nvar BANK=%s;\nvar WRONG=%s;\nvar QGRP=%s;\nvar NOMC=%s;\nvar KIDQ=%s;\nvar QIDS=%s;\n' % (js(cats), js(bank), js(wrong), js(grp), js(NOMC), js(kids), js(BANKIDS)) + gjs
+    css += '\n' + gcss
     app = app.replace('/*@@DATA@@*/', data, 1)
     covd = os.path.join(SRC, 'covers')
     covids = sorted(f[:-5] for f in os.listdir(covd) if f.endswith('.webp')) if os.path.isdir(covd) else []
