@@ -136,8 +136,8 @@ const MODELS = [
   { id: 'defender', glb: 'enjad-cars/defender.glb', W: 1.89, r: 0.39, wx: [-1.3, 1.57], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'dargo', glb: 'enjad-cars/dargo.glb', W: 1.93, r: 0.38, wx: [-1.4, 1.425], ar: .5, front: 2.4, rear: -2.4 },
   { id: 'pathfinder', glb: 'enjad-cars/pathfinder.glb', whl: { s: 'six', ri: .64 }, W: 1.9, r: 0.41, wx: [-1.29, 1.6], ar: .5, front: 2.4, rear: -2.4 },
-  { id: 'hiluxth', glb: 'enjad-cars/hiluxth.glb', std: 1, whl: { s: 'steel', ri: .6 }, W: 1.75, r: .358, wx: [-1.328, 1.707], ar: .5, front: 2.55, rear: -2.55 },
-  { id: 'hiluxjp', glb: 'enjad-cars/hiluxjp.glb', std: 1, whl: { s: 'steel2', ri: .58 }, W: 1.7, r: .36, wx: [-1.33, 1.7], ar: .5, front: 2.55, rear: -2.55 }
+  { id: 'hiluxth', glb: 'enjad-cars/hiluxth.glb', std: 1, whl: { s: 'steel', ri: .6 }, W: 1.75, r: .358, wx: [-1.1855, 1.5645], ar: .5, front: 2.41, rear: -2.41 },
+  { id: 'hiluxjp', glb: 'enjad-cars/hiluxjp.glb', std: 1, whl: { s: 'steel2', ri: .58 }, W: 1.7, r: .36, wx: [-1.185, 1.485], ar: .5, front: 2.4, rear: -2.38 }
 ];
 /* تحميل الموديلات الحقيقية مرة واحدة والاحتفاظ بها */
 let AOT = null, AOM = null;

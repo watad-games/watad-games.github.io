@@ -611,6 +611,7 @@ html[dir=rtl] .njr.cur,.njr.cur{transform:scale(1.02)}
 .njg-ph{font-size:2.6rem;padding:14px}
 .njg-m b{font-size:1rem}.njg-m small{font-size:.68rem;opacity:.72;line-height:1.4}
 .njg-m.on{border-color:#ff8a2a;background:rgba(255,138,42,.18);box-shadow:0 0 0 3px rgba(255,138,42,.25)}
+.njg-m.tk{opacity:.4;cursor:not-allowed}
 .njg-paint{margin-top:12px}
 .njg-paint>span{font-size:.9rem}
 .njg-paint>div{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0}
