@@ -70,7 +70,7 @@ function tyreMat(ur, F) {
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nmat2 wR=mat2(cos(uA),sin(uA),-sin(uA),cos(uA));objectNormal.xy=wR*objectNormal.xy;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
 transformed.xy=wR*transformed.xy;{float dn=clamp((-transformed.y/uR-.3)/.7,0.,1.),rr=length(transformed.xy)/uR,sw=smoothstep(.62,.8,rr);dn*=dn*(3.-2.*dn);
-transformed.z*=1.+uF*2.4*dn*sw;transformed.x*=1.+uF*.55*dn*sw;float low=-(1.-uF)*uR;if(rr>.6&&transformed.y<low+.04*uR)transformed.y=max(transformed.y,low);}`);
+transformed.z*=1.+uF*2.7*dn*sw;transformed.x*=1.+uF*.55*dn*sw;float low=-(1.-uF)*uR;if(rr>.6&&transformed.y<low+.04*uR)transformed.y=max(transformed.y,low);}`);
   };
   m.customProgramCacheKey = () => 'tyre'; m.userData.A = A; return env(m);
 }
@@ -196,7 +196,7 @@ function assemble(car, M, hex) {
 /* قريبة: التفاصيل كلها. بعيدة: قطعة وحدة خفيفة */
 export function lod(car, n) { const u = car.userData; u.wantN = n; if (!u.lo || u.lodN === n) return; u.lodN = n; u.near.visible = u.gwG.visible = n; u.lo.material = n ? SHADOW : u.loM; }
 /* هوا الكفرات: من ٣٥ رطل (.035) إلى ١٥ (.16). السيارة تنزل على قد ما ينبسط الكفر */
-export function setAir(car, psi) { const u = car.userData; if (!u.air) { u.psi0 = psi; return 0; } const f = .035 + (35 - psi) / 20 * .125; u.air.value = f; return (f - .035) * (u.M.r || .4); }
+export function setAir(car, psi) { const u = car.userData; if (!u.air) { u.psi0 = psi; return 0; } const f = .035 + (35 - psi) / 20 * .165; u.air.value = f; return (f - .035) * (u.M.r || .4); }
 export function makeCar(mi, hex) {
   baseMats();
   const M = MODELS[mi] || MODELS[0], car = new THREE.Group(), body = new THREE.Group(), W = M.W, front = M.front, rear = M.rear; car.add(body);
@@ -211,7 +211,7 @@ export function makeCar(mi, hex) {
     bp.setXYZ(k, x, y * (.72 + n * .62) - (y > 0 ? 0 : .06), z); bu.setXY(k, x / 1900, z / 1900);
   }
   { const ca = new Float32Array(bp.count * 4); for (let k = 0; k < bp.count; k++) ca.set([1, 1, 1, sstep(-.16, .1, bp.getY(k)) * sstep(2.6, 2.1, Math.abs(bp.getZ(k)))], k * 4); bg.setAttribute('color', new THREE.BufferAttribute(ca, 4)); }
-  bg.computeVertexNormals(); const berm = new THREE.Mesh(bg, BERM()); berm.receiveShadow = berm.castShadow = true; mounds.add(berm);
+  bg.computeVertexNormals(); const berm = new THREE.Mesh(bg, BERM().clone()); berm.receiveShadow = berm.castShadow = true; mounds.add(berm);
   /* عدّة الطلعة: صاجات رمل تحت الكفرات الخلفية وكريك مغروز جنب السيارة */
   const kit = new THREE.Group(), pm = PLANK(); kit.visible = false;
   [-1, 1].forEach(sg => { const p = new THREE.Mesh(new THREE.BoxGeometry(1.9, .05, .42), pm); p.position.set(M.wx[0] + 1.2, .1, sg * (W / 2 + .02)); p.rotation.z = .07; p.castShadow = true; kit.add(p); });
@@ -229,7 +229,7 @@ export function makeCar(mi, hex) {
   if (carReady(M)) assemble(car, M, hex); else loadCar(M).then(() => { if (carReady(M)) assemble(car, M, hex); });
   return car;
 }
-export function dropCar(car) { const u = car.userData; if (u.loM) { EM.delete(u.loM); u.loM.dispose(); } u.berm.geometry.dispose(); if (u.gwG) u.gwG.traverse(o => { if (o.isMesh && o.material.userData.A) { EM.delete(o.material); o.material.dispose(); } }); }
+export function dropCar(car) { const u = car.userData; if (u.loM) { EM.delete(u.loM); u.loM.dispose(); } u.berm.geometry.dispose(); u.berm.material.dispose(); if (u.gwG) u.gwG.traverse(o => { if (o.isMesh && o.material.userData.A) { EM.delete(o.material); o.material.dispose(); } }); }
 let AOT = null, AOM = null, _dg, _sm; const DIG = () => _dg || (_dg = digTex()), SHM = () => _sm || (_sm = new THREE.MeshBasicMaterial({ map: SHT(), transparent: true, depthWrite: false, opacity: .55 }));
 let _bm; function BERM() { return _bm || (_bm = new THREE.MeshLambertMaterial({ color: 0xd8a068, vertexColors: true, transparent: true, normalMap: SAND(), normalScale: new THREE.Vector2(.5, .5) })); }
 let _pk; function PLANK() { if (_pk) return _pk; const c = cnv(256, 64, (g, w, h) => { g.fillStyle = '#d9641c'; g.fillRect(0, 0, w, h); g.fillStyle = '#7c3208'; for (let x = 14; x < w; x += 22) for (let y = 12; y < h; y += 20) { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } g.fillStyle = 'rgba(205,140,80,.4)'; for (let k = 0; k < 70; k++) g.fillRect(Math.random() * w, Math.random() * h, 12, 3); }), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return _pk = new THREE.MeshStandardMaterial({ map: t, roughness: .7, envMapIntensity: .3 }); }

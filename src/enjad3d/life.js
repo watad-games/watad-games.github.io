@@ -41,7 +41,7 @@ export function makeLife(R, { height, TP, TT, NS }) {
     for (const s of [1, -1]) for (const a of [30, 55, 10]) for (const l of [36, 48, 62]) { const [x, z] = at(i, a, l * s), v = hid(x, z, p) * 2 + Math.abs(l - 40) * .02; if (!best || v < best[0]) best = [v, x, z]; }
     L.hx = best[1]; L.hz = best[2]; const t = TT[i], yaw = Math.atan2(-t.z, t.x) + (Math.random() - .5) * .9;
     if (L.herd) L.herd.forEach((c, k) => { c.x = L.hx + (k ? Math.cos(k * 2.4) * (4 + k * 2.2) : 0); c.z = L.hz + (k ? Math.sin(k * 2.4) * (4 + k * 2.2) : 0); c.yaw = c.ty = yaw + (k % 2 ? .5 : -.2) * k * .4; c.v = 0; c.t = 1 + Math.random() * 4; });
-    best = null; const j = i; for (const a of [75, 100, 130]) for (const l of [-45, -20, 18, 42]) { const k = Math.min(NS, j + Math.round(a * .72)), [x, z] = at(k, k === NS ? 20 : 0, l), v = height(x, z) + Math.max(0, hid(x, z, p) + 1.2) * 4; if (!best || v < best[0]) best = [v, x, z]; }
+    best = null; const j = i; for (const a of [75, 100, 130]) for (const l of [-45, -20, 18, 42]) { const k = Math.min(NS, j + Math.round(a * .72)), [x, z] = at(k, k === NS ? 20 : 0, l), v = height(x, z) + Math.max(0, hid(x, z, p) + 1.2) * 4 + (Math.abs(height(x + 24, z) - height(x - 24, z)) + Math.abs(height(x, z + 24) - height(x, z - 24)) + Math.abs(height(x + 12, z) + height(x - 12, z) - 2 * height(x, z))) * 2.5; if (!best || v < best[0]) best = [v, x, z]; }
     const q = mg.attributes.position; mir.rotation.y = 0; const an = Math.atan2(best[2] - p.z, best[1] - p.x) + Math.PI / 2, ca = Math.cos(an), sa = Math.sin(an);
     for (let k = 0; k < q.count; k++) { const x = P0[k * 3], z = P0[k * 3 + 2], X = best[1] + x * ca - z * sa, Z = best[2] + x * sa + z * ca; q.setXYZ(k, X, height(X, Z) + .22, Z); } q.needsUpdate = true;
   }
@@ -65,7 +65,7 @@ export function makeLife(R, { height, TP, TT, NS }) {
         animRacer(o, dt, c.v, R.t + k * 3); /* ترعى: الرقبة تنزل للأرض وهي واقفة */ c.g += ((c.w || k === 1 ? 0 : 1) - c.g) * Math.min(1, dt * .8); const b = o.userData.bones; b[1].rotation.z -= c.g * .62; b[2].rotation.z -= c.g * .5; b[3].rotation.z += c.g * .35 + (1 - c.g) * .1; if (!c.w) b[2].rotation.z += (1 - c.g) * .2; });
       if (L.f) { const f = L.f, a = R.t * .36, r = 19 + Math.sin(R.t * .11) * 5, cx = p.x + Math.sin(R.t * .05) * 8, cz = p.z + Math.cos(R.t * .05) * 8, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r; L.y = L.y == null ? p.y + 14 : L.y + (Math.max(p.y + 11, height(x, z) + 8) + Math.sin(R.t * .23) * 2.4 - L.y) * Math.min(1, dt * .5);
         f.position.set(x, L.y, z); f.rotation.set(-.42, -a - Math.PI / 2, .03, 'YXZ'); const cyc = R.t % 9, fl = cyc < 2.2 ? Math.sin(Math.PI * cyc / 2.2) : 0, w = Math.sin(R.t * 13) * fl * .55; f.userData.W.forEach(q => { q.a.rotation.x = -q.s * (.12 + w); q.c.rotation.x = -q.s * (-.05 + w * .8); q.c.rotation.y = q.s * .22; }); f.visible = !S.rain; }
-      const noon = !S.night && !S.rain && (S.hr === 1 || S.hr === 2) && S.mode === 'race'; mm.uniforms.t.value = R.t; mm.uniforms.k.value += ((noon ? .95 : 0) - mm.uniforms.k.value) * Math.min(1, dt * .6); mir.visible = mm.uniforms.k.value > .02;
+      const noon = !S.night && !S.rain && (S.hr === 1 || S.hr === 2) && S.mode === 'race'; mm.uniforms.t.value = R.t; mm.uniforms.k.value += ((noon ? .5 : 0) - mm.uniforms.k.value) * Math.min(1, dt * .6); mir.visible = mm.uniforms.k.value > .02;
       try { voices(dt, S); } catch (e) { }
     }
   };

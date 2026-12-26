@@ -29,7 +29,7 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
     if (w.k === 'air') C.ta = pickA(c, w.i, [.95, -.95, 1.2, -1.2, .7, -.7], 5.6 * K, 1.5, same);
     if (w.k === 'pull') C.ta = pickA(c, w.i, p ? [.62, -.62, .85, -.85] : [1.05, -1.05, 1.3, -1.3, .8, -.8], 12 * K, 2.8, same);
     if (w.k === 'spin') C.ta = pickA(c, w.i, [2.35, -2.35, 2.6, -2.6, 2, -2], 8.6 * K, 2.1, same);
-    if (w.k === 'tow') { const f = 6; C.ax = c.x + Math.cos(c.yaw) * f; C.az = c.z - Math.sin(c.yaw) * f; const m = { x: C.ax, z: C.az, yaw: c.yaw }; C.ta = pickA(m, w.i, p ? [.5, -.5, .7, -.7] : [1.45, -1.45, 1.7, -1.7, 1.2, -1.2], (p ? 19 : 16.5) * Q.camK(), 4, false); C.my = c.yaw; C.mf = 0; }
+    if (w.k === 'tow') { const f = 6; C.ax = c.x + Math.cos(c.yaw) * f; C.az = c.z - Math.sin(c.yaw) * f; const m = { x: C.ax, z: C.az, yaw: c.yaw }; C.ta = pickA(m, w.i, p ? [.5, -.5, .7, -.7] : [1.45, -1.45, 1.7, -1.7, 1.2, -1.2], (p ? 18 : 14.6) * Q.camK(), 3.6, false); C.my = c.yaw; C.mf = 0; }
     if (cut) { C.a = C.ta == null ? c.yaw + 2.7 * C.side : C.ta; if (w.k === 'chase') C.a = c.yaw + Math.PI - .42 * C.side; C.snap = 1; C.up = 0; C.y = null; }
   }
   /* نحسب المكان: زاوية وبعد وارتفاع حول هدف */
@@ -41,7 +41,7 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
       case 'air': { const s = wrap(C.ta - c.yaw) > 0 ? 1 : -1; d = 5.6 * K; h = 1.35; l = [fx * .9 + fz * s * -.5, .62, fz * .9 - fx * s * -.5]; fov = 40; } break;
       case 'pull': d = 12 * K; h = 2.9; l = [fx * 3.8, .9, fz * 3.8]; fov = 44; break;
       case 'spin': d = 8.6 * K; h = 2.1; l = [-fx * .6, .8, -fz * .6]; fov = 46; break;
-      case 'tow': { const sc = R.drive.scene(), H = sc && sc.by != null && sc.by >= 0 ? R.cars[sc.by] : null, bx = Math.cos(C.my), bz = -Math.sin(C.my), f = q => (q.x - C.ax) * bx + (q.z - C.az) * bz; if (sc && sc.a.x != null) { const m = H && sc.a.ph > 0 && !sc.a.out ? (f(H) + f(c)) / 2 : H && !sc.a.out ? cl(f(H) * .5 + f(c) * .5, -4, 8) : f(c) + 1; C.mf += (m - C.mf) * ex(1.1, dt); } P.set(C.ax + bx * C.mf, 0, C.az + bz * C.mf); gy = height(P.x, P.z); d = (po() ? 19 : 16.5) * Q.camK(); h = 4; l = [0, .9, 0]; fov = po() ? 54 : 46; } break;
+      case 'tow': { const sc = R.drive.scene(), H = sc && sc.by != null && sc.by >= 0 ? R.cars[sc.by] : null, bx = Math.cos(C.my), bz = -Math.sin(C.my), f = q => (q.x - C.ax) * bx + (q.z - C.az) * bz; if (sc && sc.a.x != null) { const m = H && sc.a.ph > 0 && !sc.a.out ? (f(H) + f(c)) / 2 : H && !sc.a.out ? cl(f(H) * .5 + f(c) * .5, -4, 8) : f(c) + 1; C.mf += (m - C.mf) * ex(1.1, dt); } P.set(C.ax + bx * C.mf, 0, C.az + bz * C.mf); gy = height(P.x, P.z); d = (po() ? 18 : 14.6) * Q.camK(); h = 3.6; l = [0, .9, 0]; fov = po() ? 54 : 46; } break;
     }
     return { P, gy, a, d, h, l, fov };
   }
@@ -51,7 +51,7 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
   function step(dt) {
     const S = R.state, cam = R.camera; R.camCut = 0; if (S.mode === 'title') { C.i = -1; veil.classList.remove('on'); C.ph = 0; return title(dt); }
     const w = want(); if (!w) return; let cut = false;
-    if (C.i < 0 || R.snap || C.i >= R.cars.length) { enter(w, true); cut = true; R.snap = 0; C.ph = 0; veil.classList.remove('on'); }
+    if (C.i < 0 || R.snap || C.i >= R.cars.length) { enter(w, true); cut = true; R.snap = 0; C.ph = 0; if (!veil.classList.contains('st')) veil.classList.remove('on'); }
     else if (C.ph === 1) { C.ft += dt; if (C.ft > .3) { enter(w, true); cut = true; C.ph = 2; C.ft = 0; } }
     else if (w.i !== C.i || w.k !== C.k) {
       const c = R.cars[w.i], far = w.i !== C.i ? Math.hypot(c.x - R.cars[C.i].x, c.z - R.cars[C.i].z) : 0; C.hold = (C.hold || 0) + dt;
@@ -81,7 +81,7 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
     const k = R.snap || !C.ti ? 1 : ex(.6, dt); C.ti = 1; R.snap = 0; R.camPos.lerp(W, k); R.camLook.lerp(LK, k); cam.position.copy(R.camPos); cam.lookAt(R.camLook);
   }
   return {
-    C, step, on: i => !!R.free || (C.i === i && C.ph !== 1 && (!(R.drive.scene() && R.drive.scene().k === 'tow') || C.k === 'tow')), leave: () => { C.i = -1; }, hide: () => { veil.classList.remove('on'); C.ph = 0; C.i = -1; },
+    C, step, storm: v => { veil.classList.toggle('st', v); if (v) nm.textContent = ''; if (v || C.ph !== 1) veil.classList.toggle('on', v); }, on: i => !!R.free || (C.i === i && C.ph !== 1 && (!(R.drive.scene() && R.drive.scene().k === 'tow') || C.k === 'tow')), leave: () => { C.i = -1; }, hide: () => { veil.classList.remove('on'); C.ph = 0; C.i = -1; },
     inView: (x, z) => { tmp.set(x, height(x, z) + 1, z).project(R.camera); return tmp.z < 1 && Math.abs(tmp.x) < 1.12 && Math.abs(tmp.y) < 1.2; }
   };
 }
