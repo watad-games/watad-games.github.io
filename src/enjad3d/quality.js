@@ -17,3 +17,19 @@ Q.tune = (dt, cap) => {
   if (Q.fa > (cap ? .052 : .036)) { Q.w = 0; Q.fa = 0; if (Q.dpr > .75) Q.dpr *= .8; else if (Q.lv > 0) { Q.lv--; Q.dpr = 1; s('njQa', Q.lv); } else if (Q.dpr > .5) Q.dpr *= .85; else return false; if (Q.lv === 0 || Q.dpr < .8) s('njQa', Q.lv); return true; }
   return false;
 };
+/* تخفيف مشترك للهجن والحظ والمدينة: نفس مستويات إنجاد (دقة الصورة، حجم الظل وكم مرة يتجدد)، ويطبّقها أول ما يتغيّر المستوى أو حجم الشاشة.
+   sz: حجم الظل لكل مستوى، ev: كل كم ثانية يتجدد الظل لكل مستوى، fx: تفاصيل زيادة حسب المستوى */
+export function tuner(rd, light, sz, ev, fx) {
+  let k0 = '', t = 0; const sh = light.shadow; sh.autoUpdate = false;
+  return dt => {
+    Q.tune(dt); const k = Q.lv + '|' + Q.dpr + '|' + window.innerWidth + 'x' + window.innerHeight;
+    if (k !== k0) { k0 = k; const d = Math.max(.5, Q.maxDpr() * Q.dpr); if (rd.getPixelRatio() !== d) rd.setPixelRatio(d); const m = sz[Q.lv]; if (sh.mapSize.x !== m) { sh.mapSize.set(m, m); if (sh.map) { sh.map.dispose(); sh.map = null; } } if (fx) fx(Q.lv); t = 0; }
+    t -= dt; if (t <= 0) { t = ev[Q.lv]; sh.needsUpdate = true; }
+  };
+}
+/* شاشة تجهيز: الرسم يتجهز وراها بدون ما تعلّق الصفحة، وبعدها يبدأ المشهد */
+export function prep(R, txt, bg) {
+  R.hold = 1; const h = R.host; let ld = h.querySelector('.nj3load'), d = 0; if (!ld) { ld = document.createElement('div'); ld.className = 'nj3load'; h.appendChild(ld); } ld.innerHTML = '<div class="njspin"></div><b>' + txt + '</b>'; if (bg) ld.style.background = bg;
+  const go = () => { if (d) return; d = 1; R.hold = 0; ld.classList.add('off'); setTimeout(() => ld.remove(), 700); };
+  setTimeout(() => { setTimeout(go, 7000); try { R.renderer.compileAsync(R.scene, R.camera).then(go, go); } catch (e) { go(); } }, 40);
+}

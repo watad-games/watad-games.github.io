@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { particles, buildGarage } from './main.js';
+import { Q, tuner, prep } from './quality.js';
 import { cnv, dotTex, saduBand, sideView, sstep } from './sand.js';
 import { audioInit, majlisFrame, sfx, audioMute, audioMuted } from './audio.js';
 
@@ -150,9 +151,9 @@ function seatWorld(i, out) { const s = R.seats[i]; if (!s) return out.set(0, TY,
 /* ========== المحرك ========== */
 function mount(host, onPick) {
   if (R) { R.onPick = onPick; if (R.host !== host) { host.appendChild(R.renderer.domElement); host.appendChild(R.labels); R.host = host; } R.paused = false; return R; }
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; host.appendChild(renderer.domElement);
+  Q.gpu(); const renderer = new THREE.WebGLRenderer({ antialias: Q.lv > 0 || (window.devicePixelRatio || 1) < 1.5, powerPreference: 'high-performance' });
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; host.appendChild(renderer.domElement);
   const labels = el('div', 'nj3l', host), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 6000), tb = new THREE.Group();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .24;
   R = { host, renderer, labels, scene, camera, tb, onPick, cards: [], seats: [], state: null, t: 0, last: performance.now(), paused: false, table: new THREE.Group(), cam: null, view: [0, 0], hov: -1, coins: [], fl: null, big: null, free: null, freeT: 0, glow: 0, n: 0, sc: 1 };
@@ -164,7 +165,7 @@ function mount(host, onPick) {
   /* أوراق العرض في شاشة البداية */
   R.fan = [{ k: 'r', v: 2 }, { k: 'h', v: 0 }, { k: 'd', v: 0 }, { k: 's', v: 2 }, { k: 'g', v: 5 }].map((c, i) => { const o = makeCard(i); setFace(o, c); tb.add(o); return o; });
   /* نور دافي فوق الطاولة، ونور القمر من ورا */
-  const key = new THREE.SpotLight(0xffd9a4, 58, 22, .5, .9, 1.5); key.position.set(-1.6, 6.4, 2.6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .01; key.shadow.camera.near = 1; key.shadow.camera.far = 14; key.shadow.radius = 5; tb.add(key, key.target); R.key = key;
+  const key = new THREE.SpotLight(0xffd9a4, 58, 22, .5, .9, 1.5); key.position.set(-1.6, 6.4, 2.6); key.castShadow = true; key.shadow.bias = -.0004; key.shadow.normalBias = .01; key.shadow.camera.near = 1; key.shadow.camera.far = 14; key.shadow.radius = 5; tb.add(key, key.target); R.key = key;
   const rim = new THREE.SpotLight(0x8fa6ff, 26, 30, .7, .8, 1.5); rim.position.set(3, 6, -7); tb.add(rim, rim.target); scene.add(new THREE.HemisphereLight(0x4c58a8, 0x2a1a14, .55));
   R.cl = new THREE.PointLight(0xffffff, 0, 7, 1.6); scene.add(R.cl);
   const cf = coffee(), mb = mabkhara(); tb.add(cf, mb); R.cf = cf; R.mb = mb;
@@ -183,9 +184,11 @@ function mount(host, onPick) {
   cv.addEventListener('pointerleave', () => { R.hov = -1; });
   cv.addEventListener('pointerup', e => { if (!dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 14 || !can()) return; const i = at(e); if (i >= 0 && R.onPick) R.onPick(i); });
   document.addEventListener('pointerdown', () => { if (!R.paused) try { audioInit(); } catch (x) { } });
-  const loop = () => { R.raf = requestAnimationFrame(loop); if (R.paused || document.hidden) { R.last = performance.now(); return; } const now = performance.now(), dt = Math.min(.1, (now - R.last) / 1000); R.last = now; R.t += dt; frame(dt);
-    /* جهاز ضعيف: نخفف الدقة ثم الظلال */
-    if (R.t > 4) { R.fa = (R.fa || .02) * .97 + dt * .03; R.fw = (R.fw || 0) + dt; if (R.fa > .042 && R.fw > 4 && (R.fq || 0) < 3) { R.fw = 0; R.fq = (R.fq || 0) + 1; if (R.fq === 3) R.key.castShadow = false; else renderer.setPixelRatio(Math.min(renderer.getPixelRatio(), R.fq === 1 ? 1 : .75)); } } };
+  /* المستوى الخفيف: نطفي النورين الخلفيين البعيدين بس، والطاولة نورها ما يتغير */
+  const bk = [rim].concat(scene.children.filter(o => o.isPointLight && o !== R.cl && o !== R.fire.light).slice(1));
+  R.tune = tuner(renderer, key, [1024, 1536, 2048], [.06, .03, 0], lv => { bk.forEach(o => { o.visible = lv > 0; }); }); R.tune(0); prep(R, 'نجهّز المجلس…', 'linear-gradient(#2a1f3a,#120d1e)');
+  const loop = () => { R.raf = requestAnimationFrame(loop); if (R.paused || document.hidden || R.hold) { R.last = performance.now(); return; } const now = performance.now(), dt = Math.min(.1, (now - R.last) / 1000); R.last = now; R.t += dt; frame(dt);
+    R.tune(dt); };
   loop(); return R;
 }
 function resize() {
@@ -291,4 +294,4 @@ function coins(dt) {
   R.cm.instanceMatrix.needsUpdate = true;
 }
 function unmount() { if (!R) return; R.paused = true; }
-window.LK3D = { mount, setState, unmount, sfx: n => { try { sfx(n); } catch (e) { } }, mute: audioMute, muted: audioMuted, face: c => { const k = cnv(192, 267, g => { g.scale(.5, .5); drawFace(g, 384, 534, c); }); return k.toDataURL(); }, _r: () => R };
+window.LK3D = { mount, setState, unmount, sfx: n => { try { sfx(n); } catch (e) { } }, mute: audioMute, muted: audioMuted, face: c => { const k = cnv(192, 267, g => { g.scale(.5, .5); drawFace(g, 384, 534, c); }); return k.toDataURL(); }, _r: () => R, _f: frame };

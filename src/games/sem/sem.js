@@ -99,7 +99,7 @@ function vSM(){var x=G.sm;
   h+='<div class="smrows">'+all.map(function(t){var f=F[t],rj=(x.rej[t]||[]).length;return '<div class="smrow'+(f?' ok':'')+'" style="--c:'+COL[t%8]+'">'+emb(t)+'<b><bdi>'+esc(tname(t))+'</bdi>'+(f&&L.presenter&&!L.tv?'<small>'+esc(f.w)+(smTrue(f.w,smQ())?' (الصحيح!)':'')+'</small>':'')+'</b><span class="smst">'+(f?'🧪 دسّوا':rj?'✍️ يكتبون غيره':'⏳ يكتبون')+'</span><button class="sm" data-a="smen" data-t="'+t+'" title="اكتب جواب '+esc(tname(t))+' من هنا" aria-label="اكتب جواب '+esc(tname(t))+' من هنا">✍️</button></div>';}).join('')+'</div>';
   return h+smWriteBtns(miss,false)+smOv(F)+'<div style="height:80px"></div>';}
  if(x.st==="vote"){var V=smVotes(),left=all.filter(function(t){return !V[t]&&x.tw.indexOf(t)<0;});
-  h+=smCard("",tmActive1()+peekBox(esc(smQ()[1])));
+  h+=smCard("",tmActive1()+(pass?"":peekBox(esc(smQ()[1]))));/* في وضع التمرير الجهاز يمر على الأسر، فما يطلع الجواب عليه */
   if(pass&&left.length&&L.smP&&L.smP.open)return h+smPassV(left)+'<div style="height:80px"></div>';
   h+=smOpts(null);
   if(pass)h+=left.length?smPassV(left):'';

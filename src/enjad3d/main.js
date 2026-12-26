@@ -277,7 +277,7 @@ function buildGarage(gscene) {
   /* الكاميرا تطالع من زاوية ثابتة، فالمخيم كله وراء السيارة */
   const t1 = tentMesh(16); t1.position.set(-13.5, 0, -6.5); t1.rotation.y = 1.02; const t2 = tentMesh(11); t2.position.set(-4, 0, -19); t2.rotation.y = .35; gscene.add(t1, t2);
   const warm = (x, y, z, i, d) => { const l = new THREE.PointLight(0xffa04a, i, d, 1.7); l.position.set(x, y, z); gscene.add(l); return l; }; warm(-12.4, 2.4, -5.8, 34, 17); warm(-4, 2.4, -17.6, 26, 15);
-  const F = fireMesh(); F.fire.position.set(-8.2, 0, 3.4); F.glow.material.opacity = .4; gscene.add(F.fire); warm(-8.2, 1.4, 3.4, 30, 26);
+  const F = fireMesh(); F.fire.position.set(-8.2, 0, 3.4); F.glow.material.opacity = .4; gscene.add(F.fire); F.light = warm(-8.2, 1.4, 3.4, 30, 26); /* المجلس في «أنت وحظك» يحتاج نور النار نفسه */
   /* فوانيس حول الفرشة */
   [.05, 1.15, 2.2, 3.1, 4.15, 5.2].forEach(a => { const x = Math.cos(a) * 5, z = Math.sin(a) * 5, b = new THREE.Mesh(new THREE.CylinderGeometry(.11, .14, .3, 10), lampG); b.position.set(x, .24, z); const c = new THREE.Mesh(new THREE.ConeGeometry(.15, .13, 10), K.wood); c.position.set(x, .46, z); gscene.add(b, c); });
   return F;
