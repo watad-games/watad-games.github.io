@@ -351,6 +351,7 @@ function starsFx(scene) {
 /* ========== المحرك ========== */
 function mount(host) {
   if (R) { clearTimeout(R.bye); if (R.host !== host) { host.appendChild(R.renderer.domElement); host.appendChild(R.labels); R.host = host; } if (R.paused) { R.paused = false; R.snap = 1; } return R; }
+  Q.gpu();
   const renderer = new THREE.WebGLRenderer({ antialias: Q.lv > 0 || (window.devicePixelRatio || 1) < 1.5, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .62;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -383,7 +384,7 @@ function mount(host) {
   const cv = renderer.domElement, r0 = R; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (R !== r0) return; r0.lost = setTimeout(() => window.dispatchEvent(new Event('njlost')), 7000); if (Q.mode === 'auto' && Q.lv > 0) { Q.lv = 0; try { localStorage.setItem('njQa', '0'); } catch (x) { } } });
   cv.addEventListener('webglcontextrestored', () => { if (R !== r0) return; clearTimeout(r0.lost); r0.lost = 0; r0.envs = {}; r0.env = ''; look(); if (r0.state) setState(r0.state); });
   /* تجهيز الرسم بدون ما تعلّق الصفحة، وبعدها يبدأ المشهد */
-  R.hold = 1; const ld = el('div', 'nj3load', host); ld.innerHTML = '<div class="njspin"></div><b>نجهّز البر…</b>'; const t0 = performance.now(), free = () => { if (R === r0) r0.hold = 0; ld.classList.add('off'); setTimeout(() => ld.remove(), 700); }, ready = () => { if (R !== r0) return ld.remove(); const S = r0.state, w = S && S.mode === 'race' && r0.cars.some(c => !c.obj.userData.lo); if (w && performance.now() - t0 < 12000) return setTimeout(ready, 120); let d = 0; const go = () => { if (!d) { d = 1; free(); } }; setTimeout(go, 6000); try { renderer.compileAsync(scene, camera).then(go, go); } catch (e) { go(); } }; setTimeout(ready, 60);
+  R.hold = 1; const ld = el('div', 'nj3load', host); ld.innerHTML = '<div class="njspin"></div><b>نجهّز البر…</b>'; const t0 = performance.now(), free = () => { if (R === r0) r0.hold = 0; ld.classList.add('off'); setTimeout(() => ld.remove(), 700); }, ready = () => { if (R !== r0) return ld.remove(); const S = r0.state, w = S && S.mode === 'race' && r0.cars.some(c => !c.obj.userData.lo); if (w && performance.now() - t0 < 12000) return setTimeout(ready, 120); r0.life.warm(); let d = 0; const go = () => { if (d) return; d = 1; try { warm(r0); } catch (e) { console.warn('warm', e.message); } free(); }; setTimeout(go, 6000); try { renderer.compileAsync(scene, camera).then(go, go); } catch (e) { go(); } }; setTimeout(ready, 60);
   const loop = () => {
     r0.raf = requestAnimationFrame(loop); const now = performance.now(); if (R.paused || document.hidden || R.hold || R.lost) { R.last = now; return; }
     /* والمشهد هادي تكفي ٣٠ لقطة بالثانية، فيرتاح الجهاز وما يسخن */
@@ -391,6 +392,11 @@ function mount(host) {
   };
   loop();
   return R;
+}
+/* وشاشة التحميل ظاهرة: نرسم كل شي مرة وحدة بمربع صغير، فتروح الصور والأشكال لكرت الشاشة قبل اللعب وما تعلّق لحظة ظهورها */
+function warm(r) {
+  const e0 = r.env; if (r.state && r.state.mode !== 'garage') { ['day0', 'day1', 'day2', 'day3', 'night', 'rain'].forEach(k => setEnv(k)); r.env = ''; const S = r.state; setEnv(S.night ? 'night' : S.rain ? 'rain' : 'day' + (S.mode === 'title' || S.mode === 'end' ? 3 : S.hr == null ? 2 : S.hr)); }
+  const L = []; r.scene.traverse(o => { L.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; }); r.renderer.setScissorTest(true); r.renderer.setScissor(0, 0, 8, 8); r.renderer.setViewport(0, 0, 8, 8); try { r.renderer.render(r.scene, r.camera); } finally { L.forEach(([o, v, f]) => { o.visible = v; o.frustumCulled = f; }); r.renderer.setScissorTest(false); resize(); }
 }
 /* يطبّق مستوى الرسم: الدقة والظل وتفاصيل الرمل */
 function look() {

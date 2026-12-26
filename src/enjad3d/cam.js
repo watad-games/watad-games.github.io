@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Q } from './quality.js';
 const cl = (v, a, b) => Math.min(b, Math.max(a, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), ex = (k, dt) => 1 - Math.exp(-k * dt);
 export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView }) {
-  const C = { i: -1, k: '', a: 0, d: 10, h: 3, fov: 46, up: 0, P: new THREE.Vector3(), L: new THREE.Vector3(), y: null, ph: 0, t: 0, side: 1, ys: 0, F: null }, tmp = new THREE.Vector3();
+  const C = { i: -1, k: '', a: 0, d: 10, h: 3, fov: 46, up: 0, P: new THREE.Vector3(), L: new THREE.Vector3(), y: null, ph: 0, t: 0, side: 1, ys: 0, na: '', nt: 0, nn: -1 }, tmp = new THREE.Vector3();
   const veil = el('div', 'nj3cut', R.host), nm = el('b', '', veil);
   const po = () => R.camera.aspect < .8, W = new THREE.Vector3(), LK = new THREE.Vector3();
   /* كم يغطي الرمل أو الشجر أو سيارة ثانية بين الكاميرا والهدف */
@@ -13,17 +13,25 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
     R.cars.forEach((k, i) => { if (i === me) return; const dx = x - px, dz = z - pz, t = cl(((k.x - px) * dx + (k.z - pz) * dz) / (dx * dx + dz * dz), 0, 1); if (Math.hypot(px + dx * t - k.x, pz + dz * t - k.z) < 2.9) c += 2.6; }); return c;
   }
   function pickA(c, i, L, d, h, keep) {
-    let B = 1e9, r = 0; const s = R.sunDir; L.forEach((o, n) => { const a = c.yaw + o, x = c.x + Math.cos(a) * d, z = c.z - Math.sin(a) * d, gy = height(c.x, c.z), y = Math.max(gy + h, height(x, z) + 1.5); let v = n * .06 + hidden(c.x, gy + 1.1, c.z, x, y, z, i) + Math.max(0, y - gy - h) * .8 + Math.max(0, gy - 2 - height(x, z)) * .15; if (s) v -= (Math.cos(a) * s.x - Math.sin(a) * s.z) * .35; if (keep) v += Math.abs(wrap(a - C.a)) * .5; if (v < B) { B = v; r = a; } }); return r;
+    let B = 1e9, r = 0; const s = R.sunDir; L.forEach((o, n) => { const a = c.yaw + o, x = c.x + Math.cos(a) * d, z = c.z - Math.sin(a) * d, gy = height(c.x, c.z), y = Math.max(gy + h, height(x, z) + 1.5); let v = n * .06 + hidden(c.x, gy + 1.1, c.z, x, y, z, i) + Math.max(0, y - gy - h) * .8 + Math.max(0, gy - 2 - height(x, z)) * .15; if (s) v -= (Math.cos(a) * s.x - Math.sin(a) * s.z) * .35; if (keep) v += Math.abs(wrap(a - C.a)) * 1.1; if (v < B) { B = v; r = a; } }); return r;
   }
   /* وش اللقطة المناسبة الحين */
   function want() {
     const S = R.state, st = R.star(), end = S.mode === 'end' && S.win >= 0, i = end ? S.win : st >= 0 ? st : S.focus, c = R.cars[i], sc = R.drive.scene(); if (!c) return null;
     if (end && (c.fin > 0 || c.df > .97 || (c.pt && c.pt.L - c.pt.d < 80))) return { i, k: 'gate' };
     if (sc && sc.i === i) return { i, k: sc.k === 'tow' ? 'tow' : sc.k === 'air' ? 'air' : sc.k === 'self' || sc.k === 'dig' ? 'pull' : 'spin' };
-    return { i, k: c.pt && c.todo[0] && c.todo[0].k === 'go' ? 'chase' : 'rest' };
+    const go = c.pt && c.todo[0] && c.todo[0].k === 'go'; if (go || S.q || S.mode !== 'race' || st >= 0) { C.na = ''; C.nt = Math.min(C.nt, 14); } return { i, k: go ? 'chase' : C.na ? 'nat' : 'rest' };
+  }
+  /* والكل واقف والمقدم ما طلع سؤال: كل فترة لقطة ثابتة لدواب البر القريبة ثم نرجع للسيارة */
+  const NAT = { dab: '🦎 ضب عند جحره', jar: 'جربوع ينقز', herd: '🐪 إبل ترعى' };
+  function natPick(S) { const L = R.life.L, can = k => k === 'herd' ? L.herd && L.herd.length : L.fa && L.fa.focus(k); for (let n = 0; n < 3; n++) { C.nn = (C.nn + 1) % 3; const k = [S.night ? 'jar' : 'dab', 'herd', S.night ? 'jar' : 'dab'][C.nn]; if (can(k)) return k; } return ''; }
+  function natAt(k, cut) {
+    if (k === 'herd') { const L = R.life.L, c = R.cars[C.i], hy = height(L.hx, L.hz), a = Math.atan2(c.z - L.hz, c.x - L.hx) + 3.14 + .7, r = po() ? 20 : 17, x = L.hx + Math.cos(a) * r, z = L.hz + Math.sin(a) * r; if (cut) W.set(x, Math.max(height(x, z), hy) + 2.4, z); LK.set(L.hx, hy + 1.5, L.hz); return 42; }
+    const q = R.life.L.fa.focus(k); if (!q) return 42; if (cut) { let B = 1e9, X = 0, Z = 0; const r = q.r * (po() ? 1.35 : 1.15), h0 = height(q.x, q.z), a0 = q.a != null ? -q.a + 1.05 : Math.atan2(R.cars[C.i].z - q.z, R.cars[C.i].x - q.x) + 3.6; for (let o = -5; o < 6; o++) { const a = a0 + o * .28, x = q.x + Math.cos(a) * r, z = q.z + Math.sin(a) * r, v = Math.abs(height(x, z) - h0) + Math.abs(o) * .03 + Math.max(0, height((x + q.x) / 2, (z + q.z) / 2) - h0) * 2; if (v < B) { B = v; X = x; Z = z; } } W.set(X, Math.max(height(X, Z) + .45, h0 + .85), Z); }
+    LK.set(q.x, height(q.x, q.z) + .14, q.z); return 42;
   }
   function enter(w, cut) {
-    const c = R.cars[w.i], same = !cut && C.i === w.i, p = po(); const k0 = C.k; C.i = w.i; C.k = w.k; C.t = 0; C.F = null; const K = Q.camK() * (p ? 1.34 : 1);
+    const c = R.cars[w.i], same = !cut && C.i === w.i, p = po(); const k0 = C.k; C.i = w.i; C.k = w.k; C.t = 0; if (k0 === 'nat') { R.tv.T.sh = null; C.nt = -22; } if (w.k === 'nat') R.tv.T.sh = { k: C.na }; const K = Q.camK() * (p ? 1.34 : 1);
     if (w.k === 'rest') { C.ta = pickA(c, w.i, [.6, -.6, .85, -.85, 1.15, -1.15, 2.3, -2.3, 1.6, -1.6, .3, -.3], 9.6 * K, 2.7, same); C.rx = c.x; C.rz = c.z; }
     if (w.k === 'chase') { const a = pickA(c, w.i, [2.72, -2.72], 9.5 * K, 3.2, same); C.side = wrap(a - c.yaw) > 0 ? 1 : -1; C.ys = c.yaw; }
     if (w.k === 'air') C.ta = pickA(c, w.i, [.95, -.95, 1.2, -1.2, .7, -.7], 5.6 * K, 1.5, same);
@@ -50,19 +58,22 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
   }
   function step(dt) {
     const S = R.state, cam = R.camera; R.camCut = 0; if (S.mode === 'title') { C.i = -1; veil.classList.remove('on'); C.ph = 0; return title(dt); }
+    if (C.k === 'rest' && C.ph === 0 && !C.na) { C.nt += dt; if (C.nt > 18) C.na = natPick(S); if (C.nt > 18 && !C.na) C.nt = 6; } else if (C.k === 'nat' && C.t > 8.5) C.na = '';
     const w = want(); if (!w) return; let cut = false;
     if (C.i < 0 || R.snap || C.i >= R.cars.length) { enter(w, true); cut = true; R.snap = 0; C.ph = 0; if (!veil.classList.contains('st')) veil.classList.remove('on'); }
     else if (C.ph === 1) { C.ft += dt; if (C.ft > .3) { enter(w, true); cut = true; C.ph = 2; C.ft = 0; } }
     else if (w.i !== C.i || w.k !== C.k) {
       const c = R.cars[w.i], far = w.i !== C.i ? Math.hypot(c.x - R.cars[C.i].x, c.z - R.cars[C.i].z) : 0; C.hold = (C.hold || 0) + dt;
-      if (w.k === 'gate' && S.mode === 'end' && R.cars[w.i].fin >= 1 && C.k === 'gate') { /* خلاص */ } else if (w.k === 'tow' || (w.k === 'gate') || C.k === 'gate' || far > 34 || (C.k === 'tow' && w.i !== C.i)) { C.ph = 1; C.ft = 0; nm.textContent = w.i !== C.i ? (S.teams[w.i] || {}).name || '' : ''; nm.style.setProperty('--c', (S.teams[w.i] || {}).col || '#fff'); veil.classList.add('on'); }
+      if (w.k === 'gate' && S.mode === 'end' && R.cars[w.i].fin >= 1 && C.k === 'gate') { /* خلاص */ } else if (w.k === 'tow' || w.k === 'gate' || C.k === 'gate' || w.k === 'nat' || C.k === 'nat' || far > 34 || (C.k === 'tow' && w.i !== C.i)) { C.ph = 1; C.ft = 0; nm.textContent = w.k === 'nat' ? NAT[C.na] : w.i !== C.i || C.k === 'nat' ? (S.teams[w.i] || {}).name || '' : ''; nm.style.setProperty('--c', w.k === 'nat' ? '#5a3d22' : (S.teams[w.i] || {}).col || '#fff'); veil.classList.add('on'); }
       else enter(w, false);
     }
     if (C.ph === 2) { C.ft += dt; if (C.ft > .12) { veil.classList.remove('on'); C.ph = 0; } }
     R.camCut = cut; const c = R.cars[C.i]; C.t += dt; if (C.k === 'rest' && Math.hypot(c.x - C.rx, c.z - C.rz) > 2.5) enter(w, false);
-    if (C.k === 'gate') { const f = gate(dt); if (cut) { C.gl = LK.clone(); C.fov = f; } C.gl = C.gl || LK.clone(); C.gl.lerp(LK, ex(5, dt)); C.fov += (f - C.fov) * ex(1.6, dt); R.camPos.copy(W); R.camLook.copy(C.gl); }
+    if (C.k === 'nat' && C.na) { const f = natAt(C.na, cut); if (cut) { C.gl = LK.clone(); C.fov = f; } C.gl.lerp(LK, ex(1.6, dt)); R.camPos.copy(W); R.camLook.copy(C.gl); }
+    else if (C.k === 'nat') { /* نرجع للسيارة بعد الستار */ }
+    else if (C.k === 'gate') { const f = gate(dt); if (cut) { C.gl = LK.clone(); C.fov = f; } C.gl = C.gl || LK.clone(); C.gl.lerp(LK, ex(5, dt)); C.fov += (f - C.fov) * ex(1.6, dt); R.camPos.copy(W); R.camLook.copy(C.gl); }
     else {
-      const o = aim(dt), s = C.snap ? 1 : 0, soft = Math.min(1, C.t / .9), k = s || ex(C.k === 'chase' ? 2.6 : 2, dt) * soft, da = wrap(o.a - C.a), m = 1.05 * dt * soft; C.a += s ? da : cl(da * ex(2.2, dt), -m, m); C.d += (o.d - C.d) * k; C.h += (o.h - C.h) * k; C.fov += (o.fov - C.fov) * k;
+      const o = aim(dt), s = C.snap ? 1 : 0, soft = Math.min(1, C.t / .9), k = s || ex(C.k === 'chase' ? 2.6 : 2, dt) * soft, da = wrap(o.a - C.a), m = .66 * dt * soft; C.a += s ? da : cl(da * ex(2.2, dt), -m, m); C.d += (o.d - C.d) * k; C.h += (o.h - C.h) * k; C.fov += (o.fov - C.fov) * k;
       if (s) C.L.set(...o.l); else { C.L.x += (o.l[0] - C.L.x) * k; C.L.y += (o.l[1] - C.L.y) * k; C.L.z += (o.l[2] - C.L.z) * k; }
       /* الهدف: مكان السيارة نفسه بدون تأخير، وارتفاعه منعّم عشان المطبات ما تهز الصورة */
       if (C.y == null || s) { C.y = o.gy; C.P.copy(o.P); } else { C.y += (o.gy - C.y) * ex(3.2, dt); const j = C.P.distanceTo(o.P) > 3 ? ex(2.4, dt) : 1; C.sw = C.sw || j < 1; if (C.sw) { C.P.lerp(o.P, ex(3, dt) + .02); if (C.P.distanceTo(o.P) < .35) C.sw = false; } else C.P.copy(o.P); }

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { makeCamel, animRacer } from './camel.js';
 import { cnv } from './sand.js';
 import { cry, sfx } from './audio.js';
+import { makeFauna } from './fauna.js';
 const cl = (v, a, b) => Math.min(b, Math.max(a, v));
 function wingTex() {
   const t = new THREE.CanvasTexture(cnv(128, 64, (g, w, h) => {
@@ -30,6 +31,7 @@ vec3 c=mix(c1,c2,smoothstep(.3,.75,w));c+=vec3(.35)*smoothstep(.8,.95,w);float a
 }`;
 export function makeLife(R, { height, TP, TT, NS }) {
   const lite = Math.min(screen.width, screen.height) < 600 || (navigator.hardwareConcurrency || 8) < 5, L = { herd: null, f: null, wait: 5, cx: 1e9, mt: 0, ct: 6, ft: 11, sk: '', wt: 0 };
+  const fa = L.fa = makeFauna(R, { height, TP, TT, NS, lite });
   /* السراب: مفرش يتبع شكل الأرض، يلمع كأنه موية، ويختفي كل ما قرّبنا */
   const mg = new THREE.PlaneGeometry(90, 34, 48, 18).rotateX(-Math.PI / 2), mm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, k: { value: 0 }, c1: { value: new THREE.Color(0x8fb6d8) }, c2: { value: new THREE.Color(0xe4eef4) } }, vertexShader: MV, fragmentShader: MF, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -8 }), mir = new THREE.Mesh(mg, mm), P0 = mg.attributes.position.array.slice(); mir.frustumCulled = false; mir.visible = false; R.scene.add(mir);
   const near = p => { let b = 1e9, i = 0; for (let k = 0; k <= NS; k += 5) { const d = (TP[k].x - p.x) ** 2 + (TP[k].z - p.z) ** 2; if (d < b) { b = d; i = k; } } return i; };
@@ -53,11 +55,15 @@ export function makeLife(R, { height, TP, TT, NS }) {
     L.ct -= dt; if (L.ct < 0 && L.herd.length) { L.ct = (k === 'herd' ? 2.6 : 11) + Math.random() * (k === 'herd' ? 1.6 : 10); const i = Math.floor(Math.random() * L.herd.length), e = ear(L.herd[i].o.position, 15, .8); L.herd[i].w = 0; cry(i === 3 ? 'calf' : 'camel', e[0] * q, e[1], e[2]); }
     if (L.f && L.f.visible) { L.ft -= dt; if (L.ft < 0) { L.ft = (k === 'bird' ? 4 : 15) + Math.random() * (k === 'bird' ? 2 : 12); const e = ear(L.f.position, 12, .3); cry('falcon', e[0] * q, e[1], e[2]); } if (k === 'bird') { const c = R.t % 9; L.wt -= dt; if (c < 2 && L.wt < 0) { L.wt = .483; try { sfx('wing'); } catch (e) { } } } }
   }
-  const on = v => { if (L.herd) L.herd.forEach(c => { c.o.visible = v; }); if (L.f) L.f.visible = v; if (!v) mir.visible = false; };
+  const on = v => { if (L.herd) L.herd.forEach(c => { c.o.visible = v; }); if (L.f) L.f.visible = v; if (!v) { mir.visible = false; fa.hide(); } };
   return {
-    L, step(dt, p) {
+    L,
+    /* نجهّز الدواب كلها وشاشة التحميل ظاهرة، بدل ما تعلّق اللعبة أول ما تطلع */
+    warm() { if (!L.herd) { try { build(); } catch (e) { L.herd = []; L.f = null; } L.fw = 0; try { fa.build(); } catch (e) { fa.F.on = 0; console.warn('fauna', e.message); } } },
+    step(dt, p) {
       const S = R.state; if (S.mode === 'garage' || !p) return on(false);
-      if (!L.herd) { L.wait -= dt; if (L.wait > 0) return; try { build(); } catch (e) { L.herd = []; L.f = null; } }
+      if (!L.herd) { L.wait -= dt; if (L.wait > 0) return; try { build(); } catch (e) { L.herd = []; L.f = null; } L.fw = .8; }
+      if (L.fw && (L.fw -= dt) <= 0) { L.fw = 0; try { fa.build(); } catch (e) { fa.F.on = 0; console.warn('fauna', e.message); } }
       on(true); const far = Math.hypot(p.x - L.hx, p.z - L.hz); if (L.cx > 1e8 || far > 130) { place(p); L.cx = 0; }
       L.herd.forEach((c, k) => { c.t -= dt; if (c.t < 0) { c.t = 4 + Math.random() * 7; c.w = c.w ? 0 : Math.random() < .7 ? .9 : 0; c.ty = c.yaw + (Math.random() - .5) * 1.2; if (Math.hypot(c.x - L.hx, c.z - L.hz) > 14) c.ty = Math.atan2(c.z - L.hz, L.hx - c.x); }
         c.v += ((c.w || 0) - c.v) * Math.min(1, dt * 1.4); if (c.v > .1) c.yaw += Math.atan2(Math.sin(c.ty - c.yaw), Math.cos(c.ty - c.yaw)) * Math.min(1, dt * .7); c.x += Math.cos(c.yaw) * c.v * dt; c.z -= Math.sin(c.yaw) * c.v * dt;
@@ -66,6 +72,7 @@ export function makeLife(R, { height, TP, TT, NS }) {
       if (L.f) { const f = L.f, a = R.t * .36, r = 19 + Math.sin(R.t * .11) * 5, cx = p.x + Math.sin(R.t * .05) * 8, cz = p.z + Math.cos(R.t * .05) * 8, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r; L.y = L.y == null ? p.y + 14 : L.y + (Math.max(p.y + 11, height(x, z) + 8) + Math.sin(R.t * .23) * 2.4 - L.y) * Math.min(1, dt * .5);
         f.position.set(x, L.y, z); f.rotation.set(-.42, -a - Math.PI / 2, .03, 'YXZ'); const cyc = R.t % 9, fl = cyc < 2.2 ? Math.sin(Math.PI * cyc / 2.2) : 0, w = Math.sin(R.t * 13) * fl * .55; f.userData.W.forEach(q => { q.a.rotation.x = -q.s * (.12 + w); q.c.rotation.x = -q.s * (-.05 + w * .8); q.c.rotation.y = q.s * .22; }); f.visible = !S.rain; }
       const noon = !S.night && !S.rain && (S.hr === 1 || S.hr === 2) && S.mode === 'race'; mm.uniforms.t.value = R.t; mm.uniforms.k.value += ((noon ? .5 : 0) - mm.uniforms.k.value) * Math.min(1, dt * .6); mir.visible = mm.uniforms.k.value > .02;
+      try { fa.step(dt, p, S, L.herd, R.tv.T.sh ? R.tv.T.sh.k : ''); } catch (e) { if (!L.er) { L.er = 1; console.warn('fauna', e.message); } }
       try { voices(dt, S); } catch (e) { }
     }
   };
