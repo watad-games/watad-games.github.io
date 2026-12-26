@@ -67,7 +67,8 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
     const P = [], D0 = T.s - c.s, a = Math.min(30, D0 * .45), b = Math.min(34, D0 * .45), n = Math.max(2, Math.ceil(D0 / 2.5)), l0 = LN.lane(i, c.s), l1 = LN.lane(i, T.s), O = [];
     for (let k = 0; k <= n; k++) { const s = c.s + D0 * k / n; let o = LN.lane(i, s) + (c.o - l0) * (1 - sstep(0, a, s - c.s)) + (T.o - l1) * sstep(T.s - b, T.s, s); if (cut && D0 > 50) o += Math.sin(Math.PI * k / n) * 11 * (i % 2 ? 1 : -1); O.push([s, o]); }
     /* نبعد عن الشجر والصخور */
-    for (let r = 0; r < 5; r++) { for (let k = 2; k < n - 1; k++) { const p = LN.pos(O[k][0], O[k][1]), q = LN.clear(p.x, p.z); if (q[0] < 1.9) { const w = LN.proj(q[1][0], q[1][1], O[k][0]); O[k][1] += (O[k][1] >= w[1] ? 1 : -1) * (2 - q[0]) * .8; } } for (let k = 2; k < n - 1; k++) O[k][1] = O[k][1] * .5 + (O[k - 1][1] + O[k + 1][1]) * .25; }
+    const near = (x, z) => { const q = LN.clear(x, z); R.cars.forEach((d, j) => { if (j === i) return; const m = Math.hypot(d.hx - x, d.hz - z) - 1.7; if (m < q[0]) { q[0] = m; q[1] = [d.hx, d.hz]; } }); return q; };
+    for (let r = 0; r < 7; r++) { for (let k = 2; k < n - 1; k++) { const p = LN.pos(O[k][0], O[k][1]), q = near(p.x, p.z); if (q[0] < 1.9) { const w = LN.proj(q[1][0], q[1][1], O[k][0]); O[k][1] += (O[k][1] >= w[1] ? 1 : -1) * (2 - q[0]) * .8; } } for (let k = 2; k < n - 1; k++) O[k][1] = O[k][1] * .5 + (O[k - 1][1] + O[k + 1][1]) * .25; }
     O.forEach(q => { const p = LN.pos(q[0], q[1]); P.push([p.x, p.z]); }); return P;
   }
   function follow(c, h) { /* خطوة قيادة وحدة: ترجع true إذا وصلت ووقفت */
@@ -88,13 +89,18 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
   const put = (c, p) => { c.x = p.x; c.z = p.z; c.yaw = p.yaw; c.s = p.s; c.o = p.o; c.v = c.acc = c.st = c.lat = 0; c.y = null; c.rz = null; home(c); if (c.tr) c.tr.lift(); };
   /* أول ما يفتح المشهد أو بعد العاصفة: كل سيارة بمكانها على طول */
   function place(c, i, tm) {
-    if (tm.frac <= .0005) put(c, LN.start(i, R.cars.length)); else if (R.state.mode === 'end' && R.state.win === i) { const p = LN.pos(TL + 15, 0); put(c, { ...p, s: TL + 15, o: 0 }); } else { const q = LN.rest(i, tm.frac * TL, 0, other(i)); if (tm.stuck) { const p = LN.pos(q.s - 12, q.o); put(c, { ...p, s: q.s - 12, o: q.o }); } else put(c, q); }
+    if (tm.frac <= .0005) put(c, LN.start(i, R.cars.length)); else if (R.state.mode === 'end' && R.state.win === i) { const p = LN.pos(TL + 15, 0); put(c, { ...p, s: TL + 15, o: 0 }); } else { const q = LN.rest(i, tm.frac * TL, 0, other(i)); if (tm.stuck) { const b = bogAt(i, q, 0), p = LN.pos(b.s, b.o); put(c, { ...p, s: b.s, o: b.o }); } else put(c, q); }
     c.df = c.tf = tm.frac; c.todo = []; c.pt = null; c.sink = c.sinkT = tm.stuck ? sinkOf(tm) : 0; psi(c, tm.stuck === 'sand' ? 35 : 15);
   }
   /* بعد التنسيم وتبعيد الرمل ترتفع شوي، وكل شدّة بالواير ترفعها زيادة */
   const sinkOf = tm => tm.stuck === 'rope' ? .19 - (tm.ex || 0) / 5 * .07 : Math.min(.56, .32 + (tm.lost || 0) * .05);
+  /* وين تغرّز: قبل الموقف بشوي، برمل مو واقف مرة */
+  const bogAt = (i, T, s0) => { let B = null; for (let d = 7; d < 27; d += 2) for (const e of [0, 2, -2]) { const s = T.s - d; if (s < s0) continue; const o = T.o + e, p = LN.pos(s, o), v = LN.slope(p.x, p.z) + Math.abs(d - 12) * .15 + (LN.clear(p.x, p.z)[0] < 2.6 ? 40 : 0) + other(i, 6)(p.x, p.z); if (!B || v < B.v) B = { s, o, v }; } return B || { s: s0, o: T.o }; };
   function psi(c, p) { c.psi = p; c.drop = setAir(c.obj, p); }
-  const add = (c, a) => { c.todo.push(a); return a; };
+  /* لكل حدث رقم بترتيب وقوعه، والحدث ما ينتظر إلا اللي قبله: كذا مستحيل سيارتين تنتظر بعض للأبد */
+  const add = (c, a) => { a.n = G.seq = (G.seq || 0) + 1; c.todo.push(a); return a; };
+  const owes = (i, n) => R.cars.some(d => d.todo.some(q => q.k === 'tow' && q.by === i && q.n < n));
+  const ready = (c, i, a) => { if (owes(i, a.n)) return false; if (a.k !== 'tow') return true; const H = R.cars[a.by]; return !H || (!H.help && H.v < .05 && !H.todo.some(q => q.k !== 'fx' && q.n < a.n)); };
 
   /* ===== المشاهد: كل وحدة ترجع true إذا خلصت ===== */
   const ST = ['تنسيم الكفرات', 'تبعيد الرمل', 'ربط الواير', 'السحب بهدوء'], sm = (a, b, t) => sstep(a, b, t);
@@ -153,6 +159,8 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
 
   /* ===== كل تغيّر بحالة اللعبة يتحوّل لمشاهد بالترتيب ===== */
   const scene = k => k !== 'go' && k !== 'fx' && k !== 'warp';
+  /* مشية ما انتهت وما بعدها شي: نمدّها بدل ما نضيف وحدة ثانية */
+  const pend = (c, i) => { const L = c.todo.filter(q => q.k !== 'fx'), a = L[L.length - 1]; return a && a.k === 'go' && !a.bog && !owes(i, 1e9) ? a : null; };
   D.sync = (S, first) => {
     const T = S.teams; G.batch++; let led = false;
     T.forEach((tm, i) => {
@@ -160,27 +168,28 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
       const fx = tm.fx && tm.fx.n !== c.fxn ? tm.fx : null, was = c.stk; c.fxn = (tm.fx && tm.fx.n) || 0;
       if (was === 'sand' && tm.stuck === 'rope') { add(c, { k: 'air' }); sfx('rope'); }
       if (was && tm.stuck && (tm.ex || 0) > c.ex) add(c, { k: 'dig' }); else if (was === 'sand' && tm.stuck && (tm.lost || 0) > c.lost) add(c, { k: 'spin' });
-      if (was && !tm.stuck) { const by = fx && fx.k === 'free' && fx.by !== i && R.cars[fx.by] ? fx.by : -1; add(c, by >= 0 ? { k: 'tow', by } : { k: 'self' }); if (by >= 0) R.cars[by].wait = c; }
+      if (was && !tm.stuck) { const by = fx && fx.k === 'free' && fx.by !== i && R.cars[fx.by] ? fx.by : -1; add(c, by >= 0 ? { k: 'tow', by } : { k: 'self' }); /* طلعت من الغراز: تكمّل لأقرب أرض مستوية وتوقف فيها */ if (tm.frac > .0005 && tm.frac <= c.tf + 1e-6) add(c, { k: 'go', f0: tm.frac, f: tm.frac, b: G.batch }); }
       c.lost = tm.lost || 0; c.ex = tm.ex || 0;
       const win = S.mode === 'end' && S.win === i && tm.frac >= .999;
-      if (tm.frac > c.tf + 1e-6 || (win && !c.fin && c.tf >= .999 && !c.todo.some(a => a.k === 'go'))) { const a = c.todo.find(q => q.k === 'go' && q !== c.todo[0]) || (c.todo[0] && c.todo[0].k === 'go' && c.todo[0].on ? c.todo[0] : add(c, { k: 'go' })); a.f0 = a.on ? c.df : a.f0 == null ? c.tf : a.f0; a.f = tm.frac; a.win = win; a.cut = tm.cut && S.fork; a.bog = !was && !!tm.stuck; a.b = G.batch; a.on = false; if (S.last === i || !led) { G.next = i; led = true; } }
+      if (tm.frac > c.tf + 1e-6 || (win && !c.fin && c.tf >= .999 && !c.todo.some(a => a.k === 'go'))) { const a = pend(c, i) || add(c, { k: 'go' }); a.f0 = a.on ? c.df : a.f0 == null ? c.tf : a.f0; a.f = tm.frac; a.win = win; a.cut = tm.cut && S.fork; a.bog = !was && !!tm.stuck; a.b = G.batch; a.on = false; if (S.last === i || !led) { G.next = i; led = true; } }
       else if (tm.frac < c.tf - 1e-6) add(c, { k: 'warp', f: tm.frac, st: fx && fx.k === 'storm' });
       else if (!was && tm.stuck) add(c, { k: 'bog' });
       if (fx) add(c, { k: 'fx', fx }); c.tf = tm.frac; c.stk = tm.stuck;
       if (tm.fx === undefined && tm.frac === 0 && c.df > .01) { place(c, i, tm); }
     });
     /* لو تراكمت المشاهد لأن المقدم سابقها: نختصر القديم */
-    const n = R.cars.reduce((m, c) => m + c.todo.filter(a => scene(a.k)).length, 0); if (n > 4) R.cars.forEach((c, i) => { if (G.busy && G.busy.c === c) return; if (c.todo.some(a => scene(a.k))) { const f = c.todo.filter(a => a.k === 'fx'); place(c, i, T[i]); f.forEach(a => add(c, a)); } });
+    const n = R.cars.reduce((m, c) => m + c.todo.filter(a => scene(a.k)).length, 0); if (n > 3) R.cars.forEach((c, i) => { if ((G.busy && G.busy.c === c) || c.help) return; if (G.lead === i) G.lead = -1; if (c.todo.some(a => scene(a.k))) { const f = c.todo.filter(a => a.k === 'fx'); place(c, i, T[i]); f.forEach(a => add(c, a)); } });
   };
-  D.reset = () => { if (G.busy && G.busy.a.k === 'tow') endTow(G.busy.a); G.busy = null; G.lead = -1; wire.hide(); R.cars.forEach(c => { c.todo = []; c.pt = null; c.help = null; c.wait = null; c.v = c.slip = 0; }); };
+  D.reset = () => { if (G.busy && G.busy.a.k === 'tow') endTow(G.busy.a); G.busy = null; G.lead = -1; wire.hide(); R.cars.forEach(c => { c.todo = []; c.pt = null; c.help = null; c.v = c.slip = 0; }); };
   D.finish = i => { const c = R.cars[i], tm = R.state.teams[i]; if (c && tm) { place(c, i, tm); c.fin = Math.max(c.fin || 0, .5); } };
   function go(c, i, a, dt) {
     if (!a.on) {
-      a.on = true; sync(c); let T; if (a.win) T = { s: TL + 15, o: 0 }; else { T = LN.rest(i, a.f * TL, c.s + 5, other(i)); if (a.bog) T = { s: Math.max(c.s + 5, T.s - 12), o: T.o }; } if (T.s < c.s + 3) T.s = c.s + 3;
-      const m = T.s - c.s, P = lanePath(c, i, T, a.cut); c.pt = path(P, cl(m / 7.5, 6.5, 19), a.bog ? 4.5 : 0); if (a.win) for (let k = 0; k < c.pt.V.length; k++) c.pt.V[k] = Math.min(c.pt.V[k], c.pt.S[k] > c.pt.L - 40 ? 6.5 : 99); a.T = T; psi(c, 15); if (c.v < .5) sfx('go');
+      a.on = true; sync(c); let T; if (a.win) T = { s: TL + 15, o: 0 }; else { const F = n => { T = LN.rest(i, a.f * TL, n, other(i)); if (a.bog) T = bogAt(i, T, n); }; F(c.s + 5); /* موقف قريب ومايل بالعرض ما ينلحق بدركسون: نطلب أبعد */ const w = Math.abs(T.o - c.o); if (w > (T.s - c.s) * .4) { F(c.s + w / .4 + 4); if (a.bog && Math.abs(T.o - c.o) > (T.s - c.s) * .5) T.o = c.o + cl(T.o - c.o, -1, 1) * (T.s - c.s) * .4; } } if (T.s < c.s + 3) T.s = c.s + 3;
+      const m = T.s - c.s, P = lanePath(c, i, T, a.cut); c.pt = path(P, cl(m / 7.5, 6.5, 19), a.bog ? 4.5 : 0); if (a.win) for (let k = 0; k < c.pt.V.length; k++) c.pt.V[k] = Math.min(c.pt.V[k], c.pt.S[k] > c.pt.L - 40 ? 6.5 : 99); a.T = T; psi(c, 15); if (c.v < .5) sfx('go'); a.el = 0;
     }
-    const done = follow(c, dt), k = cl(c.pt.d / c.pt.L, 0, 1); c.df = a.f0 + (a.f - a.f0) * (a.win ? Math.min(1, c.pt.d / Math.max(1, c.pt.L - 15)) : k); if (a.win) c.fin = cl((c.pt.d - c.pt.L + 14) / 14, 0, 1);
-    if (done) { c.df = a.f; c.s = a.T.s; sync(c); home(c); c.pt = null; if (a.bog) c.todo.splice(1, 0, { k: 'bog' }); return true; } return false;
+    a.el += dt; let done = follow(c, dt); if (!done && a.el > 14 + c.pt.L / 3) { /* احتياط: لو ضيّعت الدرب توقف مكانها بهدوء */ c.pt.end = 0; c.pt.V.fill(0); done = c.v < .1 || a.el > 22 + c.pt.L / 3; }
+    const k = cl(c.pt.d / c.pt.L, 0, 1); c.df = a.f0 + (a.f - a.f0) * (a.win ? Math.min(1, c.pt.d / Math.max(1, c.pt.L - 15)) : k); if (a.win) c.fin = cl((c.pt.d - c.pt.L + 14) / 14, 0, 1);
+    if (done) { c.df = a.f; c.s = a.T.s; sync(c); home(c); c.pt = null; if (a.bog) c.todo.splice(1, 0, { k: 'bog', n: a.n }); return true; } return false;
   }
   D.step = dt => {
     const S = R.state, T = S.teams;
@@ -188,13 +197,12 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
       const tm = T[i]; if (!tm) return; c.slip = (c.slip || 0) * Math.exp(-dt * 5); c.rock = (c.rock || 0) * Math.exp(-dt * 6); if (c.help) return;
       const a = c.todo[0]; if (a && a.t == null) a.t = 0;
       if (!a) { c.v = 0; c.acc *= Math.exp(-dt * 6); c.lat = 0; c.st *= Math.exp(-dt * .5); c.sinkT = tm.stuck ? sinkOf(tm) : 0; c.sink += (c.sinkT - c.sink) * Math.min(1, dt * 1.4); if (tm.stuck === 'rope' && (!G.busy) && R.star() === i && R.camOn(i)) winch(c, .5); return; }
-      if (c.wait) { /* تنتظر لين تخلص فزعتها ثم تمشي مشيتها */ if (c.wait.todo.some(q => q.k === 'tow')) return; c.wait = null; }
       if (scene(a.k)) {
-        if (G.busy && G.busy.a !== a) return; if (!G.busy) { G.busy = { a, c, i, w: 0 }; }
+        if (G.busy && G.busy.a !== a) return; if (!G.busy) { if (!ready(c, i, a)) return; G.busy = { a, c, i, w: 0 }; }
         if (a.t === 0) { G.busy.w += dt; if (!R.camOn(i) && G.busy.w < 2.5) return; } if (a.k !== 'tow' && a.k !== 'self') { c.sinkT = tm.stuck ? sinkOf(tm) : 0; c.sink += (c.sinkT - c.sink) * Math.min(1, dt * 1.1); }
         if (SC[a.k](c, a, dt)) { if (a.k === 'tow') { G.ret = a; } else if (a.k !== 'air') wire.hide(); c.todo.shift(); G.busy = null; G.hold = R.t + .5; say(null); }
-      } else if (a.k === 'go') { if (G.next === i) { G.lead = i; G.next = -1; } if (go(c, i, a, dt)) { c.todo.shift(); if (G.lead === i && !c.todo.length) { G.lead = -1; G.last = i; G.hold = R.t + (S.mode === 'end' ? 4 : 1.8); } } }
-      else if (a.k === 'warp') { /* العاصفة تغطي كل شي، ونلقى السيارة رجعت ورا */ if (a.t === 0 && a.st) R.stormT = Math.max(R.stormT, 6); a.t += dt; const me = a.st && !R.free && (i === S.focus || i === R.star()); if (me && a.t > .7) R.cam.storm(true); if (a.t > (a.st ? 2 : 0)) { if (me) { R.cam.storm(false); R.snap = 1; } const q = LN.rest(i, a.f * TL, 0, other(i)); if (a.f <= .0005) put(c, LN.start(i)); else put(c, q); c.df = a.f; c.sink = tm.stuck ? sinkOf(tm) : 0; c.todo.shift(); } }
+      } else if (a.k === 'go') { if (!a.on && !c.pt && !ready(c, i, a)) return; if (G.next === i) { G.lead = i; G.next = -1; } if (go(c, i, a, dt)) { c.todo.shift(); if (G.lead === i && !c.todo.length) { G.lead = -1; G.last = i; G.hold = R.t + (S.mode === 'end' ? 4 : 1.8); } } }
+      else if (a.k === 'warp') { if (a.t === 0 && !ready(c, i, a)) return; /* العاصفة تغطي كل شي، ونلقى السيارة رجعت ورا */ if (a.t === 0 && a.st) R.stormT = Math.max(R.stormT, 6); a.t += dt; const me = a.st && !R.free && (i === S.focus || i === R.star()); if (me && a.t > .7) R.cam.storm(true); if (a.t > (a.st ? 2 : 0)) { if (me) { R.cam.storm(false); R.snap = 1; } const q = LN.rest(i, a.f * TL, 0, other(i)); if (a.f <= .0005) put(c, LN.start(i)); else put(c, q); c.df = a.f; c.sink = tm.stuck ? sinkOf(tm) : 0; c.todo.shift(); } }
       else { c.todo.shift(); c.fxq = a.fx; }
     });
     /* السيارة اللي فزعت ترجع مكانها بعد ما تطلع من الصورة */

@@ -64,7 +64,7 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
     else if (C.ph === 1) { C.ft += dt; if (C.ft > .3) { enter(w, true); cut = true; C.ph = 2; C.ft = 0; } }
     else if (w.i !== C.i || w.k !== C.k) {
       const c = R.cars[w.i], far = w.i !== C.i ? Math.hypot(c.x - R.cars[C.i].x, c.z - R.cars[C.i].z) : 0; C.hold = (C.hold || 0) + dt;
-      if (w.k === 'gate' && S.mode === 'end' && R.cars[w.i].fin >= 1 && C.k === 'gate') { /* خلاص */ } else if (w.k === 'tow' || w.k === 'gate' || C.k === 'gate' || w.k === 'nat' || C.k === 'nat' || far > 34 || (C.k === 'tow' && w.i !== C.i)) { C.ph = 1; C.ft = 0; nm.textContent = w.k === 'nat' ? NAT[C.na] : w.i !== C.i || C.k === 'nat' ? (S.teams[w.i] || {}).name || '' : ''; nm.style.setProperty('--c', w.k === 'nat' ? '#5a3d22' : (S.teams[w.i] || {}).col || '#fff'); veil.classList.add('on'); }
+      if (w.k === 'gate' && S.mode === 'end' && R.cars[w.i].fin >= 1 && C.k === 'gate') { /* خلاص */ } else if (w.k === 'tow' || w.k === 'gate' || C.k === 'gate' || w.k === 'nat' || C.k === 'nat' || far > 13 || (C.k === 'tow' && w.i !== C.i)) { C.ph = 1; C.ft = 0; nm.textContent = w.k === 'nat' ? NAT[C.na] : w.i !== C.i || C.k === 'nat' ? (S.teams[w.i] || {}).name || '' : ''; nm.style.setProperty('--c', w.k === 'nat' ? '#5a3d22' : (S.teams[w.i] || {}).col || '#fff'); veil.classList.add('on'); }
       else enter(w, false);
     }
     if (C.ph === 2) { C.ft += dt; if (C.ft > .12) { veil.classList.remove('on'); C.ph = 0; } }
@@ -72,12 +72,16 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
     if (C.k === 'nat' && C.na) { const f = natAt(C.na, cut); if (cut) { C.gl = LK.clone(); C.fov = f; } C.gl.lerp(LK, ex(1.6, dt)); R.camPos.copy(W); R.camLook.copy(C.gl); }
     else if (C.k === 'nat') { /* نرجع للسيارة بعد الستار */ }
     else if (C.k === 'gate') { const f = gate(dt); if (cut) { C.gl = LK.clone(); C.fov = f; } C.gl = C.gl || LK.clone(); C.gl.lerp(LK, ex(5, dt)); C.fov += (f - C.fov) * ex(1.6, dt); R.camPos.copy(W); R.camLook.copy(C.gl); }
+    else if (C.fr && C.ph === 1) { /* السيارة انتقلت لمكان بعيد: الصورة تثبت لين يغطيها الستار */ }
     else {
-      const o = aim(dt), s = C.snap ? 1 : 0, soft = Math.min(1, C.t / .9), k = s || ex(C.k === 'chase' ? 2.6 : 2, dt) * soft, da = wrap(o.a - C.a), m = .66 * dt * soft; C.a += s ? da : cl(da * ex(2.2, dt), -m, m); C.d += (o.d - C.d) * k; C.h += (o.h - C.h) * k; C.fov += (o.fov - C.fov) * k;
+      C.fr = 0; const o = aim(dt); if (!C.snap && C.y != null && C.P.distanceTo(o.P) > (C.sw ? 24 : 13)) { C.fr = 1; if (C.ph !== 1) { C.ph = 1; C.ft = 0; nm.textContent = ''; veil.classList.add('on'); } cam.position.copy(R.camPos); cam.lookAt(R.camLook); lens(); return; }
+      const s = C.snap ? 1 : 0, soft = Math.min(1, C.t / .9), k = s || ex(C.k === 'chase' ? 2.6 : 2, dt) * soft, da = wrap(o.a - C.a), m = .66 * dt * soft; C.a += s ? da : cl(da * ex(2.2, dt), -m, m); C.d += (o.d - C.d) * k; C.h += (o.h - C.h) * k; C.fov += (o.fov - C.fov) * k;
       if (s) C.L.set(...o.l); else { C.L.x += (o.l[0] - C.L.x) * k; C.L.y += (o.l[1] - C.L.y) * k; C.L.z += (o.l[2] - C.L.z) * k; }
       /* الهدف: مكان السيارة نفسه بدون تأخير، وارتفاعه منعّم عشان المطبات ما تهز الصورة */
       if (C.y == null || s) { C.y = o.gy; C.P.copy(o.P); } else { C.y += (o.gy - C.y) * ex(3.2, dt); const j = C.P.distanceTo(o.P) > 3 ? ex(2.4, dt) : 1; C.sw = C.sw || j < 1; if (C.sw) { C.P.lerp(o.P, ex(3, dt) + .02); if (C.P.distanceTo(o.P) < .35) C.sw = false; } else C.P.copy(o.P); }
       const px = C.P.x, pz = C.P.z; W.set(px + Math.cos(C.a) * C.d, C.y + C.h, pz - Math.sin(C.a) * C.d);
+      /* ما ندخل في السيارة أبداً لو مرّت من تحت الكاميرا */
+      { const dx = W.x - c.x, dz = W.z - c.z, D = Math.hypot(dx, dz) || .01, M = Math.min(C.d * .8, 6.2); if (D < M) { W.x = c.x + dx / D * M; W.z = c.z + dz / D * M; } }
       /* لو فيه كثيب بالنص نرتفع فوقه شوي شوي */
       let need = Math.max(0, height(W.x, W.z) + 1.5 - W.y); for (let q = .25; q < .95; q += .14) { const v = height(px + (W.x - px) * q, pz + (W.z - pz) * q) + .55 - (C.y + 1 + (W.y - C.y - 1) * q); if (v > 0) need = Math.max(need, v / q); } need = Math.min(need, 9); C.up = s ? need : C.up + (need - C.up) * ex(need > C.up ? 3.4 : 1.1, dt); W.y += C.up; const g = height(W.x, W.z) + .9; if (W.y < g) W.y = g;
       LK.set(px + C.L.x, C.y + C.L.y, pz + C.L.z); R.camPos.copy(W); R.camLook.copy(LK); C.snap = 0;
