@@ -68,6 +68,13 @@
  "hero1": "سهرتكم تبي لها",
  "hero2": "وتد!",
  "fb": "https://watad-games-default-rtdb.europe-west1.firebasedatabase.app",
+ "repMore": [
+  {
+   "id": "nidd",
+   "n": "ندّ",
+   "u": "https://nidd-games-default-rtdb.europe-west1.firebasedatabase.app"
+  }
+ ],
  "pubRepos": [
   "watad-games/watad-games.github.io",
   "nidd-games/nidd-games.github.io"
