@@ -842,7 +842,7 @@ function frame(dt) {
   const S = R.state; if (!S) { R.renderer.render(R.scene, R.camera); return; }
   try {
     let near = 0; if (R.camera) { const d = Math.hypot(R.camera.position.x - CAMP.x, R.camera.position.z - CAMP.z); near = Math.max(0, 1 - d / 90); }
-    audioFrame(dt, { away: R.tv.T.sh && (/^(herd|bird|dab|jar)$/.test(R.tv.T.sh.k)), env: S.night ? 'night' : S.rain ? 'rain' : 'day', moving: R.t < R.moveUntil && S.mode === 'race', storm: S.mode === 'garage' ? 0 : Math.min(1, R.stormT / 2), spinning: R.cars.some(c => c.spin > 0) && S.mode !== 'garage', eng: S.teams[R.t < R.moveUntil && R.moving >= 0 ? R.moving : S.focus] ? S.teams[R.t < R.moveUntil && R.moving >= 0 ? R.moving : S.focus].model : 0, mode: S.mode, t: R.t, title: S.mode === 'title', campNear: S.mode === 'garage' ? 0 : near });
+    audioFrame(dt, { away: R.tv.T.sh && (/^(herd|bird|dab|jar|wolf)$/.test(R.tv.T.sh.k)), env: S.night ? 'night' : S.rain ? 'rain' : 'day', moving: R.t < R.moveUntil && S.mode === 'race', storm: S.mode === 'garage' ? 0 : Math.min(1, R.stormT / 2), spinning: R.cars.some(c => c.spin > 0) && S.mode !== 'garage', eng: S.teams[R.t < R.moveUntil && R.moving >= 0 ? R.moving : S.focus] ? S.teams[R.t < R.moveUntil && R.moving >= 0 ? R.moving : S.focus].model : 0, mode: S.mode, t: R.t, title: S.mode === 'title', campNear: S.mode === 'garage' ? 0 : near });
   } catch (e) { }
   if (S.mode === 'garage') return garageFrame(dt);
   const night = S.night, T = S.teams;
