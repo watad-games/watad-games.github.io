@@ -24,7 +24,8 @@ html.njfs .rpov{pointer-events:auto;position:fixed}
 .rpr{display:flex;flex-wrap:wrap;gap:8px}
 .rpr button{font-weight:700}
 .rpq button.on,.rpr button.on{background:var(--pri);border-color:var(--pri);color:var(--onpri,#fff)}
-.rps textarea{font:inherit;width:100%;margin:12px 0 4px;box-sizing:border-box}
+.rps textarea{font:inherit;width:100%;margin:12px 0 4px;box-sizing:border-box;color:var(--text)!important;background:var(--card)!important;border:1.5px solid var(--line2,var(--line))!important;border-radius:12px;padding:10px 12px}
+.rps textarea::placeholder{color:var(--muted);opacity:1}
 .rpw{margin:0 0 10px;font-size:.88rem;color:var(--muted)}
 .rpe{margin:0 0 10px;font-weight:700;color:#d63a2f}
 :root:not([data-theme="light"]) .rpe{color:#ff9a8a}
