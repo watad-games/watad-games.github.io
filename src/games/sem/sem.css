@@ -78,3 +78,23 @@
 .v-xsm .smw.many .smt{padding:3px 6px}.v-xsm .smw.many bdi{display:none}
 .v-xsm:has(.smx) .smopts{gap:9px}.v-xsm:has(.smx) .smo{row-gap:2px;padding:9px 14px;min-height:0;align-content:start}.v-xsm:has(.smx) .smo>b{font-size:clamp(1.05rem,1.5vw,1.9rem)}.v-xsm:has(.smx) .smo>i{width:36px;height:36px;font-size:1.35rem}
 }
+.smgap.ln{display:table;margin:.3em auto 0;min-width:4.5em}
+.smqs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.smqs button{display:flex;flex-direction:column;align-items:center;gap:1px;margin:0;padding:9px 4px!important;min-width:0}
+.smqs button span{font-size:1.5rem;line-height:1.25}
+.smqs button b{font-size:1rem;line-height:1.3}
+.smqs button small{font-size:.8rem;font-weight:600;opacity:.85}
+.smqs button.on{background:var(--pri)!important;color:var(--onpri)!important}
+@media (max-width:560px){.smqs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px) and (min-height:560px){
+.v-xsm .smrule div{flex-direction:row;justify-content:center;gap:10px}
+.v-xsm .smrule{padding:10px 18px}
+.v-xsm .modes button{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:2px 10px;padding:10px 12px!important}
+.v-xsm .modes button span{font-size:1.6rem}
+.v-xsm .modes button small{flex-basis:100%;text-align:center}
+.v-xsm .smqs button{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:0 7px;padding:7px 4px!important}
+.v-xsm .smqs button span{font-size:1.2rem}
+.v-xsm .smqs button small{flex-basis:100%;text-align:center}
+.v-xsm .smst2{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px;padding-block:12px}
+.v-xsm .smst2 .opt{margin:0;border:0}
+}
