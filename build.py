@@ -135,6 +135,11 @@ def games():
         if os.path.exists(fp):
             rows = [[x['q'], x['a'], x.get('alt', []), x['w'], x['x'], x['s']] for x in json.loads(rd(fp))]
             code += 'var %sQ=%s;\n' % (g.upper(), js(rows))
+        bp = os.path.join(d, g, 'bank.json')
+        if os.path.exists(bp):  # أسئلة من بنك الموقع تصلح للعبة: [الرقم، ١ إذا سيرة وتاريخ، «#الوحدة» إذا الجواب رقم أو «=الجواب المختصر»]
+            pos = {qid: i for i, qid in enumerate(BANKIDS)}
+            rows = [[pos[x['id']], 1 if x['g'] == 'h' else 0] + (['#' + x['n']] if 'n' in x else ['=' + x['a']] if 'a' in x else []) for x in json.loads(rd(bp)) if x['id'] in pos]
+            code += 'var %sB=%s;\n' % (g.upper(), js(rows))
         for f in sorted(os.listdir(os.path.join(d, g))):
             if f.endswith('.js'):
                 code += rd(os.path.join(d, g, f)) + '\n'
