@@ -1224,3 +1224,13 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .gsrch{width:100%;box-sizing:border-box;padding:13px 16px;margin:2px 0 6px;font:inherit;font-weight:700;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--text)}
 .gmore{display:block;width:100%;margin:16px 0 6px;padding:15px;font-size:1.1rem;font-weight:900}
 @media (max-width:699px){.l3hero h1{font-size:2rem;margin:4px 0}.l3hero h1 em{display:inline;margin-inline-start:8px}.l3hero p{margin:4px 0 8px}.l3feat{grid-template-columns:1fr 1fr 1fr}.l3feat div{padding:10px 8px;text-align:center;align-items:center}.l3feat small{display:none}}
+
+/* ارجع لغرفتك، وكلمة زميلك في إنسان حيوان جماد، والأجوبة اللي انكشفت بعد الجولة في فيود */
+.l3back{max-width:430px;margin:10px 0 0;padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.08);color:#f4e6cf}
+.l3back>b{display:block;margin:0 0 6px;font-size:.95rem}
+.l3back>div{display:flex;gap:6px;margin-top:6px}
+.l3back>div .g{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;font-weight:900;letter-spacing:1px}
+.l3back small{font-weight:700;letter-spacing:0;font-size:.8rem}
+.ihmate{margin:-2px 0 8px;font-size:.9rem}
+.fdrow.late{opacity:.62}
+.offchip .sm{margin-inline-start:6px}
