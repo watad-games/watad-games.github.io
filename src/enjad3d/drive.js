@@ -198,7 +198,7 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
     if (done) { c.df = a.f; c.s = a.T.s; sync(c); home(c); c.pt = null; if (a.bog) c.todo.splice(1, 0, { k: 'bog', n: a.n }); return true; } return false;
   }
   D.step = dt => {
-    const S = R.state, T = S.teams;
+    const S = R.state, T = S.teams, pk = R.cars.some(c => c.todo.some(a => a.k === 'tow' || a.k === 'self' || a.k === 'air')); if (pk !== G.pk) { G.pk = pk; document.documentElement.classList.toggle('njcap', pk); }
     R.cars.forEach((c, i) => {
       const tm = T[i]; if (!tm) return; c.slip = (c.slip || 0) * Math.exp(-dt * 5); c.rock = (c.rock || 0) * Math.exp(-dt * 6); if (c.help) return;
       const a = c.todo[0]; if (a && a.t == null) a.t = 0;

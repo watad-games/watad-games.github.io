@@ -426,7 +426,7 @@ function look() {
 function resize() { if (!R) return; const w = R.host.clientWidth || innerWidth, h = R.host.clientHeight || innerHeight; R.W = w; R.H = h; const d = Math.max(.5, Q.maxDpr() * Q.dpr); if (R.renderer.getPixelRatio() !== d) R.renderer.setPixelRatio(d); R.renderer.setSize(w, h, false); PRES.value = h * d / 700; R.renderer.domElement.style.width = '100%'; R.renderer.domElement.style.height = '100%'; R.camera.clearViewOffset(); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); }
 /* شريط صغير يشرح وش يصير الحين: خطوات الفزعة وضغط الكفرات */
 function say(o) {
-  const k = o ? (o.t || o.n + '|' + (o.psi == null ? '' : Math.round(o.psi))) : ''; if (R.sk === k) return; R.sk = k; if (!R.cap) R.cap = el('div', 'nj3cap', R.host); const c = R.cap; c.classList.toggle('on', !!o); document.documentElement.classList.toggle('njcap', !!o); if (!o) return;
+  const k = o ? (o.t || o.n + '|' + (o.psi == null ? '' : Math.round(o.psi))) : ''; if (R.sk === k) return; R.sk = k; if (!R.cap) R.cap = el('div', 'nj3cap', R.host); const c = R.cap; c.classList.toggle('on', !!o); if (!o) return;
   if (o.t) c.innerHTML = '<b>' + esc(o.t) + '</b>'; else c.innerHTML = o.st.map((x, i) => '<i class="' + (i < o.n ? 'ok' : i === o.n ? 'on' : '') + '">' + (i < o.n ? '✓ ' : '') + esc(x) + (i === 0 && i === o.n && o.psi != null ? ' <u>' + ar(Math.round(o.psi)) + '</u>' : '') + '</i>').join('');
 }
 function setEnv(kind) {
