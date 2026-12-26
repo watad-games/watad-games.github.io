@@ -180,7 +180,7 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
     /* لو تراكمت المشاهد لأن المقدم سابقها: نختصر القديم */
     const n = R.cars.reduce((m, c) => m + c.todo.filter(a => scene(a.k)).length, 0); if (n > 3) R.cars.forEach((c, i) => { if ((G.busy && G.busy.c === c) || c.help) return; if (G.lead === i) G.lead = -1; if (c.todo.some(a => scene(a.k))) { const f = c.todo.filter(a => a.k === 'fx'); place(c, i, T[i]); f.forEach(a => add(c, a)); } });
   };
-  D.reset = () => { if (G.busy && G.busy.a.k === 'tow') endTow(G.busy.a); G.busy = null; G.lead = -1; wire.hide(); R.cars.forEach(c => { c.todo = []; c.pt = null; c.help = null; c.v = c.slip = 0; }); };
+  D.reset = () => { if (G.busy && G.busy.a.k === 'tow') endTow(G.busy.a); say(null); G.busy = null; G.lead = -1; wire.hide(); R.cars.forEach(c => { c.todo = []; c.pt = null; c.help = null; c.v = c.slip = 0; }); };
   D.finish = i => { const c = R.cars[i], tm = R.state.teams[i]; if (c && tm) { place(c, i, tm); c.fin = Math.max(c.fin || 0, .5); } };
   function go(c, i, a, dt) {
     if (!a.on) {

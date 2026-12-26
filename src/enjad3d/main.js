@@ -414,7 +414,7 @@ function look() {
 function resize() { if (!R) return; const w = R.host.clientWidth || innerWidth, h = R.host.clientHeight || innerHeight; R.W = w; R.H = h; const d = Math.max(.5, Q.maxDpr() * Q.dpr); if (R.renderer.getPixelRatio() !== d) R.renderer.setPixelRatio(d); R.renderer.setSize(w, h, false); PRES.value = h * d / 700; R.renderer.domElement.style.width = '100%'; R.renderer.domElement.style.height = '100%'; R.camera.clearViewOffset(); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); }
 /* شريط صغير يشرح وش يصير الحين: خطوات الفزعة وضغط الكفرات */
 function say(o) {
-  const k = o ? (o.t || o.n + '|' + (o.psi == null ? '' : Math.round(o.psi))) : ''; if (R.sk === k) return; R.sk = k; if (!R.cap) R.cap = el('div', 'nj3cap', R.host); const c = R.cap; c.classList.toggle('on', !!o); if (!o) return;
+  const k = o ? (o.t || o.n + '|' + (o.psi == null ? '' : Math.round(o.psi))) : ''; if (R.sk === k) return; R.sk = k; if (!R.cap) R.cap = el('div', 'nj3cap', R.host); const c = R.cap; c.classList.toggle('on', !!o); document.documentElement.classList.toggle('njcap', !!o); if (!o) return;
   if (o.t) c.innerHTML = '<b>' + esc(o.t) + '</b>'; else c.innerHTML = o.st.map((x, i) => '<i class="' + (i < o.n ? 'ok' : i === o.n ? 'on' : '') + '">' + (i < o.n ? '✓ ' : '') + esc(x) + (i === 0 && i === o.n && o.psi != null ? ' <u>' + ar(Math.round(o.psi)) + '</u>' : '') + '</i>').join('');
 }
 function setEnv(kind) {
@@ -663,7 +663,7 @@ function setState(s) {
   }
   R.tv.fresh();
 }
-function unmount() { if (!R) return; if (R.tv.live()) R.tv.endFin(); if (!R.paused) { clearTimeout(R.bye); R.bye = setTimeout(destroy, 120000); } R.paused = true; setCarEnv(null); R.env = ''; }
+function unmount() { if (!R) return; document.documentElement.classList.remove('njcap'); if (R.tv.live()) R.tv.endFin(); if (!R.paused) { clearTimeout(R.bye); R.bye = setTimeout(destroy, 120000); } R.paused = true; setCarEnv(null); R.env = ''; }
 /* طلعوا من اللعبة من دقيقتين: نفضّي ذاكرة الجهاز، ولو رجعوا تنبني من جديد */
 function destroy() {
   if (!R || !R.paused) return; const r = R; cancelAnimationFrame(r.raf); r.ro.disconnect(); Q.on = null; R.cars.forEach(dropR); const seen = new Set(), sc = [r.scene, r.gscene].filter(Boolean); sc.forEach(s => s.traverse(o => { if (o.geometry) seen.add(o.geometry); [].concat(o.material || []).forEach(m => { seen.add(m); }); })); seen.forEach(o => { try { o.dispose(); } catch (e) { } });
