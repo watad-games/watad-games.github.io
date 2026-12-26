@@ -4423,7 +4423,7 @@ function gLand(){var q=gNorm(L.gq||""),all=(L.filter||"الكل")==="الكل",g
  gl=GTOP.map(function(id){return GAMES.filter(function(g){return g.id===id;})[0];});
  return '<div id="gland"><div class="ggrid2">'+gl.map(function(g,i){return posterCard(g,i,"lgame",i===0);}).join('')+'</div><button class="gmore" data-a="gall">🎲 اعرض كل الألعاب ('+ar(gAvail())+')</button></div>';}
 function gSearch(){return '<input id="gsrch" class="gsrch" type="search" placeholder="🔍 دوّر على لعبة" aria-label="دوّر على لعبة" autocomplete="off" value="'+esc(L.gq||"")+'">';}
-document.addEventListener("input",function(e){if(e.target&&e.target.id==="gsrch"){L.gq=e.target.value;var o=document.getElementById("gland");if(o)o.outerHTML=gLand();}});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="gsrch"){L.gq=e.target.value;var o=document.getElementById("gland");if(o)o.outerHTML=covSrc(gLand());}});
 function gGrid(act){var gl=gList();return '<div class="ggrid2">'+gl.map(function(g,i){return posterCard(g,i,act,i===0&&(L.filter||"الكل")==="الكل");}).join('')+'</div>';}
 function teamStrip(){if(!G.teams.length)return '';return '<div class="tstrip">'+G.teams.map(function(t,i){return '<span style="--c:'+COL[i%8]+'">'+emb(i)+'<b>'+esc(tname(i))+'</b><em>'+ar(t.s||0)+'</em></span>';}).join('')+'</div>';}
 function sadu(){return '<div class="sadu"></div>';}
