@@ -82,7 +82,7 @@ function smNext(all){var x=G.sm;if(x.st!=="rev"||smDone())return;x.rk=all?x.ord.
  fxSet(smWho(ti).length?"conf":"shake");}
 /* ---- الرسم ---- */
 function smFact(w,cls){var q=smQ(),p=q[0].split("____");if(p.length<2)return esc(q[0])+(!w&&G.sm.st==="vote"?'':'<span class="smgap ln'+(w?' on':'')+'">'+(w?esc(w):'؟؟؟')+'</span>');return esc(p[0])+'<span class="smgap'+(w?' on':'')+(cls?' '+cls:'')+'">'+(w?esc(w):'؟؟؟')+'</span>'+esc(p[1]);}
-function smWhy(){var q=smQ();return q[7]?'':'<p class="smx">'+esc(q[4])+' <small class="smsrc">(المصدر: '+esc(q[5])+')</small></p>';}
+function smWhy(){var q=smQ();return q[7]?'<p class="smx" hidden></p>':'<p class="smx">'+esc(q[4])+' <small class="smsrc">(المصدر: '+esc(q[5])+')</small></p>';}
 function smCard(w,ex){return '<div class="card smq" style="text-align:center"><h2>'+smFact(w)+'</h2>'+(ex||'')+'</div>';}
 function smTm(t,ex){return '<span class="smt" style="--c:'+COL[t%8]+';--ci:'+inkOn(COL[t%8])+'">'+emb(t)+'<bdi>'+esc(tname(t))+'</bdi>'+(ex||'')+'</span>';}
 function smStep(a,lbl,val){return '<div class="opt"><span class="n">'+lbl+'</span><button class="sm" data-a="'+a+'">'+val+'</button></div>';}
