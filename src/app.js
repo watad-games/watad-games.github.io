@@ -1768,7 +1768,7 @@ function rhSync(shown){
  if(!host){host=document.createElement("div");host.id="rh3d";document.body.insertBefore(host,document.body.firstChild);}
  host.style.display="";
  if(!window.RH3D){if(window.NJ3D){L.rh2d=true;setTimeout(render,0);return;}if(!NJL){NJL=document.createElement("script");NJL.src="enjad3d.js";NJL.onload=function(){render();};NJL.onerror=function(){njGL.v=false;render();};document.head.appendChild(NJL);}return;}
- try{RH3D.mount(host);RH3D.setState(rhState());}catch(e){njGL.v=false;render();}}
+ try{RH3D.mount(host);RH3D.setState(rhState());}catch(e){window.WERR&&WERR(e);njGL.v=false;render();}}
 function rhWhere(t){var x=G.rh,p=x.pos[t];return p>=x.len?"🏁 وصلت":p?"الكيلو "+ar(p):"خط البداية";}
 function rhTop(sub){return '<div class="njh-top"><div class="njh-brand"><b>سباق الهجن</b><span><i class="hjlive"></i>'+sub+'</span></div><div class="sp"></div>'+(!L.tv&&!REMOTE&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱<i class="njtx"> تحكم من الجوال</i></button>':'')+'<button class="njb ghost" data-a="rhmute" title="الصوت">'+(window.RH3D&&RH3D.muted()?'🔇':'🔊')+'</button><button class="njb ghost" data-a="rh2d">🗺️<i class="njtx"> عرض مبسّط</i></button><button class="njb ghost" data-a="home">✕<i class="njtx"> خروج</i></button></div>';}
 function vRHFS(){
@@ -2045,7 +2045,7 @@ function njSync(shown){
  if(!host){host=document.createElement("div");host.id="nj3d";document.body.insertBefore(host,document.body.firstChild);}
  host.style.display="";
  if(!window.NJ3D){if(!NJL){NJL=document.createElement("script");NJL.src="enjad3d.js";NJL.onload=function(){render();};NJL.onerror=function(){njGL.v=false;render();};document.head.appendChild(NJL);}return;}
- try{NJ3D.mount(host);NJ3D.setState(njState());if(NJ3D.freeCam)NJ3D.freeCam(!!L.njfc);if(!window.__njPre){window.__njPre=1;NJ3D.preload();}}catch(e){njGL.v=false;render();}
+ try{NJ3D.mount(host);NJ3D.setState(njState());if(NJ3D.freeCam)NJ3D.freeCam(!!L.njfc);if(!window.__njPre){window.__njPre=1;NJ3D.preload();}}catch(e){window.WERR&&WERR(e);njGL.v=false;render();}
 }
 window.addEventListener("njmodels",function(){try{if(G.v==="nj"&&G.nj.st==="garage"){APPH=null;render();}}catch(e){}});
 function njThumb(mi,pi){var fx=(NJMODELS[mi]||{}).p,k=mi+"_"+(fx?"f":pi);if(NJTH[k])return NJTH[k];if(!window.NJ3D)return "";try{NJTH[k]=NJ3D.thumb(mi,(fx||NJPAINT[pi])[1],360,210);}catch(e){NJTH[k]="";}return NJTH[k];}
@@ -2251,7 +2251,7 @@ function mdSync(shown){
  if(!host){host=document.createElement("div");host.id="md3d";document.body.insertBefore(host,document.body.firstChild);}
  host.style.display="";
  if(!window.MD3D){if(!MDL){MDL=document.createElement("script");MDL.src="madina3d.js";MDL.onload=function(){APPH=null;render();};MDL.onerror=function(){L.md2d=true;render();};document.head.appendChild(MDL);}return;}
- try{MD3D.mount(host);MD3D.setState(mdState());MD3D.freeCam(!!L.mdfc);}catch(e){L.md2d=true;render();}
+ try{MD3D.mount(host);MD3D.setState(mdState());MD3D.freeCam(!!L.mdfc);}catch(e){window.WERR&&WERR(e);L.md2d=true;render();}
 }
 function mdRow(t,i){var x=G.md,m=x.tm[t],cur=(x.st==="pick"||x.st==="q"||x.st==="rev"||x.st==="build")&&x.turn===t,icons=MDB.concat(MDR).map(function(d){var c=mdCnt(t,d.k);return c?'<span title="'+d.n+'"'+(d.p?'':' class="rare"')+'>'+d.i+(c>1?'<sub>'+ar(c)+'</sub>':'')+'</span>':'';}).join('');
  return '<div class="njr mdr'+(cur?' cur':'')+((x.wins||[]).indexOf(t)>=0&&x.st==="end"?' win':'')+'" style="--c:'+COL[t%8]+';--p:'+COL[t%8]+'"><em>'+ar(i+1)+'</em><div class="njr-n"><b>'+esc(tname(t))+'</b><small>👥 '+ar(mdPop(t))+' ساكن، 💰 '+ar(m.cash)+' ريال</small></div><div class="njr-k"><b>'+ar(mdVal(t))+'</b><small>عمران</small></div><div class="njr-inv mdinv">'+(icons||'<span>⛺</span>')+'</div></div>';}
@@ -3316,7 +3316,7 @@ function lkSync(shown){
  if(!host){host=document.createElement("div");host.id="lk3d";document.body.insertBefore(host,document.body.firstChild);}
  host.style.display="";
  if(!window.LK3D){if(window.NJ3D){L.lk2d=true;setTimeout(render,0);return;}if(!NJL){NJL=document.createElement("script");NJL.src="enjad3d.js";NJL.onload=function(){render();};NJL.onerror=function(){njGL.v=false;render();};document.head.appendChild(NJL);}return;}
- try{LK3D.mount(host,lkPick);LK3D.setState(lkState());}catch(e){njGL.v=false;render();}}
+ try{LK3D.mount(host,lkPick);LK3D.setState(lkState());}catch(e){window.WERR&&WERR(e);njGL.v=false;render();}}
 function lkTop(sub){return '<div class="njh-top"><div class="njh-brand"><b>أنت وحظك</b><span>'+sub+'</span></div><div class="sp"></div>'+(!L.tv&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱<i class="njtx"> تحكم من الجوال</i></button>':'')+''+(G.lc.on&&CANEDIT!==false?'<button class="njb ghost" data-a="lcturn" title="'+(lcDirNow()==="w"?"رتّبها بالطول":"رتّبها بالعرض")+'">'+(lcDirNow()==="w"?"↕️<i class=\"njtx\"> بالطول</i>":"↔️<i class=\"njtx\"> بالعرض</i>")+'</button>':'')+'<button class="njb ghost" data-a="lkmute" title="الصوت">'+(window.LK3D&&LK3D.muted()?'🔇':'🔊')+'</button><button class="njb ghost" data-a="lk2d">🎴<i class="njtx"> عرض مبسّط</i></button><button class="njb ghost" data-a="home">✕<i class="njtx"> خروج</i></button></div>';}
 function lkTeams(a,no){return '<div class="lkts'+(G.teams.length>4?' many':'')+'" style="--n:'+Math.min(4,G.teams.length-(no>=0?1:0))+'">'+G.teams.map(function(_,i){return i===no?'':'<button class="njb lkt" style="--c:'+COL[i%8]+'" data-a="'+a+'" data-t="'+i+'">'+emb(i)+'<b>'+esc(tname(i))+'</b>'+(lcFx(i)?'<i>'+lcFx(i)+'</i>':'')+'</button>';}).join('')+'</div>';}
 /* وش غيّرت آخر ورقة في نقاط الفريق t */
