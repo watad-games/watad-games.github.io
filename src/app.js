@@ -2744,7 +2744,6 @@ function dn(t){return String(t).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[�
 function devFind(s){s=(s||"").trim();if(s.length<2)return [];var k=dn(s),out=[];
  for(var i=0;i<BANK.length&&out.length<40;i++){if(ADEAD[i])continue;var q=ovrApply(i,BANK[i]),id=(typeof QIDS!=="undefined"&&QIDS[i])||dAddId(i)||"";if(id.toLowerCase()===k||dn(q[1]).indexOf(k)>=0||dn(q[2]).indexOf(k)>=0)out.push(i);}return out;}
 function noticeBox(){return ENOTE?'<div class="card" style="border:2px solid var(--c2,#ff8a1f);text-align:center;white-space:pre-wrap">📢 '+esc(ENOTE)+'</div>':'';}
-function visId(){try{var id=localStorage.getItem(BR.sp+"vid");if(!id){id=Math.random().toString(36).slice(2,12);localStorage.setItem(BR.sp+"vid",id);}return id;}catch(e){return "x";}}
 function fbUrl(){return BR.fb?BR.fb.replace(/\/$/,""):"";}
 function vDevCat(){var cnt={},E=eMerge(PUB,DRAFT);BANK.forEach(function(_,i){if(ADEAD[i])return;var c=ovrApply(i,BANK[i])[0];cnt[c]=(cnt[c]||0)+1;});
  return '<p class="muted">الفئة المخفية ما يطلع منها ولا سؤال في أي لعبة، وتقدر ترجعها أي وقت.</p><div data-keepscroll="devc" style="max-height:52vh;overflow:auto">'+Object.keys(CATN).filter(function(k){return cnt[k];}).map(function(k){var h=E.cats[k]&&E.cats[k].h;return '<div class="opt" style="'+(h?'opacity:.55':'')+'"><span class="n"><b>'+esc(CATN[k])+'</b> <small class="muted">('+ar(cnt[k])+' سؤال)</small>'+(h?' · <b>مخفية</b>':'')+'</span><button class="sm" data-a="dv_cbrowse" data-k="'+esc(k)+'">📋</button><button class="sm" data-a="dv_chide" data-k="'+esc(k)+'">'+(h?'↩️ أظهرها':'🙈 أخفِها')+'</button></div>';}).join("")+'</div>';}
@@ -2868,22 +2867,27 @@ function devAct(a,el,v,t){
  return rpDevAct(a,el,v);}
 /* ---------- عداد الزيارات: كل جهاز يسجّل مفتاح واحد لكل يوم فيه عدد مرات فتحه للموقع (بدون أي معلومات شخصية) ---------- */
 function visDay(off){var d=new Date(Date.now()+3*3600*1000-(off||0)*86400000);return d.toISOString().slice(0,10).replace(/-/g,"");}
-function visPing(){if(location.protocol==="file:"||window.WOFFILE||!BR.fb||!window.fetch||devOn())return;try{var id=localStorage.getItem(BR.sp+"vid");if(!id){id=Math.random().toString(36).slice(2,12);localStorage.setItem(BR.sp+"vid",id);}
- var day=visDay(0),c=JSON.parse(localStorage.getItem(BR.sp+"vc")||"{}");c=c.d===day?{d:day,n:(c.n||0)+1}:{d:day,n:1};localStorage.setItem(BR.sp+"vc",JSON.stringify(c));
- fetch(BR.fb.replace(/\/$/,"")+"/t/"+encodeURIComponent("vis%2F"+day+"%2F"+id)+".json",{method:"PUT",body:JSON.stringify({d:String(c.n),t:{".sv":"timestamp"}})}).catch(function(){});}catch(e){}}
+/* ما ينحسب: نسخ التجربة (عنوان غير عنوان الموقع)، والمتصفحات الآلية، والرابط اللي فيه ?tajriba. والرقم العشوائي يتغير كل يوم فما يربط جهاز بين يومين. */
+function visOK(){try{return location.protocol!=="file:"&&!window.WOFFILE&&!!BR.fb&&!!window.fetch&&!devOn()&&!navigator.webdriver&&location.search.indexOf("tajriba")<0&&!!BR.site&&new URL(BR.site).host===location.host;}catch(e){return false;}}
+function visPing(){if(!visOK())return;try{var day=visDay(0),c=JSON.parse(localStorage.getItem(BR.sp+"vc")||"{}"),old=localStorage.getItem(BR.sp+"vid");
+ c=c.d===day?{d:day,n:(c.n||0)+1,i:c.i||old}:{d:day,n:1};if(!c.i)c.i=Math.random().toString(36).slice(2,12);if(old)localStorage.removeItem(BR.sp+"vid");localStorage.setItem(BR.sp+"vc",JSON.stringify(c));
+ fetch(BR.fb.replace(/\/$/,"")+"/t/"+encodeURIComponent("vis%2F"+day+"%2F"+c.i)+".json",{method:"PUT",body:JSON.stringify({d:String(c.n),t:{".sv":"timestamp"}})}).catch(function(){});}catch(e){}}
+var VIS0="20261220";
+/* نسخ تجربة زر البلاغات (٢٦ ديسمبر ٦:٠٨ إلى ٦:٢٣ م) سجّلت عشرات الأجهزة الوهمية، كل وحدة مرة: ما تنعدّ */
+function visFake(x){var t=+(x&&x.t);return t>=1798297734000&&t<1798298580000&&String(x.d)==="1";}
 function visLoad(days){if(!BR.fb||!window.fetch){L.vis={err:"ما يشتغل هنا"};render();return;}L.vis={busy:true,days:days};render();var q=function(s){return encodeURIComponent(JSON.stringify(s));};
- fetch(BR.fb.replace(/\/$/,"")+"/t.json?orderBy="+q("$key")+"&startAt="+q("vis%2F"+visDay(days-1))+"&endAt="+q("vis%2F"+visDay(0)+"\uf8ff"),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
-  var by={};for(var d=0;d<days;d++)by[visDay(d)]={u:0,o:0};Object.keys(j||{}).forEach(function(k){var m=k.split("%2F");if(m.length<3||!by[m[1]])return;by[m[1]].u++;by[m[1]].o+=Math.max(1,parseInt(j[k]&&j[k].d,10)||1);});
+ fetch(BR.fb.replace(/\/$/,"")+"/t.json?orderBy="+q("$key")+"&startAt="+q("vis%2F"+visDay(days-1)+"%2F")+"&endAt="+q("vis%2F"+visDay(0)+"%2F~"),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+  var by={};for(var d=0;d<days;d++){var dd=visDay(d);if(dd>=VIS0||!d)by[dd]={u:0,o:0};}Object.keys(j||{}).forEach(function(k){var m=k.split("%2F");if(m.length<3||!by[m[1]]||visFake(j[k]))return;by[m[1]].u++;by[m[1]].o+=Math.max(1,parseInt(j[k]&&j[k].d,10)||1);});
   L.vis={days:days,by:by};render();}).catch(function(){L.vis={err:"ما قدرت أجيب الأرقام، تأكد من النت"};render();});}
 function vDevVis(){var v=L.vis,x='<h3 style="margin:14px 0 6px">👀 زيارات الموقع</h3>';
  if(location.protocol==="file:"||window.WOFFILE)return x+'<p class="muted">الأرقام تطلع في النسخة الأونلاين بس.</p>';
- x+='<div class="top" style="gap:6px;margin:0 0 6px">'+[7,30].map(function(n){return '<button class="sm'+(v&&v.days===n?' g':'')+'" data-a="dv_dvis" data-v="'+n+'">آخر '+ar(n)+' يوم</button>';}).join("")+'</div>';
+ x+='<div class="top" style="gap:6px;margin:0 0 6px">'+[7,30].map(function(n){return '<button class="sm'+(v&&v.days===n?' g':'')+'" data-a="dv_dvis" data-v="'+n+'">آخر '+ar(n)+(n>10?' يوم':' أيام')+'</button>';}).join("")+'</div>';
  if(!v)return x+'<p class="muted">اضغط عشان تشوف الأرقام. جهازك ما ينحسب ما دام وضع المطور مفتوح فيه.</p>';
  if(v.busy)return x+'<p class="muted">⏳ جاري التحميل…</p>';if(v.err)return x+'<p class="muted">'+esc(v.err)+'</p>';
  var ks=Object.keys(v.by).sort().reverse(),tu=0,to=0,mx=1;ks.forEach(function(k){tu+=v.by[k].u;to+=v.by[k].o;mx=Math.max(mx,v.by[k].u);});
- x+='<div class="stats"><div><b>'+ar(v.by[ks[0]].u)+'</b><span class="muted">زائر اليوم</span></div><div><b>'+ar(tu)+'</b><span class="muted">زيارة جهاز في '+ar(v.days)+' يوم</span></div><div><b>'+ar(to)+'</b><span class="muted">مرة انفتح الموقع</span></div></div>';
+ x+='<div class="stats"><div><b>'+ar(v.by[ks[0]].u)+'</b><span class="muted">زائر اليوم</span></div><div><b>'+ar(tu)+'</b><span class="muted">زيارة جهاز في '+ar(v.days)+(v.days>10?' يوم':' أيام')+'</span></div><div><b>'+ar(to)+'</b><span class="muted">مرة انفتح الموقع</span></div></div>';
  x+='<div style="max-height:30vh;overflow:auto">'+ks.map(function(k,n){var u=v.by[k].u;return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="width:88px;font-size:.85em" class="muted">'+(n===0?'اليوم':n===1?'أمس':ar(+k.slice(6))+'/'+ar(+k.slice(4,6)))+'</span><span style="flex:1;background:rgba(127,127,127,.15);border-radius:6px;height:14px;overflow:hidden"><span style="display:block;height:100%;width:'+Math.round(u/mx*100)+'%;background:var(--c4,#1f9d74)"></span></span><b style="width:44px;text-align:left">'+ar(u)+'</b></div>';}).join("")+'</div>';
- return x+'<p class="muted" style="font-size:.85em">«زائر» = جهاز فتح الموقع في هذاك اليوم (لو فتحه أكثر من مرة ينحسب مرة وحدة). بدأ العد من اليوم.</p>';}
+ return x+'<p class="muted" style="font-size:.85em">«زائر» = جهاز فتح الموقع في هذاك اليوم (لو فتحه أكثر من مرة ينحسب مرة وحدة). بدأ العد من ٢٠ ديسمبر.</p>';}
 function more4Act(a,el,v,t){
  if(a==="relink"){try{if(window.WSHIM&&WSHIM.reconnect)WSHIM.reconnect();}catch(_){}setTimeout(function(){location.reload();},600);return "local";}
  if(a==="install"){if(INSTALL){INSTALL.prompt();INSTALL.userChoice.then(function(){INSTALL=null;render();});}else{L.inst=true;render();}return "local";}
