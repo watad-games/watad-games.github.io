@@ -16,7 +16,7 @@ function rpGame(){var v=G.v;if(!G.teams.length||/^(setup|home|win|lobby)$/.test(
 function rpBtn(c){return L.mode==="player"||L.tv||!rpGame()?'':'<button class="'+(c||"sm")+' rpb" data-a="rpo" title="شفت خطأ؟ اكتبه هنا عشان يتصلّح"><i>🚩</i> بلّغ عن خطأ</button>';}
 /* أي شاشة لعبة ما فيها الزر ينحط في شريطها العلوي (ومنها الألعاب ثلاثية الأبعاد) */
 function rpPut(h){if(h.indexOf('data-a="rpo"')>=0)return h;var b,i;
- if((i=h.indexOf('<div class="njh-top">'))>=0){b=rpBtn("njb ghost");var s=h.indexOf('<div class="sp"></div>',i);return !b||s<0?h:h.slice(0,s)+b+h.slice(s);}
+ if((i=h.indexOf('<div class="njh-top">'))>=0){b=rpBtn("njb ghost");var s=h.indexOf('<div class="sp"></div>',i);return !b||s<0?h:h.slice(0,s+22)+b+h.slice(s+22);}
  b=rpBtn();if(!b)return h;i=h.indexOf('<div class="top">');if(i<0)return '<div class="top">'+b+'</div>'+h;
  var e=h.indexOf('</button>',i);return h.slice(0,e+9)+b+h.slice(e+9);}
 /* الأسئلة اللي طلعت في هذي اللعبة، الأحدث أول */

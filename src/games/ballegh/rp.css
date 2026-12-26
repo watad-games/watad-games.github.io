@@ -8,6 +8,7 @@
 @media (max-width:640px){
 .top:has(>.rpb){position:relative;margin-top:40px}
 .top>.rpb{position:absolute!important;top:-40px;inset-inline:0;height:32px;min-height:0;padding:0 12px!important;font-size:.85rem!important;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px}
+.njh-top:has(>.rpb) .njh-brand{display:none}
 }
 .rpov{z-index:60}
 html.njfs .rpov{pointer-events:auto;position:fixed}
