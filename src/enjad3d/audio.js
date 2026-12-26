@@ -1,13 +1,21 @@
 /* أصوات إنجاد: كلها تتولّد بالكود وقت التشغيل (بدون ملفات، فتشتغل بدون نت وما تثقّل الموقع).
    مبنية على طريقة صدور الصوت في الواقع: المكينة نبضات احتراق تطلع من العادم وتتغيّر مع القير،
    المطر قطرات متفرقة، الرمل حبيبات تضرب الهيكل، الرعد هدير يتدحرج. ما فيها أي موسيقى ولا نغمات متتابعة. */
-let ctx = null, master = null, muted = false;
+let ctx = null, master = null, out = null, muted = false, B = {}; /* master: وين تروح الأصوات اللحظية. B: قنوات السيارة والبر والمؤثرات، كل وحدة لها مستوى */
 let WN = null, PN = null, BN = null, GR = null, TH = null;
 let amb = null, eng = null, tyre = null, wet = null, nite = null, camp = null, horn = null;
 let lastEnv = '', thunderT = 6, crT = 0;
 const REF = 1000; /* دورات الدقيقة اللي انبنى عليها مقطع المكينة */
 const E = { rpm: 780, gear: 0, shift: 0, shiftTo: 0, ev: null, evT: 0 };
 try { muted = localStorage.getItem('njMute') === '1'; } catch (e) { }
+/* مستوى الصوت على كيف المستخدم (٠ إلى ١٠٠) ومحفوظ بالجهاز: all الكل، car السيارة، env البر، fx المؤثرات */
+const VOL = { all: 70, car: 70, env: 70, fx: 70 }; try { const v = JSON.parse(localStorage.getItem('njVol') || '{}'); Object.keys(VOL).forEach(k => { if (v[k] >= 0 && v[k] <= 100) VOL[k] = +v[k]; }); } catch (e) { }
+const lev = v => Math.pow(v / 70, 1.6), mast = () => muted ? 0 : .9 * lev(VOL.all);
+export function audioVol(k, v) {
+  if (k && v != null) { VOL[k] = Math.max(0, Math.min(100, Math.round(v))); if (k === 'all' && VOL.all > 0 && muted) audioMute(false); try { localStorage.setItem('njVol', JSON.stringify(VOL)); } catch (e) { } if (ctx) { if (k === 'all') out.gain.setTargetAtTime(mast(), ctx.currentTime, .03); else B[k].gain.setTargetAtTime(lev(VOL[k]), ctx.currentTime, .03); } }
+  return Object.assign({}, VOL);
+}
+function bus(b, f) { const m = master; master = B[b]; try { return f(); } finally { master = m; } }
 const rnd = () => Math.random() * 2 - 1;
 
 /* مقطع يتكرر بدون قطع: يولّد زيادة ويدمج آخره في أوله */
@@ -148,9 +156,9 @@ function shaper(k) { const s = ctx.createWaveShaper(), c = new Float32Array(512)
 export function audioInit(noEng) {
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  ctx = new AC(); master = ctx.createGain(); master.gain.value = muted ? 0 : .9;
-  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; master.connect(comp); comp.connect(ctx.destination);
-  WN = noiseBuf(0); PN = noiseBuf(1); BN = noiseBuf(2); GR = grainBuf();
+  ctx = new AC(); out = ctx.createGain(); out.gain.value = mast(); ['car', 'env', 'fx'].forEach(k => { B[k] = mkGain(lev(VOL[k])); B[k].connect(out); }); master = B.fx;
+  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; out.connect(comp); comp.connect(ctx.destination);
+  WN = noiseBuf(0); PN = noiseBuf(1); BN = noiseBuf(2); GR = grainBuf(); master = B.env;
   /* رياح البر: هبّات تزيد وتخف */
   const wg = mkGain(0), gust = mkGain(1), wf = filt('bandpass', 380, .6);
   lfo(.07, 160, wf.frequency); lfo(.093, .3, gust.gain); lfo(.21, .18, gust.gain);
@@ -161,7 +169,7 @@ export function audioInit(noEng) {
   const sf = filt('bandpass', 520, .9), sg = mkGain(0), sm = mkGain(1); lfo(.43, 190, sf.frequency); lfo(.31, .35, sm.gain); chain(loopSrc(PN), [sf, sm, sg]);
   const sgr = mkGain(0); chain(loopSrc(GR, .9), [filt('bandpass', 3800, .5), sgr]);
   amb = { wg, hg, sg, sgr };
-  if (!noEng) initCar();
+  if (!noEng) bus('car', initCar); master = B.fx;
   if (ctx.state === 'suspended') ctx.resume();
   document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
 }
@@ -178,7 +186,7 @@ function initCar() {
   const digG = mkGain(0), dig = mkGain(1); lfo(6.5, .45, dig.gain); chain(loopSrc(BN), [filt('lowpass', 190, .9), dig, digG]);
   tyre = { rollG, crG, sprG, digG };
   /* نار المخيم: هدير هادي */
-  const fg = mkGain(0); chain(loopSrc(BN), [filt('lowpass', 420, .7), fg]);
+  const fg = mkGain(0); chain(loopSrc(BN), [filt('lowpass', 420, .7), fg], B.env);
   camp = { fg };
   /* بوري السيارة */
   const hin = mkGain(1); chain(hin, [shaper(3), filt('bandpass', 1500, .7), filt('peaking', 2900, 2, 5)]);
@@ -186,7 +194,9 @@ function initCar() {
 }
 /* المطر وصوت الليل يتجهّزون أول ما يحتاجهم المشهد عشان ما يثقّلون بداية اللعبة */
 function ensureRain() {
-  if (wet) return wet;
+  if (wet) return wet; return bus('env', mkRain);
+}
+function mkRain() {
   const rg = mkGain(0); chain(loopSrc(rainBuf()), [filt('highpass', 380), filt('lowpass', 9000), rg]);
   const rg2 = mkGain(0); chain(loopSrc(PN), [filt('highpass', 110), filt('lowpass', 1000, .6), rg2]);
   const rg3 = mkGain(0); chain(loopSrc(WN), [filt('highpass', 2500), filt('lowpass', 7000), rg3]);
@@ -194,11 +204,13 @@ function ensureRain() {
   return wet = { rg, rg2, rg3 };
 }
 function ensureNight() {
-  if (nite) return nite;
+  if (nite) return nite; return bus('env', mkNight);
+}
+function mkNight() {
   const cg = mkGain(0); chain(loopSrc(cricketBuf()), [filt('highpass', 3000), cg]);
   return nite = { cg };
 }
-export function audioMute(v) { muted = v == null ? !muted : !!v; try { localStorage.setItem('njMute', muted ? '1' : '0'); } catch (e) { } if (ctx) master.gain.setTargetAtTime(muted ? 0 : .9, ctx.currentTime, .05); return muted; }
+export function audioMute(v) { muted = v == null ? !muted : !!v; try { localStorage.setItem('njMute', muted ? '1' : '0'); } catch (e) { } if (!muted && !VOL.all) audioVol('all', 40); if (ctx) out.gain.setTargetAtTime(mast(), ctx.currentTime, .05); return muted; }
 export function audioMuted() { return muted; }
 function tw(p, v, k) { p.setTargetAtTime(v, ctx.currentTime, k || .25); }
 function envG(g, t, v, a, dur, r) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.setValueAtTime(v, t + Math.max(a, dur - r)); g.gain.linearRampToValueAtTime(0, t + dur); }
@@ -297,13 +309,15 @@ export function sfx(name) {
       envG(g, t, .05, .05, .95, .08); o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + 1);
       burst(.04, .2, 'bandpass', 2200, 1.5); startEv('start'); break; }
     case 'stuck': /* السيارة تغوص: خبطة ثقيلة ورمل ينهال والمكينة تتعب، وبعدها الرمل يستقر حولها */
-      burst(.45, .35, 'lowpass', 160, .9, 0, 70, BN); burst(1.2, .14, 'bandpass', 1800, .6, .05, 700, GR); burst(.3, .2, 'lowpass', 130, .9, 1.55, 60, BN); burst(1.6, .07, 'highpass', 2400, .6, 1.7, 1200, GR); startEv('stuck'); break;
-    case 'dig': scoop(0, .15); scoop(.85, .13); startEv('dig'); break;
+      burst(.45, .35, 'lowpass', 160, .9, 0, 70, BN); burst(1.2, .14, 'bandpass', 1800, .6, .05, 700, GR); burst(.3, .2, 'lowpass', 130, .9, 1.55, 60, BN); burst(1.6, .07, 'highpass', 2400, .6, 1.7, 1200, GR); break;
+    case 'dig': scoop(0, .15); scoop(.85, .13); break;
     case 'rope': /* الحبل ينربط: طقّة الحلقة الحديد ثم يشتد */
       strike([1240, 2710, 4630], [.16, .1, .06], [1, .6, .35], .16, .05); strike([1410, 3050, 5210], [.2, .12, .07], [1, .6, .3], .15, .32); creak(.6, .8, .1, 420); break;
-    case 'free': scoop(0, .1); creak(.4, 2.5, .1, 360); burst(.35, .3, 'lowpass', 220, .8, 3.1, 90, BN); burst(1, .13, 'bandpass', 2000, .6, 3.1, 900, GR); startEv('free'); break;
-    case 'tow': /* الفزعة: بوري اللي جاي يفزع، الحبل يشتد، ثم تطلع السيارة */
-      honk(0, .13, 372, 447, .05); honk(.2, .2, 372, 447, .05); strike([1240, 2710, 4630], [.16, .1, .06], [1, .6, .35], .16, .55); creak(.8, 2.3, .13, 330); burst(.35, .32, 'lowpass', 220, .8, 3.1, 90, BN); burst(1, .13, 'bandpass', 2000, .6, 3.1, 900, GR); startEv('tow'); break;
+    case 'free': scoop(0, .1); creak(1.2, 1.6, .1, 360); break;
+    case 'tow': /* الواير ينشد ثم يسحب */ strike([1240, 2710, 4630], [.16, .1, .06], [1, .6, .35], .12); creak(.3, 1.9, .12, 330); break;
+    case 'air': /* تنسيم: حسّ الهوا يطلع من البلف ويخف مع نقص الضغط */
+      burst(3.3, .13, 'highpass', 4200, .7, .5, 2300, WN); burst(3.3, .07, 'bandpass', 6800, 1.4, .5, 3600, WN); strike([3100, 5200], [.05, .04], [1, .5], .06, .4); strike([2700, 4800], [.05, .04], [1, .5], .06, 3.9); break;
+    case 'go': burst(.5, .1, 'bandpass', 1500, .6, .1, 800, GR); break;
     case 'storm': burst(3.4, .2, 'bandpass', 350, .7, 0, 900, PN); burst(3, .09, 'highpass', 2800, .6, .3, 4200, GR); break;
     case 'well': { /* دلو ينزل بالبير ويطلع موية */
       creak(0, .7, .07, 620); burst(.35, .22, 'bandpass', 700, .8, .8, 1500, PN); burst(.5, .1, 'highpass', 2200, .7, .85); for (let i = 0; i < 9; i++) drip(.95 + i * .11 + Math.random() * .09, .09 * (1 - i / 12)); break; }
@@ -318,7 +332,7 @@ export function sfx(name) {
       [[0, .42], [.75, .3], [1.12, .55]].forEach(([w, d]) => { tone(318, d, 'sine', .07, w + .5, 292); burst(d, .025, 'bandpass', 320, 5, w + .5); }); break;
     case 'rainstart': burst(2.2, .12, 'bandpass', 500, .6, 0, 1200, PN); break;
     case 'thunder': { ensureRain(); let i = Math.floor(Math.random() * 3); if (!TH[i]) i = TH.findIndex(x => x); if (i < 0) { i = 1; TH[1] = thunderBuf(.5); } playBuf(TH[i], .75 - i * .15, .88 + Math.random() * .22, 'lowpass', i ? 900 : 6000); break; }
-    case 'win': honk(0, .16, 415, 498, .07); honk(.24, .16, 415, 498, .07); honk(.48, .7, 415, 498, .07); honk(.35, .5, 372, 447, .05); startEv('win'); break;
+    case 'win': honk(0, .16, 415, 498, .07); honk(.24, .16, 415, 498, .07); honk(.48, .7, 415, 498, .07); honk(.35, .5, 372, 447, .05); break;
     case 'pad': /* خف الجمل على الرمل، ومعه أنين خفيف من جلد الشداد */
       burst(.1, .5, 'lowpass', 240, .8, 0, 110, BN); burst(.13, .6, 'bandpass', 1900 + Math.random() * 700, .7, .015, 1100, GR); if (Math.random() < .3) burst(.09, .12, 'bandpass', 430 + Math.random() * 160, 12, .05, 520); break;
     /* مدينة الأسرة */
@@ -349,19 +363,19 @@ export function sfx(name) {
   }
 }
 /* حساب دورات المكينة: قيرات تطلع وتنزل وقت المشي، تفحيط وقت الغراز، وسلانسيه وقت الوقوف */
+/* المكينة تتبع السيارة نفسها: الدورات من سرعتها وغيارها، والدعسة من تسارعها وميلان الأرض. توقف السيارة يوقف صوت المشي على طول، وبعد ثواني تنطفي المكينة */
+const GS = [0, 4.2, 8, 12.5, 18, 30];
 function engineTarget(dt, s) {
   if (E.ev) { E.evT += dt; const r = E.ev(E.evT); if (r) return r; E.ev = null; }
-  if (s.spinning) { E.gear = 0; const w = Math.sin(s.t * 2.3) * .55 + Math.sin(s.t * 5.3 + 1) * .3; return { rpm: 3900 + 700 * w, thr: .8 + .2 * Math.sin(s.t * 3.7), vol: .2, spray: 1, k: 5 }; }
-  if (s.moving) {
-    if (E.gear === 0) { E.gear = 1; E.shift = 0; }
-    if (E.shift > 0) { E.shift -= dt; return { rpm: E.shiftTo, thr: .1, vol: .12, roll: 1, k: 9 }; }
-    const top = [0, 3300, 3150, 2950][E.gear] || 0;
-    if (top && E.rpm >= top - 40) { E.shiftTo = E.rpm * [0, .56, .64, .7][E.gear]; E.gear++; E.shift = .3; return { rpm: E.shiftTo, thr: .1, vol: .12, roll: 1, k: 9 }; }
-    if (E.gear >= 4) { const h = Math.sin(s.t * .55) * .6 + Math.sin(s.t * 1.4) * .4; return { rpm: 2450 + 320 * h, thr: .55 + .3 * h, vol: .16, roll: 1, k: 2 }; }
-    return { rpm: top, thr: .9, vol: .17, roll: 1, lin: [0, 1750, 1050, 650][E.gear] };
+  const c = s.car; if (!c) { E.gear = 0; E.off = 9; return { rpm: 780, thr: 0, vol: 0, k: 3 }; }
+  if (c.on) E.off = 0; else E.off = (E.off || 0) + dt; const idle = 780 + 20 * Math.sin(s.t * 1.7);
+  if (c.slip > 8) { E.gear = 1; const q = Math.min(1, c.slip / 22), w = Math.sin(s.t * 2.3) * .5 + Math.sin(s.t * 5.3 + 1) * .3; return { rpm: 1500 + 2200 * q + 350 * w, thr: .45 + .45 * q, vol: .17 * c.k, spray: q * c.k, k: 5 }; }
+  if (c.v > .15 || c.slip > .8) {
+    let g = Math.max(1, E.gear); if (E.shift > 0) E.shift -= dt; else { if (g < 5 && c.v > GS[g]) { g++; E.shift = .28; } else if (g > 1 && c.v < GS[g - 1] * .72) { g--; E.shift = .15; } } E.gear = g;
+    const rpm = Math.max(idle + 120, 900 + (c.v + c.slip * .35) / GS[g] * 1750), thr = E.shift > 0 ? .1 : Math.max(.06, Math.min(1, .28 + c.acc * .3 + Math.max(0, c.up) * 1.6 + (c.slip > .8 ? .25 : 0)));
+    return { rpm: rpm + thr * 260, thr, vol: (.075 + .085 * thr) * c.k, roll: Math.min(1, c.v / 9) * c.k, spray: Math.min(.25, c.slip * .05) * c.k, k: 6 };
   }
-  E.gear = 0;
-  return { rpm: 790 + 25 * Math.sin(s.t * 1.7), thr: .08, vol: s.mode === 'race' ? .07 : 0, k: 1.8 };
+  E.gear = 0; return { rpm: idle, thr: .06, vol: .055 * c.k * Math.max(0, Math.min(1, 1 - (E.off - 2.2) / 1.2)), k: 3.5 };
 }
 /* أصوات القافلة: ريح ورمل، وماء ونخيل قريب الواحة، بدون مكينة */
 let oas = null;
@@ -371,11 +385,11 @@ export function caravanFrame(dt, s) {
   if (wet) [wet.rg, wet.rg2, wet.rg3].forEach(g => tw(g.gain, 0, .3)); if (nite) tw(nite.cg.gain, 0, .3);
   const sto = s.storm || 0, o = s.oasis || 0;
   tw(amb.wg.gain, .075 * (1 - o * .5) + sto * .1, .8); tw(amb.hg.gain, .016 * (1 - o) + sto * .03, .6); tw(amb.sg.gain, sto * .26, .4); tw(amb.sgr.gain, sto * .06, .4);
-  if (o > 0 && !oas) {
+  if (o > 0 && !oas) bus('env', () => {
     const lap = mkGain(0), m1 = mkGain(.6), f1 = filt('bandpass', 620, .8); lfo(.37, .35, m1.gain); lfo(.23, .25, m1.gain); lfo(.31, 180, f1.frequency); chain(loopSrc(PN), [f1, m1, lap]);
     const lf = mkGain(0), m2 = mkGain(.55); lfo(.17, .3, m2.gain); lfo(.41, .2, m2.gain); chain(loopSrc(GR, .7), [filt('highpass', 2600), filt('lowpass', 8000), m2, lf]);
     oas = { lap, lf, t: 0 };
-  }
+  });
   if (oas) { tw(oas.lap.gain, o * .16, .6); tw(oas.lf.gain, o * .09, .6); oas.t -= dt; if (oas.t < 0) { oas.t = .3 + Math.random() * 1.6; if (o > .2) drip(0, .02 * o); } }
 }
 /* سباق الهجن: ريح الميدان، ومكاين السيارات من بعيد، ودقة خفاف المطايا على المضمار */
@@ -427,17 +441,17 @@ export function audioFrame(dt, s) {
   const g = engineTarget(dt, s);
   if (g.lin) E.rpm = Math.min(g.rpm, E.rpm + g.lin * dt); else E.rpm += (g.rpm - E.rpm) * (1 - Math.exp(-dt * (g.k || 3)));
   /* لكل سيارة نبرة مكينة تخصها */
-  const EC = [1, .86, 1.14, .93, 1.07, .8, 1.2, .98][(s.eng || 0) % 8], rpm = E.rpm, thr = g.thr;
+  const EC = [1, .86, 1.14, .93, 1.07, .8, 1.2, .98][((s.car && s.car.id) || 0) % 8], rpm = E.rpm, thr = g.thr;
   eng.es.playbackRate.setTargetAtTime(Math.max(.15, rpm / REF * EC), now, .04);
   eng.drive.gain.setTargetAtTime(.7 + thr * 1.6, now, .08);
   eng.elp.frequency.setTargetAtTime(Math.min(5500, 850 + thr * 1500 + Math.max(0, rpm - 750) * .5), now, .08);
-  tw(eng.eg.gain, g.vol * (s.away ? .3 : 1), .15);
+  tw(eng.eg.gain, g.vol, .12);
   tw(eng.rg.gain, g.vol ? thr * Math.min(1, rpm / 4000) * .05 : 0, .12); eng.roar.frequency.setTargetAtTime(500 + rpm * .12, now, .1);
   /* الكفرات والرمل */
-  const spray = g.spray || 0, roll = g.roll ? 1 : 0;
+  const spray = g.spray || 0, roll = g.roll || 0;
   tw(tyre.sprG.gain, spray * .17, .1); tw(tyre.digG.gain, spray * .14, .12);
-  tw(tyre.rollG.gain, roll * .07, .3); tw(tyre.crG.gain, roll * .025, .3);
-  if (roll && Math.random() < dt * .9) squeak(.02 + Math.random() * .025);
+  tw(tyre.rollG.gain, roll * .08, .12); tw(tyre.crG.gain, roll * .03, .12);
+  if (roll > .3 && Math.random() < dt * .6) squeak(.02 + Math.random() * .025);
   /* نار المخيم: هدير وطقطقة */
   tw(camp.fg.gain, s.campNear > 0 && env !== 'rain' ? .035 * s.campNear : 0, .5);
   crackle(dt, env !== 'rain' ? s.campNear : 0);

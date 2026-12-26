@@ -1,0 +1,206 @@
+/* أصول المشي في النفود: السيارة تتسارع وتهدي على راحتها، توقف في أرض مستوية، تنسّم، وتطلع من الغراز بالواير أو بفزعة سيارة ثانية.
+   كل المسافات بالمتر على طول الدرب (s) وعلى جنبه (o) */
+import * as THREE from 'three';
+import { sstep, WIND } from './sand.js';
+import { setAir } from './cars.js';
+import { makeWire } from './wire.js';
+const cl = (v, a, b) => Math.min(b, Math.max(a, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), D2 = 180 / Math.PI;
+
+/* ===== الأرض والدروب: تنحسب مرة وحدة بعد ما تتجهز التضاريس ===== */
+export function makeLanes({ TP, TT, NS, TL, height, midOff, pit }) {
+  const at = s => { /* نقطة على خط النص واتجاهه، وتكمل على استقامتها قبل البداية وبعد النهاية */
+    if (s <= 0) { const p = TP[0], t = TT[0]; return [p.x + t.x * s, p.z + t.z * s, t.x, t.z]; }
+    if (s >= TL) { const p = TP[NS], t = TT[NS], e = s - TL; return [p.x + t.x * e, p.z + t.z * e, t.x, t.z]; }
+    const f = s / TL * NS, i = Math.min(NS - 1, Math.floor(f)), k = f - i, a = TP[i], b = TP[i + 1], u = TT[i], v = TT[i + 1]; let tx = u.x + (v.x - u.x) * k, tz = u.z + (v.z - u.z) * k; const l = Math.hypot(tx, tz); return [a.x + (b.x - a.x) * k, a.z + (b.z - a.z) * k, tx / l, tz / l];
+  };
+  const pos = (s, o) => { const q = at(s); return { x: q[0] - q[3] * o, z: q[1] + q[2] * o, yaw: Math.atan2(-q[3], q[2]) }; };
+  const proj = (x, z, s) => { for (let k = 0; k < 4; k++) { const q = at(s); s += (x - q[0]) * q[2] + (z - q[1]) * q[3]; } const q = at(s); return [s, -(x - q[0]) * q[3] + (z - q[1]) * q[2]]; };
+  const BASE = [-9, 9, -22, 22, -35, 35, -48, 48], ST = 5, N = Math.ceil(TL / ST), LO = [];
+  /* لكل سيارة درب: نختار الأسهل بين الكثبان (أقل ميلان على الجنب وأقل قمم حادة) بدل خط ثابت */
+  for (let l = 0; l < 8; l++) {
+    const K = 9, C = new Float32Array(N * K + K).fill(1e9), F = new Int8Array(N * K + K), b = i => { const u = i / N, k = sstep(0, .05, u) * sstep(1, .93, u); return BASE[l] * (.3 + .7 * k) + midOff(u) * k; }, off = j => (j - 4) * 1.3;
+    const cost = (i, j) => { const o = b(i) + off(j), p = pos(i * ST, o), q = at(i * ST), h = height(p.x, p.z), e = 2.2, sd = Math.abs(height(p.x - q[3] * e, p.z + q[2] * e) - height(p.x + q[3] * e, p.z - q[2] * e)) / (2 * e), f1 = height(p.x + q[2] * 4, p.z + q[3] * 4), f0 = height(p.x - q[2] * 4, p.z - q[3] * 4); return sd * sd * 26 + Math.pow(Math.max(0, h - (f1 + f0) / 2), 2) * 5 + Math.pow(Math.max(0, Math.abs(f1 - f0) / 8 - .22), 2) * 20 + off(j) * off(j) * .01; };
+    for (let j = 0; j < K; j++) C[j] = Math.abs(j - 4) * .1;
+    for (let i = 1; i <= N; i++) for (let j = 0; j < K; j++) { const c = cost(i, j); for (let m = Math.max(0, j - 2); m <= Math.min(K - 1, j + 2); m++) { const v = C[(i - 1) * K + m] + c + (j - m) * (j - m) * .22; if (v < C[i * K + j]) { C[i * K + j] = v; F[i * K + j] = m; } } }
+    let j = 0; for (let m = 1; m < K; m++) if (C[N * K + m] < C[N * K + j]) j = m; const A = new Float32Array(N + 1); for (let i = N; i >= 0; i--) { A[i] = off(j) * sstep(0, 6, i) * sstep(N, N - 8, i); j = F[i * K + j]; }
+    for (let r = 0; r < 4; r++) { const B = A.slice(); for (let i = 1; i < N; i++) A[i] = (B[i - 1] + 2 * B[i] + B[i + 1]) / 4; } for (let i = 0; i <= N; i++) A[i] += b(i); LO.push(A);
+  }
+  const lane = (l, s) => { const A = LO[l % 8], f = cl(s / ST, 0, N), i = Math.min(N - 1, Math.floor(f)); return A[i] + (A[i + 1] - A[i]) * (f - i) + (l >= 8 ? 4.5 * (l % 2 ? 1 : -1) : 0); };
+  const LG = new Map(); for (let l = 0; l < 8; l++) for (let s = -30; s <= TL + 20; s += 2.5) { const q = pos(s, lane(l, s)), k = Math.floor(q.x / 10) + ',' + Math.floor(q.z / 10); if (!LG.has(k)) LG.set(k, []); LG.get(k).push(q); }
+  const far = (x, z) => { const a = Math.floor(x / 10), b = Math.floor(z / 10); let m = 99; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) (LG.get((a + i) + ',' + (b + j)) || []).forEach(q => { m = Math.min(m, Math.hypot(q.x - x, q.z - z)); }); return m; };
+  /* كم ميلان الأرض هنا بالدرجات: تحت السيارة وحولها، والحفرة أو القمة تنحسب زيادة */
+  const slope = (x, z) => { const h = height(x, z), a = height(x + 2, z), b = height(x - 2, z), c = height(x, z + 2), d = height(x, z - 2), a5 = height(x + 5, z), b5 = height(x - 5, z), c5 = height(x, z + 5), d5 = height(x, z - 5); return Math.atan(Math.hypot(a - b, c - d) / 4) * D2 * .75 + Math.atan(Math.hypot(a5 - b5, c5 - d5) / 10) * D2 * .35 + Math.abs((a + b + c + d) / 4 - h) * 14; };
+  const OB = new Map(), obs = (x, z, r) => { const k = Math.floor(x / 12) + ',' + Math.floor(z / 12); if (!OB.has(k)) OB.set(k, []); OB.get(k).push([x, z, r]); };
+  /* أقرب شجرة أو صخرة: ترجع كم باقي بيننا وبينها */
+  const clear = (x, z) => { const a = Math.floor(x / 12), b = Math.floor(z / 12); let m = 99, w = null; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const L = OB.get((a + i) + ',' + (b + j)); if (L) for (const q of L) { const d = Math.hypot(q[0] - x, q[1] - z) - q[2]; if (d < m) { m = d; w = q; } } } return [m, w]; };
+  /* مكان الوقوف: أقرب أرض مستوية حول المكان المطلوب */
+  function rest(l, s0, smin, bad) {
+    let B = null; const try1 = (s, o) => { const p = pos(s, o), c = slope(p.x, p.z) + Math.abs(s - s0) * .05 + Math.abs(o - lane(l, s)) * .1 + (clear(p.x, p.z)[0] < 3 ? 40 : 0) + (bad ? bad(p.x, p.z) : 0); if (!B || c < B.c) B = { s, o, c }; };
+    for (let d = -24; d <= 24; d += 4) { const s = cl(s0 + d, Math.max(4, smin), TL - 8); const m = lane(l, s); for (let k = -3; k <= 3; k++) try1(s, m + k * 3.6); }
+    const b0 = B; for (let a = -2; a <= 2; a += 2) for (let b = -1.8; b <= 1.8; b += 1.8) if (b0.s + a >= Math.max(4, smin)) try1(b0.s + a, b0.o + b);
+    const p = pos(B.s, B.o); return { s: B.s, o: B.o, x: p.x, z: p.z, yaw: p.yaw, sl: slope(p.x, p.z) };
+  }
+  /* موقف الغراز في البداية: صف واحد متباعد، وقدام كل سيارة طريق فاضي */
+  const start = (l, n) => { const k = l % 8, side = k % 2 ? 1 : -1, r = Math.floor(k / 2) + .5, o = side * r * 8.6 - 4.2, s = -24 - Math.pow(r, 1.5) * 1.5 - (l >= 8 ? 14 : 0), p = pos(s, o); return { s, o, x: p.x, z: p.z, yaw: p.yaw + Math.sin(l * 1.7) * .1 }; };
+  return { at, pos, proj, lane, far, slope, rest, start, obs, clear, TL };
+}
+
+/* ===== الحركة والمشاهد ===== */
+export function makeDrive(R, { LN, height, TL, sfx, say }) {
+  const WB = 2.8, G = { busy: null, lead: -1, batch: 0 }, wire = makeWire(R.scene, height), D = {};
+  const fwd = c => [Math.cos(c.yaw), -Math.sin(c.yaw)];
+  /* --- درب من نقاط: السرعة عند كل نقطة حسب اللفة والطلعة والباقي --- */
+  function path(P, vm, vend) {
+    const n = P.length, S = new Float32Array(n), V = new Float32Array(n), H = P.map(p => height(p[0], p[1]));
+    for (let i = 1; i < n; i++) S[i] = S[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+    for (let i = 0; i < n; i++) {
+      const a = P[Math.max(0, i - 2)], b = P[i], c = P[Math.min(n - 1, i + 2)], t = Math.abs(wrap(Math.atan2(c[1] - b[1], c[0] - b[0]) - Math.atan2(b[1] - a[1], b[0] - a[0]))), ds = Math.max(1, Math.hypot(c[0] - a[0], c[1] - a[1]) / 2);
+      const j = Math.min(n - 1, i + 3), g = (H[j] - H[i]) / Math.max(1, S[j] - S[i]), k = Math.max(0, i - 3), g0 = (H[i] - H[k]) / Math.max(1, S[i] - S[k]);
+      /* الطلعة تاخذ من السرعة، وعند القمة نهدي قبل ما نشوف وش وراها، والنزلة على الهادي */
+      V[i] = Math.min(vm * (1 - .55 * cl(g, 0, .55)) * (1 - .35 * cl(-g, 0, .6)), Math.sqrt(2.4 * ds / Math.max(.004, t)), g0 - g > .3 ? 6.5 : 99, vm);
+    }
+    V[n - 1] = vend || 0; for (let i = n - 2; i >= 0; i--) V[i] = Math.min(V[i], Math.sqrt(V[i + 1] * V[i + 1] + 2 * 1.25 * (S[i + 1] - S[i])));
+    return { P, S, V, L: S[n - 1], i: 0, d: 0, end: vend || 0 };
+  }
+  const EX = 14; /* متر زيادة بعد الموقف عشان الدركسون يعرف وين يعدّل */
+  function lanePath(c, i, T, cut) {
+    const P = [], D0 = T.s - c.s, a = Math.min(30, D0 * .45), b = Math.min(34, D0 * .45), n = Math.max(2, Math.ceil(D0 / 2.5)), l0 = LN.lane(i, c.s), l1 = LN.lane(i, T.s), O = [];
+    for (let k = 0; k <= n; k++) { const s = c.s + D0 * k / n; let o = LN.lane(i, s) + (c.o - l0) * (1 - sstep(0, a, s - c.s)) + (T.o - l1) * sstep(T.s - b, T.s, s); if (cut && D0 > 50) o += Math.sin(Math.PI * k / n) * 11 * (i % 2 ? 1 : -1); O.push([s, o]); }
+    /* نبعد عن الشجر والصخور */
+    for (let r = 0; r < 5; r++) { for (let k = 2; k < n - 1; k++) { const p = LN.pos(O[k][0], O[k][1]), q = LN.clear(p.x, p.z); if (q[0] < 1.9) { const w = LN.proj(q[1][0], q[1][1], O[k][0]); O[k][1] += (O[k][1] >= w[1] ? 1 : -1) * (2 - q[0]) * .8; } } for (let k = 2; k < n - 1; k++) O[k][1] = O[k][1] * .5 + (O[k - 1][1] + O[k + 1][1]) * .25; }
+    O.forEach(q => { const p = LN.pos(q[0], q[1]); P.push([p.x, p.z]); }); return P;
+  }
+  function follow(c, h) { /* خطوة قيادة وحدة: ترجع true إذا وصلت ووقفت */
+    const p = c.pt, n = p.P.length; let i = p.i; const x = c.x, z = c.z;
+    while (i < n - 2) { const a = p.P[i], b = p.P[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], t = ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1); if (t < 1) break; i++; }
+    p.i = i; const a = p.P[i], b = p.P[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], q = dx * dx + dz * dz || 1, t = cl(((x - a[0]) * dx + (z - a[1]) * dz) / q, 0, i === n - 2 ? 1.5 : 1), d = p.S[i] + (p.S[i + 1] - p.S[i]) * t, rem = p.L - d; p.d = Math.max(p.d, d);
+    const vt = Math.max(p.end ? p.end : rem > .12 ? .5 : 0, p.V[i] + (p.V[i + 1] - p.V[i]) * Math.min(1, t)), ac = cl((vt - c.v) * 2.4, -2.1, 2.3 * (1 - .4 * cl(Math.sin(c.rz || 0) * 2.4, 0, 1)));
+    c.acc += (ac - c.acc) * Math.min(1, h * 6); c.v = Math.max(0, c.v + c.acc * h);
+    const Ld = cl(2.6 + c.v * .55, 3.4, 11), tg = d + Ld; let j = i; while (j < n - 2 && p.S[j + 1] < tg) j++; const e = p.P[j], f = p.P[j + 1], u = (tg - p.S[j]) / Math.max(.01, p.S[j + 1] - p.S[j]), gx = e[0] + (f[0] - e[0]) * u, gz = e[1] + (f[1] - e[1]) * u;
+    const rx = c.x - Math.cos(c.yaw) * 1.35, rz = c.z + Math.sin(c.yaw) * 1.35, al = wrap(Math.atan2(-(gz - rz), gx - rx) - c.yaw), st = cl(Math.atan(2 * WB * Math.sin(al) / Math.max(3, Math.hypot(gx - rx, gz - rz))), -.55, .55);
+    c.st += cl(st - c.st, -1.5 * h, 1.5 * h); roll(c, c.v * h); c.lat = c.v * c.v * Math.tan(c.st) / WB;
+    if (p.end) return rem < .3 || i >= n - 2 && t >= 1; if (rem < .1 || (rem < .6 && c.v < .12) || t >= 1.4) { c.v = 0; c.acc = 0; return true; } return false;
+  }
+  function roll(c, ds) { const y0 = c.yaw; c.x -= Math.cos(y0) * 1.35; c.z += Math.sin(y0) * 1.35; c.yaw += ds * Math.tan(c.st) / WB; c.x += Math.cos(y0) * ds; c.z -= Math.sin(y0) * ds; c.x += Math.cos(c.yaw) * 1.35; c.z -= Math.sin(c.yaw) * 1.35; }
+  const sync = c => { const q = LN.proj(c.x, c.z, c.s); c.s = q[0]; c.o = q[1]; };
+  const other = (i, r) => (x, z) => { let k = 0; R.cars.forEach((c, j) => { if (j !== i && Math.hypot(c.hx - x, c.hz - z) < (r || 10)) k = 40; }); return k + (R.signP || []).reduce((m, p) => m + (Math.hypot(p[0] - x, p[1] - z) < 5.5 ? 40 : 0), 0); };
+  const home = c => { c.hx = c.x; c.hz = c.z; c.hyaw = c.yaw; };
+  const put = (c, p) => { c.x = p.x; c.z = p.z; c.yaw = p.yaw; c.s = p.s; c.o = p.o; c.v = c.acc = c.st = c.lat = 0; c.y = null; c.rz = null; home(c); if (c.tr) c.tr.lift(); };
+  /* أول ما يفتح المشهد أو بعد العاصفة: كل سيارة بمكانها على طول */
+  function place(c, i, tm) {
+    if (tm.frac <= .0005) put(c, LN.start(i, R.cars.length)); else if (R.state.mode === 'end' && R.state.win === i) { const p = LN.pos(TL + 15, 0); put(c, { ...p, s: TL + 15, o: 0 }); } else { const q = LN.rest(i, tm.frac * TL, 0, other(i)); if (tm.stuck) { const p = LN.pos(q.s - 12, q.o); put(c, { ...p, s: q.s - 12, o: q.o }); } else put(c, q); }
+    c.df = c.tf = tm.frac; c.todo = []; c.pt = null; c.sink = c.sinkT = tm.stuck ? sinkOf(tm) : 0; psi(c, tm.stuck === 'sand' ? 35 : 15);
+  }
+  const sinkOf = tm => Math.min(.62, .34 + (tm.lost || 0) * .05) * (1 - (tm.stuck === 'rope' ? (tm.ex || 0) / 5 * .5 : 0));
+  function psi(c, p) { c.psi = p; c.drop = setAir(c.obj, p); }
+  const add = (c, a) => { c.todo.push(a); return a; };
+
+  /* ===== المشاهد: كل وحدة ترجع true إذا خلصت ===== */
+  const ST = ['تنسيم الكفرات', 'تبعيد الرمل', 'ربط الواير', 'السحب بهدوء'], sm = (a, b, t) => sstep(a, b, t);
+  const spray = (c, k, n) => { const [fx, fz] = fwd(c), rx = c.obj.userData.M.wx[0]; for (let s = -1; s <= 1; s += 2) { const x = c.x + fx * rx + fz * s * .9, z = c.z + fz * rx - fx * s * .9, y = c.obj.position.y + .25; R.parts.emit(x, y, z, -fx * 6.5 * k, 4.2 * k, -fz * 6.5 * k, 3, n, 1.1); if (Math.random() < .4 * k) R.dust.emit(x - fx, y + .3, z - fz, -fx * 1.5, .9, -fz * 1.5, 1.2, 1, 2.2); } };
+  const hook = (c, f) => { const u = c.obj.userData; return (f ? u.front + .1 : u.rear - .1); };
+  const hookP = (c, f, o) => { const u = c.obj.userData, q = o || new THREE.Vector3(); q.set(hook(c, f), .55 * 1, 0).applyMatrix4(c.obj.matrixWorld); return q; };
+  const A = new THREE.Vector3(), B = new THREE.Vector3();
+  const SC = {
+    /* التنسيم: الهوا يطلع من الكفرات الأربع والسيارة تنزل شوي */
+    air(c, a, dt) {
+      if (a.t === 0) { a.p0 = c.psi; sfx('air'); } a.t += dt; const k = sm(.7, 3.9, a.t); if (Math.abs(c.psi - 15) > .1) psi(c, a.p0 + (15 - a.p0) * k); say({ st: ST, n: 0, psi: c.psi });
+      if (a.t > .5 && a.t < 3.8 && Math.random() < dt * 26) { const [fx, fz] = fwd(c), M = c.obj.userData.M, w = M.wx[Math.random() * 2 | 0], s = Math.random() < .5 ? 1 : -1, x = c.x + fx * w + fz * s * (M.W / 2 + .1), z = c.z + fz * w - fx * s * (M.W / 2 + .1); R.parts.emit(x, c.obj.position.y + .3, z, fz * s * 2.2, .5, -fx * s * 2.2, .5, 1, .5); }
+      return a.t > 4.6;
+    },
+    /* دعس على الفاضي: الكفرات تحفر وتنزل */
+    spin(c, a, dt) { if (a.t === 0) sfx('dig'); a.t += dt; c.slip = 24 * sm(0, .5, a.t) * sm(2.7, 2.1, a.t); if (c.slip > 6) spray(c, .9, 3); c.rock = Math.sin(a.t * 9) * .05 * (c.slip / 24); say({ t: 'الدعس الزايد يغرّزها أكثر' }); return a.t > 3; },
+    /* لترات ما تكفي للطلعة: شدّة خفيفة بالواير وتبعيد رمل */
+    dig(c, a, dt) { if (a.t === 0) sfx('dig'); a.t += dt; const e = sm(.6, 1.2, a.t) * sm(3.6, 3, a.t); c.slip = 5 * e; c.rock = Math.sin(a.t * 3.4) * .16 * e; if (e > .5 && Math.random() < dt * 14) spray(c, .5, 1); winch(c, .3 * (1 - e)); say({ st: ST, n: a.t < 1.4 ? 1 : 3 }); return a.t > 4.2; },
+    /* الطلعة بواير السيارة نفسها: مربوط بسبير مدفون قدام، والسيارة تسحب نفسها على الهادي */
+    self(c, a, dt) {
+      if (a.t === 0) { a.x = c.x; a.z = c.z; a.s0 = c.sink; a.d = 0; a.w = winchAt(c); sfx('free'); } a.t += dt; const up = a.t > 1.6; say({ st: ST, n: up ? 3 : 2 });
+      if (up) { const vt = a.d > 8.6 ? 0 : .6 + 1.5 * sm(1.5, 6, a.d); c.acc += (cl((vt - c.v) * 2, -1.2, .9) - c.acc) * Math.min(1, dt * 5); c.v = Math.max(0, c.v + c.acc * dt); c.st *= Math.exp(-dt * 3); roll(c, c.v * dt); a.d += c.v * dt; c.slip = 3.2 * sm(4, 0, a.d); c.sink = a.s0 * (1 - sm(.4, 5, a.d)); if (a.d < 4 && Math.random() < dt * 22) spray(c, .45, 1); }
+      winch(c, up ? .02 : .5 * (1 - sm(0, 1.4, a.t)), a.w); if (a.d > 7.4) { wire.hide(); }
+      if (a.d > 8.4 && c.v < .05 || a.t > 16) { c.v = c.acc = 0; c.sink = 0; wire.hide(); sync(c); home(c); return true; } return false;
+    },
+    /* الفزعة: سيارة ثانية تجي من ورا، تعدّي وتوقف قدام على نفس الخط، يمتد الواير وفيه رخاوة، ثم تسحب بهدوء لين الأرض المستوية */
+    tow(c, a, dt) {
+      const H = R.cars[a.by]; if (!H) { c.sink = 0; return true; } const [fx, fz] = [Math.cos(a.yaw == null ? c.yaw : a.yaw), -Math.sin(a.yaw == null ? c.yaw : a.yaw)], L = (f, r) => [a.x + fx * f - fz * r, a.z + fz * f + fx * r];
+      if (a.t === 0) {
+        a.yaw = c.yaw; a.x = c.x; a.z = c.z; a.s0 = c.sink; a.ph = 0; a.p0 = c.psi; a.back = { x: H.x, z: H.z, yaw: H.yaw, s: H.s, o: H.o }; H.help = a; if (H.tr) H.tr.lift();
+        const sc = sd => { let k = 0; for (let f = -20; f < 18; f += 4) { const p = L(f, sd * 4.7); k += LN.slope(p[0], p[1]) * .1 + (LN.clear(p[0], p[1])[0] < 1.6 ? 9 : 0); R.cars.forEach(q => { if (q !== c && q !== H && Math.hypot(q.x - p[0], q.z - p[1]) < 3.4) k += 20; }); } return k; }; a.sd = sc(1) <= sc(-1) ? 1 : -1;
+        const w = new THREE.CatmullRomCurve3([[-27, 6.2], [-13, 5], [0, 4.7], [6, 3.8], [11.5, 1.2], [16, .05], [19.5, 0]].map(q => { const p = L(q[0], q[1] * a.sd); return new THREE.Vector3(p[0], 0, p[1]); })).getSpacedPoints(26).map(q => [q.x, q.z]);
+        H.x = w[0][0]; H.z = w[0][1]; H.yaw = Math.atan2(-(w[1][1] - w[0][1]), w[1][0] - w[0][0]); H.v = 5.5; H.acc = 0; H.st = 0; H.y = null; H.rz = null; H.pt = path(w, 6.5); a.gap = c.obj.userData.front - H.obj.userData.rear + 3.8; sfx('horn');
+      }
+      a.t += dt; H.fz = 1;
+      /* وهي جاية ننسّم المغرّزة ونبعّد الرمل */
+      if (a.ph < 2) { const k = sm(.4, 3, a.t); if (c.psi > 15.1) { if (!a.air) { a.air = 1; sfx('air'); } psi(c, a.p0 + (15 - a.p0) * k); } }
+      if (a.ph === 0) { say({ st: ST, n: a.t < 3 ? 0 : 1, psi: a.p0 > 16 && a.t < 3.2 ? c.psi : null }); if (follow(H, dt)) { a.ph = 1; a.f = (H.x - a.x) * fx + (H.z - a.z) * fz; } }
+      else if (a.ph === 1) { /* ترجع على مهلها لين تقرب */ say({ st: ST, n: 1 }); H.f = (H.x - a.x) * fx + (H.z - a.z) * fz; const rem = H.f - a.gap, vt = -Math.min(2.4, Math.sqrt(Math.max(0, rem) * 2) + .15); H.acc = cl((vt - H.v) * 3, -1.6, 2); H.v += H.acc * dt; H.st = 0; H.x += fx * H.v * dt; H.z += fz * H.v * dt; H.yaw += wrap(a.yaw - H.yaw) * Math.min(1, dt * 2); const lt = -(H.x - a.x) * fz + (H.z - a.z) * fx; H.x += fz * lt * dt; H.z -= fx * lt * dt; if (rem < .08) { H.v = H.acc = 0; a.ph = 2; a.h = 0; sfx('rope'); } }
+      else if (a.ph === 2) { /* ربط الواير */ a.h += dt; say({ st: ST, n: 2 }); wire.show(hookP(H, 0, A), hookP(c, 1, B), 6.4, sm(0, 1.3, a.h)); if (a.h > 2) { a.ph = 3; a.d = 0; sfx('tow'); } }
+      else if (a.ph === 3) { /* السحب: السيارة اللي قدام تمشي قدام على الهادي، والواير يشد ثم الثنتين سوا */
+        say({ st: ST, n: 3 }); const g = hookP(H, 0, A).distanceTo(hookP(c, 1, B)), taut = g >= 6.3, vt = a.d > 12.5 ? 0 : taut ? .9 + 1.7 * sm(1, 6, a.d) : 1.3;
+        H.acc += (cl((vt - H.v) * 2, -1, .9) - H.acc) * Math.min(1, dt * 5); H.v = Math.max(0, H.v + H.acc * dt); H.x += fx * H.v * dt; H.z += fz * H.v * dt; H.slip = taut ? 3 * sm(5, 0, a.d) : .4; if (taut && a.d < 5 && Math.random() < dt * 26) spray(H, .55, 1);
+        if (taut) { const v = Math.max(0, H.v + (g - 6.3) * 2.2); c.acc = (v - c.v) / Math.max(dt, .01) * .2; c.v = v; c.x += fx * v * dt; c.z += fz * v * dt; a.d += v * dt; c.sink = a.s0 * (1 - sm(.2, 5, a.d)); c.slip = 2.2 * sm(4, 0, a.d); if (a.d < 4 && Math.random() < dt * 16) spray(c, .4, 1); } else { c.v *= Math.exp(-dt * 2.4); if (a.d > 2) { c.x += fx * c.v * dt; c.z += fz * c.v * dt; } }
+        wire.show(A, hookP(c, 1, B), 6.35, 1); if (a.d > 12.5 && H.v < .06) { H.v = c.v = H.acc = c.acc = 0; H.slip = c.slip = 0; a.ph = 4; a.h = 0; c.sink = 0; } }
+      else { a.h += dt; if (a.h < 1) wire.show(hookP(H, 0, A), hookP(c, 1, B), 6.4, 1 - sm(.2, .9, a.h)); else { wire.hide(); if (!a.out) { a.out = 1; sync(c); home(c); const p = L(50, 0); H.pt = path(Array.from({ length: 20 }, (_, k) => [H.x + (p[0] - H.x) * k / 19, H.z + (p[1] - H.z) * k / 19]), 9, 6); try { sfx('horn'); } catch (e) { } } follow(H, dt); } if (a.h > 3.1) return true; }
+      return a.t > 45;
+    },
+    /* تغرّز بالدرب: تطيح سرعتها في رمل ناعم وتحفر */
+    bog(c, a, dt) { if (a.t === 0) { a.s = sinkOf(R.state.teams[c.slot] || {}); sfx('stuck'); } a.t += dt; c.slip = 20 * sm(0, .4, a.t) * sm(2.4, 1.7, a.t); c.sinkT = a.s * sm(0, 1.8, a.t); if (c.slip > 5) spray(c, .8, 2); return a.t > 2.7; }
+  };
+  const endTow = a => { const H = R.cars[a.by]; if (H && H.help === a) { H.help = null; H.fz = 0; put(H, a.back); H.slip = 0; } wire.hide(); };
+  /* الواير مع السبير المدفون قدام السيارة */
+  function winchAt(c) { const [fx, fz] = fwd(c), d = c.obj.userData.front + 11.5, x = c.x + fx * d, z = c.z + fz * d; return new THREE.Vector3(x, height(x, z) + .22, z); }
+  function winch(c, slack, w) { w = w || winchAt(c); hookP(c, 1, B); wire.show(w, B, w.distanceTo(B) * (1 + slack * .1), 1, w, c.yaw); }
+
+  /* ===== كل تغيّر بحالة اللعبة يتحوّل لمشاهد بالترتيب ===== */
+  const scene = k => k !== 'go' && k !== 'fx' && k !== 'warp';
+  D.sync = (S, first) => {
+    const T = S.teams; G.batch++; let led = false;
+    T.forEach((tm, i) => {
+      const c = R.cars[i]; if (first || c.fresh) { c.fresh = 0; place(c, i, tm); c.stk = tm.stuck; c.lost = tm.lost || 0; c.ex = tm.ex || 0; c.fxn = (tm.fx && tm.fx.n) || 0; return; }
+      const fx = tm.fx && tm.fx.n !== c.fxn ? tm.fx : null, was = c.stk; c.fxn = (tm.fx && tm.fx.n) || 0;
+      if (was === 'sand' && tm.stuck === 'rope') { add(c, { k: 'air' }); sfx('rope'); }
+      if (was && tm.stuck && (tm.ex || 0) > c.ex) add(c, { k: 'dig' }); else if (was === 'sand' && tm.stuck && (tm.lost || 0) > c.lost) add(c, { k: 'spin' });
+      if (was && !tm.stuck) { const by = fx && fx.k === 'free' && fx.by !== i && R.cars[fx.by] ? fx.by : -1; add(c, by >= 0 ? { k: 'tow', by } : { k: 'self' }); if (by >= 0) R.cars[by].wait = c; }
+      c.lost = tm.lost || 0; c.ex = tm.ex || 0;
+      const win = S.mode === 'end' && S.win === i && tm.frac >= .999;
+      if (tm.frac > c.tf + 1e-6 || (win && !c.fin && c.tf >= .999 && !c.todo.some(a => a.k === 'go'))) { const a = c.todo.find(q => q.k === 'go' && q !== c.todo[0]) || (c.todo[0] && c.todo[0].k === 'go' && c.todo[0].on ? c.todo[0] : add(c, { k: 'go' })); a.f0 = a.on ? c.df : a.f0 == null ? c.tf : a.f0; a.f = tm.frac; a.win = win; a.cut = tm.cut && S.fork; a.bog = !was && !!tm.stuck; a.b = G.batch; a.on = false; if (S.last === i || !led) { G.next = i; led = true; } }
+      else if (tm.frac < c.tf - 1e-6) add(c, { k: 'warp', f: tm.frac, st: fx && fx.k === 'storm' });
+      else if (!was && tm.stuck) add(c, { k: 'bog' });
+      if (fx) add(c, { k: 'fx', fx }); c.tf = tm.frac; c.stk = tm.stuck;
+      if (tm.fx === undefined && tm.frac === 0 && c.df > .01) { place(c, i, tm); }
+    });
+    /* لو تراكمت المشاهد لأن المقدم سابقها: نختصر القديم */
+    const n = R.cars.reduce((m, c) => m + c.todo.filter(a => scene(a.k)).length, 0); if (n > 4) R.cars.forEach((c, i) => { if (G.busy && G.busy.c === c) return; if (c.todo.some(a => scene(a.k))) { const f = c.todo.filter(a => a.k === 'fx'); place(c, i, T[i]); f.forEach(a => add(c, a)); } });
+  };
+  D.reset = () => { if (G.busy && G.busy.a.k === 'tow') endTow(G.busy.a); G.busy = null; G.lead = -1; wire.hide(); R.cars.forEach(c => { c.todo = []; c.pt = null; c.help = null; c.wait = null; c.v = c.slip = 0; }); };
+  D.finish = i => { const c = R.cars[i], tm = R.state.teams[i]; if (c && tm) { place(c, i, tm); c.fin = Math.max(c.fin || 0, .5); } };
+  function go(c, i, a, dt) {
+    if (!a.on) {
+      a.on = true; sync(c); let T; if (a.win) T = { s: TL + 15, o: 0 }; else { T = LN.rest(i, a.f * TL, c.s + 5, other(i)); if (a.bog) T = { s: Math.max(c.s + 5, T.s - 12), o: T.o }; } if (T.s < c.s + 3) T.s = c.s + 3;
+      const m = T.s - c.s, P = lanePath(c, i, T, a.cut); c.pt = path(P, cl(m / 7.5, 6.5, 19), a.bog ? 4.5 : 0); if (a.win) for (let k = 0; k < c.pt.V.length; k++) c.pt.V[k] = Math.min(c.pt.V[k], c.pt.S[k] > c.pt.L - 40 ? 6.5 : 99); a.T = T; psi(c, 15); if (c.v < .5) sfx('go');
+    }
+    const done = follow(c, dt), k = cl(c.pt.d / c.pt.L, 0, 1); c.df = a.f0 + (a.f - a.f0) * (a.win ? Math.min(1, c.pt.d / Math.max(1, c.pt.L - 15)) : k); if (a.win) c.fin = cl((c.pt.d - c.pt.L + 14) / 14, 0, 1);
+    if (done) { c.df = a.f; c.s = a.T.s; sync(c); home(c); c.pt = null; if (a.bog) c.todo.splice(1, 0, { k: 'bog' }); return true; } return false;
+  }
+  D.step = dt => {
+    const S = R.state, T = S.teams;
+    R.cars.forEach((c, i) => {
+      const tm = T[i]; if (!tm) return; c.slip = (c.slip || 0) * Math.exp(-dt * 5); c.rock = (c.rock || 0) * Math.exp(-dt * 6); if (c.help) return;
+      const a = c.todo[0]; if (a && a.t == null) a.t = 0;
+      if (!a) { c.v = 0; c.acc *= Math.exp(-dt * 6); c.lat = 0; c.st *= Math.exp(-dt * .5); c.sinkT = tm.stuck ? sinkOf(tm) : 0; c.sink += (c.sinkT - c.sink) * Math.min(1, dt * 1.4); if (tm.stuck === 'rope' && (!G.busy) && R.star() === i && R.camOn(i)) winch(c, .5); return; }
+      if (c.wait) { /* تنتظر لين تخلص فزعتها ثم تمشي مشيتها */ if (c.wait.todo.some(q => q.k === 'tow')) return; c.wait = null; }
+      if (scene(a.k)) {
+        if (G.busy && G.busy.a !== a) return; if (!G.busy) { G.busy = { a, c, i, w: 0 }; }
+        if (a.t === 0) { G.busy.w += dt; if (!R.camOn(i) && G.busy.w < 2.5) return; } if (a.k !== 'tow' && a.k !== 'self') { c.sinkT = tm.stuck ? sinkOf(tm) : 0; c.sink += (c.sinkT - c.sink) * Math.min(1, dt * 1.1); }
+        if (SC[a.k](c, a, dt)) { if (a.k === 'tow') { G.ret = a; } else if (a.k !== 'air') wire.hide(); c.todo.shift(); G.busy = null; G.hold = R.t + .5; say(null); }
+      } else if (a.k === 'go') { if (G.next === i) { G.lead = i; G.next = -1; } if (go(c, i, a, dt)) { c.todo.shift(); if (G.lead === i && !c.todo.length) { G.lead = -1; G.last = i; G.hold = R.t + (S.mode === 'end' ? 4 : 1.8); } } }
+      else if (a.k === 'warp') { /* العاصفة تغطي كل شي، ونلقى السيارة رجعت ورا */ if (a.t === 0 && a.st) R.stormT = Math.max(R.stormT, 6); a.t += dt; if (a.t > (a.st ? 1.7 : 0)) { const q = LN.rest(i, a.f * TL, 0, other(i)); if (a.f <= .0005) put(c, LN.start(i)); else put(c, q); c.df = a.f; c.sink = tm.stuck ? sinkOf(tm) : 0; c.todo.shift(); } }
+      else { c.todo.shift(); c.fxq = a.fx; }
+    });
+    /* السيارة اللي فزعت ترجع مكانها بعد ما تطلع من الصورة */
+    if (G.ret) { const a = G.ret, H = R.cars[a.by]; a.r = (a.r || 0) + dt; if (H && H.help === a) { if (a.r < 3.5) follow(H, dt); if (a.r > 1.2 && (!R.inView(H.x, H.z) || a.r > 4) || R.camCut) { endTow(a); G.ret = null; } } else G.ret = null; }
+  };
+  /* مين نتابعه الحين: مشهد شغال، أو السيارة اللي تمشي، وإلا صاحب الدور (-1) */
+  D.star = () => { if (G.busy) return G.busy.i; if (G.lead >= 0 && R.cars[G.lead]) return G.lead; if (R.t < (G.hold || 0) && G.last != null && R.cars[G.last]) return G.last; return -1; };
+  D.scene = () => G.busy && G.busy.a.t > 0 || G.busy ? { k: G.busy.a.k, i: G.busy.i, by: G.busy.a.by, a: G.busy.a } : null;
+  D.G = G; D.put = put; D.wire = wire; return D;
+}

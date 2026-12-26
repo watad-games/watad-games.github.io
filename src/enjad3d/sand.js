@@ -25,22 +25,30 @@ function nafud(x, z) {
   return duneH(x, z) + prof * 17 * m;
 }
 
+/* ضجيج ناعم يتكرر كل ٦٤ وحدة، محفوظ كصورة عشان الرمل ما يحسبه لكل نقطة بالشاشة */
+let _nz; function noiseTex() {
+  if (_nz) return _nz; const N = 256, d = new Uint8Array(N * N * 4), L = 64; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const X = x / 4, Y = y / 4, i = Math.floor(X), j = Math.floor(Y), f = X - i, g = Y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g), h = (a, b) => hash(a % L + 7, b % L + 3), a = h(i, j), b = h(i + 1, j), c = h(i, j + 1), e = h(i + 1, j + 1), k = (y * N + x) * 4; d[k] = d[k + 1] = d[k + 2] = 255 * (a + (b - a) * u + (c - a) * v + (a - b - c + e) * u * v); d[k + 3] = 255; }
+  _nz = new THREE.DataTexture(d, N, N); _nz.wrapS = _nz.wrapT = THREE.RepeatWrapping; _nz.magFilter = THREE.LinearFilter; _nz.minFilter = THREE.LinearMipmapLinearFilter; _nz.generateMipmaps = true; _nz.needsUpdate = true; return _nz;
+}
 /* رمل النفود: وجه الانهيار أنعم وأغمق، حبيبات تلمع قريب من الكاميرا، وخيوط رمل تزحف مع الريح */
-function nafudShader(mat, SU) {
+function nafudShader(mat, SU, lite) {
+  mat.customProgramCacheKey = () => 'nafud' + (lite ? 1 : 0);
   mat.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, SU);
+    Object.assign(sh.uniforms, SU, { uNz: { value: noiseTex() } });
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP=position;vWN=normal;');
+    /* الخفيف للأجهزة الضعيفة: بدون الخيوط الزاحفة واللمعة */
+    if (lite) { sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat sDist=length(vWP-cameraPosition);diffuseColor.rgb*=mix(vec3(1.),vec3(.96,.88,.8),smoothstep(.93,.85,normalize(vWN).y));').replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replace('vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;', 'vec3 mapN=texture2D(normalMap,vNormalMapUv).xyz*2.-1.;mapN.xy*=mix(.9,.2,smoothstep(14.,120.,sDist));')); return; }
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vWP;varying vec3 vWN;uniform float uT,uWind,uGl;
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float n21(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}`)
+uniform sampler2D uNz;float n21(vec2 p){return texture2D(uNz,p*.015625).r;}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
 float sDist=length(vWP-cameraPosition),slip=smoothstep(.93,.85,normalize(vWN).y);
 vec2 wq=vec2(dot(vWP.xz,vec2(${WIND[0]},${WIND[1]})),dot(vWP.xz,vec2(${-WIND[1]},${WIND[0]})));
 diffuseColor.rgb*=mix(vec3(1.),vec3(.96,.88,.8),slip);
 diffuseColor.rgb*=.94+.12*n21(vWP.xz*.8)*smoothstep(160.,20.,sDist)+.05*h21(floor(vWP.xz*28.))*smoothstep(16.,4.,sDist);
-float snake=smoothstep(.6,.88,n21(vec2(wq.x*.16-uT*1.5,wq.y*1.1+n21(wq*.12+uT*.12)*3.)))*n21(vec2(wq.x*.03-uT*.35,wq.y*.05));
-diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.72,.46),snake*.28*uWind*smoothstep(110.,12.,sDist)*(1.-slip));`)
+if(sDist<110.&&uWind>.01){float snake=smoothstep(.6,.88,n21(vec2(wq.x*.16-uT*1.5,wq.y*1.1+n21(wq*.12+uT*.12)*3.)))*n21(vec2(wq.x*.03-uT*.35,wq.y*.05));
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.72,.46),snake*.28*uWind*smoothstep(110.,12.,sDist)*(1.-slip));}`)
       .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replace('vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;', `vec3 mapN=texture2D(normalMap,vNormalMapUv).xyz*2.-1.;vec3 mapB=texture2D(normalMap,vNormalMapUv.yx*.137+.31).xyz*2.-1.;
 mapN.xy=(mapN.xy*mix(.45,1.15,n21(vWP.xz*.07))+mapB.xy*.8)*(1.-slip*.85)*mix(1.,.3,smoothstep(18.,170.,sDist));`))
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>

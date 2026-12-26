@@ -1928,7 +1928,10 @@ function njAct(a,el,v,t){var x=G.nj;if(a==="njmute"){if(window.NJ3D)NJ3D.mute();
  else if(a==="njskip"){x.st="pick";x.q=null;x.log="⏭️ "+tname(x.turn)+" عدّت دورها";njNextTurn();}
  else if(a==="njshop"){x.shop=v;}else if(a==="njshx"){x.shop=-1;}
  else if(a==="njbuy"){njBuy(x.shop,el.dataset.k);}
- else if(a==="njbon"){L.njb=!L.njb;render();return "local";}
+ else if(a==="njbon"){L.njb=!L.njb;L.njset=false;render();return "local";}
+ else if(a==="njset"){L.njset=!L.njset;L.njb=false;render();return "local";}
+ else if(a==="njvs"){if(window.NJ3D&&NJ3D.vol){NJ3D.vol("all",NJ3D.vol().all+v);NJ3D.sfx("ok");}render();return "local";}
+ else if(a==="njql"||a==="njcd"){if(window.NJ3D&&NJ3D.vol){if(a==="njql")NJ3D.quality(el.dataset.k);else NJ3D.camDist(el.dataset.k);NJ3D.sfx("tick");}render();return "local";}
  else if(a==="njren"){L.njren=L.njren===njCarOf(x.gt||0).m?null:njCarOf(x.gt||0).m;render();setTimeout(function(){var i=app.querySelector('[data-njrn]');if(i){i.focus();i.select();}},30);return "local";}
  else if(a==="njrens"||a==="njrenx"){if(!njCanRen())return "local";var mi=njCarOf(x.gt||0).m,inp=app.querySelector('[data-njrn]'),nv=a==="njrens"&&inp?String(inp.value).replace(/[<>]/g,"").trim().slice(0,24):"";G.njn=Object.assign({},G.njn||{});if(nv&&nv!==NJMODELS[mi].n)G.njn[mi]=nv;else delete G.njn[mi];try{localStorage.setItem(BR.sp+"njn",JSON.stringify(G.njn));}catch(e){}L.njren=null;}
  else if(a==="njfc"){L.njfc=!L.njfc;try{if(window.NJ3D&&NJ3D.freeCam)NJ3D.freeCam(L.njfc);}catch(e){}render();return "local";}
@@ -2053,7 +2056,7 @@ function njMap(){var x=G.nj,g=x.goal||300,tf=x.st==="end"&&x.win>=0?x.win:x.turn
 var G3A=[];(function(){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{var W=class extends C{constructor(o){super(o);G3A.push(this);}};if(window.AudioContext)window.AudioContext=W;else window.webkitAudioContext=W;var r0=C.prototype.resume;C.prototype.resume=function(){if(G3A.indexOf(this)>=0&&this!==AC&&!g3On())return Promise.resolve();return r0.apply(this,arguments);};}catch(e){}})();
 function g3On(){return [].some.call(document.querySelectorAll("#nj3d,#md3d,#rh3d,#lk3d"),function(h){return h.style.display!=="none";});}
 function g3Sync(){var on=g3On();G3A.forEach(function(c){if(c===AC)return;try{if(!on&&c.state==="running")c.suspend();else if(on&&c.state==="suspended"&&!document.hidden)c.resume();}catch(e){}});}
-var NJL=null,NJTH={};
+var NJL=null;
 function njGL(){if(njGL.v==null){try{var c=document.createElement("canvas");njGL.v=!!(c.getContext("webgl2")||c.getContext("webgl"));}catch(e){njGL.v=false;}}return njGL.v;}
 function njFSon(){return G.v==="nj"&&!REMOTE&&!window.WOFFILE&&njGL()&&!L.nj2d;}
 function njState(){var x=G.nj,on=x.on&&x.tm&&x.tm.length===G.teams.length;
@@ -2068,11 +2071,25 @@ function njSync(shown){
  if(!host){host=document.createElement("div");host.id="nj3d";document.body.insertBefore(host,document.body.firstChild);}
  host.style.display="";
  if(!window.NJ3D){if(!NJL){NJL=document.createElement("script");NJL.src="enjad3d.js";NJL.onload=function(){render();};NJL.onerror=function(){njGL.v=false;render();};document.head.appendChild(NJL);}return;}
- try{NJ3D.mount(host);NJ3D.setState(njState());if(NJ3D.freeCam)NJ3D.freeCam(!!L.njfc);if(!window.__njPre){window.__njPre=1;NJ3D.preload();}}catch(e){njGL.v=false;render();}
+ try{NJ3D.mount(host);NJ3D.setState(njState());if(NJ3D.freeCam)NJ3D.freeCam(!!L.njfc);}catch(e){njGL.v=false;render();}
 }
 window.addEventListener("njmodels",function(){try{if(G.v==="nj"&&G.nj.st==="garage"){APPH=null;render();}}catch(e){}});
-function njThumb(mi,pi){var fx=(NJMODELS[mi]||{}).p,k=mi+"_"+(fx?"f":pi);if(NJTH[k])return NJTH[k];if(!window.NJ3D)return "";try{NJTH[k]=NJ3D.thumb(mi,(fx||NJPAINT[pi])[1],360,210);}catch(e){NJTH[k]="";}return NJTH[k];}
-function njFsTop(sub){return '<div class="njh-top"><div class="njh-brand"><b>إنجاد</b><span>'+sub+'</span></div><div class="sp"></div>'+(!L.tv&&!REMOTE&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱<i class="njtx"> تحكم من الجوال</i></button>':'')+'<button class="njb ghost" data-a="njmute" title="الصوت">'+(window.NJ3D&&NJ3D.muted&&NJ3D.muted()?'🔇':'🔊')+'</button><button class="njb ghost" data-a="nj2d" title="عرض مبسّط">🗺️<i class="njtx"> عرض مبسّط</i></button><button class="njb ghost" data-a="home">✕<i class="njtx"> خروج</i></button></div>';}
+/* كرت الشاشة علّق وما رجع: ننتقل للعرض المبسّط بدل ما تجمد اللعبة */
+window.addEventListener("njlost",function(){if(G.v!=="nj")return;njGL.v=false;try{toast("كرت الشاشة تعب، فحوّلناكم للعرض المبسّط. اللعبة مثل ما هي");}catch(e){}render();});
+/* صور السيارات جاهزة وخفيفة، والسيارة نفسها تتحمّل لما يختارونها بس */
+function njThumb(mi){return window.NJ3D&&NJ3D.ids&&NJ3D.ids[mi]?"enjad-cars/t-"+NJ3D.ids[mi]+".webp":"";}
+/* لوحة الصوت والعرض: مستوى كل صوت على كيفهم، وخفة الرسم، وبُعد الكاميرا. تنحفظ بالجهاز */
+function njSnd(){return window.NJ3D&&NJ3D.muted&&NJ3D.muted()?"🔇":"🔊";}
+function njSetH(){if(!L.njset||!window.NJ3D||!NJ3D.vol)return "";var v=NJ3D.vol(),mu=NJ3D.muted(),row=function(k,n,big){return '<label class="njvr'+(big?' big':'')+'"><span>'+n+'</span><input type="range" min="0" max="100" step="5" value="'+v[k]+'" data-njv="'+k+'" aria-label="'+n+'"><b>'+ar(v[k])+'</b></label>';},
+ ch=function(a,cur,l){return '<div class="njvc">'+l.map(function(o){return '<button class="njb sm'+(cur===o[0]?' on':'')+'" data-a="'+a+'" data-k="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div>';};
+ return '<div class="njh-bon njset"><div class="njh-bonh"><b>🔊 الصوت والعرض</b><button class="njb ghost sm" data-a="njset">إغلاق</button></div>'
+ +'<div class="njvm"><button class="njb" data-a="njvs" data-v="-10" aria-label="قصّر الصوت">➖</button>'+row("all","الصوت كله",1)+'<button class="njb" data-a="njvs" data-v="10" aria-label="طوّل الصوت">➕</button></div><button class="njb sm'+(mu?' on':'')+'" data-a="njmute">'+(mu?'🔇 الصوت مكتوم، اضغط يرجع':'🔇 اكتم الصوت')+'</button>'
+ +row("car","🚙 السيارة")+row("env","🌬️ البر والمطر")+row("fx","🛎️ المؤثرات")
+ +'<small>خفة الرسم (لو الجهاز ثقيل اختاروا خفيف)</small>'+ch("njql",NJ3D.quality(),[["auto","تلقائي"],["lo","خفيف"],["mid","متوسط"],["hi","عالي"]])
+ +'<small>بُعد الكاميرا</small>'+ch("njcd",NJ3D.camDist(),[["near","قريبة"],["mid","وسط"],["far","بعيدة"]])+'</div>';}
+document.addEventListener("input",function(e){var t=e.target,k=t&&t.dataset&&t.dataset.njv;if(!k||!window.NJ3D)return;var m=NJ3D.muted();NJ3D.vol(k,+t.value);var b=t.parentNode.querySelector("b");if(b)b.textContent=ar(+t.value);if(m!==NJ3D.muted())render();});
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.njv&&t.dataset.njv!=="env"&&window.NJ3D)NJ3D.sfx("ok");});
+function njFsTop(sub){return '<div class="njh-top"><div class="njh-brand"><b>إنجاد</b><span>'+sub+'</span></div><div class="sp"></div>'+(!L.tv&&!REMOTE&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱<i class="njtx"> تحكم من الجوال</i></button>':'')+'<button class="njb ghost" data-a="njset" title="الصوت والعرض">'+njSnd()+'<i class="njtx"> الصوت</i></button><button class="njb ghost" data-a="nj2d" title="عرض مبسّط">🗺️<i class="njtx"> عرض مبسّط</i></button><button class="njb ghost" data-a="home">✕<i class="njtx"> خروج</i></button></div>';}
 function vNJFS(){
  var x=G.nj,on=x.on&&x.tm&&x.tm.length===G.teams.length,h='<div class="njh nji'+(on&&x.st!=="garage"?' bcx lst':'')+'">';
  if(!window.NJ3D)h+='<div class="njh-load"><div class="njspin"></div><b>نجهّز لكم البر…</b><span>أول مرة ياخذ ثواني</span></div>';
@@ -2082,7 +2099,7 @@ function vNJFS(){
   h+='<div class="njh-goal"><span>طول الطريق</span>'+[[150,"قصير · ١٥٠ كلم"],[300,"كامل · ٣٠٠ كلم"]].map(function(o){return '<button class="njb'+((x.goal||300)===o[0]?' on':'')+'" data-a="njgoal" data-v="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div>';
   h+='<div class="njopts">'+NJOPT.map(function(o,i){var on=njOpt(o[0]);return '<button class="njopt'+(on?' on':'')+'" aria-pressed="'+on+'" data-a="njopt" data-v="'+i+'"><i>'+o[1]+'</i><span><b>'+o[2]+'</b><small>'+o[3]+'</small></span><em>'+(on?'✓':'')+'</em></button>';}).join('')+'</div>';
   h+='<div class="njh-tlabel">يختار المقدم الصعوبة ويقرأ السؤال، والكل يتابع على الشاشة</div><button class="njb big go" data-a="njgo">🚙 للكراج: اختاروا سياراتكم</button></div>';
-  return h+'</div>';}
+  return h+njSetH()+'</div>';}
  if(x.st==="garage"){var gt=x.gt||0,car=njCarOf(gt);
   h+=njFsTop("الكراج: اختيار السيارات");
   h+='<div class="njg-teams">'+G.teams.map(function(_,t){var c=njCarOf(t);return '<button class="njg-tm'+(t===gt?' on':'')+'" style="--c:'+COL[t%8]+'" data-a="njgt" data-v="'+t+'"><i style="background:'+njPt(c)[1]+'"></i><b>'+esc(tname(t))+'</b><small>'+njNm(c.m)+'</small></button>';}).join('')+'</div>';
@@ -2091,7 +2108,7 @@ function vNJFS(){
   if(njCanRen()){var rn=L.njren===car.m;h+='<div class="njg-ren">'+(rn?'<input data-njrn="1" data-keep maxlength="24" value="'+esc(njNm(car.m))+'" placeholder="اسم السيارة"><button class="njb sm go" data-a="njrens">حفظ</button>'+(G.njn&&G.njn[car.m]?'<button class="njb ghost sm" data-a="njrenx">الاسم الأصلي</button>':'')+'<button class="njb ghost sm" data-a="njren">إلغاء</button>':'<button class="njb ghost sm" data-a="njren">✏️ غيّر اسم «'+esc(njNm(car.m))+'»</button><small>يظهر لك أنت بس</small>')+'</div>';}
   h+='<div class="njg-paint"><span>اللون: <b>'+njPt(car)[0]+'</b></span><div>'+(NJMODELS[car.m].p?'<i class="njg-sw on" style="--p:'+njPt(car)[1]+'"></i>':NJPAINT.map(function(pp,pi){var tk=njTaken(gt,car.m,pi);return '<button class="njg-sw'+(car.p===pi?' on':'')+(tk?' tk':'')+'" style="--p:'+pp[1]+'" data-a="njpaint" data-v="'+pi+'" title="'+pp[0]+(tk?' (مأخوذ)':'')+'" '+(tk?'disabled':'')+'></button>';}).join(''))+'</div><small class="muted">'+(NJMODELS[car.m].p?'هذي السيارة لونها ثابت':'تقدر أسرتين تاخذ نفس السيارة بس بلون مختلف')+'</small></div>';
   h+='<div class="njg-nav">'+(gt>0?'<button class="njb" data-a="njprev">→ السابق</button>':'')+'<button class="njb go" data-a="njnext">'+(gt<G.teams.length-1?'التالي: '+esc(tname(gt+1))+' ←':'🚙 دوّروا طريق العودة')+'</button>'+(gt<G.teams.length-1?'<button class="njb ghost" data-a="njrace">⏩ انطلقوا الحين</button>':'')+'</div></div>';
-  return h+'</div>';}
+  return h+njSetH()+'</div>';}
  /* السباق */
  var dayN=(x.n%NJRPD)+1;
  h+='<div class="njh-top"><div class="njh-brand"><b>إنجاد</b><span><i class="hjlive"></i>'+ar(x.goal||300)+' كلم للنجاة</span></div><div class="njh-clock '+(x.night?'night':x.rain?'wet':'day')+'"><i>'+(x.night?'🌙':x.rain?'⛈️':'☀️')+'</i><b>اليوم '+ar(x.day)+'</b><span>'+(x.night?'ليل':'الجولة '+ar(dayN)+' من '+ar(NJRPD))+'</span></div><div class="sp"></div>'+(!L.tv&&!REMOTE&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱<i class="njtx"> تحكم من الجوال</i></button>':'')+'<button class="njb ghost" data-a="nj2d">🗺️<i class="njtx"> عرض مبسّط</i></button><button class="njb ghost" data-a="home">✕<i class="njtx"> خروج</i></button></div>';
@@ -2107,8 +2124,9 @@ function vNJFS(){
  if(x.st==="pick")h+='<div class="njh-turn"><div class="njh-who"><small>الدور على</small><b>'+emb(t)+esc(tname(t))+'</b>'+(njWhy(t)?'<span>'+njWhy(t)+'</span>':'')+'</div><div class="njh-lv"><div class="tvonly">المقدم يختار صعوبة السؤال…</div>'+[[200,"سهل"],[400,"متوسط"],[600,"صعب"]].map(function(o){var r=NJLV[o[0]];return '<button class="njb lv" data-a="njlv" data-v="'+o[0]+'"'+(njPickOff()?' disabled':'')+'><b>'+o[1]+'</b><small>⛽ '+ar(r[0])+' لتر · 💰 '+ar(r[1])+'</small></button>';}).join('')+'<button class="njb ghost sm" data-a="njskip">⏭️ عدّي</button></div>'+njActs("njb sm")+'</div>';
  else{var r=Q(x.q),rw=NJLV[x.lv];h+='<div class="njh-q"><div class="njh-qh"><b style="color:'+tc(c)+'">'+esc(tname(t))+'</b><span>'+(x.lv===600?'صعب':x.lv===400?'متوسط':'سهل')+'</span><span>⛽ '+ar(rw[0])+' لتر · 💰 '+ar(rw[1])+' ريال</span>'+njActChip()+genTimer()+'</div><h2>'+(r?esc(r[1]):'')+'</h2>'+qPicH(x.q,x.st==="rev")+''+(x.st==="rev"?'<div class="njh-ans">'+(r?esc(r[2]):'')+'</div>':(r?peekBox(esc(r[2])):''))+'<div class="njh-qa">'+(x.st==="q"?'<button class="njb go" data-a="njrv">👀 اعرض الجواب</button><button class="njb ghost sm" data-a="njchg">🔁 غيّر السؤال</button>':njRevB("njb ok","njb no",""))+'</div></div>';}
  h+='</div>';
- h+='<div class="njh-tools"><button class="njb tool" data-a="njmute">'+(window.NJ3D&&NJ3D.muted&&NJ3D.muted()?'🔇':'🔊')+'<span>الصوت</span></button><button class="njb tool" data-a="njshop" data-v="'+t+'">🛒<span>المتجر</span></button><button class="njb tool" data-a="njbon">🎁<span>نشاط</span></button><button class="njb tool'+(L.njfc?' on':'')+'" data-a="njfc">🎥<span>'+(L.njfc?'رجّعها':'كاميرا حرة')+'</span></button><button class="njb tool" data-a="njend">🏁<span>إنهاء</span></button></div>';
+ h+='<div class="njh-tools"><button class="njb tool'+(L.njset?' on':'')+'" data-a="njset">'+njSnd()+'<span>الصوت</span></button><button class="njb tool" data-a="njshop" data-v="'+t+'">🛒<span>المتجر</span></button><button class="njb tool" data-a="njbon">🎁<span>نشاط</span></button><button class="njb tool'+(L.njfc?' on':'')+'" data-a="njfc">🎥<span>'+(L.njfc?'رجّعها':'كاميرا حرة')+'</span></button><button class="njb tool" data-a="njend">🏁<span>إنهاء</span></button></div>';
  if(L.njfc)h+='<div class="njh-fch"><b>🎥 الكاميرا الحرة</b><span class="lg">اسحب عشان تلف · اسحب بإصبعين أو بالزر اليمين عشان تتنقل · القرصة أو عجلة الماوس للتقريب · الأسهم أو WASD للمشي</span><span class="sh">إصبع للف · إصبعين للتنقل والتقريب</span><button class="njb ghost sm" data-a="njfc">رجّع الكاميرا</button></div>';
+ h+=njSetH();
  if(L.njb)h+='<div class="njh-bon"><div class="njh-bonh"><b>🎁 مكافأة النشاط</b><button class="njb ghost sm" data-a="njbon">إغلاق</button></div>'+G.teams.map(function(_,t2){return x.tm[t2].out?'':'<div style="--c:'+COL[t2%8]+'"><b>'+esc(tname(t2))+'</b><button class="njb sm" data-a="njbf" data-v="'+t2+'">⛽ +٥ لتر</button><button class="njb sm" data-a="njbc" data-v="'+t2+'">💰 +٢٥</button></div>';}).join('')+'</div>';
  if(x.shop>=0)h+=njShopFS();
  return h+'</div>';}
