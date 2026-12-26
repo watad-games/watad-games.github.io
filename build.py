@@ -86,6 +86,8 @@ def qimages():
                     need.add(c[3].split(':')[1])
                 elif c[1] == 'N' and c[3].startswith('e:'):
                     need |= set('em-%s.webp' % e for e in c[3][2:].split(','))
+                elif c[1] == 'J':
+                    need |= set(e.split(':')[0] for e in c[3].split(','))
                 elif c[1] == 'F':
                     need |= set('flag-%s.svg' % e for e in c[2].split(',') if e != 'ussr')
     for f in need:
