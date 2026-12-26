@@ -3023,6 +3023,7 @@ html.njfs .rpov{pointer-events:auto;position:fixed}
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<script>window.WERRT=1;</script>
 <script>
 (function(){
 var SITE="watad",HOST="watad-games.github.io",REL="watad@20261226-2052",URLE="https://o4512668607905792.ingest.de.sentry.io/api/4512668610003024/envelope/?sentry_version=7&sentry_key=bead5ac1a41a3187cc1b27f98236a686",KEY="werr_"+SITE;
@@ -8774,5 +8775,12 @@ render();
 
 </script>
 <script async src="qcards.js?v=6030ed3f26"></script>
+<script>
+/* نسخة تجربة: أسماء مخترعة وخطأ مصطنع */
+setTimeout(function(){G.teams=[{n:"عبدالله التجريبي",s:0},{n:"Fahad Tajribi",s:0}];G.indiv=true;L.pname="سعد التجريبي";startGame("sj");render();},3000);
+function errTrial(){var who=G.teams[0].n+" "+G.teams[1].n;throw new Error("Cannot read score of player "+who+" room ABCD12");}
+function errTrial2(){return G.teams[9].score;}
+setTimeout(function(){errTrial();},6000);setTimeout(function(){errTrial2();},7000);
+</script>
 </body>
 </html>
