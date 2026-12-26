@@ -1694,13 +1694,14 @@ function vPlayerKA(){var k=G.ka;if(k.done){var lb=kaLB(),me=kaMe(),i=lb.map(func
  if(k.t&&hnow()>k.qAt+Math.round(k.t*(G.tmul||1))*1000+1500)return '<div class="card" style="text-align:center"><div style="font-size:3rem">⏰</div><h2>انتهى الوقت</h2><p class="muted">انتظر السؤال الجاي</p></div>';
  var r=Q(k.q);return '<div class="card" style="text-align:center"><b>'+(r?esc(r[1]):'')+'</b></div>'+optTiles(k.opts,-1,{btn:"kaa"});}
 
-/* ---------- رحلة القافلة ---------- */
+/* ---------- سباق الهجن (كانت رحلة القافلة، ومعرّفها يبقى journey) ---------- */
 var RHS={4:"gold",7:"boost",11:"gold",14:"boost",17:"gold"};
-/* إضافات القافلة: الأسواق والبضاعة، محطات المفاجأة، والطريقين. المقدم يقدر يطفّي أي وحدة قبل البداية */
-var RHOPT=[["trade","🧺","تجارة القوافل","كل جمل يشيل ٣ حمول، والأسواق أسعارها تتغير"],["sur","❓","مفاجآت الطريق","بئر، صرّة دراهم، سؤال زيادة، أو عاصفة"],["fork","🏜️","طريق الكثبان","الصح يزيد محطة، والخطأ يرجّع محطة"]];
+/* إضافات السباق: الأسواق والبضاعة، محطات المفاجأة، والطريقين. المقدم يقدر يطفّي أي وحدة قبل البداية */
+var RHOPT=[["trade","🧺","سوق الميدان","سيارة كل فريق تشيل ٣ حمول، والأسواق أسعارها تتغير"],["sur","❓","مفاجآت المضمار","موية باردة، هدية، سؤال زيادة، أو عجّة"],["fork","⚡","الاندفاع","الصح يزيد كيلو، والخطأ يرجّع كيلو"]];
 var RHG=[{i:"🌴",n:"تمر",p:[15,20,25],d:"سعره ثابت تقريبًا"},{i:"🌶️",n:"بهارات",p:[5,10,40,50],d:"يا رخيص يا غالي"},{i:"🧵",n:"قماش",p:[10,20,30,35],d:"وسط بينهم"}];
 var RHM=[5,10,15],RHQ=[3,8,12,16,18],RHLOAD=3,RHSKIN=20,RHOASIS=20;
-var RHSUR=[["well",3,"🪣","لقت بئر: ارتوى الجمل وتقدّم محطة"],["gold",3,"💰","لقت صرّة: ٢٠ درهم"],["more",3,"💬","معها سؤال زيادة بنفس الدور"],["storm",3,"🌪️","ضيّعتها عاصفة: رجعت محطة"]];
+var RHSUR=[["well",3,"🪣","جتها موية باردة: نشطت المطية وتقدّمت كيلو"],["gold",3,"💰","جتها هدية من إدارة الميدان: ٢٠ درهم"],["more",3,"💬","معها سؤال زيادة بنفس الدور"],["storm",3,"🌪️","غطّتها العجّة: رجعت كيلو"]];
+function rhKm(n){return n===1?"كيلو":n===2?"كيلوين":ar(n)+" كيلو";}
 function rhOpt(k){var o=G.rh.opt;return !o||o[k]!==false;}
 function rhSp(){var o=Object.assign({},RHS);if(rhOpt("trade"))RHM.forEach(function(i){o[i]="mkt";});if(rhOpt("sur"))RHQ.forEach(function(i){o[i]="sur";});return o;}
 /* بيانات كل فريق: البضاعة g، الحمول l، الدراهم c، القربة w، الطريق rt، الأسواق اللي مرّها mk */
@@ -1712,7 +1713,7 @@ function rhSur(t){var x=G.rh,m=rhTm(t),w=0,p,u;RHSUR.forEach(function(q){w+=q[1]
  for(var i=0;i<RHSUR.length;i++){u=RHSUR[i];p-=u[1];if(p<0)break;}
  if(u[0]==="well")x.pos[t]++;else if(u[0]==="more")x.again=1;
  else if(u[0]==="gold"){if(rhOpt("trade"))m.c+=20;else{x.gold[t]=1;rhNote(t,"gold","⭐","لقت نجمة: إجابتها الجاية مضاعفة");return;}}
- else if(m.w){m.w=0;rhNote(t,"skin","💧","جتها عاصفة وحمتها القربة");return;}else x.pos[t]=Math.max(0,x.pos[t]-1);
+ else if(m.w){m.w=0;rhNote(t,"skin","💧","جتها عجّة وحمتها القربة");return;}else x.pos[t]=Math.max(0,x.pos[t]-1);
  rhNote(t,u[0],u[2],u[3]);}
 /* الأسواق اللي مرّها الفريق بهالحركة، كل سوق مرة وحدة */
 function rhMkts(t,from){var x=G.rh,m=rhTm(t);if(!rhOpt("trade"))return;
@@ -1725,7 +1726,7 @@ function rhNext(){var x=G.rh,t=x.turn,m=rhTm(t);
 function rhWin(t){var x=G.rh,m=rhTm(t),mx=0;x.win=t;x.st="end";x.q=null;addPts(t,5);x.log="";x.evt="";x.tr=[];
  if(rhOpt("trade")){m.c+=m.l*RHOASIS;m.l=0;x.tm.forEach(function(o){mx=Math.max(mx,o.c);});
   if(mx>0)x.tm.forEach(function(o,k){if(o.c===mx){x.tr.push(k);addPts(k,3);}});}
- fxSet("conf");momentAdd(tname(t)+" وصل أول في رحلة القافلة","🐪");}
+ fxSet("conf");momentAdd(tname(t)+" وصل أول في سباق الهجن","🐪");}
 function rhMkt(a,v){var x=G.rh,t=x.turn,m=rhTm(t),k=x.mq[0],n;if(x.st!=="mkt"||k==null)return;
  if(a==="rhsell"){n=Math.min(m.l,v===9?m.l:1);if(n){m.l-=n;m.c+=n*rhPrice(k,t);m.fx={n:((m.fx&&m.fx.n)||0)+1,k:"sell",i:"💰"};}}
  else if(a==="rhskin"){if(!m.w&&m.c>=RHSKIN){m.c-=RHSKIN;m.w=1;m.fx={n:((m.fx&&m.fx.n)||0)+1,k:"skin",i:"💧"};}}
@@ -1733,56 +1734,56 @@ function rhMkt(a,v){var x=G.rh,t=x.turn,m=rhTm(t),k=x.mq[0],n;if(x.st!=="mkt"||k
 function rhDraw(lv){var x=G.rh,ids=allIds().filter(function(id){return qEff(id)===lv;});ids=preferFresh(ids);x.q=ids[Math.floor(Math.random()*ids.length)]||null;x.lv=lv;x.st="q";if(x.q)markSeen(qkey(x.q),x.q);}
 function rhAns(ok){var x=G.rh,t=x.turn,m=rhTm(t),cut=rhOpt("fork")&&m.rt===1,from=x.pos[t],steps=x.lv===600?3:x.lv===400?2:1,sp;if(x.st!=="rev")return;qsAdd(x.q,ok);x.log="";x.evt="";x.mq=[];x.again=0;
  if(ok){if(x.gold[t]){steps*=2;x.gold[t]=0;x.log="⭐ مضاعفة! ";}if(cut)steps++;
-  x.pos[t]=Math.min(x.len,from+steps);addPts(t,steps);x.log+=tname(t)+" تقدّم "+(steps===1?"محطة":steps===2?"محطتين":ar(steps)+" محطات");
+  x.pos[t]=Math.min(x.len,from+steps);addPts(t,steps);x.log+=tname(t)+" تقدّم "+rhKm(steps);
   sp=rhSp()[x.pos[t]];if(sp==="boost"){x.pos[t]=Math.min(x.len,x.pos[t]+2);x.log+=" · 🚀 دفعة +٢";}else if(sp==="gold"){x.gold[t]=1;x.log+=" · ⭐ إجابته الجاية مضاعفة";}else if(sp==="sur")rhSur(t);
   rhMkts(t,from);}
  else{fxSet("shake");x.log=tname(t)+" ما تقدّم";
-  if(cut&&from>0){if(m.w){m.w=0;rhNote(t,"skin","💧","تاهت بالكثبان وأنقذتها القربة");}else{x.pos[t]=from-1;rhNote(t,"storm","🏜️","تاهت بالكثبان: رجعت محطة");}}}
+  if(cut&&from>0){if(m.w){m.w=0;rhNote(t,"skin","💧","تعبت من الاندفاع وأنقذتها القربة");}else{x.pos[t]=from-1;rhNote(t,"storm","💨","تعبت من الاندفاع: رجعت كيلو");}}}
  rhNext();}
 function rhMap(){var x=G.rh,W=340,cols=7,pts=[],SP=rhSp();for(var i=0;i<=x.len;i++){var row=Math.floor(i/cols),c=i%cols,cx=row%2?(cols-1-c):c;pts.push([22+cx*49,26+row*54]);}
  var path=pts.map(function(p,i){return (i?'L':'M')+p[0]+' '+p[1];}).join(' '),H=26+Math.floor(x.len/cols)*54+30;
  var s='<svg class="rhmap" viewBox="0 -10 '+W+' '+(H+10)+'"><path d="'+path+'" fill="none" stroke="#c98a4b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="#ffe9b8" stroke-width="3" stroke-dasharray="6 7"/>';
- pts.forEach(function(p,i){var sp=SP[i],end=i===0||i===x.len;s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(end?15:11)+'" fill="'+(end?'#1f9d74':sp==="gold"?'#fbc52b':sp==="boost"?'#2cc9d0':sp==="mkt"?'#f08a5b':sp==="sur"?'#c9b6f5':'#fff')+'" stroke="#17121b" stroke-width="2.5"/><text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle" font-size="'+(end||sp?11:9)+'" font-weight="900" fill="#17121b">'+(i===0?'🐪':i===x.len?'🏁':sp==="gold"?'⭐':sp==="boost"?'🚀':sp==="mkt"?'🧺':sp==="sur"?'؟':ar(i))+'</text>';});
+ pts.forEach(function(p,i){var sp=SP[i],end=i===0||i===x.len;s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(end?15:11)+'" fill="'+(end?'#1f9d74':sp==="gold"?'#fbc52b':sp==="boost"?'#2cc9d0':sp==="mkt"?'#f08a5b':sp==="sur"?'#c9b6f5':'#fff')+'" stroke="#17121b" stroke-width="2.5"/><text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle" font-size="'+(end||sp?11:9)+'" font-weight="900" fill="#17121b">'+(i===0?'🚦':i===x.len?'🏁':sp==="gold"?'⭐':sp==="boost"?'🚀':sp==="mkt"?'🧺':sp==="sur"?'؟':ar(i))+'</text>';});
  var at={};G.teams.forEach(function(_,t){var i=x.pos[t]||0,n=at[i]=(at[i]||0)+1,p=pts[i],dx=((n-1)%3)*12-12,dy=-22-Math.floor((n-1)/3)*12;s+='<g transform="translate('+(p[0]+dx)+' '+(p[1]+dy)+')"><circle r="9" fill="'+COL[t%8]+'" stroke="#17121b" stroke-width="2.5"/><text y="4" text-anchor="middle" font-size="10" font-weight="900" fill="#17121b">'+ar(t+1)+'</text></g>';});
  return s+'</svg>';}
 /* أدوات مشتركة بين الشاشة الكاملة والعرض المبسّط والجوال */
 function rhBag(t){var m=rhTm(t);return rhOpt("trade")?RHG[m.g].i+ar(m.l)+'\u00a0\u00a0💰'+ar(m.c)+(m.w?'\u00a0\u00a0💧':''):'';}
 function rhActs(b){var x=G.rh,t=x.turn,m=rhTm(t),h='';
  if(rhOpt("trade")&&!x.pos[t]&&m.l===RHLOAD&&!m.c)h+='<span class="njseg rhgs"><small>بضاعتكم:</small>'+RHG.map(function(g,i){return '<button class="'+b+(m.g===i?' on':'')+'" data-a="rhgood" data-v="'+i+'" title="'+g.d+'">'+g.i+' '+g.n+'</button>';}).join('')+'</span>';
- if(rhOpt("fork"))h+='<span class="njseg"><button class="'+b+(m.rt===1?'':' on')+'" data-a="rhrt" data-v="0">🌴 طريق الآبار</button><button class="'+b+(m.rt===1?' on':'')+'" data-a="rhrt" data-v="1" title="الصح يزيد محطة، والخطأ يرجّع محطة">🏜️ الكثبان: +١ أو −١</button></span>';
+ if(rhOpt("fork"))h+='<span class="njseg"><button class="'+b+(m.rt===1?'':' on')+'" data-a="rhrt" data-v="0">🐪 ركض ثابت</button><button class="'+b+(m.rt===1?' on':'')+'" data-a="rhrt" data-v="1" title="الصح يزيد كيلو، والخطأ يرجّع كيلو">⚡ اندفاع: +١ أو −١</button></span>';
  return h?'<div class="njacts">'+h+'</div>':'';}
 function rhMktH(b,go){var x=G.rh,t=x.turn,m=rhTm(t),k=x.mq[0]||0,p=rhPrice(k,t),g=RHG[m.g];
- return '<div class="rhmk"><div class="rhmk-p"><i>'+g.i+'</i><span>سعر حمل ال'+g.n+' هنا<b>'+ar(p)+' درهم</b></span></div><p>'+(m.l?'معكم '+(m.l===1?'حمل واحد':m.l===2?'حملين':ar(m.l)+' حمول')+(m.c?' و'+ar(m.c)+' درهم':'')+'. '+(k<2?'يمكن السوق الجاي أغلى أو أرخص':'هذا آخر سوق قبل الواحة'):'بعتوا بضاعتكم، ومعكم '+ar(m.c)+' درهم')+'</p><div class="njacts">'+
+ return '<div class="rhmk"><div class="rhmk-p"><i>'+g.i+'</i><span>سعر حمل ال'+g.n+' هنا<b>'+ar(p)+' درهم</b></span></div><p>'+(m.l?'معكم '+(m.l===1?'حمل واحد':m.l===2?'حملين':ar(m.l)+' حمول')+(m.c?' و'+ar(m.c)+' درهم':'')+'. '+(k<2?'يمكن السوق الجاي أغلى أو أرخص':'هذا آخر سوق قبل خط النهاية'):'بعتوا بضاعتكم، ومعكم '+ar(m.c)+' درهم')+'</p><div class="njacts">'+
   (m.l?'<button class="'+b+'" data-a="rhsell" data-v="1">بيعوا حمل بـ'+ar(p)+'</button>'+(m.l>1?'<button class="'+b+'" data-a="rhsell" data-v="9">بيعوا الكل بـ'+ar(p*m.l)+'</button>':''):'')+
-  (m.w?'<span class="njchip">💧 معكم قربة</span>':m.c>=RHSKIN?'<button class="'+b+'" data-a="rhskin" title="تحميكم من عاصفة أو رجعة وحدة">💧 قربة ماء بـ'+ar(RHSKIN)+'</button>':'')+
-  '<button class="'+go+'" data-a="rhmkd">كمّلوا الطريق ←</button></div></div>';}
+  (m.w?'<span class="njchip">💧 معكم قربة</span>':m.c>=RHSKIN?'<button class="'+b+'" data-a="rhskin" title="تحميكم من عجّة أو رجعة وحدة">💧 قربة ماء بـ'+ar(RHSKIN)+'</button>':'')+
+  '<button class="'+go+'" data-a="rhmkd">كمّلوا السباق ←</button></div></div>';}
 function rhEndH(){var x=G.rh,l=x.tr||[];return l.length?'<div class="rhtr">💰 أربح تاجر: <b>'+l.map(function(t){return esc(tname(t));}).join(' و')+'</b> بـ'+ar(rhTm(l[0]).c)+' درهم، ولهم +٣ نقاط</div>':'';}
-function rhBar(){var x=G.rh,SP=rhSp(),h='<div class="njmap rhm"><div class="njmap-l"><em style="--x:0%">🏜️</em>',at={};
+function rhBar(){var x=G.rh,SP=rhSp(),h='<div class="njmap rhm"><div class="bcc"><b class="bcsp">٠</b><small>كم/س</small></div><div class="njmap-l"><s></s><em style="--x:0%">🚦</em>',at={},ld=Math.max.apply(null,x.pos);
  for(var k=1;k<x.len;k++){var s=SP[k];h+='<u class="'+(s||'')+'" style="--x:'+(k/x.len*100)+'%"><b>'+(s==="gold"?'⭐':s==="boost"?'🚀':s==="mkt"?'🧺':s==="sur"?'؟':'')+'</b></u>';}
- h+='<em style="--x:100%">🌴</em>';
- G.teams.forEach(function(_,t){var p=x.pos[t],n=at[p]=(at[p]||0)+1;h+='<i class="'+(t===x.turn&&x.st!=="end"?'cur':'')+'" style="--x:'+(p/x.len*100)+'%;--n:'+(n-1)+';--c:'+COL[t%8]+'" title="'+esc(tname(t))+'"></i>';});
- return h+'</div></div>';}
+ h+='<em style="--x:100%">🏁</em>';
+ G.teams.forEach(function(_,t){var p=x.pos[t],n=at[p]=(at[p]||0)+1;h+='<i class="'+(t===x.turn&&x.st!=="end"?'cur':'')+'" style="--x:'+(p/x.len*100)+'%;--n:'+(n-1)+';--c:'+COL[t%8]+'" title="'+esc(tname(t))+'">'+ar(t+1)+'</i>';});
+ return h+'</div><div class="bcr"><small>باقي</small><b>'+ar(Math.max(0,x.len-ld))+'</b><span>كيلو</span></div></div>';}
 function rhOptH(big){return big?'<div class="njopts">'+RHOPT.map(function(o,i){var on=rhOpt(o[0]);return '<button class="njopt'+(on?' on':'')+'" aria-pressed="'+on+'" data-a="rhopt" data-v="'+i+'"><i>'+o[1]+'</i><span><b>'+o[2]+'</b><small>'+o[3]+'</small></span><em>'+(on?'✓':'')+'</em></button>';}).join('')+'</div>'
  :'<div class="card"><h2>إضافات اللعب</h2><div class="chips">'+RHOPT.map(function(o,i){return '<button class="'+(rhOpt(o[0])?'on':'')+'" data-a="rhopt" data-v="'+i+'" title="'+o[3]+'">'+o[1]+' '+o[2]+'</button>';}).join('')+'</div></div>';}
 function vRH(){
  if(rhFSon())return vRHFS();
- var x=G.rh,h=topbar()+'<h1>🐪 رحلة القافلة</h1>'+(L.rh2d&&!REMOTE&&njGL()&&!window.WOFFILE?'<button class="sm g" data-a="rh3d">🎮 العرض ثلاثي الأبعاد</button>':'');
- if(!x.on||x.pos.length!==G.teams.length){return h+'<p class="muted">سباق على طريق القوافل. كل '+TW()+' بدوره يختار الصعوبة: سهل يقدّمه محطة، متوسط محطتين، صعب ٣ محطات. ⭐ تضاعف الإجابة الجاية، و🚀 دفعة محطتين. أول '+TW()+' يوصل 🏁 يفوز.</p>'+rhOptH()+bigBtn("rhgo","🐪 ابدأ الرحلة")+'<div style="height:80px"></div>';}
+ var x=G.rh,h=topbar()+'<h1>🐪 سباق الهجن</h1>'+(L.rh2d&&!REMOTE&&njGL()&&!window.WOFFILE?'<button class="sm g" data-a="rh3d">🎮 العرض ثلاثي الأبعاد</button>':'');
+ if(!x.on||x.pos.length!==G.teams.length){return h+'<p class="muted">كل '+TW()+' له مطية في الميدان، وبدوره يختار الصعوبة: سهل يقدّمها كيلو، متوسط كيلوين، صعب ٣ كيلو. ⭐ تضاعف الإجابة الجاية، و🚀 دفعة كيلوين. أول '+TW()+' يوصل 🏁 يفوز.</p>'+rhOptH()+bigBtn("rhgo","🏁 ابدأ السباق")+'<div style="height:80px"></div>';}
  h+='<div class="card" style="padding:8px">'+rhMap()+'<div class="chips" style="justify-content:center">'+G.teams.map(function(_,t){return '<span class="chip" style="background:'+COL[t%8]+'">'+ar(t+1)+' · <bdi>'+esc(tname(t))+'</bdi>: '+ar(x.pos[t])+(x.gold[t]?' ⭐':'')+(rhBag(t)?'\u00a0\u00a0 '+rhBag(t):'')+'</span>';}).join('')+'</div></div>';
  if(x.evt)h+='<div class="card" style="text-align:center;font-weight:900">'+esc(x.evt)+'</div>';
  if(x.log)h+='<p style="text-align:center;font-weight:900">'+esc(x.log)+'</p>';
- if(x.st==="end")return h+'<div class="win"><span>🏁 وصل أول</span><b>'+esc(tname(x.win))+'</b><span>+٥ نقاط</span></div>'+rhEndH()+bigBtn("rhgo","🔄 رحلة جديدة")+'<div style="height:80px"></div>';
+ if(x.st==="end")return h+'<div class="win"><span>🏁 وصل أول</span><b>'+esc(tname(x.win))+'</b><span>+٥ نقاط</span></div>'+rhEndH()+bigBtn("rhgo","🔄 سباق جديد")+'<div style="height:80px"></div>';
  var t=x.turn;
- if(x.st==="pick")return h+'<div class="card" style="text-align:center"><div class="muted">الدور على</div><h2 style="color:'+tc(COL[t%8])+'">'+emb(t)+esc(tname(t))+'</h2><p class="muted">اختر الصعوبة:</p><div class="top" style="justify-content:center"><button class="g" data-a="rhlv" data-v="200">سهل · محطة</button><button class="g" data-a="rhlv" data-v="400">متوسط · ٢</button><button class="g" data-a="rhlv" data-v="600">صعب · ٣</button></div>'+rhActs("sm")+'</div><div style="height:80px"></div>';
+ if(x.st==="pick")return h+'<div class="card" style="text-align:center"><div class="muted">الدور على</div><h2 style="color:'+tc(COL[t%8])+'">'+emb(t)+esc(tname(t))+'</h2><p class="muted">اختر الصعوبة:</p><div class="top" style="justify-content:center"><button class="g" data-a="rhlv" data-v="200">سهل · كيلو</button><button class="g" data-a="rhlv" data-v="400">متوسط · ٢</button><button class="g" data-a="rhlv" data-v="600">صعب · ٣</button></div>'+rhActs("sm")+'</div><div style="height:80px"></div>';
  if(x.st==="mkt")return h+'<div class="card" style="text-align:center"><div class="muted">🧺 السوق</div><h2 style="color:'+tc(COL[t%8])+'">'+emb(t)+esc(tname(t))+'</h2>'+rhMktH("","g")+'</div><div style="height:80px"></div>';
  var r=Q(x.q);h+='<div class="card" style="text-align:center"><div class="muted"><b style="color:'+tc(COL[t%8])+'">'+esc(tname(t))+'</b> · '+(x.lv===600?'صعب':x.lv===400?'متوسط':'سهل')+'</div>'+genTimer()+'<h2 style="font-size:1.5rem">'+(r?esc(r[1]):'')+'</h2>'+qPicH(x.q,x.st==="rev")+''+(x.st==="rev"?'<div class="win" style="margin:8px 0 0"><b>'+(r?esc(r[2]):'')+'</b></div>':(r?peekBox(esc(r[2])):''))+'</div>';
  h+=x.st==="q"?bigBtn("rhrv","👀 اعرض الجواب")+'<button style="width:100%;margin-top:8px" data-a="rhchg">🔁 غيّر السؤال</button>':'<div class="top"><button class="g" style="flex:1;padding:14px" data-a="rhok">✓ صح</button><button style="flex:1;padding:14px" data-a="rhno">✗ خطأ</button></div>';
  return h+'<div style="height:80px"></div>';}
 
-/* رحلة القافلة ثلاثية الأبعاد: جمل لكل فريق يمشي على طريق القوافل لين الواحة (enjad3d.js يحمّلها مع إنجاد) */
+/* سباق الهجن ثلاثي الأبعاد: مطية لكل فريق في الميدان، والكاميرا مثل النقل المباشر (enjad3d.js يحمّلها مع إنجاد) */
 function rhFSon(){return G.v==="rh"&&!REMOTE&&!window.WOFFILE&&njGL()&&!L.rh2d;}
 function rhState(){var x=G.rh,on=x.on&&x.pos&&x.pos.length===G.teams.length;
- return {mode:!on?"title":x.st==="end"?"end":"race",len:x.len||20,sp:rhSp(),fork:rhOpt("fork"),trade:rhOpt("trade"),mkt:x.st==="mkt",focus:x.turn||0,win:on?x.win:-1,teams:G.teams.map(function(_,t){return {name:tname(t),col:COL[t%8],pos:!on?0:x.st==="mkt"&&t===x.turn?RHM[x.mq[0]]:x.pos[t],gold:!!(on&&x.gold[t]),g:on?rhTm(t).g:t%3,l:rhOpt("trade")?(on?rhTm(t).l:RHLOAD):0,cut:on&&rhOpt("fork")&&rhTm(t).rt===1,fx:on&&rhTm(t).fx&&(x.st!=="mkt"||/sell|skin/.test(rhTm(t).fx.k))?rhTm(t).fx:null};})};}
+ return {mode:!on?"title":x.st==="end"?"end":"race",len:x.len||20,sp:rhSp(),fork:rhOpt("fork"),trade:rhOpt("trade"),mkt:x.st==="mkt",q:x.st==="q"||x.st==="rev",focus:x.turn||0,win:on?x.win:-1,teams:G.teams.map(function(_,t){return {name:tname(t),col:COL[t%8],pos:!on?0:x.st==="mkt"&&t===x.turn?RHM[x.mq[0]]:x.pos[t],gold:!!(on&&x.gold[t]),g:on?rhTm(t).g:t%3,l:rhOpt("trade")?(on?rhTm(t).l:RHLOAD):0,cut:on&&rhOpt("fork")&&rhTm(t).rt===1,fx:on&&rhTm(t).fx&&(x.st!=="mkt"||/sell|skin/.test(rhTm(t).fx.k))?rhTm(t).fx:null};})};}
 function rhSync(shown){
  var on=!!shown&&rhFSon(),host=document.getElementById("rh3d");
  if(!on){if(host)host.style.display="none";if(window.RH3D)RH3D.unmount();g3Sync();return;}
@@ -1791,27 +1792,27 @@ function rhSync(shown){
  host.style.display="";
  if(!window.RH3D){if(window.NJ3D){L.rh2d=true;setTimeout(render,0);return;}if(!NJL){NJL=document.createElement("script");NJL.src="enjad3d.js";NJL.onload=function(){render();};NJL.onerror=function(){njGL.v=false;render();};document.head.appendChild(NJL);}return;}
  try{RH3D.mount(host);RH3D.setState(rhState());}catch(e){njGL.v=false;render();}}
-function rhWhere(t){var x=G.rh,p=x.pos[t];return p>=x.len?"🏁 في الواحة":p?"المحطة "+ar(p):"البداية";}
-function rhTop(sub){return '<div class="njh-top"><div class="njh-brand"><b>رحلة القافلة</b><span>'+sub+'</span></div><div class="sp"></div>'+(!L.tv&&!REMOTE&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱<i class="njtx"> تحكم من الجوال</i></button>':'')+'<button class="njb ghost" data-a="rhmute" title="الصوت">'+(window.RH3D&&RH3D.muted()?'🔇':'🔊')+'</button><button class="njb ghost" data-a="rh2d">🗺️<i class="njtx"> عرض مبسّط</i></button><button class="njb ghost" data-a="home">✕<i class="njtx"> خروج</i></button></div>';}
+function rhWhere(t){var x=G.rh,p=x.pos[t];return p>=x.len?"🏁 وصلت":p?"الكيلو "+ar(p):"خط البداية";}
+function rhTop(sub){return '<div class="njh-top"><div class="njh-brand"><b>سباق الهجن</b><span><i class="hjlive"></i>'+sub+'</span></div><div class="sp"></div>'+(!L.tv&&!REMOTE&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱<i class="njtx"> تحكم من الجوال</i></button>':'')+'<button class="njb ghost" data-a="rhmute" title="الصوت">'+(window.RH3D&&RH3D.muted()?'🔇':'🔊')+'</button><button class="njb ghost" data-a="rh2d">🗺️<i class="njtx"> عرض مبسّط</i></button><button class="njb ghost" data-a="home">✕<i class="njtx"> خروج</i></button></div>';}
 function vRHFS(){
- var x=G.rh,on=x.on&&x.pos&&x.pos.length===G.teams.length,h='<div class="njh rhh">';
- if(!window.RH3D)h+='<div class="njh-load"><div class="njspin"></div><b>نجهّز لكم القافلة…</b><span>أول مرة ياخذ ثواني</span></div>';
+ var x=G.rh,on=x.on&&x.pos&&x.pos.length===G.teams.length,h='<div class="njh rhh'+(on?' bcx':'')+'">';
+ if(!window.RH3D)h+='<div class="njh-load"><div class="njspin"></div><b>نجهّز لكم المطايا…</b><span>أول مرة ياخذ ثواني</span></div>';
  if(!on){
-  h+=rhTop("سباق الجمال إلى الواحة")+'<div class="njh-title"><small>🐪 جمال · آبار وخيام · واحة</small><h1>رحلة القافلة</h1><p>كل '+TW()+' له جمل بلونه على طريق القوافل. جاوبوا عشان تتقدمون محطة محطة، وأول جمل يوصل الواحة يفوز.</p>';
-  h+='<div class="njh-rules">'+[["🟢","سهل محطة، متوسط محطتين، صعب ٣ محطات"],["⭐","النجمة: الإجابة الجاية مضاعفة"],["🚀","الدفعة: محطتين زيادة"],["🌴","أول واصل للواحة يفوز وله ٥ نقاط"]].map(function(r){return '<div><i class="rhic">'+r[0]+'</i><span>'+r[1]+'</span></div>';}).join('')+'</div>'+rhOptH(1);
-  h+='<div class="njh-tlabel">يختار المقدم الصعوبة ويقرأ السؤال، والكل يتابع على الشاشة</div><button class="njb big go" data-a="rhgo">🐪 ابدأ الرحلة</button></div>';
+  h+=rhTop("مباشر من الميدان")+'<div class="njh-title"><small>🐪 مطايا · راكب آلي · نقل مباشر</small><h1>سباق الهجن</h1><p>كل '+TW()+' له مطية بلونه في الميدان. جاوبوا عشان تتقدمون كيلو كيلو، وأول مطية تقطع خط النهاية تفوز.</p>';
+  h+='<div class="njh-rules">'+[["🟢","سهل كيلو، متوسط كيلوين، صعب ٣ كيلو"],["⭐","النجمة: الإجابة الجاية مضاعفة"],["🚀","الدفعة: كيلوين زيادة"],["🏁","أول من يقطع خط النهاية يفوز وله ٥ نقاط"]].map(function(r){return '<div><i class="rhic">'+r[0]+'</i><span>'+r[1]+'</span></div>';}).join('')+'</div>'+rhOptH(1);
+  h+='<div class="njh-tlabel">يختار المقدم الصعوبة ويقرأ السؤال، والكل يتابع على الشاشة</div><button class="njb big go" data-a="rhgo">🏁 ابدأ السباق</button></div>';
   return h+'</div>';}
- h+=rhTop(ar(x.len)+' محطة للواحة')+rhBar();
- var ord=G.teams.map(function(_,t){return t;}).sort(function(a,b){return x.pos[b]-x.pos[a];});
- h+='<div class="njh-board"><div class="njh-bh">الترتيب</div>'+ord.map(function(t,i){return '<div class="njr'+(t===x.turn&&x.st!=="end"?' cur':'')+'" style="--c:'+COL[t%8]+';--p:'+COL[t%8]+'"><em>'+ar(i+1)+'</em><div class="njr-n"><b>'+esc(tname(t))+'</b><small><i></i>'+(rhBag(t)||rhWhere(t))+(x.gold[t]?' · ⭐':'')+'</small><div class="njr-bar"><s style="width:'+(x.pos[t]/x.len*100).toFixed(1)+'%"></s></div></div><div class="njr-k"><b>'+ar(Math.max(0,x.len-x.pos[t]))+'</b><small>باقي</small></div></div>';}).join('')+'</div>';
+ h+=rhTop(ar(x.len)+' كيلو، نقل مباشر')+rhBar();
+ var ord=G.teams.map(function(_,t){return t;}).sort(function(a,b){return x.pos[b]-x.pos[a];}),liv=window.RH3D&&RH3D.order?RH3D.order():[];if(liv.length===ord.length)ord=liv;
+ h+='<div class="njh-board">'+'<div class="njh-bh"><div class="bch"><i><u></u>مباشر</i><b>سباق الهجن</b></div><div class="bcs"><span>شوط الميدان</span><em>'+ar(x.len)+' كيلو'+'</em></div></div>'+ord.map(function(t,i){return '<div class="njr'+(i?'':' ld')+(t===x.turn&&x.st!=="end"?' cur':'')+'" data-t="'+t+'" style="--c:'+COL[t%8]+';--p:'+COL[t%8]+'"><em>'+ar(i+1)+'</em><i class="bcn">'+ar(t+1)+'</i><div class="njr-n"><b>'+esc(tname(t))+'</b><small><i></i>'+(rhBag(t)||rhWhere(t))+(x.gold[t]?' · ⭐':'')+'</small><div class="njr-bar"><s style="width:'+(x.pos[t]/x.len*100).toFixed(1)+'%"></s></div></div><div class="njr-k"><b>'+ar(Math.max(0,x.len-x.pos[t]))+'</b><small>باقي</small></div><span class="bcg">'+(i?(x.pos[ord[0]]>x.pos[t]?'+'+ar(x.pos[ord[0]]-x.pos[t])+' كيلو':'بالتساوي'):'الصدارة')+'</span></div>';}).join('')+'</div>';
  if(x.evt)h+='<div class="njh-evt" key="'+esc(x.evt).length+'" style="--rows:'+Math.ceil(G.teams.length/2)+'">'+esc(x.evt)+'</div>';
  else if(x.log)h+='<div class="njh-log">'+esc(x.log)+'</div>';
  var t=x.turn,c=COL[t%8];
- if(x.st==="end"){h+='<div class="njh-end"><small>🌴 الواحة</small><h2>'+esc(tname(x.win))+'</h2><p>وصل جملهم الواحة أول، ولهم +٥ نقاط</p>'+rhEndH()+'<div><button class="njb go" data-a="rhgo">🔄 رحلة جديدة</button><button class="njb ghost" data-a="home">خروج</button></div></div>';return h+'</div>';}
+ if(x.st==="end"){h+='<div class="njh-end"><small>🏁 خط النهاية</small><h2>'+esc(tname(x.win))+'</h2><p>مطيتهم وصلت أول وانحط عليها الزعفران، ولهم +٥ نقاط</p>'+rhEndH()+'<div><button class="njb go" data-a="rhgo">🔄 سباق جديد</button><button class="njb ghost" data-a="home">خروج</button></div></div>';return h+'</div>';}
  h+='<div class="njh-bottom" style="--c:'+c+'">';
- if(x.st==="pick")h+='<div class="njh-turn"><div class="njh-who"><small>الدور على</small><b>'+emb(t)+esc(tname(t))+'</b><span>'+rhWhere(t)+(rhBag(t)?'\u00a0\u00a0 '+rhBag(t):'')+(x.gold[t]?' · ⭐ مضاعفة':'')+'</span></div><div class="njh-lv"><div class="tvonly">المقدم يختار صعوبة السؤال…</div>'+[[200,"سهل","محطة"],[400,"متوسط","محطتين"],[600,"صعب","٣ محطات"]].map(function(o){return '<button class="njb lv" data-a="rhlv" data-v="'+o[0]+'"><b>'+o[1]+'</b><small>🐪 '+o[2]+(x.gold[t]?' × ٢':'')+(rhOpt("fork")&&rhTm(t).rt===1?' +١':'')+'</small></button>';}).join('')+'</div>'+rhActs("njb sm")+'</div>';
+ if(x.st==="pick")h+='<div class="njh-turn"><div class="njh-who"><small>الدور على</small><b>'+emb(t)+esc(tname(t))+'</b><span>'+rhWhere(t)+(rhBag(t)?'\u00a0\u00a0 '+rhBag(t):'')+(x.gold[t]?' · ⭐ مضاعفة':'')+'</span></div><div class="njh-lv"><div class="tvonly">المقدم يختار صعوبة السؤال…</div>'+[[200,"سهل","كيلو"],[400,"متوسط","كيلوين"],[600,"صعب","٣ كيلو"]].map(function(o){return '<button class="njb lv" data-a="rhlv" data-v="'+o[0]+'"><b>'+o[1]+'</b><small>🐪 '+o[2]+(x.gold[t]?' × ٢':'')+(rhOpt("fork")&&rhTm(t).rt===1?' +١':'')+'</small></button>';}).join('')+'</div>'+rhActs("njb sm")+'</div>';
  else if(x.st==="mkt")h+='<div class="njh-turn"><div class="njh-who"><small>🧺 السوق</small><b>'+emb(t)+esc(tname(t))+'</b><span>'+rhBag(t)+'</span></div>'+rhMktH("njb sm","njb go sm")+'</div>';
- else{var r=Q(x.q),stp=x.lv===600?3:x.lv===400?2:1;h+='<div class="njh-q"><div class="njh-qh"><b style="color:'+tc(c)+'">'+esc(tname(t))+'</b><span>'+(x.lv===600?'صعب':x.lv===400?'متوسط':'سهل')+'</span><span>🐪 '+ar((x.gold[t]?stp*2:stp)+(rhOpt("fork")&&rhTm(t).rt===1?1:0))+' '+(stp===1&&!x.gold[t]&&!(rhOpt("fork")&&rhTm(t).rt===1)?'محطة':'محطات')+'</span>'+genTimer()+'</div><h2>'+(r?esc(r[1]):'')+'</h2>'+qPicH(x.q,x.st==="rev")+''+(x.st==="rev"?'<div class="njh-ans">'+(r?esc(r[2]):'')+'</div>':(r?peekBox(esc(r[2])):''))+'<div class="njh-qa">'+(x.st==="q"?'<button class="njb go" data-a="rhrv">👀 اعرض الجواب</button><button class="njb ghost sm" data-a="rhchg">🔁 غيّر السؤال</button>':'<button class="njb ok" data-a="rhok">✓ صح</button><button class="njb no" data-a="rhno">✗ خطأ</button>')+'</div></div>';}
+ else{var r=Q(x.q),stp=x.lv===600?3:x.lv===400?2:1;h+='<div class="njh-q"><div class="njh-qh"><b style="color:'+tc(c)+'">'+esc(tname(t))+'</b><span>'+(x.lv===600?'صعب':x.lv===400?'متوسط':'سهل')+'</span><span>🐪 '+rhKm((x.gold[t]?stp*2:stp)+(rhOpt("fork")&&rhTm(t).rt===1?1:0))+'</span>'+genTimer()+'</div><h2>'+(r?esc(r[1]):'')+'</h2>'+qPicH(x.q,x.st==="rev")+''+(x.st==="rev"?'<div class="njh-ans">'+(r?esc(r[2]):'')+'</div>':(r?peekBox(esc(r[2])):''))+'<div class="njh-qa">'+(x.st==="q"?'<button class="njb go" data-a="rhrv">👀 اعرض الجواب</button><button class="njb ghost sm" data-a="rhchg">🔁 غيّر السؤال</button>':'<button class="njb ok" data-a="rhok">✓ صح</button><button class="njb no" data-a="rhno">✗ خطأ</button>')+'</div></div>';}
  return h+'</div></div>';}
 /* ---------- إنجاد: تحدي البقاء في البر ---------- */
 var NJITEMS=[
@@ -1831,28 +1832,39 @@ function njCanRen(){return CANEDIT!==false&&!L.tv&&!REMOTE&&L.mode!=="player"&&!
 // سيارة لها p لونها ثابت (زي الهايلكس الغمارة)، فتاخذها أسرة وحدة بس
 function njPt(c){return (NJMODELS[c.m]||{}).p||NJPAINT[c.p];}
 function njTaken(t,mi,pi){var fx=(NJMODELS[mi]||{}).p;return G.nj.tm.some(function(o,k){return k!==t&&o.car&&o.car.m===mi&&(fx||o.car.p===pi);});}
-function njStart(){var x=G.nj;x.on=true;x.st="pick";x.turn=0;x.q=null;x.lv=200;x.win=-1;x.log="";x.n=0;x.day=1;x.night=false;x.rain=false;x.shop=-1;x.evt="";x.act=null;x.acm="";
+function njStart(){var x=G.nj;x.on=true;x.st="pick";x.turn=0;x.q=null;x.lv=200;x.win=-1;x.log="";x.n=0;x.day=1;x.night=false;x.rain=false;x.rd=0;x.shop=-1;x.evt="";x.act=null;x.acm="";
  x.cv=2;x.tm=G.teams.map(function(){return {km:0,tank:0,cash:0,water:1,stuck:"sand",inv:{},short:0,out:false,lost:0,sp:0};});
  x.st="garage";x.gt=0;x.tm.forEach(function(_,t){var c=njCarOf(t);if(NJMODELS[c.m].p&&njTaken(t,c.m,0))c.m=t%18;if(njTaken(t,c.m,c.p)){for(var k=0;k<NJPAINT.length;k++)if(!njTaken(t,c.m,k)){c.p=k;break;}}});}
 function njGoal(t){var x=G.nj;return Math.max(20,x.goal-(x.tm[t].short||0));}
 function njFrac(t){var x=G.nj,m=x.tm[t];return Math.min(1,m.km/njGoal(t));}
 function njCanDrive(t){var x=G.nj,m=x.tm[t];if(m.out||m.stuck)return false;if(x.night&&!m.inv.lamp)return false;if(x.rain&&!m.inv.umb)return false;return true;}
-function njWhy(t){var x=G.nj,m=x.tm[t];if(m.out)return "💧 خرجت من السباق";if(m.stuck==="sand")return "مغرزة، تحتاج واير";if(m.stuck==="rope")return "معها واير، تحتاج ٥ لتر للطلعة";if(x.night&&!m.inv.lamp)return "واقفة، الليل بدون كشّاف";if(x.rain&&!m.inv.umb)return "واقفة، المطر بدون مظلّة";return "";}
+function njWhy(t){var x=G.nj,m=x.tm[t];if(m.out)return "💧 انقطع عنهم الماء";if(m.stuck==="sand")return "مغرزة، تحتاج واير";if(m.stuck==="rope")return "معها واير، تحتاج ٥ لتر للطلعة";if(x.night&&!m.inv.lamp)return "واقفة، الليل بدون كشّاف";if(x.rain&&!m.inv.umb)return "واقفة، المطر بدون مظلّة";return "";}
 /* إضافات اللعب: مفاجآت الطريق (sur)، الفزعة والتحدي (faz)، المختصر (fork). المقدم يطفّي أي وحدة قبل البداية */
 var NJOPT=[["sur","❓","مفاجآت الطريق","كل ٥٠ كلم: بئر، بنزين، كنز، كثبان أو عاصفة"],["faz","🪢","الفزعة والتحدي","اسحبوا المغرّز بمكافأة، أو تحدّوا فريق على ٥ لتر"],["fork","⚡","المختصر","المشي مرة ونص، بس ممكن تغرّزون"]];
 var NJSUR=[["well",3,"🪣","لقت بئر: ماء يوم زيادة"],["fuel",3,"⛽","لقت برميل بنزين: ٥ لتر للمشية الجاية"],["gold",3,"💰","لقت كنز مدفون: ٤٠ ريال"],["dune",2,"🏜️","غرّزت في الكثبان: تحتاج ٥ لتر أو فزعة"],["storm",2,"🌪️","ضيّعتها عاصفة: رجعت ١٠ كلم"]];
 function njOpt(k){var o=G.nj.opt;return !o||o[k]!==false;}
+function njH(t){var m=G.nj.tm[t];return m.h||(m.h={sk:1});}
+function njCnt(n){return n===1?"مرة":n===2?"مرتين":n<11?ar(n)+" مرات":ar(n)+" مرة";}
+/* حكاية الرحلة: وش صار لكل أسرة من أول غراز لين آخر الرحلة */
+function njStory(t){var x=G.nj,m=x.tm[t],h=m.h||{},p=[],by=(h.by||[]).filter(function(o,i,a){return a.indexOf(o)===i&&o<G.teams.length;}).map(tname),
+  a=t===x.win?"⛺ رجعوا سالمين في اليوم "+ar(x.day):m.out?"💧 انقطع عنهم الماء في اليوم "+ar(h.od||x.day):"🧭 وقفوا قبل المخيم بـ"+ar(Math.max(1,Math.round((1-njFrac(t))*(x.goal||300))))+" كلم";
+ if((h.sk||1)>1)p.push("غرّزوا "+njCnt(h.sk));else if(m.stuck==="sand")p.push("ما طلعوا من أول غراز");else p.push("غرّزوا مرة وحدة بس");
+ if(by.length)p.push("فزعت لهم "+by.join(" و"));if(h.to)p.push("فزعوا لغيرهم "+njCnt(h.to));
+ if(h.storm)p.push("ضيّعتهم العاصفة "+njCnt(h.storm));if(h.gold)p.push("لقوا كنز "+(h.gold>1?njCnt(h.gold):"مدفون"));if(h.well)p.push("لقوا بئر");if(h.cold)p.push("فاتهم الدور من البرد "+njCnt(h.cold));if(m.lost>=10)p.push("راح عليهم "+ar(m.lost)+" لتر في الرمل");if(m.inv&&m.inv.gps)p.push("اختصروا بالقارمن");
+ return [a,p.slice(0,3).join("، ")];}
+function njStoryH(){var x=G.nj;return '<div class="njst"><b>📖 حكاية الرحلة</b><ul>'+G.teams.map(function(_,t){return t;}).sort(function(a,b){return (b===x.win)-(a===x.win)||njFrac(b)-njFrac(a);}).map(function(t){var s=njStory(t);return '<li style="--c:'+COL[t%8]+'"><i>'+ar(t+1)+'</i><p><b>'+esc(tname(t))+'</b><span>'+esc(s[0])+'</span><small>'+esc(s[1])+'</small></p></li>';}).join('')+'</ul></div>';}
 function njNote(t,k,i,txt){var x=G.nj,m=x.tm[t];m.fx={n:((m.fx&&m.fx.n)||0)+1,k:k,i:i};x.evt=(x.evt?x.evt+" · ":"")+i+" "+tname(t)+" "+txt;}
 function njSur(t){var m=G.nj.tm[t],w=0,p,u;NJSUR.forEach(function(q){w+=q[1];});p=Math.random()*w;
  for(var i=0;i<NJSUR.length;i++){u=NJSUR[i];p-=u[1];if(p<0)break;}
  if(u[0]==="well")m.water++;else if(u[0]==="fuel")m.tank+=5;else if(u[0]==="gold")m.cash+=40;else if(u[0]==="dune"){m.stuck="rope";m.exit=0;}else m.km=Math.max(0,m.km-10);
+ var h=njH(t),hk=u[0]==="dune"?"sk":u[0];h[hk]=(h[hk]||0)+1;
  njNote(t,u[0],u[2],u[3]);}
 function njDrive(t){var x=G.nj,m=x.tm[t];if(!njCanDrive(t)||m.tank<=0||x.st==="end")return 0;
  var cut=m.rt===1&&njOpt("fork"),from=m.km,goal=njGoal(t);m.km=from+Math.round(m.tank*(m.inv.motor?6:3)*(cut?1.5:1));m.tank=0;
  if(m.km>=goal){m.km=goal;njWin(t);return goal-from;}
  var to=m.km;
  if(njOpt("sur"))for(var k=Math.max((m.stn||0)+1,Math.floor(from/50)+1);k*50<=to&&!m.stuck;k++){m.stn=k;var keep=m.km;m.km=k*50;njSur(t);if(!m.stuck)m.km=keep+(m.km-k*50);else to=m.km;}
- if(cut&&!m.stuck&&Math.random()<1/3){m.stuck="rope";m.exit=0;njNote(t,"dune","⚡","غرّزت في المختصر: تحتاج ٥ لتر أو فزعة");}
+ if(cut&&!m.stuck&&Math.random()<1/3){m.stuck="rope";m.exit=0;njH(t).sk=(njH(t).sk||1)+1;njNote(t,"dune","⚡","غرّزت في المختصر: تحتاج ٥ لتر أو فزعة");}
  return to-from;}
 function njDriveAll(){var o=[];G.nj.tm.forEach(function(_,t){var k=njDrive(t);if(k)o.push(tname(t)+" مشت "+ar(k)+" كلم");});return o.join(" · ");}
 function njFuel(t,l){var x=G.nj,m=x.tm[t],msg="";if(m.out)return "";
@@ -1868,13 +1880,16 @@ function njDraw(lv){var x=G.nj,ids=allIds().filter(function(id){return qEff(id)=
 function njAlive(){return G.nj.tm.map(function(_,t){return t;}).filter(function(t){return !G.nj.tm[t].out;});}
 function njNextTurn(){var x=G.nj,n=G.teams.length,tries=0,skipped=[];x.act=null;x.acm="";
  do{x.turn=(x.turn+1)%n;if(x.turn===0)njRound();tries++;
-  var m=x.tm[x.turn];if(m.out)continue;if(x.night&&!m.inv.fur){skipped.push(tname(x.turn));continue;}break;}while(tries<n*3);
+  var m=x.tm[x.turn];if(m.out)continue;if(x.night&&!m.inv.fur){skipped.push(tname(x.turn));njH(x.turn).cold=(njH(x.turn).cold||0)+1;continue;}break;}while(tries<n*3);
  if(skipped.length)x.log=(x.log?x.log+" · ":"")+"🥶 "+skipped.join(" و")+" بردانين بدون فروة، فاتهم الدور";
  if(!njAlive().length){x.st="end";x.win=-1;}}
+/* المطر يجي لحاله: مرة وحدة بالكثير كل يوم، ويوقف لحاله بعد جولة. ما فيه زر يتحكم فيه */
 function njRound(){var x=G.nj;x.n++;
+ if(x.rain){x.rain=false;x.evt=(x.evt?x.evt+" ← ":"")+"🌤️ وقف المطر";var dr=njDriveAll();if(dr)x.evt+=" · "+dr;if(x.st==="end")return;}
+ else if(!x.night&&x.n>1&&x.n%NJRPD!==0&&x.rd!==x.day&&Math.random()<.22){x.rain=true;x.rd=x.day;x.evt=(x.evt?x.evt+" ← ":"")+"🌧️ نزل المطر بأمر الله. اللي بدون مظلّة ينتظر لين يوقف";}
  if(!x.night&&x.n%NJRPD===0){x.night=true;x.evt=(x.evt?x.evt+" ← ":"")+"🌙 حلّ الليل: طفّوا الأنوار! اللي بدون فروة ما يلعب، واللي بدون كشّاف ما يمشي";}
- else if(x.night){x.night=false;x.day++;var dead=[];x.tm.forEach(function(m,t){if(m.out)return;if(m.water>0)m.water--;else{m.out=true;dead.push(tname(t));}});
-  x.evt=(x.evt?x.evt+" ← ":"")+"☀️ صباح اليوم "+ar(x.day)+"، كل سيارة شربت ماء يوم"+(dead.length?" · 💧 انقطع الماء عن "+dead.join(" و")+" وخرجوا من السباق":"");var d=njDriveAll();if(d)x.evt+=" · "+d;}}
+ else if(x.night){x.night=false;x.day++;var dead=[];x.tm.forEach(function(m,t){if(m.out)return;if(m.water>0)m.water--;else{m.out=true;njH(t).od=x.day;dead.push(tname(t));}});
+  x.evt=(x.evt?x.evt+" ← ":"")+"☀️ صباح اليوم "+ar(x.day)+"، كل سيارة شربت ماء يوم"+(dead.length?" · 💧 انقطع الماء عن "+dead.join(" و")+" وخرجوا من الرحلة":"");var d=njDriveAll();if(d)x.evt+=" · "+d;}}
 /* الفزعة: المغرّزين اللي يقدر صاحب الدور يسحبهم. التحدي: مرة وحدة في اليوم لكل فريق */
 function njFzL(t){var x=G.nj,m=x.tm[t];if(!njOpt("faz")||m.out||m.stuck)return [];return njAlive().filter(function(o){return o!==t&&x.tm[o].stuck;});}
 function njChL(t){var x=G.nj,m=x.tm[t];if(!njOpt("faz")||m.out||m.chd===x.day)return [];return njAlive().filter(function(o){return o!==t&&!(x.night&&!x.tm[o].inv.fur);});}
@@ -1887,7 +1902,7 @@ function njAns(who){var x=G.nj,t=x.turn,r=NJLV[x.lv]||NJLV[200],act=x.act,o=act?
  else if(who===1){
   if(ch){x.tm[o].debt=(x.tm[o].debt||0)+5;x.log="✓ فازت بالتحدي: "+njPay(t,r[0]+5,r[1])+" · وعلى "+tname(o)+" ٥ لتر";}
   else{x.log="✓ "+njPay(t,r[0],r[1]+(fz?30:0));
-   if(fz&&x.st!=="end"&&x.tm[o].stuck){x.tm[o].stuck="";x.tm[o].exit=0;njNote(o,"free","🪢","طلعت من الغراز بفزعة "+tname(t)+" (+٣٠ ريال للفزعة)");x.tm[o].fx.by=t;njDrive(o);}}}
+   if(fz&&x.st!=="end"&&x.tm[o].stuck){x.tm[o].stuck="";x.tm[o].exit=0;njNote(o,"free","🪢","طلعت من الغراز بفزعة "+tname(t)+" (+٣٠ ريال للفزعة)");x.tm[o].fx.by=t;var hb=njH(o);(hb.by=hb.by||[]).push(t);njH(t).to=(njH(t).to||0)+1;njDrive(o);}}}
  else{x.log="✗ "+(ch?"ما أحد جاوب، وانتهى التحدي":tname(t)+" ما جاوبت، ما في بنزين ولا ريالات");fxSet("shake");}
  if(x.st==="end")return;x.st="pick";x.q=null;njNextTurn();}
 function njBuy(t,k){var x=G.nj;x.lgn=(x.lgn||0)+1;var m=x.tm[t],it=NJITEMS.filter(function(i){return i.k===k;})[0];if(!it||!m||m.out)return;
@@ -1913,8 +1928,6 @@ function njAct(a,el,v,t){var x=G.nj;if(a==="njmute"){if(window.NJ3D)NJ3D.mute();
  else if(a==="njskip"){x.st="pick";x.q=null;x.log="⏭️ "+tname(x.turn)+" عدّت دورها";njNextTurn();}
  else if(a==="njshop"){x.shop=v;}else if(a==="njshx"){x.shop=-1;}
  else if(a==="njbuy"){njBuy(x.shop,el.dataset.k);}
- else if(a==="njnight"){x.night=!x.night;x.evt=x.night?"🌙 حلّ الليل: طفّوا الأنوار!":"☀️ طلع النهار";var d=x.night?"":njDriveAll();if(d)x.evt+=" · "+d;}
- else if(a==="njrain"){x.rain=!x.rain;x.evt=x.rain?"⛈️ نزل المطر! اللي بدون مظلّة يوقف":"🌤️ وقف المطر";var d2=x.rain?"":njDriveAll();if(d2)x.evt+=" · "+d2;}
  else if(a==="njbon"){L.njb=!L.njb;render();return "local";}
  else if(a==="njren"){L.njren=L.njren===njCarOf(x.gt||0).m?null:njCarOf(x.gt||0).m;render();setTimeout(function(){var i=app.querySelector('[data-njrn]');if(i){i.focus();i.select();}},30);return "local";}
  else if(a==="njrens"||a==="njrenx"){if(!njCanRen())return "local";var mi=njCarOf(x.gt||0).m,inp=app.querySelector('[data-njrn]'),nv=a==="njrens"&&inp?String(inp.value).replace(/[<>]/g,"").trim().slice(0,24):"";G.njn=Object.assign({},G.njn||{});if(nv&&nv!==NJMODELS[mi].n)G.njn[mi]=nv;else delete G.njn[mi];try{localStorage.setItem(BR.sp+"njn",JSON.stringify(G.njn));}catch(e){}L.njren=null;}
@@ -2003,7 +2016,7 @@ function njScene(){var x=G.nj,P=njPath(),N=x.night,R=x.rain,W=1000,H=430;
  if(N)s+='<rect width="'+W+'" height="'+H+'" fill="#0a0f2a" opacity=".28" pointer-events="none"/>';
  if(R){s+='<g class="njrain" stroke="#dce8f5" stroke-width="2" opacity=".7">';for(var r=0;r<90;r++){var rx=(r*113)%W,ry=(r*71)%H;s+='<path d="M'+rx+' '+ry+'l-8 22"/>';}s+='</g>';}
  return s+'</svg>';}
-function njCard(t){var x=G.nj,m=x.tm[t],c=COL[t%8],cur=x.turn===t&&x.st!=="end",st=m.out?"💧 خارج السباق":m.stuck==="sand"?"🏜️ مغرزة":m.stuck==="rope"?"🪢 تطلع من الغراز":njCanDrive(t)?"🚙 تمشي":"⏸️ واقفة";
+function njCard(t){var x=G.nj,m=x.tm[t],c=COL[t%8],cur=x.turn===t&&x.st!=="end",st=m.out?"💧 انقطع الماء":m.stuck==="sand"?"🏜️ مغرزة":m.stuck==="rope"?"🪢 تطلع من الغراز":njCanDrive(t)?"🚙 تمشي":"⏸️ واقفة";
  var h='<div class="njtc'+(cur?' cur':'')+(m.out?' out':'')+'" style="--c:'+c+'"><div class="njth"><b>'+emb(t)+esc(tname(t))+'</b><span>'+st+'</span></div>';
  h+='<div class="njkm"><b>'+ar(m.km)+'</b><span>من '+ar(njGoal(t))+' كلم</span></div><div class="njbar"><i style="width:'+(njFrac(t)*100).toFixed(1)+'%"></i></div>';
  h+='<div class="njst"><span title="بنزين في الخزان">'+njIcon("fuel",22)+ar(m.tank)+' لتر</span><span title="ريالات">'+njIcon("cash",22)+ar(m.cash)+' ريال</span><span title="ماء">'+njIcon("water",22)+ar(m.water)+'</span></div>';
@@ -2030,13 +2043,13 @@ function njRevB(ok,no,big){var x=G.nj,ch=x.act&&x.act.k==="ch";
  if(!ch)return '<button class="'+ok+'" '+big+' data-a="njok">✓ صح</button><button class="'+no+'" '+big+' data-a="njno">✗ خطأ</button>';
  return '<button class="'+ok+'" '+big+' data-a="njok">✓ '+esc(tname(x.turn))+'</button><button class="'+ok+'" '+big+' data-a="njopp">✓ '+esc(tname(x.act.o))+'</button><button class="'+no+'" '+big+' data-a="njno">✗ ما أحد</button>';}
 /* خريطة الطريق المصغّرة: وين كل فريق ووين المحطات */
-function njMap(){var x=G.nj,g=x.goal||300,h='<div class="njmap"><div class="njmap-l"><em style="--x:0%">🏜️</em>';
+function njMap(){var x=G.nj,g=x.goal||300,tf=x.st==="end"&&x.win>=0?x.win:x.turn||0,ld=njFrac(tf),h='<div class="njmap" style="--fc:'+COL[tf%8]+'"><div class="bcc"><svg class="cmp" viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="17.5" fill="#fff7e4" stroke="#5a3d22" stroke-width="3"/><g class="ndl"><path d="M20 6l4.6 14h-9.2z" fill="#c8432b"/><path d="M20 34l4.6-14h-9.2z" fill="#5a3d22"/></g></svg><i>'+(x.night?'🌙':x.rain?'⛈️':'☀️')+'</i><b>اليوم '+ar(x.day)+'</b><small>'+(x.night?'ليل':'الجولة '+ar((x.n%NJRPD)+1)+' من '+ar(NJRPD))+'</small></div><div class="njmap-l"><s></s><em style="--x:0%">🏜️</em>';
  for(var k=50;k<g;k+=50)h+='<u style="--x:'+(k/g*100).toFixed(2)+'%"><b>'+(njOpt("sur")?'؟':'')+'</b><small>'+ar(k)+'</small></u>';
  h+='<em style="--x:100%">⛺</em>';var at={};
- x.tm.forEach(function(m,t){var f=njFrac(t),b=Math.round(f*24),n=at[b]=(at[b]||0)+1;h+='<i class="'+(t===x.turn&&x.st!=="end"?'cur':'')+(m.out?' out':'')+'" style="--x:'+(f*100).toFixed(2)+'%;--n:'+(n-1)+';--c:'+COL[t%8]+'" title="'+esc(tname(t))+'">'+(m.out?'💧':m.stuck?'🪢':'')+'</i>';});
- return h+'</div></div>';}
+ x.tm.forEach(function(m,t){var f=njFrac(t),b=Math.round(f*24),n=at[b]=(at[b]||0)+1;h+='<i class="'+(t===x.turn&&x.st!=="end"?'cur':'')+(m.out?' out':'')+'" style="--x:'+(f*100).toFixed(2)+'%;--n:'+(n-1)+';--c:'+COL[t%8]+'" title="'+esc(tname(t))+'">'+(m.out?'💧':m.stuck?'🪢':ar(t+1))+'</i>';});
+ return h+'</div><div class="bcr"><small><i class="bcw">'+esc(tname(tf))+'</i> باقي لهم</small><b>'+ar(Math.round((1-ld)*g))+'</b><span>كلم</span></div></div>';}
 /* ===== إنجاد بملء الشاشة: عالم ثلاثي الأبعاد + واجهة ألعاب ===== */
-/* أصوات الألعاب ثلاثية الأبعاد (إنجاد، القافلة، مدينة الأسرة): تسكت لما تطلع من اللعبة وترجع لما تدخلها */
+/* أصوات الألعاب ثلاثية الأبعاد (إنجاد، سباق الهجن، مدينة الأسرة): تسكت لما تطلع من اللعبة وترجع لما تدخلها */
 var G3A=[];(function(){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{var W=class extends C{constructor(o){super(o);G3A.push(this);}};if(window.AudioContext)window.AudioContext=W;else window.webkitAudioContext=W;var r0=C.prototype.resume;C.prototype.resume=function(){if(G3A.indexOf(this)>=0&&this!==AC&&!g3On())return Promise.resolve();return r0.apply(this,arguments);};}catch(e){}})();
 function g3On(){return [].some.call(document.querySelectorAll("#nj3d,#md3d,#rh3d,#lk3d"),function(h){return h.style.display!=="none";});}
 function g3Sync(){var on=g3On();G3A.forEach(function(c){if(c===AC)return;try{if(!on&&c.state==="running")c.suspend();else if(on&&c.state==="suspended"&&!document.hidden)c.resume();}catch(e){}});}
@@ -2044,7 +2057,7 @@ var NJL=null,NJTH={};
 function njGL(){if(njGL.v==null){try{var c=document.createElement("canvas");njGL.v=!!(c.getContext("webgl2")||c.getContext("webgl"));}catch(e){njGL.v=false;}}return njGL.v;}
 function njFSon(){return G.v==="nj"&&!REMOTE&&!window.WOFFILE&&njGL()&&!L.nj2d;}
 function njState(){var x=G.nj,on=x.on&&x.tm&&x.tm.length===G.teams.length;
- var st={mode:!on?"title":x.st==="garage"?"garage":x.st==="end"?"end":"race",goal:x.goal||300,night:!!x.night,rain:!!x.rain,hr:(x.n||0)%NJRPD,focus:x.turn||0,win:x.win,log:x.log||"",lgn:x.lgn||0,teams:[]};
+ var st={q:x.st==="q"||x.st==="rev",mode:!on?"title":x.st==="garage"?"garage":x.st==="end"?"end":"race",goal:x.goal||300,night:!!x.night,rain:!!x.rain,day:x.day||1,hr:(x.n||0)%NJRPD,focus:x.turn||0,win:x.win,log:x.log||"",lgn:x.lgn||0,teams:[]};
  if(on){st.teams=x.tm.map(function(m,t){var c=njCarOf(t);return {name:tname(t),col:COL[t%8],model:c.m,paint:njPt(c)[1],frac:njFrac(t),stuck:m.stuck,out:m.out,lamp:!!m.inv.lamp,km:m.km,lost:m.sp||0,ex:m.stuck==="rope"?m.exit||0:0,cut:m.rt===1&&njOpt("fork"),fx:m.fx||null};});
   st.sur=njOpt("sur");st.fork=njOpt("fork");
   if(x.st==="garage"){var c=njCarOf(x.gt||0);st.garage={model:c.m,paint:njPt(c)[1]};}}
@@ -2061,11 +2074,11 @@ window.addEventListener("njmodels",function(){try{if(G.v==="nj"&&G.nj.st==="gara
 function njThumb(mi,pi){var fx=(NJMODELS[mi]||{}).p,k=mi+"_"+(fx?"f":pi);if(NJTH[k])return NJTH[k];if(!window.NJ3D)return "";try{NJTH[k]=NJ3D.thumb(mi,(fx||NJPAINT[pi])[1],360,210);}catch(e){NJTH[k]="";}return NJTH[k];}
 function njFsTop(sub){return '<div class="njh-top"><div class="njh-brand"><b>إنجاد</b><span>'+sub+'</span></div><div class="sp"></div>'+(!L.tv&&!REMOTE&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱<i class="njtx"> تحكم من الجوال</i></button>':'')+'<button class="njb ghost" data-a="njmute" title="الصوت">'+(window.NJ3D&&NJ3D.muted&&NJ3D.muted()?'🔇':'🔊')+'</button><button class="njb ghost" data-a="nj2d" title="عرض مبسّط">🗺️<i class="njtx"> عرض مبسّط</i></button><button class="njb ghost" data-a="home">✕<i class="njtx"> خروج</i></button></div>';}
 function vNJFS(){
- var x=G.nj,on=x.on&&x.tm&&x.tm.length===G.teams.length,h='<div class="njh nji">';
+ var x=G.nj,on=x.on&&x.tm&&x.tm.length===G.teams.length,h='<div class="njh nji'+(on&&x.st!=="garage"?' bcx lst':'')+'">';
  if(!window.NJ3D)h+='<div class="njh-load"><div class="njspin"></div><b>نجهّز لكم البر…</b><span>أول مرة ياخذ ثواني</span></div>';
  if(!on){
-  h+=njFsTop("تحدي البقاء في البر")+'<div class="njh-title"><small>🏜️ سيارات ضايعة · بنزين خالص · غراز</small><h1>إنجاد</h1><p>كل '+TW()+' سيارة مغرزة في البر. جاوبوا، اجمعوا البنزين والريالات، اشتروا من متجر النجاة، وأول من يوصل نقطة النجاة يفوز.</p>';
-  h+='<div class="njh-rules">'+[["rope","مغرزين بالبداية: البنزين يروح لين تشترون الواير، والطلعة تاخذ ٥ لتر"],["fuel","كل إجابة صح = لترات وريالات، وكل لتر يمشّي ٣ كلم"],["water","الماء يكفي يوم، واللي يخلص ماه يخرج"],["fur","بالليل: بدون فروة ما تلعب، وبدون كشّاف ما تمشي"],["umb","المطر يوقف اللي ما عنده مظلّة"]].map(function(r){return '<div>'+njIcon(r[0],34)+'<span>'+r[1]+'</span></div>';}).join('')+'</div>';
+  h+=njFsTop("تحدي البقاء في البر")+'<div class="njh-title"><small>🏜️ ضايعين في البر · بنزين خالص · غراز</small><h1>إنجاد</h1><p>كل '+TW()+' سيارة ضايعة ومغرزة في البر، والمخيم بعيد. جاوبوا، اجمعوا البنزين والريالات، اشتروا من متجر النجاة، وارجعوا للمخيم سالمين. أول من يرجع يفوز.</p>';
+  h+='<div class="njh-rules">'+[["rope","مغرزين بالبداية: البنزين يروح لين تشترون الواير، والطلعة تاخذ ٥ لتر"],["fuel","كل إجابة صح = لترات وريالات، وكل لتر يمشّي ٣ كلم"],["water","الماء يكفي يوم، واللي يخلص ماه يخرج"],["fur","بالليل: بدون فروة ما تلعب، وبدون كشّاف ما تمشي"],["umb","ينزل المطر بأمر الله بعض الجولات، واللي ما عنده مظلّة ينتظر"]].map(function(r){return '<div>'+njIcon(r[0],34)+'<span>'+r[1]+'</span></div>';}).join('')+'</div>';
   h+='<div class="njh-goal"><span>طول الطريق</span>'+[[150,"قصير · ١٥٠ كلم"],[300,"كامل · ٣٠٠ كلم"]].map(function(o){return '<button class="njb'+((x.goal||300)===o[0]?' on':'')+'" data-a="njgoal" data-v="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div>';
   h+='<div class="njopts">'+NJOPT.map(function(o,i){var on=njOpt(o[0]);return '<button class="njopt'+(on?' on':'')+'" aria-pressed="'+on+'" data-a="njopt" data-v="'+i+'"><i>'+o[1]+'</i><span><b>'+o[2]+'</b><small>'+o[3]+'</small></span><em>'+(on?'✓':'')+'</em></button>';}).join('')+'</div>';
   h+='<div class="njh-tlabel">يختار المقدم الصعوبة ويقرأ السؤال، والكل يتابع على الشاشة</div><button class="njb big go" data-a="njgo">🚙 للكراج: اختاروا سياراتكم</button></div>';
@@ -2077,24 +2090,24 @@ function vNJFS(){
   h+='<div class="njg-models" data-keepscroll="njgm">'+NJMODELS.map(function(md,mi){var th=njThumb(mi,car.p),tk=md.p&&njTaken(gt,mi,0);return '<button class="njg-m'+(car.m===mi?' on':'')+(tk?' tk':'')+'" data-a="njcar" data-v="'+mi+'"'+(tk?' disabled':'')+'>'+(th?'<img src="'+th+'" alt="">':'<span class="njg-ph">🚙</span>')+'<b>'+esc(njNm(mi))+'</b><small>'+(tk?'أخذتها أسرة ثانية':md.d)+'</small>'+(md.c?'<i class="njg-cr" dir="ltr">'+md.c+'</i>':'')+'</button>';}).join('')+'</div>';
   if(njCanRen()){var rn=L.njren===car.m;h+='<div class="njg-ren">'+(rn?'<input data-njrn="1" data-keep maxlength="24" value="'+esc(njNm(car.m))+'" placeholder="اسم السيارة"><button class="njb sm go" data-a="njrens">حفظ</button>'+(G.njn&&G.njn[car.m]?'<button class="njb ghost sm" data-a="njrenx">الاسم الأصلي</button>':'')+'<button class="njb ghost sm" data-a="njren">إلغاء</button>':'<button class="njb ghost sm" data-a="njren">✏️ غيّر اسم «'+esc(njNm(car.m))+'»</button><small>يظهر لك أنت بس</small>')+'</div>';}
   h+='<div class="njg-paint"><span>اللون: <b>'+njPt(car)[0]+'</b></span><div>'+(NJMODELS[car.m].p?'<i class="njg-sw on" style="--p:'+njPt(car)[1]+'"></i>':NJPAINT.map(function(pp,pi){var tk=njTaken(gt,car.m,pi);return '<button class="njg-sw'+(car.p===pi?' on':'')+(tk?' tk':'')+'" style="--p:'+pp[1]+'" data-a="njpaint" data-v="'+pi+'" title="'+pp[0]+(tk?' (مأخوذ)':'')+'" '+(tk?'disabled':'')+'></button>';}).join(''))+'</div><small class="muted">'+(NJMODELS[car.m].p?'هذي السيارة لونها ثابت':'تقدر أسرتين تاخذ نفس السيارة بس بلون مختلف')+'</small></div>';
-  h+='<div class="njg-nav">'+(gt>0?'<button class="njb" data-a="njprev">→ السابق</button>':'')+'<button class="njb go" data-a="njnext">'+(gt<G.teams.length-1?'التالي: '+esc(tname(gt+1))+' ←':'🏁 انطلقوا!')+'</button>'+(gt<G.teams.length-1?'<button class="njb ghost" data-a="njrace">⏩ انطلقوا الحين</button>':'')+'</div></div>';
+  h+='<div class="njg-nav">'+(gt>0?'<button class="njb" data-a="njprev">→ السابق</button>':'')+'<button class="njb go" data-a="njnext">'+(gt<G.teams.length-1?'التالي: '+esc(tname(gt+1))+' ←':'🚙 دوّروا طريق العودة')+'</button>'+(gt<G.teams.length-1?'<button class="njb ghost" data-a="njrace">⏩ انطلقوا الحين</button>':'')+'</div></div>';
   return h+'</div>';}
  /* السباق */
  var dayN=(x.n%NJRPD)+1;
- h+='<div class="njh-top"><div class="njh-brand"><b>إنجاد</b><span>'+ar(x.goal||300)+' كلم للنجاة</span></div><div class="njh-clock '+(x.night?'night':x.rain?'wet':'day')+'"><i>'+(x.night?'🌙':x.rain?'⛈️':'☀️')+'</i><b>اليوم '+ar(x.day)+'</b><span>'+(x.night?'ليل':'الجولة '+ar(dayN)+' من '+ar(NJRPD))+'</span></div><div class="sp"></div>'+(!L.tv&&!REMOTE&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱<i class="njtx"> تحكم من الجوال</i></button>':'')+'<button class="njb ghost" data-a="nj2d">🗺️<i class="njtx"> عرض مبسّط</i></button><button class="njb ghost" data-a="home">✕<i class="njtx"> خروج</i></button></div>';
- var ord=G.teams.map(function(_,t){return t;}).sort(function(a,b){var A=x.tm[a],B=x.tm[b];return (B.out?-1:0)-(A.out?-1:0)||njFrac(b)-njFrac(a);});
- h+='<div class="njh-board"><div class="njh-bh">الترتيب</div>'+ord.map(function(t,i){var m=x.tm[t],c=njCarOf(t),stt=m.out?"💧 خارج":m.stuck==="sand"?"🏜️ مغرزة":m.stuck==="rope"?"🪢 تطلع":njCanDrive(t)?"🚙 تمشي":"⏸️ واقفة";
-  return '<div class="njr'+(t===x.turn&&x.st!=="end"?' cur':'')+(m.out?' out':'')+'" style="--c:'+COL[t%8]+';--p:'+njPt(c)[1]+'"><em>'+ar(i+1)+'</em><div class="njr-n"><b>'+esc(tname(t))+'</b><small><i></i>'+njNm(c.m)+' · '+stt+'</small><div class="njr-bar"><s style="width:'+(njFrac(t)*100).toFixed(1)+'%"></s></div></div><div class="njr-k"><b>'+ar(m.km)+'</b><small>كلم</small></div><div class="njr-i"><span title="بنزين">⛽'+ar(m.tank)+'</span><span title="ريال">💰'+ar(m.cash)+'</span><span title="ماء">💧'+ar(m.water)+'</span></div><div class="njr-inv">'+["rope","motor","gps","fur","lamp","umb"].map(function(k){var own=k==="rope"?(!m.stuck||m.stuck==="rope"):m.inv[k];return own?'<span title="'+k+'">'+njIcon(k,18)+'</span>':'';}).join('')+'</div></div>';}).join('')+'</div>';
- if(x.st!=="end")h+=njMap();
+ h+='<div class="njh-top"><div class="njh-brand"><b>إنجاد</b><span><i class="hjlive"></i>'+ar(x.goal||300)+' كلم للنجاة</span></div><div class="njh-clock '+(x.night?'night':x.rain?'wet':'day')+'"><i>'+(x.night?'🌙':x.rain?'⛈️':'☀️')+'</i><b>اليوم '+ar(x.day)+'</b><span>'+(x.night?'ليل':'الجولة '+ar(dayN)+' من '+ar(NJRPD))+'</span></div><div class="sp"></div>'+(!L.tv&&!REMOTE&&CANEDIT!==false?'<button class="njb ghost" data-a="rmt">📱<i class="njtx"> تحكم من الجوال</i></button>':'')+'<button class="njb ghost" data-a="nj2d">🗺️<i class="njtx"> عرض مبسّط</i></button><button class="njb ghost" data-a="home">✕<i class="njtx"> خروج</i></button></div>';
+ /* مو سباق: السيارات بترتيب الأسر، وكل وحدة كم باقي لها على المخيم، وإشارتها تقوى كل ما قرّبت */
+ h+='<div class="njh-board"><div class="njh-bh"><div class="bch"><i><u></u>نداء نجدة</i><b>إنجاد</b></div><div class="bcs"><span>السيارات الضايعة</span><em>⛺ '+ar(x.goal||300)+' كلم</em></div></div>'+G.teams.map(function(_,t){var m=x.tm[t],c=njCarOf(t),f=njFrac(t),stt=m.out?"💧 انقطع الماء":f>=1?"⛺ وصلت":m.stuck==="sand"?"🆘 مغرزة":m.stuck==="rope"?"🪢 تطلع":njCanDrive(t)?"🚙 تمشي":"⏸️ واقفة",lf=Math.round((1-f)*(x.goal||300));
+  return '<div data-t="'+t+'" class="njr'+(t===x.turn&&x.st!=="end"?' cur':'')+(m.out?' out':'')+'" style="--c:'+COL[t%8]+';--p:'+njPt(c)[1]+'"><em class="sig" data-s="'+(m.out?0:Math.min(4,1+Math.floor(f*4)))+'" title="إشارة المخيم"><i></i><i></i><i></i><i></i></em><i class="bcn">'+ar(t+1)+'</i><div class="njr-n"><b>'+esc(tname(t))+'</b><small><i></i>'+stt+'</small></div><div class="njr-k"><b>'+ar(lf)+'</b><small>باقي</small></div><span class="bcg">'+(m.out?'':'باقي '+ar(lf)+' كلم')+'</span><div class="njr-i"><span class="njs">'+stt+'</span><span title="بنزين">⛽'+ar(m.tank)+'</span><span title="ريال">💰'+ar(m.cash)+'</span><span title="ماء">💧'+ar(m.water)+'</span></div><div class="njr-inv">'+["rope","motor","gps","fur","lamp","umb"].map(function(k){var own=k==="rope"?(!m.stuck||m.stuck==="rope"):m.inv[k];return own?'<span title="'+k+'">'+njIcon(k,18)+'</span>':'';}).join('')+'</div></div>';}).join('')+'</div>';
+ h+=njMap();
  if(x.evt)h+='<div class="njh-evt" key="'+esc(x.evt).length+'" style="--rows:'+Math.ceil(G.teams.length/2)+'">'+esc(x.evt)+'</div>';
  if(x.log)h+='<div class="njh-log">'+esc(x.log)+'</div>';
  var t=x.turn,c=COL[t%8];
- if(x.st==="end"){h+='<div class="njh-end"><small>🚩 نقطة النجاة</small>'+(x.win>=0?'<h2>'+esc(tname(x.win))+'</h2><p>وصلوا أول وفازوا بالرحلة · +٥ نقاط</p>':'<h2>ما نجا أحد</h2>')+'<div><button class="njb go" data-a="njnew">🔄 رحلة جديدة</button><button class="njb ghost" data-a="home">خروج</button></div></div>';return h+'</div>';}
+ if(x.st==="end"){h+='<div class="njh-end"><small>⛺ نقطة النجاة</small>'+(x.win>=0?'<h2>'+esc(tname(x.win))+'</h2><p>رجعوا للمخيم سالمين قبل الكل · +٥ نقاط</p>':'<h2>ما نجا أحد</h2>')+njStoryH()+'<div><button class="njb go" data-a="njnew">🔄 رحلة جديدة</button><button class="njb ghost" data-a="home">خروج</button></div></div>';return h+'</div>';}
  h+='<div class="njh-bottom" style="--c:'+c+'">';
  if(x.st==="pick")h+='<div class="njh-turn"><div class="njh-who"><small>الدور على</small><b>'+emb(t)+esc(tname(t))+'</b>'+(njWhy(t)?'<span>'+njWhy(t)+'</span>':'')+'</div><div class="njh-lv"><div class="tvonly">المقدم يختار صعوبة السؤال…</div>'+[[200,"سهل"],[400,"متوسط"],[600,"صعب"]].map(function(o){var r=NJLV[o[0]];return '<button class="njb lv" data-a="njlv" data-v="'+o[0]+'"'+(njPickOff()?' disabled':'')+'><b>'+o[1]+'</b><small>⛽ '+ar(r[0])+' لتر · 💰 '+ar(r[1])+'</small></button>';}).join('')+'<button class="njb ghost sm" data-a="njskip">⏭️ عدّي</button></div>'+njActs("njb sm")+'</div>';
  else{var r=Q(x.q),rw=NJLV[x.lv];h+='<div class="njh-q"><div class="njh-qh"><b style="color:'+tc(c)+'">'+esc(tname(t))+'</b><span>'+(x.lv===600?'صعب':x.lv===400?'متوسط':'سهل')+'</span><span>⛽ '+ar(rw[0])+' لتر · 💰 '+ar(rw[1])+' ريال</span>'+njActChip()+genTimer()+'</div><h2>'+(r?esc(r[1]):'')+'</h2>'+qPicH(x.q,x.st==="rev")+''+(x.st==="rev"?'<div class="njh-ans">'+(r?esc(r[2]):'')+'</div>':(r?peekBox(esc(r[2])):''))+'<div class="njh-qa">'+(x.st==="q"?'<button class="njb go" data-a="njrv">👀 اعرض الجواب</button><button class="njb ghost sm" data-a="njchg">🔁 غيّر السؤال</button>':njRevB("njb ok","njb no",""))+'</div></div>';}
  h+='</div>';
- h+='<div class="njh-tools"><button class="njb tool" data-a="njmute">'+(window.NJ3D&&NJ3D.muted&&NJ3D.muted()?'🔇':'🔊')+'<span>الصوت</span></button><button class="njb tool" data-a="njshop" data-v="'+t+'">🛒<span>المتجر</span></button><button class="njb tool" data-a="njbon">🎁<span>نشاط</span></button><button class="njb tool'+(x.night?' on':'')+'" data-a="njnight">'+(x.night?'☀️':'🌙')+'<span>'+(x.night?'النهار':'الليل')+'</span></button><button class="njb tool'+(x.rain?' on':'')+'" data-a="njrain">⛈️<span>'+(x.rain?'وقّف':'مطر')+'</span></button><button class="njb tool'+(L.njfc?' on':'')+'" data-a="njfc">🎥<span>'+(L.njfc?'رجّعها':'كاميرا حرة')+'</span></button><button class="njb tool" data-a="njend">🏁<span>إنهاء</span></button></div>';
+ h+='<div class="njh-tools"><button class="njb tool" data-a="njmute">'+(window.NJ3D&&NJ3D.muted&&NJ3D.muted()?'🔇':'🔊')+'<span>الصوت</span></button><button class="njb tool" data-a="njshop" data-v="'+t+'">🛒<span>المتجر</span></button><button class="njb tool" data-a="njbon">🎁<span>نشاط</span></button><button class="njb tool'+(L.njfc?' on':'')+'" data-a="njfc">🎥<span>'+(L.njfc?'رجّعها':'كاميرا حرة')+'</span></button><button class="njb tool" data-a="njend">🏁<span>إنهاء</span></button></div>';
  if(L.njfc)h+='<div class="njh-fch"><b>🎥 الكاميرا الحرة</b><span class="lg">اسحب عشان تلف · اسحب بإصبعين أو بالزر اليمين عشان تتنقل · القرصة أو عجلة الماوس للتقريب · الأسهم أو WASD للمشي</span><span class="sh">إصبع للف · إصبعين للتنقل والتقريب</span><button class="njb ghost sm" data-a="njfc">رجّع الكاميرا</button></div>';
  if(L.njb)h+='<div class="njh-bon"><div class="njh-bonh"><b>🎁 مكافأة النشاط</b><button class="njb ghost sm" data-a="njbon">إغلاق</button></div>'+G.teams.map(function(_,t2){return x.tm[t2].out?'':'<div style="--c:'+COL[t2%8]+'"><b>'+esc(tname(t2))+'</b><button class="njb sm" data-a="njbf" data-v="'+t2+'">⛽ +٥ لتر</button><button class="njb sm" data-a="njbc" data-v="'+t2+'">💰 +٢٥</button></div>';}).join('')+'</div>';
  if(x.shop>=0)h+=njShopFS();
@@ -2109,7 +2122,7 @@ function vNJ(){
  var x=G.nj,h=topbar()+'<h1>🚙 إنجاد: تحدي البقاء في البر</h1>'+(L.nj2d&&!REMOTE&&njGL()&&!window.WOFFILE?'<button class="sm g" data-a="nj3d">🎮 العرض ثلاثي الأبعاد</button>':'');
  if(!x.on||!x.tm||x.tm.length!==G.teams.length){
   h+='<div class="card njintro">'+njScene()+'</div><div class="card"><h2>القصة</h2><p>كل '+TW()+' سيارة ضايعة في البر، ما فيه شبكة، والسيارة <b>مغرزة</b> وبنزينها خالص. أول '+TW()+' يوصل <b>نقطة النجاة</b> يفوز، وإذا خلص الوقت يفوز اللي قطع أكثر.</p>';
-  h+='<ul class="njrules"><li>'+njIcon("fuel",26)+'كل إجابة صح تعطي <b>لترات بنزين وريالات</b>: سهل ٥ لتر و٢٥ ريال، متوسط ٨ و٤٠، صعب ١٢ و٦٠.</li><li>'+njIcon("lamp",26)+'كل لتر يمشّي السيارة <b>٣ كلم</b> (و٦ مع الماطور).</li><li>'+njIcon("rope",26)+'بالبداية السيارة مغرزة: <b>البنزين يروح عليكم</b> لين تشترون الواير، والطلعة من الغراز تاخذ ٥ لتر.</li><li>'+njIcon("water",26)+'كل سيارة معها ماء يوم واحد. كل يوم ٤ جولات، و<b>اللي يخلص ماه يخرج</b> من السباق.</li><li>'+njIcon("fur",26)+'بعد كل يوم يجي <b>الليل</b>: طفّوا الأنوار! بدون فروة ما تلعبون، وبدون كشّاف ما تمشون.</li><li>'+njIcon("umb",26)+'المقدم يقدر ينزّل <b>مطر</b>، واللي بدون مظلّة يوقف.</li></ul></div>';
+  h+='<ul class="njrules"><li>'+njIcon("fuel",26)+'كل إجابة صح تعطي <b>لترات بنزين وريالات</b>: سهل ٥ لتر و٢٥ ريال، متوسط ٨ و٤٠، صعب ١٢ و٦٠.</li><li>'+njIcon("lamp",26)+'كل لتر يمشّي السيارة <b>٣ كلم</b> (و٦ مع الماطور).</li><li>'+njIcon("rope",26)+'بالبداية السيارة مغرزة: <b>البنزين يروح عليكم</b> لين تشترون الواير، والطلعة من الغراز تاخذ ٥ لتر.</li><li>'+njIcon("water",26)+'كل سيارة معها ماء يوم واحد. كل يوم ٤ جولات، و<b>اللي يخلص ماه يخرج</b> من السباق.</li><li>'+njIcon("fur",26)+'بعد كل يوم يجي <b>الليل</b>: طفّوا الأنوار! بدون فروة ما تلعبون، وبدون كشّاف ما تمشون.</li><li>'+njIcon("umb",26)+'بعض الجولات ينزل <b>المطر</b> بأمر الله ويوقف لحاله، واللي بدون مظلّة ينتظر.</li></ul></div>';
   h+='<div class="card"><h2>طول الطريق</h2><div class="chips">'+[[150,"قصير · ١٥٠ كلم"],[300,"كامل · ٣٠٠ كلم"]].map(function(o){return '<button class="'+(x.goal===o[0]?'on':'')+'" data-a="njgoal" data-v="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div></div>';
   h+='<div class="card"><h2>إضافات اللعب</h2><div class="chips">'+NJOPT.map(function(o,i){return '<button class="'+(njOpt(o[0])?'on':'')+'" data-a="njopt" data-v="'+i+'" title="'+o[3]+'">'+o[1]+' '+o[2]+'</button>';}).join('')+'</div></div>';
   return h+bigBtn("njgo","🚙 انطلقوا")+'<div style="height:80px"></div>';}
@@ -2117,12 +2130,12 @@ function vNJ(){
   h+='<div class="card"><h2>🚙 الكراج: '+esc(tname(gt))+'</h2><div class="chips">'+G.teams.map(function(_,t){var c=njCarOf(t);return '<button class="'+(t===gt?'on':'')+'" data-a="njgt" data-v="'+t+'">'+esc(tname(t))+' · '+njNm(c.m)+'</button>';}).join('')+'</div><h2 style="margin-top:10px">السيارة</h2><div class="chips">'+NJMODELS.map(function(md,mi){return '<button class="'+(car.m===mi?'on':'')+'" data-a="njcar" data-v="'+mi+'"'+(md.p&&njTaken(gt,mi,0)?' disabled':'')+'>'+esc(njNm(mi))+'</button>';}).join('')+'</div><h2 style="margin-top:10px">اللون</h2><div class="njg-paint"><div>'+(NJMODELS[car.m].p?'<b>'+njPt(car)[0]+'</b> (لونها ثابت)':NJPAINT.map(function(pp,pi){var tk=njTaken(gt,car.m,pi);return '<button class="njg-sw'+(car.p===pi?' on':'')+(tk?' tk':'')+'" style="--p:'+pp[1]+'" data-a="njpaint" data-v="'+pi+'" title="'+pp[0]+'" '+(tk?'disabled':'')+'></button>';}).join(''))+'</div></div></div>';
   return h+bigBtn("njnext",gt<G.teams.length-1?'التالي ←':'🏁 انطلقوا')+bigBtn("njrace","⏩ انطلقوا الحين")+'<div style="height:80px"></div>';}
  var dayN=(x.n%NJRPD)+1;
- h+='<div class="njhud"><span>'+(x.night?'🌙 ليل':x.rain?'⛈️ مطر':'☀️ نهار')+'</span><span>اليوم <b>'+ar(x.day)+'</b></span>'+(x.night?'':'<span>الجولة <b>'+ar(dayN)+'</b> من '+ar(NJRPD)+'</span>')+'<div class="sp"></div><button class="sm'+(x.night?' g':'')+'" data-a="njnight">'+(x.night?'☀️ طلّع النهار':'🌙 الليل')+'</button><button class="sm'+(x.rain?' g':'')+'" data-a="njrain">'+(x.rain?'🌤️ وقّف المطر':'⛈️ مطر')+'</button><button class="sm" data-a="njbon">🎁 مكافأة نشاط</button></div>';
+ h+='<div class="njhud"><span>'+(x.night?'🌙 ليل':x.rain?'⛈️ مطر':'☀️ نهار')+'</span><span>اليوم <b>'+ar(x.day)+'</b></span>'+(x.night?'':'<span>الجولة <b>'+ar(dayN)+'</b> من '+ar(NJRPD)+'</span>')+'<div class="sp"></div><button class="sm" data-a="njbon">🎁 مكافأة نشاط</button></div>';
  h+='<div class="card njstage">'+njScene()+'</div>';
  if(x.evt)h+='<div class="njevt">'+esc(x.evt)+'</div>';
  if(x.log)h+='<div class="njlog">'+esc(x.log)+'</div>';
  if(L.njb&&x.st!=="end")h+='<div class="card"><h2>🎁 مكافأة النشاط (البينيات)</h2><div class="njbg">'+G.teams.map(function(_,t){return x.tm[t].out?'':'<div style="--c:'+COL[t%8]+'"><b>'+esc(tname(t))+'</b><button class="sm" data-a="njbf" data-v="'+t+'">⛽ +٥ لتر</button><button class="sm" data-a="njbc" data-v="'+t+'">💰 +٢٥ ريال</button></div>';}).join('')+'</div></div>';
- if(x.st==="end"){h+=x.win>=0?'<div class="win"><span>🚩 وصلوا نقطة النجاة</span><b>'+esc(tname(x.win))+'</b><span>+٥ نقاط</span></div>':'<div class="win"><span>انتهت الرحلة</span><b>ما نجا أحد</b></div>';
+ if(x.st==="end"){h+=x.win>=0?'<div class="win"><span>🚩 وصلوا نقطة النجاة</span><b>'+esc(tname(x.win))+'</b><span>+٥ نقاط</span></div>':'<div class="win"><span>انتهت الرحلة</span><b>ما نجا أحد</b></div>';h+='<div class="card">'+njStoryH()+'</div>';
   return h+'<div class="njgrid">'+G.teams.map(function(_,t){return njCard(t);}).join('')+'</div>'+bigBtn("njnew","🔄 رحلة جديدة")+'<div style="height:80px"></div>';}
  var t=x.turn,c=COL[t%8];
  var dis=njPickOff()?' disabled':'';
@@ -2207,7 +2220,7 @@ function mdEvent(k,on){var x=G.md,msg=[];
   x.tm.forEach(function(m,t){if(mdCnt(t,"wall")){msg.push(tname(t)+" حماها السور");return;}var i=-1;for(var j=m.bl.length-1;j>=0;j--)if(m.bl[j].k==="palm"){i=j;break;}
    if(i>=0){m.bl.splice(i,1);msg.push(tname(t)+" طاحت نخلة");}else if(m.cash>0){var l=Math.min(25,m.cash);m.cash-=l;msg.push(tname(t)+" خسرت "+ar(l)+" ريال");}});
   return "🌪️ عاصفة رملية! "+msg.join("، ");}
- if(k==="rain"){x.rain=on;return on?"⛈️ نزل المطر! دخل المزارع بالدبل نهاية الجولة":"🌤️ وقف المطر";}
+ if(k==="rain"){x.rain=on;return on?"🌧️ نزل المطر بأمر الله! دخل المزارع بالدبل نهاية الجولة":"🌤️ وقف المطر";}
  if(k==="night"){x.night=on;if(!on)return "☀️ طلع النهار";
   x.tm.forEach(function(m,t){if(mdCnt(t,"lamp")){m.cash+=20;msg.push(tname(t)+" +٢٠");mdPopTxt(t,"+٢٠ سهرة");}});
   return "🌙 حلّ الليل وتنوّرت المدن"+(msg.length?". سهرة الفوانيس: "+msg.join("، "):"");}
@@ -2238,7 +2251,6 @@ function mdAct(a,el,v,t){var x=G.md;if(a.slice(0,2)!=="md"||a==="mdx")return fal
  else if(a==="mdshop"){x.shop=v;}else if(a==="mdshx"){if(x.st==="build"&&x.shop===x.turn)mdNext();else x.shop=-1;}
  else if(a==="mddone"){mdNext();}
  else if(a==="mdbuy"){mdBuy(x.shop,el.dataset.k);}
- else if(a==="mdstorm"||a==="mdrain"||a==="mdnight"){var k=a.slice(2);x.evt=mdEvent(k,!x[k]);x.log="";L.mde=false;}
  else if(a==="mdcvn"){x.evt=mdEvent("caravan",true);x.log="";L.mde=false;}
  else if(a==="mdevp"){L.mde=!L.mde;L.mdb=false;render();return "local";}
  else if(a==="mdbon"){L.mdb=!L.mdb;L.mde=false;render();return "local";}
@@ -2267,7 +2279,7 @@ function mdSync(shown){
 function mdRow(t,i){var x=G.md,m=x.tm[t],cur=(x.st==="pick"||x.st==="q"||x.st==="rev"||x.st==="build")&&x.turn===t,icons=MDB.concat(MDR).map(function(d){var c=mdCnt(t,d.k);return c?'<span title="'+d.n+'"'+(d.p?'':' class="rare"')+'>'+d.i+(c>1?'<sub>'+ar(c)+'</sub>':'')+'</span>':'';}).join('');
  return '<div class="njr mdr'+(cur?' cur':'')+((x.wins||[]).indexOf(t)>=0&&x.st==="end"?' win':'')+'" style="--c:'+COL[t%8]+';--p:'+COL[t%8]+'"><em>'+ar(i+1)+'</em><div class="njr-n"><b>'+esc(tname(t))+'</b><small>👥 '+ar(mdPop(t))+' ساكن، 💰 '+ar(m.cash)+' ريال</small></div><div class="njr-k"><b>'+ar(mdVal(t))+'</b><small>عمران</small></div><div class="njr-inv mdinv">'+(icons||'<span>⛺</span>')+'</div></div>';}
 function mdOrd(){return G.teams.map(function(_,t){return t;}).sort(function(a,b){return mdVal(b)-mdVal(a);});}
-function mdRules(sh){return [["⛺","كل أسرة تبدأ بخيمة و٤٠ ريال في أرض فاضية"],["❓","جواب صح = ريالات (سهل ٤٠، متوسط ٦٠، صعب ٩٠) وتبنون على طول"],["🌾","المزارع والسوق يجيبون دخل نهاية كل جولة"],["🌪️","كل ٣ جولات حدث: عاصفة، قافلة، مطر أو ليل"],].concat(!sh&&mdOpt("up")?[["⬆️","طوّروا البيت والمزرعة والسوق على ٣ مراحل"]]:[],!sh&&mdOpt("req")?[["📜","لبّوا طلب الأهالي قبل يفوت، ومكافأته ريالات وعمران"]]:[],!sh&&mdOpt("auc")?[["🔨","كل ٣ جولات مزاد على بناء نادر"]]:[],[["🏆","آخر شي: أعمر مدينة (قيمة المباني والريالات) تفوز بـ٥ نقاط"]]);}
+function mdRules(sh){return [["⛺","كل أسرة تبدأ بخيمة و٤٠ ريال في أرض فاضية"],["❓","جواب صح = ريالات (سهل ٤٠، متوسط ٦٠، صعب ٩٠) وتبنون على طول"],["🌾","المزارع والسوق يجيبون دخل نهاية كل جولة"],["🌪️","كل ٣ جولات يجي شي لحاله: عاصفة أو قافلة أو مطر أو ليل"],].concat(!sh&&mdOpt("up")?[["⬆️","طوّروا البيت والمزرعة والسوق على ٣ مراحل"]]:[],!sh&&mdOpt("req")?[["📜","لبّوا طلب الأهالي قبل يفوت، ومكافأته ريالات وعمران"]]:[],!sh&&mdOpt("auc")?[["🔨","كل ٣ جولات مزاد على بناء نادر"]]:[],[["🏆","آخر شي: أعمر مدينة (قيمة المباني والريالات) تفوز بـ٥ نقاط"]]);}
 function mdOptH(big){return big?'<div class="njopts">'+MDOPT.map(function(o,i){var on=mdOpt(o[0]);return '<button class="njopt'+(on?' on':'')+'" aria-pressed="'+on+'" data-a="mdopt" data-v="'+i+'"><i>'+o[1]+'</i><span><b>'+o[2]+'</b><small>'+o[3]+'</small></span><em>'+(on?'✓':'')+'</em></button>';}).join('')+'</div>'
  :'<div class="card"><h2>إضافات اللعب</h2><div class="chips">'+MDOPT.map(function(o,i){return '<button class="'+(mdOpt(o[0])?'on':'')+'" data-a="mdopt" data-v="'+i+'" title="'+o[3]+'">'+o[1]+' '+o[2]+'</button>';}).join('')+'</div></div>';}
 function mdReqH(t){var r=G.md.tm[t].rq;return r?'<div class="mdrq"><i>📜</i><span>طلب الأهالي: <b>'+mdReqTxt(r)+'</b></span><small>'+mdReqLeft(r)+'</small><small class="g">المكافأة '+ar(r.c)+' ريال</small></div>':'';}
@@ -2293,8 +2305,8 @@ function vMDFS(){var x=G.md,h='<div class="njh mdh'+(x.st==="build"&&x.shop===x.
   else if(x.st==="pick")h+='<div class="njh-turn"><div class="njh-who"><small>الدور على</small><b>'+emb(t)+esc(tname(t))+'</b><span>💰 معهم '+ar(x.tm[t].cash)+' ريال</span></div><div class="njh-lv"><div class="tvonly">المقدم يختار صعوبة السؤال…</div>'+[[200,"سهل"],[400,"متوسط"],[600,"صعب"]].map(function(o){return '<button class="njb lv" data-a="mdlv" data-v="'+o[0]+'"><b>'+o[1]+'</b><small>💰 '+ar(MDLV[o[0]])+' ريال</small></button>';}).join('')+'<button class="njb ghost sm" data-a="mdskip">⏭️ عدّي</button></div>'+mdReqH(t)+'</div>';
   else{var r=Q(x.q);h+='<div class="njh-q"><div class="njh-qh"><b style="color:'+tc(c)+'">'+esc(tname(t))+'</b><span>'+(x.lv===600?'صعب':x.lv===400?'متوسط':'سهل')+'</span><span>💰 '+ar(MDLV[x.lv])+' ريال</span>'+genTimer()+'</div><h2>'+(r?esc(r[1]):'')+'</h2>'+qPicH(x.q,x.st==="rev")+''+(x.st==="rev"?'<div class="njh-ans">'+(r?esc(r[2]):'')+'</div>':(r?peekBox(esc(r[2])):''))+'<div class="njh-qa">'+(x.st==="q"?'<button class="njb go" data-a="mdrv">👀 اعرض الجواب</button><button class="njb ghost sm" data-a="mdchg">🔁 غيّر</button>':'<button class="njb ok" data-a="mdok">✓ صح</button><button class="njb no" data-a="mdno">✗ خطأ</button>')+'</div></div>';}
   h+='</div>';}
- h+='<div class="njh-tools"><button class="njb tool" data-a="mdshop" data-v="'+t+'">🏗️<span>البناء</span></button><button class="njb tool'+(L.mde||x.night||x.rain||x.storm?' on':'')+'" data-a="mdevp">⚡<span>أحداث</span></button><button class="njb tool" data-a="mdbon">🎁<span>نشاط</span></button><button class="njb tool'+(L.mdfc?' on':'')+'" data-a="mdfc">🎥<span>'+(L.mdfc?'رجّعها':'كاميرا حرة')+'</span></button><button class="njb tool" data-a="mdend">🏁<span>إنهاء</span></button></div>';
- if(L.mde)h+='<div class="njh-bon mdev"><div class="njh-bonh"><b>⚡ أحداث البر</b><button class="njb ghost sm" data-a="mdevp">إغلاق</button></div><div class="mdevg"><button class="njb'+(x.night?' on':'')+'" data-a="mdnight">'+(x.night?'☀️ طلّع النهار':'🌙 الليل')+'<small>الفوانيس +٢٠</small></button><button class="njb'+(x.rain?' on':'')+'" data-a="mdrain">'+(x.rain?'🌤️ وقّف المطر':'⛈️ مطر')+'<small>المزارع بالدبل</small></button><button class="njb'+(x.storm?' on':'')+'" data-a="mdstorm">'+(x.storm?'🌤️ هدّ العاصفة':'🌪️ عاصفة')+'<small>اللي بدون سور يخسر</small></button><button class="njb" data-a="mdcvn">🐪 قافلة<small>الأسواق تكسب</small></button>'+(mdOpt("auc")&&x.st==="pick"&&x.lots&&x.lots.length?'<button class="njb" data-a="mdauc">🔨 مزاد<small>بناء نادر للي يزايد</small></button>':'')+'</div></div>';
+ h+='<div class="njh-tools"><button class="njb tool" data-a="mdshop" data-v="'+t+'">🏗️<span>البناء</span></button><button class="njb tool'+(L.mde?' on':'')+'" data-a="mdevp">🐪<span>السوق</span></button><button class="njb tool" data-a="mdbon">🎁<span>نشاط</span></button><button class="njb tool'+(L.mdfc?' on':'')+'" data-a="mdfc">🎥<span>'+(L.mdfc?'رجّعها':'كاميرا حرة')+'</span></button><button class="njb tool" data-a="mdend">🏁<span>إنهاء</span></button></div>';
+ if(L.mde)h+='<div class="njh-bon mdev"><div class="njh-bonh"><b>🐪 السوق</b><button class="njb ghost sm" data-a="mdevp">إغلاق</button></div><div class="mdevg"><button class="njb" data-a="mdcvn">🐪 قافلة<small>الأسواق تكسب</small></button>'+(mdOpt("auc")&&x.st==="pick"&&x.lots&&x.lots.length?'<button class="njb" data-a="mdauc">🔨 مزاد<small>بناء نادر للي يزايد</small></button>':'')+'</div></div>';
  if(L.mdfc)h+='<div class="njh-fch"><b>🎥 الكاميرا الحرة</b><span class="lg">اسحب عشان تلف · اسحب بإصبعين أو بالزر اليمين عشان تتنقل · القرصة أو عجلة الماوس للتقريب</span><span class="sh">إصبع للف · إصبعين للتنقل والتقريب</span><button class="njb ghost sm" data-a="mdfc">رجّع الكاميرا</button></div>';
  if(L.mdb)h+='<div class="njh-bon"><div class="njh-bonh"><b>🎁 مكافأة النشاط</b><button class="njb ghost sm" data-a="mdbon">إغلاق</button></div>'+G.teams.map(function(_,t2){return '<div style="--c:'+COL[t2%8]+'"><b>'+esc(tname(t2))+'</b><button class="njb sm" data-a="mdbc" data-v="'+t2+'">💰 +٢٠ ريال</button></div>';}).join('')+'</div>';
  if(x.shop>=0)h+=mdShopFS();
@@ -2324,7 +2336,7 @@ function vMD(){
  if(!mdOn()){h+='<div class="card"><h2>الفكرة</h2><p>كل '+TW()+' عندها أرض فاضية في البر. كل جواب صح يجيب ريالات تبنون فيها مدينتكم، وآخر اللعبة أعمر مدينة تفوز.</p><ul class="njrules">'+mdRules().map(function(r){return '<li><span class="mdri">'+r[0]+'</span>'+r[1]+'</li>';}).join('')+'</ul></div>';
   h+='<div class="card"><h2>عدد الجولات</h2><div class="chips">'+[[8,"قصيرة: ٨"],[12,"متوسطة: ١٢"],[16,"طويلة: ١٦"]].map(function(o){return '<button class="'+((x.rounds||12)===o[0]?'on':'')+'" data-a="mdrnd" data-v="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div></div>';
   return h+mdOptH(false)+bigBtn("mdgo","🏗️ ابدؤوا البناء")+'<div style="height:80px"></div>';}
- h+='<div class="njhud"><span>'+(x.storm?'🌪️ عاصفة':x.night?'🌙 ليل':x.rain?'⛈️ مطر':'☀️ نهار')+'</span>'+(x.st!=="end"?'<span>الجولة <b>'+ar(Math.min(x.n+1,x.rounds||12))+'</b> من '+ar(x.rounds||12)+'</span>':'')+'<div class="sp"></div>'+(x.st!=="end"?'<button class="sm'+(x.night?' g':'')+'" data-a="mdnight">'+(x.night?'☀️':'🌙')+'</button><button class="sm'+(x.rain?' g':'')+'" data-a="mdrain">⛈️</button><button class="sm'+(x.storm?' g':'')+'" data-a="mdstorm">🌪️</button><button class="sm" data-a="mdcvn">🐪</button><button class="sm" data-a="mdbon">🎁</button>':'')+'</div>';
+ h+='<div class="njhud"><span>'+(x.storm?'🌪️ عاصفة':x.night?'🌙 ليل':x.rain?'⛈️ مطر':'☀️ نهار')+'</span>'+(x.st!=="end"?'<span>الجولة <b>'+ar(Math.min(x.n+1,x.rounds||12))+'</b> من '+ar(x.rounds||12)+'</span>':'')+'<div class="sp"></div>'+(x.st!=="end"?'<button class="sm" data-a="mdcvn">🐪</button><button class="sm" data-a="mdbon">🎁</button>':'')+'</div>';
  if(x.evt)h+='<div class="njevt">'+esc(x.evt)+'</div>';
  if(x.log&&x.st!=="build")h+='<div class="njlog">'+esc(x.log)+'</div>';
  if(L.mdb&&x.st!=="end")h+='<div class="card"><h2>🎁 مكافأة النشاط</h2><div class="njbg">'+G.teams.map(function(_,t){return '<div style="--c:'+COL[t%8]+'"><b>'+esc(tname(t))+'</b><button class="sm" data-a="mdbc" data-v="'+t+'">💰 +٢٠ ريال</button></div>';}).join('')+'</div></div>';
@@ -4031,7 +4043,7 @@ var GAMES=[
  {id:"bomb",name:"القنبلة الموقوتة",desc:"جاوب صح ومرّر القنبلة بسرعة، ما أحد يعرف متى تنفجر، واللي تنفجر عنده يخسر",tags:["أسئلة","تحدي","جماعي"]},
  {id:"madina",name:"مدينة الأسرة",desc:"كل أسرة تبني مدينتها النجدية في البر من إجاباتها: بيوت طين ونخل وسوق وجامع وقصر، وأعمر مدينة تفوز",tags:["أسئلة","تحدي","جماعي"]},
  {id:"enjad",name:"إنجاد",desc:"سيارات مغرزة في البر: جاوبوا واجمعوا البنزين والريالات، واشتروا من المتجر لين توصلون نقطة النجاة",tags:["أسئلة","تحدي","جماعي"]},
- {id:"journey",name:"رحلة القافلة",desc:"سباق على خريطة، كل إجابة تقدّمك محطات",tags:["أسئلة","تحدي"]},
+ {id:"journey",name:"سباق الهجن",desc:"مطايا الفرق تركض في الميدان، وكل إجابة تقدّم مطيتكم",tags:["أسئلة","تحدي"]},
  {id:"ladder",name:"سلّم الخمسة عشر",desc:"متسابق قدام الكل، ١٥ سؤال ووسائل مساعدة",tags:["أسئلة","تحدي"]},
  {id:"ko",name:"بطولة خروج المغلوب",desc:"قرعة ومباريات لين النهائي",tags:["تحدي","جماعي"]},
  {id:"saalu",name:"السعلو وأهل القرية",desc:"بين أهل القرية سعلو متخفّي، اكشفوه قبل لا يقضي عليكم",tags:["جماعي","جوال","تحدي"]},
@@ -4338,7 +4350,7 @@ function covWarm(){var ks=window.COVT?Object.keys(COVER):[],k=0,left=ks.length;i
 var COVIM=[];
 document.addEventListener("error",function(ev){var im=ev.target;if(!im||im.tagName!=="IMG"||!im.isConnected)return;var u=im.getAttribute("src")||"";if(!/^(covers|catimg)\//.test(u))return;
  var n=+(im.getAttribute("data-rt")||0);if(n>=4)return;im.setAttribute("data-rt",n+1);setTimeout(function(){if(im.isConnected)im.src=u.replace(/[?&]r=\d+$/,"")+(u.replace(/[?&]r=\d+$/,"").indexOf("?")<0?"?":"&")+"r="+(n+1);},800*Math.pow(2,n));},true);
-var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh nji">')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}try{rhSync(h.indexOf('<div class="njh rhh">')>=0);}catch(e){}try{lkSync(h.indexOf('<div class="njh lkh">')>=0);}catch(e){}try{g3Sync();}catch(e){}if(h===APPH&&app.firstChild)return;APPH=h;app.classList.toggle("wide",h.indexOf('<div class="sjx')>=0||h.indexOf('<div class="wnx')>=0);var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});try{fxPre();}catch(_){}app.innerHTML=covSrc(h);try{fxPost();}catch(_){}sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
+var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh nji')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}try{rhSync(h.indexOf('<div class="njh rhh')>=0);}catch(e){}try{lkSync(h.indexOf('<div class="njh lkh">')>=0);}catch(e){}try{g3Sync();}catch(e){}if(h===APPH&&app.firstChild)return;APPH=h;app.classList.toggle("wide",h.indexOf('<div class="sjx')>=0||h.indexOf('<div class="wnx')>=0);var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});try{fxPre();}catch(_){}app.innerHTML=covSrc(h);try{fxPost();}catch(_){}sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
 function renderInner(){
  app.classList.toggle("tv",!!L.tv);a11yApply();
  if(/demo=1/.test(location.hash)){var dgm=(location.hash.match(/[&#]g=(\w+)/)||[])[1],hmI=hmGet()==="ind",fresh=!G.teams.length||hmI!==!!G.indiv;if(fresh){G.indiv=hmI;if(hmI){L.nTeams=4;L.names=["","","",""];}else{L.nTeams=2;L.names=["الصقور","النمور"];}L.embs=[];L.cols=null;G.players=G.players||8;mk();}if(G.grp)grpEnd();G.v=(fresh&&hmI&&!dgm)?"setup":"home";if(dgm&&GAMES.some(function(x){return x.id===dgm;})){if(SOLOG.indexOf(dgm)>=0&&!G.indiv)G.indiv=true;try{startGame(dgm);}catch(_){G.v="home";}}saveLocal();try{history.replaceState(null,"",location.pathname+location.search+"#solo");}catch(_){}if(fresh)setTimeout(function(){toast("👋 هذي جلسة تجريبية، اختر أي لعبة وجرّب");},400);}document.documentElement.classList.toggle("tvh",!!L.tv);document.documentElement.setAttribute("data-occ",G.theme||"def");
@@ -4401,7 +4413,7 @@ function hero(sub){return '<div class="hero">'+logo()+'<h1 data-a="devtap">'+BR.
 function canLand(){return !!(window.WSHIM||(window.WSOLO&&!window.WOFFILE));}
 function startGame(id){swGame(id);G.v=gv();if(G.game==="where"&&G.wh.cur<0)wdraw();if(G.game==="feud"&&G.fd.cur<0)fdNext();if(G.game==="whoami"&&G.wm.cur<0)wmNext();if(G.game==="link"&&G.lk.cur<0)lkNext();if(G.game==="count"&&G.ct.cur<0)ctNext();if(G.game==="num"&&G.nm.cur<0)nmNext();if(G.game==="proverb"&&G.pv.cur<0)pvNext();}
 /* ---------- بطاقات الألعاب (ملصقات) ---------- */
-var GMETA={sem:["٢–٨ فرق",12,"#c58a1f","#3d0b06","اخدعهم واكشفهم"],auction:["٢–٨ فرق",15,"#c08a2d","#3a1f0c","زايد واكسب"],surv:["أفراد أو أسر",10,"#0ea5e9","#0c4a6e","آخر واحد يبقى"],bomb:["أفراد أو أسر",10,"#ef4444","#450a0a","مرّرها قبل تنفجر"],madina:["٢–٨ فرق",25,"#d4a24c","#5b3a1a","ابنِ مدينتك"],mystery:["٢–٨ فرق",20,"#0e7490","#083344","كلمة سرية لكل أسرة"],fast:["فرق",10,"#f59e0b","#7c2d12","٥ أنواع في مسابقة"],lugha:["فرق",6,"#0d9488","#134e4a","صحّح الجملة"],sahaba:["فرق",6,"#b45309","#451a03","من القائل؟"],scramble:["فرق",6,"#2563eb","#1e3a8a","رتّب الحروف"],luck:["٢–٦ فرق",12,"#16a34a","#14532d","٣٠ إلى ٦٠ ورقة"],crime:["فرق",15,"#334155","#0f172a","٥١ قضية"],memory:["فرق",8,"#e11d48","#7f1d1d","احفظ الصورة"],enjad:["٢–٨ فرق",25,"#e0892e","#7a3b1c","سيارات ومتجر"],rank:["٢–٦ فرق",8,"#f2a93b","#c2410c","فئات ترتيب مكشوفة"],hex:["٢–٦ فرق",12,"#16a34a","#065f46","شبكة حروف"],sj:["٢–٦ فرق",15,"#e11d48","#7f1d1d","لوحة ٢٠٠·٤٠٠·٦٠٠"],feud:["٢–٤ فرق",8,"#0ea5e9","#1e3a8a","أشهر الإجابات"],where:["فرق",6,"#0f766e","#134e4a","حيوانات القرآن"],whoami:["فرق",6,"#d97706","#78350f","٥ تلميحات"],tf:["حتى ٣٠",6,"#2563eb","#1e293b","بضغطة من الجوال"],link:["فرق",6,"#0891b2","#164e63","٤ كلمات وشي واحد"],count:["فرق",6,"#ea580c","#7c2d12","كم تذكرون؟"],ihj:["فرق",8,"#65a30d","#365314","حرف وخمس خانات"],taboo:["فرق",8,"#dc2626","#450a0a","اشرح بدون الممنوع"],num:["حتى ٣٠",6,"#ca8a04","#713f12","الأقرب يكسب"],proverb:["فرق",5,"#b45309","#451a03","أمثال عربية"],blitz:["فرق",6,"#facc15","#854d0e","دقيقة لكل فريق"],ka:["حتى ٥٠",8,"#06b6d4","#0c4a6e","الأسرع يتصدّر"],journey:["٢–٦ فرق",12,"#a16207","#422006","سباق على الخريطة"],ladder:["متسابق",10,"#f59e0b","#7c2d12","١٥ سؤال"],ko:["٤–١٦",20,"#475569","#0f172a","قرعة لين النهائي"],saalu:["٥–٢٠",20,"#7c2d12","#1c0a04","اكشف المتخفّي"],qcomplete:["فرق",8,"#059669","#022c22","من المقرر"],qsurah:["فرق",6,"#047857","#064e3b","من المقرر"],qaround:["فرق",6,"#10b981","#064e3b","من المقرر"]};
+var GMETA={sem:["٢–٨ فرق",12,"#c58a1f","#3d0b06","اخدعهم واكشفهم"],auction:["٢–٨ فرق",15,"#c08a2d","#3a1f0c","زايد واكسب"],surv:["أفراد أو أسر",10,"#0ea5e9","#0c4a6e","آخر واحد يبقى"],bomb:["أفراد أو أسر",10,"#ef4444","#450a0a","مرّرها قبل تنفجر"],madina:["٢–٨ فرق",25,"#d4a24c","#5b3a1a","ابنِ مدينتك"],mystery:["٢–٨ فرق",20,"#0e7490","#083344","كلمة سرية لكل أسرة"],fast:["فرق",10,"#f59e0b","#7c2d12","٥ أنواع في مسابقة"],lugha:["فرق",6,"#0d9488","#134e4a","صحّح الجملة"],sahaba:["فرق",6,"#b45309","#451a03","من القائل؟"],scramble:["فرق",6,"#2563eb","#1e3a8a","رتّب الحروف"],luck:["٢–٦ فرق",12,"#16a34a","#14532d","٣٠ إلى ٦٠ ورقة"],crime:["فرق",15,"#334155","#0f172a","٥١ قضية"],memory:["فرق",8,"#e11d48","#7f1d1d","احفظ الصورة"],enjad:["٢–٨ فرق",25,"#e0892e","#7a3b1c","سيارات ومتجر"],rank:["٢–٦ فرق",8,"#f2a93b","#c2410c","فئات ترتيب مكشوفة"],hex:["٢–٦ فرق",12,"#16a34a","#065f46","شبكة حروف"],sj:["٢–٦ فرق",15,"#e11d48","#7f1d1d","لوحة ٢٠٠·٤٠٠·٦٠٠"],feud:["٢–٤ فرق",8,"#0ea5e9","#1e3a8a","أشهر الإجابات"],where:["فرق",6,"#0f766e","#134e4a","حيوانات القرآن"],whoami:["فرق",6,"#d97706","#78350f","٥ تلميحات"],tf:["حتى ٣٠",6,"#2563eb","#1e293b","بضغطة من الجوال"],link:["فرق",6,"#0891b2","#164e63","٤ كلمات وشي واحد"],count:["فرق",6,"#ea580c","#7c2d12","كم تذكرون؟"],ihj:["فرق",8,"#65a30d","#365314","حرف وخمس خانات"],taboo:["فرق",8,"#dc2626","#450a0a","اشرح بدون الممنوع"],num:["حتى ٣٠",6,"#ca8a04","#713f12","الأقرب يكسب"],proverb:["فرق",5,"#b45309","#451a03","أمثال عربية"],blitz:["فرق",6,"#facc15","#854d0e","دقيقة لكل فريق"],ka:["حتى ٥٠",8,"#06b6d4","#0c4a6e","الأسرع يتصدّر"],journey:["٢–٦ فرق",12,"#a16207","#422006","كأنه نقل مباشر"],ladder:["متسابق",10,"#f59e0b","#7c2d12","١٥ سؤال"],ko:["٤–١٦",20,"#475569","#0f172a","قرعة لين النهائي"],saalu:["٥–٢٠",20,"#7c2d12","#1c0a04","اكشف المتخفّي"],qcomplete:["فرق",8,"#059669","#022c22","من المقرر"],qsurah:["فرق",6,"#047857","#064e3b","من المقرر"],qaround:["فرق",6,"#10b981","#064e3b","من المقرر"]};
 var GMODE={"الكل":"🎲","قرآن":"📖","أسئلة":"❓","حروف":"🔤","جوال":"📱","جرس":"🔔","تحدي":"⚡","استبيان":"📊","جماعي":"👥"};
 function gList(){var FEAT="sj";return GAMES.slice().sort(function(x,y){return (y.id===FEAT)-(x.id===FEAT);}).filter(function(g){if(L.filter&&L.filter!=="الكل"&&g.tags.indexOf(L.filter)<0)return false;return true;});}
 var GBADGE={sem:["🆕","جديدنا"],luck:["🆕","جديدنا"],enjad:["🆕","جديدنا"],sj:["🔥","الأكثر لعباً"],hex:["⭐","مميّزة"],ka:["📱","من الجوال"],feud:["👑","الأشهر"]};
@@ -4861,7 +4873,7 @@ function pvScoreSrc(){var v=G.v,n=G.teams.length,tm=function(f,u){var r=[];for(v
  if(v==="au"&&G.au.on&&G.au.w&&G.au.w.length){var a=tm(function(i){return G.au.w[i];},'ريال');a.title='💰 أرصدة المزاد';return a;}
  if(v==="nj"&&G.nj.on&&G.nj.tm&&G.nj.tm.length===n){var b=tm(function(i){return Math.round(G.nj.tm[i].km||0);},'كم');b.title='🚙 المسافة المقطوعة';return b;}
  if(v==="md"&&G.md.on&&G.md.tm&&G.md.tm.length===n){var c=tm(function(i){return mdVal(i);},'نقطة');c.title='🏰 قيمة المدن';return c;}
- if(v==="rh"&&G.rh.on&&G.rh.pos&&G.rh.pos.length){var d=tm(function(i){var p=G.rh.pos[i];return typeof p==="number"?p:null;},'خطوة');d.title='🐪 مسيرة القافلة';return d;}
+ if(v==="rh"&&G.rh.on&&G.rh.pos&&G.rh.pos.length){var d=tm(function(i){var p=G.rh.pos[i];return typeof p==="number"?p:null;},'خطوة');d.title='🐪 مسيرة السباق';return d;}
  if(v==="sj"&&G.sj.on&&G.sj.tm&&G.sj.sc&&G.sj.sc.length===G.sj.tm.length){var r=G.sj.tm.map(function(ti,k){return {i:ti,n:tname(ti),s:G.sj.sc[k]};});return {title:'❓ نقاط سين جيم',rows:r,u:'نقطة'};}
  }catch(e){}
  var g=tm(function(i){return G.teams[i].s||0;},'');g.title=G.indiv?'الترتيب':'ترتيب الفرق';return g;}

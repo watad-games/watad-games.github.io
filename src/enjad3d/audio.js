@@ -247,6 +247,43 @@ function creak(w, dur, v, f0) {
 function squeak(v) { v *= 3; const f = 520 + Math.random() * 500, d = .07 + Math.random() * .1; burst(d, v, 'bandpass', f, 14, 0, f * (1.15 + Math.random() * .3)); burst(.1, v * 1.4, 'lowpass', 150, .8, .02, 80, BN); }
 /* قطرة موية: فقاعة يرتفع صوتها */
 function drip(w, v) { v *= 2; const f = 700 + Math.random() * 900; tone(f, .06, 'sine', v, w, f * 1.7); }
+/* ===== أصوات الحيوانات ===== تتولّد بالكود مثل باقي الأصوات.
+   رغاء الجمل: حبال صوتية غليظة ما هي منتظمة، تطلع من حلق طويل يفتح ويسكر، ومعها قرقرة ونَفَس */
+const CB = {};
+function reson(sr) { let y1 = 0, y2 = 0, a = 0, b = 0, g = 0; return { set(f, bw) { const r = Math.exp(-Math.PI * bw / sr); a = 2 * r * Math.cos(6.2832 * f / sr); b = -r * r; g = (1 - r) * Math.sqrt(1 - 2 * r * Math.cos(12.566 * f / sr) + r * r); }, run(x) { const y = g * x + a * y1 + b * y2; y2 = y1; y1 = y; return y; } }; }
+function norm(d, sr) { let pk = 0; for (let i = 0; i < d.length; i++) pk = Math.max(pk, Math.abs(d[i])); const b = ctx.createBuffer(1, d.length, sr), o = b.getChannelData(0); for (let i = 0; i < d.length; i++) o[i] = d[i] * .9 / (pk || 1); return b; }
+function camelBuf(k) {
+  const P = [{ f: 74, d: 2.1, gur: .8, m: 1 }, { f: 92, d: 1.5, gur: .35, m: 1.06 }, { f: 138, d: 1.05, gur: .15, m: 1.32 }, { f: 82, d: .7, gur: .5, m: 1 }][k], sr = 22050, n = Math.round(sr * P.d), d = new Float32Array(n), F = [0, 1, 2, 3].map(() => reson(sr));
+  let ph = 0, cyc = 0, amp = 1, slow = 0, st = 0, gp = 0, gr = 19, lp = 0, hp = 0;
+  for (let i = 0; i < n; i++) {
+    const u = i / n, open = Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.08)), .7);
+    if (!(i & 63)) { st = rnd(); slow += (st - slow) * .08; gr += (15 + Math.random() * 12 - gr) * .05; F[0].set((330 + 300 * open) * P.m, 95); F[1].set((840 + 330 * open) * P.m, 140); F[2].set(1950 * P.m + slow * 260, 230); F[3].set(2900 * P.m, 340); }
+    const f = P.f * (.84 + .34 * Math.sin(Math.PI * Math.pow(u, .75)) + slow * .35); ph += f / sr; if (ph >= 1) { ph -= 1; cyc++; amp = (cyc & 1 ? .58 : 1) * (.72 + .5 * Math.random()); }
+    /* نبضة الحبال: فتحة ثم قفلة حادة */ const g = ph < .62 ? Math.sin(Math.PI * ph / .62) * .5 : -1.5 * Math.exp(-(ph - .62) * 17), w = rnd(); lp += (w - lp) * .45;
+    gp += gr / sr; const gg = 1 - P.gur * Math.pow(.5 + .5 * Math.sin(6.2832 * gp), 2) * Math.min(1, u * 5) * (u < .8 ? 1 : (1 - u) * 5);
+    const x = (g * amp + lp * (.16 + .3 * (1 - open)) * (ph < .6 ? 1 : .3)) * gg; let y = F[0].run(x) * 1.15 + F[1].run(x) * .85 + F[2].run(x) * .42 + F[3].run(x) * .22; y += x * .02;
+    const e = Math.min(1, u * P.d / .11) * Math.min(1, (1 - u) * P.d / .34); hp += (y - hp) * .012; d[i] = Math.tanh((y - hp) * 3.2) * e * e;
+  }
+  return norm(d, sr);
+}
+/* الصقر: صيحات حادة متقطعة «كَك كَك»، أو صيحة طويلة تنزل، ومعها صدى البر */
+function falconBuf(k) {
+  const sr = 32000, L = k ? [[0, .62, 1]] : [0, 1, 2, 3, 4, 5, 6].map(i => [i * .185 + Math.random() * .02, .12, .65 + .35 * Math.sin(Math.PI * (i + 1) / 8)]), len = (k ? .62 : 1.45) + 1, n = Math.round(sr * len), d = new Float32Array(n);
+  L.forEach(([t0, dur, A]) => {
+    const i0 = Math.round(t0 * sr), m = Math.round(dur * sr), base = k ? 1 : .96 + Math.random() * .08; let ph = 0, j = 0, r = 0;
+    for (let i = 0; i < m; i++) { const u = i / m; if (!(i & 15)) j += (rnd() - j) * .25; r += 6.2832 * (k ? 78 : 125) / sr; const f = (k ? 1320 - 330 * u + 120 * Math.sin(Math.PI * Math.min(1, u * 5)) : 960 + 420 * Math.sin(Math.PI * Math.pow(u, .7)) ) * base * (1 + j * .05); ph += 6.2832 * f / sr;
+      const rough = .62 + .38 * Math.sin(r + j * 2), e = Math.min(1, u * dur / .012) * Math.pow(Math.min(1, (1 - u) * dur / (k ? .22 : .05)), 1.3); d[i0 + i] += A * e * rough * (.38 * Math.sin(ph) + .85 * Math.sin(2 * ph + .6) + .6 * Math.sin(3 * ph + 1.1) + .32 * Math.sin(4 * ph) + .16 * Math.sin(5 * ph) + rnd() * .12); }
+  });
+  let l = 0; const src = d.slice(); [[.09, .2], [.21, .14], [.37, .09], [.58, .055]].forEach(([t, g]) => { const o = Math.round(t * sr); l = 0; for (let i = o; i < n; i++) { l += (src[i - o] - l) * .3; d[i] += l * g; } });
+  return norm(d, sr);
+}
+/* v: القوة، pan: يمين ويسار، far: كل ما بعد خفّت الحدّة */
+export function cry(kind, v, pan, far) {
+  if (!ctx || muted || ctx.state !== 'running' || v < .004) return;
+  const key = kind === 'falcon' ? 'f' + (Math.random() < .35 ? 1 : 0) : 'c' + (kind === 'grunt' ? 3 : kind === 'calf' ? 2 : Math.random() < .5 ? 0 : 1), b = CB[key] || (CB[key] = key[0] === 'f' ? falconBuf(+key[1]) : camelBuf(+key[1]));
+  const s = ctx.createBufferSource(), g = mkGain(v), f = filt('lowpass', (key[0] === 'f' ? 9000 : 5200) * (1 - .72 * Math.min(1, far || 0)), .5); s.buffer = b; s.playbackRate.value = .94 + Math.random() * .12; s.connect(f); f.connect(g);
+  if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = Math.max(-.8, Math.min(.8, pan || 0)); g.connect(p); p.connect(master); } else g.connect(master); s.start();
+}
 export function sfx(name) {
   if (!ctx || muted) return;
   switch (name) {
@@ -301,6 +338,13 @@ export function sfx(name) {
     case 'dbl': strike([1580, 4361, 8532], [.7, .4, .2], [1, .35, .12], .12); strike([2100, 5790, 9100], [.9, .45, .2], [1, .35, .12], .12, .2); break;
     case 'swipe': burst(.3, .5, 'bandpass', 600, .7, 0, 3400, PN); burst(.26, .4, 'bandpass', 3000, .8, .22, 700, PN); break;
     case 'shield': strike([410, 1130, 2210, 3650], [1.1, .7, .4, .2], [1, .7, .45, .3], .2); burst(.05, .4, 'bandpass', 2400, 1.5); break;
+    case 'camera': burst(.03, .5, 'highpass', 2600, .8); burst(.05, .4, 'bandpass', 1400, 1.2, .07); break;
+    /* لاسلكي: فتحة الخط وخشخشة ثم قفلته */
+    case 'radio': burst(.03, .5, 'bandpass', 1500, 1.6); burst(.3, .16, 'bandpass', 2100, .9, .04, 1700); for (let i = 0; i < 5; i++) burst(.02, .22 * Math.random(), 'bandpass', 2600, 2, .06 + Math.random() * .25); burst(.035, .4, 'bandpass', 1100, 1.8, .36); break;
+    /* جناح الصقر */
+    case 'wing': burst(.17, .3, 'bandpass', 620, .8, 0, 240, PN); burst(.09, .1, 'highpass', 2200, .7, .03, 1500, PN); break;
+    /* مسح الزعفران على الرقبة */
+    case 'saffron': for (let i = 0; i < 5; i++) { const w = 1.35 + i * .4 + Math.random() * .05; burst(.27, 5, 'bandpass', 1500 + Math.random() * 500, .6, w, 850, GR); burst(.14, .5, 'lowpass', 300, .8, w, 130, BN); } setTimeout(() => cry('grunt', .6, .1, .1), 1900); setTimeout(() => cry('camel', .5, .1, .1), 3300); break;
     case 'horn': honk(0, .45, 415, 498, .07); break;
   }
 }
@@ -333,6 +377,18 @@ export function caravanFrame(dt, s) {
     oas = { lap, lf, t: 0 };
   }
   if (oas) { tw(oas.lap.gain, o * .16, .6); tw(oas.lf.gain, o * .09, .6); oas.t -= dt; if (oas.t < 0) { oas.t = .3 + Math.random() * 1.6; if (o > .2) drip(0, .02 * o); } }
+}
+/* سباق الهجن: ريح الميدان، ومكاين السيارات من بعيد، ودقة خفاف المطايا على المضمار */
+let hfN = 0;
+export function hejinFrame(dt, s) {
+  if (!ctx || ctx.state !== 'running') return;
+  caravanFrame(dt, { storm: s.storm, oasis: 0 }); hfN = Math.max(0, hfN - dt * 26);
+  const q = s.q ? .4 : 1, r = Math.min(1, s.v / 11); tw(amb.wg.gain, .05 * q + s.storm * .1 + r * .025 * q, .6);
+  if (eng) { eng.es.playbackRate.setTargetAtTime(1.5 + r * .7, ctx.currentTime, .3); eng.drive.gain.setTargetAtTime(.9, ctx.currentTime, .2); eng.elp.frequency.setTargetAtTime(950, ctx.currentTime, .2); tw(eng.eg.gain, .05 * s.car * r * q, .4); tw(tyre.rollG.gain, .045 * s.car * r * q, .4); tw(tyre.crG.gain, .02 * s.car * r * q, .4); }
+}
+export function hoof(k) {
+  if (!ctx || muted || ctx.state !== 'running' || hfN > 9) return; hfN++;
+  burst(.09, .34 * k, 'lowpass', 190 + Math.random() * 70, .8, 0, 85, BN); burst(.07, .2 * k, 'bandpass', 1500 + Math.random() * 900, .7, .008, 900, GR);
 }
 /* أصوات مدينة الأسرة: ريح البر، والواحة وسط المدن، والمطر والعاصفة، وصراصير الليل وفتايل الفوانيس */
 export function madinaFrame(dt, s) {
@@ -375,7 +431,7 @@ export function audioFrame(dt, s) {
   eng.es.playbackRate.setTargetAtTime(Math.max(.15, rpm / REF * EC), now, .04);
   eng.drive.gain.setTargetAtTime(.7 + thr * 1.6, now, .08);
   eng.elp.frequency.setTargetAtTime(Math.min(5500, 850 + thr * 1500 + Math.max(0, rpm - 750) * .5), now, .08);
-  tw(eng.eg.gain, g.vol, .15);
+  tw(eng.eg.gain, g.vol * (s.away ? .3 : 1), .15);
   tw(eng.rg.gain, g.vol ? thr * Math.min(1, rpm / 4000) * .05 : 0, .12); eng.roar.frequency.setTargetAtTime(500 + rpm * .12, now, .1);
   /* الكفرات والرمل */
   const spray = g.spray || 0, roll = g.roll ? 1 : 0;
