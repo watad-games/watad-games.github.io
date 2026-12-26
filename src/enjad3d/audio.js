@@ -277,11 +277,17 @@ function falconBuf(k) {
   let l = 0; const src = d.slice(); [[.09, .2], [.21, .14], [.37, .09], [.58, .055]].forEach(([t, g]) => { const o = Math.round(t * sr); l = 0; for (let i = o; i < n; i++) { l += (src[i - o] - l) * .3; d[i] += l * g; } });
   return norm(d, sr);
 }
+/* القطا: نداءه «قطا قطا» من السرب كله */
+function qataBuf() {
+  const sr = 32000, n = Math.round(sr * 3.4), d = new Float32Array(n);
+  for (let c = 0; c < 9; c++) { const t0 = .1 + c * .32 + Math.random() * .12, A = .4 + .6 * Math.random(), b = .92 + Math.random() * .2; [[0, .07, 1150, 1500], [.12, .16, 1500, 1050]].forEach(([o, du, f0, f1]) => { let ph = 0; const i0 = Math.round((t0 + o) * sr), m = Math.round(du * sr); for (let i = 0; i < m && i0 + i < n; i++) { const u = i / m, f = (f0 + (f1 - f0) * u) * b; ph += 6.2832 * f / sr; const e = Math.min(1, u * 9) * Math.pow(1 - u, .8), am = .6 + .4 * Math.sin(6.2832 * 62 * i / sr); d[i0 + i] += A * e * am * (Math.sin(ph) + .5 * Math.sin(2 * ph + .5) + .25 * Math.sin(3 * ph) + rnd() * .1); } }); }
+  return norm(d, sr);
+}
 /* v: القوة، pan: يمين ويسار، far: كل ما بعد خفّت الحدّة */
 export function cry(kind, v, pan, far) {
   if (!ctx || muted || ctx.state !== 'running' || v < .004) return;
-  const key = kind === 'falcon' ? 'f' + (Math.random() < .35 ? 1 : 0) : 'c' + (kind === 'grunt' ? 3 : kind === 'calf' ? 2 : Math.random() < .5 ? 0 : 1), b = CB[key] || (CB[key] = key[0] === 'f' ? falconBuf(+key[1]) : camelBuf(+key[1]));
-  const s = ctx.createBufferSource(), g = mkGain(v), f = filt('lowpass', (key[0] === 'f' ? 9000 : 5200) * (1 - .72 * Math.min(1, far || 0)), .5); s.buffer = b; s.playbackRate.value = .94 + Math.random() * .12; s.connect(f); f.connect(g);
+  const key = kind === 'qata' ? 'q0' : kind === 'falcon' ? 'f' + (Math.random() < .35 ? 1 : 0) : 'c' + (kind === 'grunt' ? 3 : kind === 'calf' ? 2 : Math.random() < .5 ? 0 : 1), b = CB[key] || (CB[key] = key[0] === 'q' ? qataBuf() : key[0] === 'f' ? falconBuf(+key[1]) : camelBuf(+key[1]));
+  const s = ctx.createBufferSource(), g = mkGain(v), f = filt('lowpass', (key[0] === 'c' ? 5200 : 9000) * (1 - .72 * Math.min(1, far || 0)), .5); s.buffer = b; s.playbackRate.value = .94 + Math.random() * .12; s.connect(f); f.connect(g);
   if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = Math.max(-.8, Math.min(.8, pan || 0)); g.connect(p); p.connect(master); } else g.connect(master); s.start();
 }
 export function sfx(name) {
@@ -341,6 +347,8 @@ export function sfx(name) {
     case 'camera': burst(.03, .5, 'highpass', 2600, .8); burst(.05, .4, 'bandpass', 1400, 1.2, .07); break;
     /* لاسلكي: فتحة الخط وخشخشة ثم قفلته */
     case 'radio': burst(.03, .5, 'bandpass', 1500, 1.6); burst(.3, .16, 'bandpass', 2100, .9, .04, 1700); for (let i = 0; i < 5; i++) burst(.02, .22 * Math.random(), 'bandpass', 2600, 2, .06 + Math.random() * .25); burst(.035, .4, 'bandpass', 1100, 1.8, .36); break;
+    /* الضب يشرد: رمل يتطاير من مخالبه */
+    case 'scurry': for (let i = 0; i < 11; i++) burst(.05, 6 * (.5 + Math.random() * .5), 'bandpass', 2600 + Math.random() * 1400, .8, i * .075 + Math.random() * .02, 1500, GR); burst(.5, 3, 'bandpass', 1500, .6, .85, 600, GR); break;
     /* جناح الصقر */
     case 'wing': burst(.17, .3, 'bandpass', 620, .8, 0, 240, PN); burst(.09, .1, 'highpass', 2200, .7, .03, 1500, PN); break;
     /* مسح الزعفران على الرقبة */
