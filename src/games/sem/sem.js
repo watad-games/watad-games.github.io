@@ -81,8 +81,8 @@ function smNext(all){var x=G.sm;if(x.st!=="rev"||smDone())return;x.rk=all?x.ord.
  var ti=smTi();G.teams.forEach(function(_,t){var p=0;if(x.vo[t]===ti){p+=x.pk;x.know[t]=(x.know[t]||0)+1;}x.op.forEach(function(o,i){if(o.o.indexOf(t)>=0){var c=smWho(i).length;p+=c*x.pb;x.fool[t]=(x.fool[t]||0)+c;}});x.pts[t]=p;x.tot[t]=(x.tot[t]||0)+p;if(p)addPts(t,p);});
  fxSet(smWho(ti).length?"conf":"shake");}
 /* ---- الرسم ---- */
-function smFact(w,cls){var q=smQ(),p=q[0].split("____");if(p.length<2)return esc(q[0])+'<span class="smgap ln'+(w?' on':'')+'">'+(w?esc(w):'؟؟؟')+'</span>';return esc(p[0])+'<span class="smgap'+(w?' on':'')+(cls?' '+cls:'')+'">'+(w?esc(w):'؟؟؟')+'</span>'+esc(p[1]);}
-function smWhy(){var q=smQ();return q[7]?(q[5]?'<p class="smx"><small class="smsrc">من أسئلة: '+esc(q[5])+'</small></p>':''):'<p class="smx">'+esc(q[4])+' <small class="smsrc">(المصدر: '+esc(q[5])+')</small></p>';}
+function smFact(w,cls){var q=smQ(),p=q[0].split("____");if(p.length<2)return esc(q[0])+(!w&&G.sm.st==="vote"?'':'<span class="smgap ln'+(w?' on':'')+'">'+(w?esc(w):'؟؟؟')+'</span>');return esc(p[0])+'<span class="smgap'+(w?' on':'')+(cls?' '+cls:'')+'">'+(w?esc(w):'؟؟؟')+'</span>'+esc(p[1]);}
+function smWhy(){var q=smQ();return q[7]?'':'<p class="smx">'+esc(q[4])+' <small class="smsrc">(المصدر: '+esc(q[5])+')</small></p>';}
 function smCard(w,ex){return '<div class="card smq" style="text-align:center"><h2>'+smFact(w)+'</h2>'+(ex||'')+'</div>';}
 function smTm(t,ex){return '<span class="smt" style="--c:'+COL[t%8]+';--ci:'+inkOn(COL[t%8])+'">'+emb(t)+'<bdi>'+esc(tname(t))+'</bdi>'+(ex||'')+'</span>';}
 function smStep(a,lbl,val){return '<div class="opt"><span class="n">'+lbl+'</span><button class="sm" data-a="'+a+'">'+val+'</button></div>';}
@@ -118,7 +118,7 @@ function vSMset(){var x=G.sm,pass=smMode()==="pass",n=G.teams.length,h=topbar()+
  h+='<div class="card smrule"><div><span>🍯</span><b>+'+ar(x.pk)+'</b>إذا اخترتوا الجواب الصحيح</div><div><span>🧪</span><b>+'+ar(x.pb)+'</b>عن كل أسرة صدّقت جوابكم</div></div>';
  h+='<div class="card"><div class="modes"><button class="'+(pass?'':'on')+'" data-a="smmode" data-k="phones"><span>📱</span><b>كل أسرة بجوالها</b><small>يحتاج نت</small></button><button class="'+(pass?'on':'')+'" data-a="smmode" data-k="pass"><span>🤲</span><b>مرّر الجوال</b><small>جهاز واحد، وبدون نت</small></button></div></div>';
  h+='<div class="card"><div class="smqs">'+SMQS.map(function(q){return '<button class="'+((x.qs||"mix")===q[0]?'on':'')+'" data-a="smqs" data-k="'+q[0]+'"><span>'+q[1]+'</span><b>'+q[2]+'</b><small>'+ar(smCount(q[0]))+' '+(q[0]==="fact"?'معلومة':'سؤال')+'</small></button>';}).join('')+'</div></div>';
- h+='<div class="card">'+smStep("smn","🔢 عدد الأسئلة",x.n?ar(x.n):"مفتوح")+(pass?'':smStep("smt","✍️ وقت الكتابة",tLbl(x.t))+smStep("smvt","👆 وقت الاختيار",tLbl(x.vt)))+smStep("smpk","🍯 نقاط الجواب الصحيح",ar(x.pk))+smStep("smpb","🧪 نقاط كل أسرة تصدّقكم",ar(x.pb))+'</div>';
+ h+='<div class="card smst2">'+smStep("smn","🔢 عدد الأسئلة",x.n?ar(x.n):"مفتوح")+(pass?'':smStep("smt","✍️ وقت الكتابة",tLbl(x.t))+smStep("smvt","👆 وقت الاختيار",tLbl(x.vt)))+smStep("smpk","🍯 نقاط الجواب الصحيح",ar(x.pk))+smStep("smpb","🧪 نقاط كل أسرة تصدّقكم",ar(x.pb))+'</div>';
  if(!pass&&!ROOM)h+='<p class="muted">📵 الجوالات ما هي متصلة الحين. افتحوا غرفة من الصفحة الأولى، أو العبوا بتمرير الجوال.</p>';
  if(n>SM_MAX)h+='<p class="muted">هذي اللعبة لين ٨ فرق. اضغطوا «قسّمنا فرق» فوق عشان تلعبونها.</p>';
  return h+'<button class="g" style="width:100%;padding:14px" data-a="smgo" '+(n<2||n>SM_MAX?'disabled':'')+'>🧪 ابدأوا</button><div style="height:80px"></div>';}
