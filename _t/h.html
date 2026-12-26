@@ -1,0 +1,54 @@
+<!doctype html><meta charset=utf-8><title>h</title><style>body{margin:0;background:#222;color:#eee;font:13px monospace;direction:ltr}#p{padding:4px}textarea{width:900px;height:44px}iframe{border:0;display:block;background:#000}pre{white-space:pre-wrap;margin:4px;max-width:1300px}#v{position:fixed;inset:0;background:#000;display:none;z-index:9;overflow:auto;line-height:0}</style>
+<body><div id=p><textarea id=c aria-label=code></textarea><button id=go>run</button> <button id=hide>panel</button></div><iframe id=f></iframe><pre id=o aria-label=out></pre><div id=v></div>
+<script>
+var H=new URLSearchParams(location.hash.slice(1)),S=(H.get('s')||'1280x720').split('x').map(Number),F=document.getElementById('f'),O=document.getElementById('o'),V=document.getElementById('v'),w;
+F.style.width=S[0]+'px';F.style.height=S[1]+'px';
+var BASE=H.get('b')?'https://raw.githack.com/watad-games/watad-games.github.io/'+H.get('b')+'/':new URL('../',location.href).href;
+function out(x){O.textContent=(typeof x==='string'?x:JSON.stringify(x))+'\n'+O.textContent.slice(0,6000);}
+var W=function(ms){return new Promise(function(r){setTimeout(r,ms);});};
+async function until(f,ms){var t=Date.now();while(Date.now()-t<(ms||60000)){try{var r=f();if(r)return r;}catch(e){}await W(100);}throw new Error('timeout '+f);}
+var NET=[];
+async function load(){
+ try{localStorage.clear();}catch(e){}
+ var t0=performance.now(),h=await (await fetch(BASE+'index.html')).text();
+ h=h.replace('<meta charset="utf-8">','<meta charset="utf-8"><base href="'+BASE+'">').replace('navigator.serviceWorker.register("sw.js")','Promise.reject()');
+ F.src='e.html?'+Date.now();await new Promise(function(r){F.onload=r;});w=F.contentWindow;
+ w.ERR=[];w.addEventListener('error',function(e){w.ERR.push(e.message+' '+(e.error&&e.error.stack||'').slice(0,300));});
+ var d=F.contentDocument;d.open();d.write(h);d.close();w=F.contentWindow;
+ w.ERR=[];w.addEventListener('error',function(e){w.ERR.push(e.message+' '+(e.error&&e.error.stack||'').slice(0,300));});
+ await until(function(){return w.G&&w.njStart&&w.render;});out('page '+Math.round(performance.now()-t0)+'ms');
+}
+var NAMES=["الصقور","النمور","الفهود","الوعول","الريم","الخيل","النخيل","الشهب"];
+/* n فرق, o: {km:[],stuck:[],n:round,models:[]} */
+async function start(n,o){o=o||{};
+ w.L.nTeams=n;w.L.names=NAMES.slice(0,n);w.L.embs=[];w.L.cols=null;w.L.noname=true;w.mk();w.resetGames();w.swGame('enjad');w.G.v=w.gv();w.render();
+ if(o.title)return;
+ w.njStart();var x=w.G.nj;if(o.opt)x.opt=o.opt;
+ x.tm.forEach(function(m,i){m.car={m:(o.models?o.models[i%o.models.length]:i),p:(i*3)%10};if(o.km&&o.km[i]!=null){m.km=o.km[i];m.stuck='';}if(o.stuck&&o.stuck[i]!=null)m.stuck=o.stuck[i];if(o.inv)Object.assign(m.inv,o.inv);});
+ if(o.n)x.n=o.n;if(o.night)x.night=true;if(o.rain)x.rain=true;
+ x.st=o.garage?'garage':'pick';x.turn=o.turn||0;w.render();
+ await until(function(){return w.NJ3D&&w.NJ3D._r();});
+}
+function R(){return w.NJ3D._r();}
+function rn(){w.render();}
+function cars(){return until(function(){return R().cars.length&&R().cars.every(function(c){return c.obj.userData.body.userData.gw;});},90000);}
+function hold(v){R().hold=v!==false;}
+function step(s,dt){dt=dt||1/30;for(var t=0;t<s;t+=dt)w.NJ3D._f(dt);}
+function grab(W0,H0,ui){var c=document.createElement('canvas');c.width=W0;c.height=H0;c.getContext('2d').drawImage(R().renderer.domElement,0,0,W0,H0);return c;}
+/* شيت لقطات: كل خطوة لقطة */
+async function sheet(n,every,cols,cw,dt,lab){V.innerHTML='';V.style.display='block';var ch=Math.round(cw*S[1]/S[0]);for(var i=0;i<n;i++){if(i)step(every-1e-6,dt||1/30);else w.NJ3D._f(1e-4);var c=grab(cw,ch),g=c.getContext('2d');g.fillStyle='#ff0';g.font='14px monospace';g.fillText((lab?lab(i):(i*every).toFixed(1)),6,16);V.appendChild(c);if(i%4===0)await W(0);}document.title='SHEET';}
+function closeV(){V.style.display='none';V.innerHTML='';}
+/* مقطع: نصوّر الإطارات ونطلعها بيانات في صورة */
+var REC=null;
+async function rec(sec,fps,cw,sub){var ch=Math.round(cw*S[1]/S[0]/2)*2;sub=sub||2;REC=REC||{f:[],w:cw,h:ch,fps:fps};for(var i=0;i<sec*fps;i++){for(var k=0;k<sub;k++)w.NJ3D._f(1/fps/sub);var c=grab(cw,ch);REC.f.push(await new Promise(function(r){c.toBlob(r,'image/jpeg',.86);}));if(i%10===0){document.title='rec '+REC.f.length;}}out('rec '+REC.f.length+' frames '+Math.round(REC.f.reduce(function(a,b){return a+b.size;},0)/1024)+'KB');}
+/* data -> pixels: 1400x800, 3 bytes per pixel */
+var DATA=null;
+async function pack(blobs){var a=[],n=0;for(var b of blobs){var u=new Uint8Array(await b.arrayBuffer());a.push(u);n+=u.length;}var hd=new Uint32Array(1+a.length);hd[0]=a.length;a.forEach(function(u,i){hd[i+1]=u.length;});DATA=new Uint8Array(hd.byteLength+n);DATA.set(new Uint8Array(hd.buffer),0);var p=hd.byteLength;a.forEach(function(u){DATA.set(u,p);p+=u.length;});out('packed '+DATA.length+' pages '+Math.ceil(DATA.length/(1400*790*3)));}
+function page(k){var X=1400,Y=790,c=document.createElement('canvas');c.width=X;c.height=Y;var g=c.getContext('2d'),d=g.createImageData(X,Y),q=k*X*Y*3;for(var i=0;i<X*Y;i++){d.data[i*4]=DATA[q+i*3]||0;d.data[i*4+1]=DATA[q+i*3+1]||0;d.data[i*4+2]=DATA[q+i*3+2]||0;d.data[i*4+3]=255;}g.putImageData(d,0,0);V.innerHTML='';V.style.display='block';V.appendChild(c);}
+function info(){var r=R().renderer,i=r.info;var gl=r.getContext(),e=gl.getExtension('WEBGL_debug_renderer_info');return {gpu:e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):'',calls:i.render.calls,tris:i.render.triangles,geo:i.memory.geometries,tex:i.memory.textures,prog:i.programs.length,pr:r.getPixelRatio(),fq:R().fq||0,heap:w.performance.memory?Math.round(w.performance.memory.usedJSHeapSize/1e6):0,sh:R().sun.castShadow};}
+/* سرعة الإطارات بالوقت الحقيقي */
+async function fps(sec){var n=0,t0=performance.now(),mx=0,l=t0,long=0;await new Promise(function(r){(function f(){var t=performance.now();if(n){var d=t-l;if(d>mx)mx=d;if(d>150)long++;}l=t;n++;if(t-t0<sec*1000)w.requestAnimationFrame(f);else r();})();});return {fps:+(n/sec).toFixed(1),max:Math.round(mx),over150:long};}
+async function run(){var s=document.getElementById('c').value;document.title='busy';try{var r=await (0,eval)('(async function(){'+s+'\n})()');if(r!==undefined)out(r);if(w&&w.ERR&&w.ERR.length){out('ERR '+w.ERR.join(' | '));w.ERR=[];}}catch(e){out('FAIL '+e.stack);}if(document.title==='busy')document.title='idle';O.dataset.n=(+O.dataset.n||0)+1;}
+document.getElementById('go').onclick=run;document.getElementById('hide').onclick=function(){document.getElementById('p').style.display='none';};
+load().then(function(){out('READY');},function(e){out('FAIL '+e.stack);});
+</script>
