@@ -41,6 +41,20 @@ def rd(p, mode='r'):
         return f.read()
 
 
+ERRURL = 'https://o4512668607905792.ingest.de.sentry.io/api/4512668610003024/envelope/?sentry_version=7&sentry_key=bead5ac1a41a3187cc1b27f98236a686'
+
+
+def errjs(br, built):
+    """src/err.js: يرسل أخطاء الألعاب لحالها. لحاله في أول الصفحة عشان يمسك حتى خطأ فتح الموقع"""
+    p = os.path.join(SRC, 'err.js')
+    if not br.get('site') or not os.path.exists(p):
+        return ''
+    c = re.sub(r'^ ?/\*.*?\*/\n', '', rd(p), flags=re.S | re.M)
+    for k, v in (('SITE', br['id']), ('HOST', br['site'].split('//')[1].strip('/')), ('REL', br['id'] + '@' + re.sub(r'(\d+)-(\d+)-(\d+) (\d+):(\d+)', r'\1\2\3-\4\5', built)), ('URL', ERRURL)):
+        c = c.replace('@@%s@@' % k, v)
+    return '<script>\n%s</script>\n' % c
+
+
 def b64(p):
     return base64.b64encode(rd(p, 'rb')).decode()
 
@@ -267,8 +281,8 @@ def build():
                        '<title>%s</title>\n'
                        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
                        '<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">\n%s'
-                       '<style>%s</style>\n</head>\n<body>\n<div class="wrap" id="app"></div>\n<script>\n%s</script>%s\n</body>\n</html>\n'
-                       ) % (br['title'], meta, css + ('\n@font-face{font-family:"Aref Ruqaa";font-weight:700;font-display:swap;src:url(qcard.woff2) format("woff2")}' if online and qcards else ''), body,
+                       '<style>%s</style>\n</head>\n<body>\n<div class="wrap" id="app"></div>\n%s<script>\n%s</script>%s\n</body>\n</html>\n'
+                       ) % (br['title'], meta, css + ('\n@font-face{font-family:"Aref Ruqaa";font-weight:700;font-display:swap;src:url(qcard.woff2) format("woff2")}' if online and qcards else ''), errjs(br, BR['built']) if online else '', body,
                             '\n<script async src="qcards.js?v=%s"></script>' % assets['qcards.js'] if online and qcards else '')
     os.makedirs(OUT, exist_ok=True)
     for name, html in pages.items():
