@@ -7,8 +7,10 @@ var RPK=BR.sp+"rep_"+BR.id,RP=[],RPERR=[],RPBUSY=false;
 try{RP=JSON.parse(localStorage.getItem(RPK)||"[]")||[];}catch(e){RP=[];}
 var RPR=[["a","الجواب غلط",1],["q","السؤال فيه خطأ",1],["p","الصورة"],["n","النقاط"],["t","الوقت أو الجرس"],["b","زر ما يشتغل"],["f","اللعبة علّقت"],["v","الصوت"],["o","شي ثاني"]];
 function rpWhy(k){var r=RPR.filter(function(x){return x[0]===k;})[0];return r?r[1]:"";}
-window.addEventListener("error",function(e){if(e&&e.message)rpErr(e.message+" @"+String(e.filename||"").split("/").pop().split("?")[0]+":"+(e.lineno||0)+":"+(e.colno||0));});
-window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r)rpErr("p: "+(r.message||r.code||r));});
+window.addEventListener("error",function(e){if(e&&e.message)rpErr(rpMsg(e.message)+" @"+String(e.filename||"").split("/").pop().split("?")[0]+":"+(e.lineno||0)+":"+(e.colno||0));});
+window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r)rpErr("p: "+rpMsg(r.message||r.code||r));});
+/* رسالة الخطأ ممكن يدخل فيها اسم طالب: تتنظف مثل اللي ينرسل لحاله (src/err.js) */
+function rpMsg(m){return window.WCLEAN?WCLEAN(m):"خطأ";}
 function rpErr(m){m=String(m).slice(0,160);if(RPERR[RPERR.length-1]!==m)RPERR.push(m);if(RPERR.length>4)RPERR.shift();}
 function rpSave(){var w=RP.filter(function(x){return !x.s;}),d=RP.filter(function(x){return x.s;}).slice(-40);RP=d.concat(w.slice(-150)).sort(function(a,b){return a.t-b.t;});try{localStorage.setItem(RPK,JSON.stringify(RP));}catch(e){}}
 /* الزر: للمقدم وجوال التحكم. شاشة العرض وجوالات الطلاب ما يطلع فيها */
