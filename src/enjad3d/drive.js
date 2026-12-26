@@ -35,8 +35,12 @@ export function makeLanes({ TP, TT, NS, TL, height, midOff, pit }) {
   const clear = (x, z) => { const a = Math.floor(x / 12), b = Math.floor(z / 12); let m = 99, w = null; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const L = OB.get((a + i) + ',' + (b + j)); if (L) for (const q of L) { const d = Math.hypot(q[0] - x, q[1] - z) - q[2]; if (d < m) { m = d; w = q; } } } return [m, w]; };
   /* مكان الوقوف: أقرب أرض مستوية حول المكان المطلوب */
   function rest(l, s0, smin, bad) {
-    let B = null; const try1 = (s, o) => { const p = pos(s, o), c = slope(p.x, p.z) + Math.abs(s - s0) * .05 + Math.abs(o - lane(l, s)) * .1 + (clear(p.x, p.z)[0] < 3 ? 40 : 0) + (bad ? bad(p.x, p.z) : 0); if (!B || c < B.c) B = { s, o, c }; };
-    for (let d = -24; d <= 24; d += 4) { const s = cl(s0 + d, Math.max(4, smin), TL - 8); const m = lane(l, s); for (let k = -3; k <= 3; k++) try1(s, m + k * 3.6); }
+    /* ميلان السيارة نفسها على كفراتها الأربع، وما فوق ٤ درجات يتعاقب بقوة */
+    const tilt = p => { const f = Math.cos(p.yaw), g = -Math.sin(p.yaw), h = (a, b) => height(p.x + f * a - g * b, p.z + g * a + f * b), t = Math.hypot((h(1.4, 0) - h(-1.4, 0)) / 2.8, (h(1.4, .8) + h(-1.4, .8) - h(1.4, -.8) - h(-1.4, -.8)) / 3.2) * D2; return t + Math.max(0, t - 4) * 4; };
+    let B = null; const try1 = (s, o) => { const p = pos(s, o), c = slope(p.x, p.z) * .7 + tilt(p) + Math.abs(s - s0) * .05 + Math.abs(o - lane(l, s)) * .1 + (clear(p.x, p.z)[0] < 3 ? 40 : 0) + (bad ? bad(p.x, p.z) : 0); if (!B || c < B.c) B = { s, o, c }; };
+    for (let d = -32; d <= 32; d += 4) { const s = cl(s0 + d, Math.max(4, smin), TL - 8); const m = lane(l, s); for (let k = -5; k <= 5; k++) try1(s, m + k * 3.2); }
+    /* ما لقينا مستوي قريب: نكمّل قدام شوي لين نلقى */
+    for (let d = 36; d <= 84 && tilt(pos(B.s, B.o)) > 4.5; d += 4) { const s = Math.min(s0 + d, TL - 8); if (s < smin) continue; const m = lane(l, s); for (let k = -4; k <= 4; k++) try1(s, m + k * 3.2); }
     const b0 = B; for (let a = -2; a <= 2; a += 2) for (let b = -1.8; b <= 1.8; b += 1.8) if (b0.s + a >= Math.max(4, smin)) try1(b0.s + a, b0.o + b);
     const p = pos(B.s, B.o); return { s: B.s, o: B.o, x: p.x, z: p.z, yaw: p.yaw, sl: slope(p.x, p.z) };
   }
@@ -75,7 +79,9 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
     const p = c.pt, n = p.P.length; let i = p.i; const x = c.x, z = c.z;
     while (i < n - 2) { const a = p.P[i], b = p.P[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], t = ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1); if (t < 1) break; i++; }
     p.i = i; const a = p.P[i], b = p.P[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], q = dx * dx + dz * dz || 1, t = cl(((x - a[0]) * dx + (z - a[1]) * dz) / q, 0, i === n - 2 ? 1.5 : 1), d = p.S[i] + (p.S[i + 1] - p.S[i]) * t, rem = p.L - d; p.d = Math.max(p.d, d);
-    const vt = Math.max(p.end ? p.end : rem > .12 ? .5 : 0, p.V[i] + (p.V[i + 1] - p.V[i]) * Math.min(1, t)), ac = cl((vt - c.v) * 2.4, -2.1, 2.3 * (1 - .4 * cl(Math.sin(c.rz || 0) * 2.4, 0, 1)));
+    /* سيارة تمشي قدامنا: نخلي بيننا مسافة أمان */
+    let lim = 99; { const f = Math.cos(c.yaw), g = -Math.sin(c.yaw); R.cars.forEach(d => { if (d === c || d.v < .3) return; const X = d.x - c.x, Z = d.z - c.z, a = X * f + Z * g, b = Math.abs(-X * g + Z * f); if (a > 0 && a < 9 + c.v * 1.3 && b < 3.4 && (Math.cos(d.yaw - c.yaw) > 0)) lim = Math.min(lim, Math.max(0, d.v * .9 + (a - 8.5) * .6)); }); c.lim = lim; }
+    const vt = Math.min(lim, Math.max(p.end ? p.end : rem > .12 ? .5 : 0, p.V[i] + (p.V[i + 1] - p.V[i]) * Math.min(1, t))), ac = cl((vt - c.v) * 2.4, -2.1, 2.3 * (1 - .4 * cl(Math.sin(c.rz || 0) * 2.4, 0, 1)));
     c.acc += (ac - c.acc) * Math.min(1, h * 6); c.v = Math.max(0, c.v + c.acc * h);
     const Ld = cl(2.6 + c.v * .55, 3.4, 11), tg = d + Ld; let j = i; while (j < n - 2 && p.S[j + 1] < tg) j++; const e = p.P[j], f = p.P[j + 1], u = (tg - p.S[j]) / Math.max(.01, p.S[j + 1] - p.S[j]), gx = e[0] + (f[0] - e[0]) * u, gz = e[1] + (f[1] - e[1]) * u;
     const rx = c.x - Math.cos(c.yaw) * 1.35, rz = c.z + Math.sin(c.yaw) * 1.35, al = wrap(Math.atan2(-(gz - rz), gx - rx) - c.yaw), st = cl(Math.atan(2 * WB * Math.sin(al) / Math.max(3, Math.hypot(gx - rx, gz - rz))), -.55, .55);
@@ -95,7 +101,7 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
   /* بعد التنسيم وتبعيد الرمل ترتفع شوي، وكل شدّة بالواير ترفعها زيادة */
   const sinkOf = tm => tm.stuck === 'rope' ? .19 - (tm.ex || 0) / 5 * .07 : Math.min(.56, .32 + (tm.lost || 0) * .05);
   /* وين تغرّز: قبل الموقف بشوي، برمل مو واقف مرة */
-  const bogAt = (i, T, s0) => { let B = null; for (let d = 7; d < 27; d += 2) for (const e of [0, 2, -2]) { const s = T.s - d; if (s < s0) continue; const o = T.o + e, p = LN.pos(s, o), v = LN.slope(p.x, p.z) + Math.abs(d - 12) * .15 + (LN.clear(p.x, p.z)[0] < 2.6 ? 40 : 0) + other(i, 6)(p.x, p.z); if (!B || v < B.v) B = { s, o, v }; } return B || { s: s0, o: T.o }; };
+  const bogAt = (i, T, s0) => { let B = null; for (let d = 7; d < 27; d += 2) for (const e of [0, 2, -2]) { const s = T.s - d; if (s < s0) continue; const o = T.o + e, p = LN.pos(s, o), v = LN.slope(p.x, p.z) + Math.abs(d - 12) * .15 + (LN.clear(p.x, p.z)[0] < 2.6 ? 40 : 0) + other(i, 9)(p.x, p.z); if (!B || v < B.v) B = { s, o, v }; } return B || { s: s0, o: T.o }; };
   function psi(c, p) { c.psi = p; c.drop = setAir(c.obj, p); }
   /* لكل حدث رقم بترتيب وقوعه، والحدث ما ينتظر إلا اللي قبله: كذا مستحيل سيارتين تنتظر بعض للأبد */
   const add = (c, a) => { a.n = G.seq = (G.seq || 0) + 1; c.todo.push(a); return a; };
@@ -185,9 +191,9 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
   function go(c, i, a, dt) {
     if (!a.on) {
       a.on = true; sync(c); let T; if (a.win) T = { s: TL + 15, o: 0 }; else { const F = n => { T = LN.rest(i, a.f * TL, n, other(i)); if (a.bog) T = bogAt(i, T, n); }; F(c.s + 5); /* موقف قريب ومايل بالعرض ما ينلحق بدركسون: نطلب أبعد */ const w = Math.abs(T.o - c.o); if (w > (T.s - c.s) * .4) { F(c.s + w / .4 + 4); if (a.bog && Math.abs(T.o - c.o) > (T.s - c.s) * .5) T.o = c.o + cl(T.o - c.o, -1, 1) * (T.s - c.s) * .4; } } if (T.s < c.s + 3) T.s = c.s + 3;
-      const m = T.s - c.s, P = lanePath(c, i, T, a.cut); c.pt = path(P, cl(m / 7.5, 6.5, 19), a.bog ? 4.5 : 0); if (a.win) for (let k = 0; k < c.pt.V.length; k++) c.pt.V[k] = Math.min(c.pt.V[k], c.pt.S[k] > c.pt.L - 40 ? 6.5 : 99); a.T = T; psi(c, 15); if (c.v < .5) sfx('go'); a.el = 0;
+      const m = T.s - c.s, P = lanePath(c, i, T, a.cut); c.pt = path(P, cl(m / 7.5, 6.5, 19), a.bog ? 4.5 : 0); if (a.win) for (let k = 0; k < c.pt.V.length; k++) c.pt.V[k] = Math.min(c.pt.V[k], c.pt.S[k] > c.pt.L - 40 ? 6.5 : 99); a.T = T; { const e = LN.pos(T.s, T.o); c.hx = e.x; c.hz = e.z; } psi(c, 15); if (c.v < .5) sfx('go'); a.el = 0;
     }
-    a.el += dt; let done = follow(c, dt); if (!done && a.el > 14 + c.pt.L / 3) { /* احتياط: لو ضيّعت الدرب توقف مكانها بهدوء */ c.pt.end = 0; c.pt.V.fill(0); done = c.v < .1 || a.el > 22 + c.pt.L / 3; }
+    if (!(c.lim < 6)) a.el += dt; let done = follow(c, dt); if (!done && a.el > 14 + c.pt.L / 3) { /* احتياط: لو ضيّعت الدرب توقف مكانها بهدوء */ c.pt.end = 0; c.pt.V.fill(0); done = c.v < .1 || a.el > 22 + c.pt.L / 3; }
     const k = cl(c.pt.d / c.pt.L, 0, 1); c.df = a.f0 + (a.f - a.f0) * (a.win ? Math.min(1, c.pt.d / Math.max(1, c.pt.L - 15)) : k); if (a.win) c.fin = cl((c.pt.d - c.pt.L + 14) / 14, 0, 1);
     if (done) { c.df = a.f; c.s = a.T.s; sync(c); home(c); c.pt = null; if (a.bog) c.todo.splice(1, 0, { k: 'bog', n: a.n }); return true; } return false;
   }
