@@ -11,7 +11,7 @@ var NET=[];
 async function load(){
  try{localStorage.clear();}catch(e){}
  var t0=performance.now(),h=await (await fetch(BASE+'index.html')).text();
- h=h.replace('<meta charset="utf-8">','<meta charset="utf-8"><base href="'+BASE+'">').replace('navigator.serviceWorker.register("sw.js")','Promise.reject()');
+ h=h.replace('<body>','<body aria-hidden="true">').replace('<meta charset="utf-8">','<meta charset="utf-8"><base href="'+BASE+'"><script>history.replaceState(null,"","'+new URL('e.html',location.href).href.split('#')[0]+'#solo&demo=1&g=enjad");<\/script>').replace('navigator.serviceWorker.register("sw.js")','Promise.reject()');
  F.src='e.html?'+Date.now()+'#solo&demo=1&g=enjad';await new Promise(function(r){F.onload=r;});w=F.contentWindow;
  w.ERR=[];w.addEventListener('error',function(e){w.ERR.push(e.message+' '+(e.error&&e.error.stack||'').slice(0,300));});
  var d=F.contentDocument;d.open();d.write(h);d.close();w=F.contentWindow;
