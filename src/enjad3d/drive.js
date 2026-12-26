@@ -169,7 +169,9 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
   const pend = (c, i) => { const L = c.todo.filter(q => q.k !== 'fx'), a = L[L.length - 1]; return a && a.k === 'go' && !a.bog && !owes(i, 1e9) ? a : null; };
   D.sync = (S, first) => {
     const T = S.teams; G.batch++; let led = false;
-    T.forEach((tm, i) => {
+    /* الفزعة أول، ثم كل واحد يكمّل طريقه */
+    const fz = i => { const c = R.cars[i], m = T[i]; return c && c.stk && !m.stuck && m.fx && m.fx.n !== c.fxn && m.fx.k === 'free' ? 0 : 1; }, ord = T.map((_, i) => i).sort((p, q) => fz(p) - fz(q) || p - q);
+    ord.forEach(i => { const tm = T[i];
       const c = R.cars[i]; if (first || c.fresh) { c.fresh = 0; place(c, i, tm); c.stk = tm.stuck; c.lost = tm.lost || 0; c.ex = tm.ex || 0; c.fxn = (tm.fx && tm.fx.n) || 0; return; }
       const fx = tm.fx && tm.fx.n !== c.fxn ? tm.fx : null, was = c.stk; c.fxn = (tm.fx && tm.fx.n) || 0;
       if (was === 'sand' && tm.stuck === 'rope') { add(c, { k: 'air' }); sfx('rope'); }
