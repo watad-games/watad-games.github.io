@@ -1,5 +1,5 @@
-<!doctype html><meta charset=utf-8><title>h</title><style>body{margin:0;background:#222;color:#eee;font:13px monospace;direction:ltr}#p{padding:4px}textarea{width:900px;height:44px}iframe{border:0;display:block;background:#000}pre{white-space:pre-wrap;margin:4px;max-width:1300px}#v{position:fixed;inset:0;background:#000;display:none;z-index:9;overflow:auto;line-height:0}</style>
-<body><div id=p><textarea id=c aria-label=code></textarea><button id=go>run</button> <button id=hide>panel</button></div><iframe id=f></iframe><pre id=o aria-label=out></pre><div id=v></div>
+<!doctype html><meta charset=utf-8><title>h</title><style>body{margin:0;background:#222;color:#eee;font:13px monospace;direction:ltr}#p{padding:4px}textarea{width:900px;height:44px}iframe{border:0;display:block;background:#000}pre{white-space:pre-wrap;margin:4px;max-width:1300px;height:64px;overflow:auto}#v{position:fixed;inset:0;background:#000;display:none;z-index:9;overflow:auto;line-height:0}</style>
+<body><div id=p><textarea id=c aria-label=code></textarea><button id=go>run</button> <button id=hide>panel</button></div><pre id=o role=status aria-label=out></pre><iframe id=f aria-hidden=true></iframe><div id=v></div>
 <script>
 var H=new URLSearchParams(location.hash.slice(1)),S=(H.get('s')||'1280x720').split('x').map(Number),F=document.getElementById('f'),O=document.getElementById('o'),V=document.getElementById('v'),w;
 F.style.width=S[0]+'px';F.style.height=S[1]+'px';
@@ -49,6 +49,6 @@ function info(){var r=R().renderer,i=r.info;var gl=r.getContext(),e=gl.getExtens
 /* سرعة الإطارات بالوقت الحقيقي */
 async function fps(sec){var n=0,t0=performance.now(),mx=0,l=t0,long=0;await new Promise(function(r){(function f(){var t=performance.now();if(n){var d=t-l;if(d>mx)mx=d;if(d>150)long++;}l=t;n++;if(t-t0<sec*1000)w.requestAnimationFrame(f);else r();})();});return {fps:+(n/sec).toFixed(1),max:Math.round(mx),over150:long};}
 async function run(){var s=document.getElementById('c').value;document.title='busy';try{var r=await (0,eval)('(async function(){'+s+'\n})()');if(r!==undefined)out(r);if(w&&w.ERR&&w.ERR.length){out('ERR '+w.ERR.join(' | '));w.ERR=[];}}catch(e){out('FAIL '+e.stack);}if(document.title==='busy')document.title='idle';O.dataset.n=(+O.dataset.n||0)+1;}
-document.getElementById('go').onclick=run;document.getElementById('hide').onclick=function(){document.getElementById('p').style.display='none';};
+document.getElementById('go').onclick=run;document.getElementById('hide').onclick=function(){document.getElementById('p').style.display='none';O.style.display='none';};
 load().then(function(){out('READY');},function(e){out('FAIL '+e.stack);});
 </script>
