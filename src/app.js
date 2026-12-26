@@ -2048,11 +2048,7 @@ function njSync(shown){
  if(!host){host=document.createElement("div");host.id="nj3d";document.body.insertBefore(host,document.body.firstChild);}
  host.style.display="";
  if(!window.NJ3D){if(!NJL){NJL=document.createElement("script");NJL.src="enjad3d.js";NJL.onload=function(){render();};NJL.onerror=function(){njGL.v=false;render();};document.head.appendChild(NJL);}return;}
-<<<<<<< HEAD
- try{NJ3D.mount(host);NJ3D.setState(njState());if(NJ3D.freeCam)NJ3D.freeCam(!!L.njfc);}catch(e){njGL.v=false;render();}
-=======
- try{NJ3D.mount(host);NJ3D.setState(njState());if(NJ3D.freeCam)NJ3D.freeCam(!!L.njfc);if(!window.__njPre){window.__njPre=1;NJ3D.preload();}}catch(e){window.WERR&&WERR(e);njGL.v=false;render();}
->>>>>>> origin/main
+ try{NJ3D.mount(host);NJ3D.setState(njState());if(NJ3D.freeCam)NJ3D.freeCam(!!L.njfc);}catch(e){window.WERR&&WERR(e);njGL.v=false;render();}
 }
 window.addEventListener("njmodels",function(){try{if(G.v==="nj"&&G.nj.st==="garage"){APPH=null;render();}}catch(e){}});
 /* كرت الشاشة علّق وما رجع: ننتقل للعرض المبسّط بدل ما تجمد اللعبة */
