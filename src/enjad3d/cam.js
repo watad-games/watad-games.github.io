@@ -23,12 +23,12 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
     const go = c.pt && c.todo[0] && c.todo[0].k === 'go'; if (go || S.q || S.mode !== 'race' || st >= 0) { C.na = ''; C.nt = Math.min(C.nt, 14); } return { i, k: go ? 'chase' : C.na ? 'nat' : 'rest' };
   }
   /* والكل واقف والمقدم ما طلع سؤال: كل فترة لقطة ثابتة لدواب البر القريبة ثم نرجع للسيارة */
-  const NAT = { dab: '🦎 ضب عند جحره', jar: 'جربوع ينقز', herd: '🐪 إبل ترعى' };
-  function natPick(S) { const L = R.life.L, can = k => k === 'herd' ? L.herd && L.herd.length : L.fa && L.fa.focus(k); for (let n = 0; n < 3; n++) { C.nn = (C.nn + 1) % 3; const k = [S.night ? 'jar' : 'dab', 'herd', S.night ? 'jar' : 'dab'][C.nn]; if (can(k)) return k; } return ''; }
+  const NAT = { dab: '🦎 ضب عند جحره', jar: 'جربوع ينقز', herd: '🐪 إبل ترعى', wolf: '🐺 ذيب من بعيد' };
+  function natPick(S) { const L = R.life.L, can = k => k === 'herd' ? L.herd && L.herd.length : L.fa && L.fa.focus(k); for (let n = 0; n < 3; n++) { C.nn = (C.nn + 1) % 3; const k = [S.night ? 'jar' : 'dab', 'herd', 'wolf'][C.nn]; if (can(k)) return k; } return ''; }
   function natAt(k, cut) {
     if (k === 'herd') { const L = R.life.L, c = R.cars[C.i], hy = height(L.hx, L.hz), a = Math.atan2(c.z - L.hz, c.x - L.hx) + 3.14 + .7, r = po() ? 20 : 17, x = L.hx + Math.cos(a) * r, z = L.hz + Math.sin(a) * r; if (cut) W.set(x, Math.max(height(x, z), hy) + 2.4, z); LK.set(L.hx, hy + 1.5, L.hz); return 42; }
-    const q = R.life.L.fa.focus(k); if (!q) return 42; if (cut) { let B = 1e9, X = 0, Z = 0; const r = q.r * (po() ? 1.35 : 1.15), h0 = height(q.x, q.z), a0 = q.a != null ? -q.a + 1.05 : Math.atan2(R.cars[C.i].z - q.z, R.cars[C.i].x - q.x) + 3.6; for (let o = -5; o < 6; o++) { const a = a0 + o * .28, x = q.x + Math.cos(a) * r, z = q.z + Math.sin(a) * r, v = Math.abs(height(x, z) - h0) + Math.abs(o) * .03 + Math.max(0, height((x + q.x) / 2, (z + q.z) / 2) - h0) * 2; if (v < B) { B = v; X = x; Z = z; } } W.set(X, Math.max(height(X, Z) + .45, h0 + .85), Z); }
-    LK.set(q.x, height(q.x, q.z) + .14, q.z); return 42;
+    const q = R.life.L.fa.focus(k); if (!q) return 42; if (cut) { let B = 1e9, X = 0, Z = 0; const r = q.r * (po() ? 1.35 : 1.15), h0 = height(q.x, q.z), a0 = q.a != null ? -q.a + 1.05 : Math.atan2(R.cars[C.i].z - q.z, R.cars[C.i].x - q.x) + 3.6; for (let o = -5; o < 6; o++) { const a = a0 + o * .28, x = q.x + Math.cos(a) * r, z = q.z + Math.sin(a) * r, v = Math.abs(height(x, z) - h0) + Math.abs(o) * .03 + Math.max(0, height((x + q.x) / 2, (z + q.z) / 2) - h0) * 2; if (v < B) { B = v; X = x; Z = z; } } W.set(X, Math.max(height(X, Z) + .45, h0 + (q.up || .85)), Z); }
+    LK.set(q.x, height(q.x, q.z) + (q.top || .14), q.z); return 42;
   }
   function enter(w, cut) {
     const c = R.cars[w.i], same = !cut && C.i === w.i, p = po(); const k0 = C.k; C.i = w.i; C.k = w.k; C.t = 0; if (k0 === 'nat') { R.tv.T.sh = null; C.nt = -22; } if (w.k === 'nat') R.tv.T.sh = { k: C.na }; const K = Q.camK() * (p ? 1.34 : 1);

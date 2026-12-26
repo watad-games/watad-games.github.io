@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { makeHud, AR } from './tvhud.js';
 const TIPS = [['من أصول البر', 'نسّم الكفرات الأربع', 'من ٣٥ إلى ١٥ رطل، يعرض الكفر ويطفح فوق الرمل'], ['من أصول البر', 'وقّف في أرض مستوية', 'الوقوف على الطعس أو تحته غراز'], ['من أصول البر', 'لا تفرمل بقوة', 'خلّها تهدي لحالها، الفرامل تكوّم الرمل قدام الكفر'], ['من أصول البر', 'اطلع الطعس عِدِل', 'لا تقطعه على جنب، تنقلب السيارة'], ['من أصول البر', 'خذ عزمك قبل الطلعة', 'وخفّف قبل القمة، ما تدري وش وراها'], ['إذا غرّزت', 'ارفع رجلك على طول', 'كل ما دعست نزلت أكثر'], ['إذا غرّزت', 'بعّد الرمل قبل السحب', 'من قدام الكفرات وتحت السيارة'], ['الفزعة', 'الواير على خط واحد', 'السحب من الجنب يضر السيارتين'], ['الفزعة', 'اسحب بهدوء', 'وحط قماشة على الواير، وأبعدوا عنه'], ['بعد النفود', 'انفخ كفراتك', 'قبل ما تطلع على الزفلت'], ['نصيحة نجاة', 'خلّك عند السيارة', 'أسهل لهم يلقونك'], ['القارمن', 'يختصر الطريق', '٤٠ كلم أقل عليكم'], ['الفزعة', 'اسحبوا المغرّز', 'ولكم ٣٠ ريال زيادة']];
-const CALLS = [['ما نشوف إلا طعوس', 'كل الدروب نفس الشكل'], ['لقينا أثر كفرات', 'وطلع أثرنا حنا!'], ['وين الشمال؟', 'البوصلة تلف وتدور'], ['نسمع هواء بس', 'ما حولنا أحد']];
+const CALLS = [['ما نشوف إلا طعوس', 'كل الدروب نفس الشكل'], ['لقينا أثر كفرات', 'وطلع أثرنا حنا!'], ['وين الشمال؟', 'البوصلة تلف وتدور'], ['نسمع هواء بس', 'ما حولنا أحد']], WOLF = ['نسمع ذيب يعوي', 'ومقفلين القزاز'];
 const cl = (v, a, b) => Math.min(b, Math.max(a, v)), V = () => new THREE.Vector3();
 export function makeTV(R, api) {
   const { height, TP, TT, TY, NS, TL, sfx, ar, esc, el, sideView } = api;
@@ -29,7 +29,7 @@ export function makeTV(R, api) {
     R.cars.forEach((c, i) => { const m = S.teams[i], k = Math.floor(c.df * S.goal / 50 + 1e-6), near = (1 - c.df) * S.goal <= 45; const o = T.seen[i]; T.seen[i] = [k, near]; if (!o || m.out || c.v < 1) return; const rem = left(m, c, S.goal);
       if (near && !o[1] && rem) hud.say('📻 ' + m.name, 'شفنا نور المخيم!', 'باقي لنا ' + AR(rem) + ' كلم', m.col); else if (k > o[0] && !near) hud.say('📻 ' + m.name, 'لقينا لوحة ' + AR(k * 50), 'باقي لنا ' + AR(rem) + ' كلم', m.col); });
   }
-  const talk = () => { const S = R.state, L = S.teams.filter(m => !m.out); if (T.tk++ % 2 && L.length) { const m = L[Math.floor(Math.random() * L.length)], c = CALLS[T.ck++ % CALLS.length]; return ['📻 ' + m.name, c[0], c[1]]; } return TIPS[T.pk++ % TIPS.length]; };
+  const talk = () => { const S = R.state, L = S.teams.filter(m => !m.out); if (T.tk++ % 2 && L.length) { const m = L[Math.floor(Math.random() * L.length)], c = S.night && T.ck % 2 ? (T.ck++, WOLF) : CALLS[T.ck++ % CALLS.length]; return ['📻 ' + m.name, c[0], c[1]]; } return TIPS[T.pk++ % TIPS.length]; };
 
   /* ===== الوصول ===== */
   function startFin(win) {

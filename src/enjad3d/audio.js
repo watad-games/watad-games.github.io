@@ -176,7 +176,7 @@ export function audioInit(noEng) {
 /* نجهّز أصوات المطر والليل والدواب واحد واحد والجهاز فاضي، عشان ما تعلّق اللعبة لحظة طلوعها */
 const PRE = {};
 function prep() {
-  const J = [() => { PRE.r = PRE.r || rainBuf(); }, () => { PRE.c = PRE.c || cricketBuf(); }, ...['c0', 'c1', 'f0', 'c2', 'q0', 'f1'].map(k => () => { CB[k] = CB[k] || (k[0] === 'q' ? qataBuf() : k[0] === 'f' ? falconBuf(+k[1]) : camelBuf(+k[1])); })];
+  const J = [() => { PRE.r = PRE.r || rainBuf(); }, () => { PRE.c = PRE.c || cricketBuf(); }, ...['c0', 'c1', 'f0', 'w0', 'c2', 'w1', 'q0', 'w2', 'f1'].map(k => () => { CB[k] = CB[k] || (k[0] === 'w' ? howlBuf(+k[1]) : k[0] === 'q' ? qataBuf() : k[0] === 'f' ? falconBuf(+k[1]) : camelBuf(+k[1])); })];
   const go = () => { const j = J.shift(); if (!j) return; try { j(); } catch (e) { } setTimeout(idle, 900); }, idle = () => window.requestIdleCallback ? requestIdleCallback(go, { timeout: 4000 }) : go(); setTimeout(idle, 2500);
 }
 function initCar() {
@@ -301,10 +301,20 @@ function qataBuf() {
   for (let c = 0; c < 9; c++) { const t0 = .1 + c * .32 + Math.random() * .12, A = .4 + .6 * Math.random(), b = .92 + Math.random() * .2; [[0, .07, 1150, 1500], [.12, .16, 1500, 1050]].forEach(([o, du, f0, f1]) => { let ph = 0; const i0 = Math.round((t0 + o) * sr), m = Math.round(du * sr); for (let i = 0; i < m && i0 + i < n; i++) { const u = i / m, f = (f0 + (f1 - f0) * u) * b; ph += 6.2832 * f / sr; const e = Math.min(1, u * 9) * Math.pow(1 - u, .8), am = .6 + .4 * Math.sin(6.2832 * 62 * i / sr); d[i0 + i] += A * e * am * (Math.sin(ph) + .5 * Math.sin(2 * ph + .5) + .25 * Math.sin(3 * ph) + rnd() * .1); } }); }
   return norm(d, sr);
 }
+/* عواء الذيب: يطلع، يطوّل، ثم ينزل بهدوء */
+function howlBuf(k) {
+  const P = [{ d: 3.6, a: 330, b: 610, e: 390 }, { d: 2.9, a: 390, b: 720, e: 470 }, { d: 4.1, a: 290, b: 540, e: 320 }][k], sr = 22050, n = Math.round(sr * (P.d + 1.1)), d = new Float32Array(n), m = Math.round(sr * P.d); let ph = 0, lp = 0, wob = 0, sl = 0;
+  for (let i = 0; i < m; i++) { const u = i / m, up = Math.min(1, u / .17), dn = Math.max(0, (u - .62) / .38); if (!(i & 127)) sl += (rnd() - sl) * .05; wob += (sl - wob) * .002;
+    const f = (P.a + (P.b - P.a) * (up * up * (3 - 2 * up)) - (P.b - P.e) * dn * dn) * (1 + .006 * Math.sin(6.2832 * 4.7 * i / sr) * Math.min(1, u * 3) + wob * .1) * (k === 1 && u > .4 && u < .46 ? 1.09 : 1); ph += 6.2832 * f / sr;
+    const e = Math.min(1, u * 7) * Math.pow(1 - u, .55), br = .35 + .65 * Math.sin(Math.PI * Math.min(1, u * 1.2)); lp += (rnd() - lp) * .25;
+    d[i] = e * (Math.sin(ph) + .42 * br * Math.sin(2 * ph + .4) + .2 * br * Math.sin(3 * ph + 1) + .07 * br * Math.sin(4 * ph) + lp * .1); }
+  /* صدى البر */ [[.19, .24], [.37, .17], [.61, .11], [.93, .07]].forEach(([t, g]) => { const o = Math.round(t * sr); for (let i = n - 1; i >= o; i--) d[i] += d[i - o] * g; });
+  return norm(d, sr);
+}
 /* v: القوة، pan: يمين ويسار، far: كل ما بعد خفّت الحدّة */
 export function cry(kind, v, pan, far) {
   if (!ctx || muted || ctx.state !== 'running' || v < .004) return;
-  const key = kind === 'qata' ? 'q0' : kind === 'falcon' ? 'f' + (Math.random() < .35 ? 1 : 0) : 'c' + (kind === 'grunt' ? 3 : kind === 'calf' ? 2 : Math.random() < .5 ? 0 : 1), b = CB[key] || (CB[key] = key[0] === 'q' ? qataBuf() : key[0] === 'f' ? falconBuf(+key[1]) : camelBuf(+key[1]));
+  const key = kind === 'howl' ? 'w' + Math.floor(Math.random() * 3) : kind === 'qata' ? 'q0' : kind === 'falcon' ? 'f' + (Math.random() < .35 ? 1 : 0) : 'c' + (kind === 'grunt' ? 3 : kind === 'calf' ? 2 : Math.random() < .5 ? 0 : 1), b = CB[key] || (CB[key] = key[0] === 'w' ? howlBuf(+key[1]) : key[0] === 'q' ? qataBuf() : key[0] === 'f' ? falconBuf(+key[1]) : camelBuf(+key[1]));
   const s = ctx.createBufferSource(), g = mkGain(v), f = filt('lowpass', (key[0] === 'c' ? 5200 : 9000) * (1 - .72 * Math.min(1, far || 0)), .5); s.buffer = b; s.playbackRate.value = .94 + Math.random() * .12; s.connect(f); f.connect(g);
   if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = Math.max(-.8, Math.min(.8, pan || 0)); g.connect(p); p.connect(master); } else g.connect(master); s.start();
 }
