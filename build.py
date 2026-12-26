@@ -54,23 +54,43 @@ BANKIDS = []
 NOMC = {}
 
 
+QCFONT = 'aref-ruqaa-arabic-700-normal.woff2'
+
+
 def qimages():
     """صور الأسئلة والإجابات: src/qimg.json يربط رقم السؤال بصورة للسؤال (q) أو للجواب (a)"""
     p = os.path.join(SRC, 'qimg.json')
     if not os.path.exists(p):
-        return {}, {}
+        return {}, {}, [], set()
     d = json.loads(rd(p))
     pos = {qid: i for i, qid in enumerate(BANKIDS)}
     m = {}
     for qid, x in d.get('img', {}).items():
         if qid in pos:
             for f in (x.get('q'), x.get('a')):
-                assert f is None or os.path.exists(os.path.join(SRC, 'qimg', f)), ('صورة ناقصة', f)
+                assert f is None or f.startswith('!') or os.path.exists(os.path.join(SRC, 'qimg', f)), ('صورة ناقصة', f)
             m[str(pos[qid])] = [x.get('q'), x.get('a')]
     for name, f in d.get('an', {}).items():  # صور لعبة «أين ذُكر في القرآن؟» حسب اسم الحيوان
         assert os.path.exists(os.path.join(SRC, 'qimg', f)), ('صورة ناقصة', f)
         m['an:' + name] = [f, None]
-    return m, d.get('credits', {})
+    # البطاقات المرسومة: "!رقم" يشير لبطاقة في cards = [القسم، النوع، بيانات…]
+    cards = d.get('cards', [])
+    need = set(f for x in m.values() for f in x if f and not f.startswith('!'))
+    for x in m.values():
+        for f in x:
+            if f and f.startswith('!'):
+                c = cards[int(f[1:])]
+                if str(c[-1]).startswith('bg:'):
+                    need.add(c[-1][3:])
+                if c[1] == 'N' and c[3].startswith('f:'):
+                    need.add(c[3].split(':')[1])
+                elif c[1] == 'N' and c[3].startswith('e:'):
+                    need |= set('em-%s.webp' % e for e in c[3][2:].split(','))
+                elif c[1] == 'F':
+                    need |= set('flag-%s.svg' % e for e in c[2].split(',') if e != 'ussr')
+    for f in need:
+        assert os.path.exists(os.path.join(SRC, 'qimg', f)), ('صورة ناقصة', f)
+    return m, d.get('credits', {}), cards, need
 
 
 def credits_page(title, cr, used):
@@ -80,7 +100,7 @@ def credits_page(title, cr, used):
     return ('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>مصادر الصور - %s</title><style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;padding:16px;line-height:1.6}'
             'table{border-collapse:collapse;width:100%%;font-size:.9rem}td{border-bottom:1px solid #333;padding:6px;vertical-align:top}</style></head><body>'
-            '<h1>مصادر الصور</h1><p>صور الأسئلة مأخوذة من ويكيميديا كومنز وفليكر وأنسبلاش وبيكساباي بتراخيص تسمح باستخدامها، وبعضها معدّل (قص وتصغير). الأعلام من مكتبة flag-icons (ترخيص MIT). بطاقات الآيات من نص مصحف مجمع الملك فهد لطباعة المصحف الشريف (رواية حفص) بخط أميري قرآن، وبطاقات التفسير من التفسير الميسر.</p>'
+            '<h1>مصادر الصور</h1><p>صور الأسئلة مأخوذة من ويكيميديا كومنز وفليكر وأنسبلاش وبيكساباي بتراخيص تسمح باستخدامها، وبعضها معدّل (قص وتصغير). الأعلام من مكتبة flag-icons (ترخيص MIT). بطاقات الآيات من نص مصحف مجمع الملك فهد لطباعة المصحف الشريف (رواية حفص) بخط أميري قرآن، وبطاقات التفسير من التفسير الميسر. الرسمات الصغيرة من Fluent Emoji (ترخيص MIT)، وحدود الخرائط من Natural Earth (ملكية عامة)، وخط البطاقات «عارف رقعة» (ترخيص OFL).</p>'
             '<table><tr><td><b>الملف</b></td><td><b>المصوّر</b></td><td><b>الترخيص</b></td></tr>%s</table></body></html>') % (html.escape(title), rows)
 
 
@@ -198,7 +218,7 @@ def build():
     covids = sorted(f[:-5] for f in os.listdir(covd) if f.endswith('.webp')) if os.path.isdir(covd) else []
     catd = os.path.join(SRC, 'catimg')
     catids = sorted(f[:-5] for f in os.listdir(catd) if f.endswith('.webp')) if os.path.isdir(catd) else []
-    qimg, qcred = qimages()
+    qimg, qcred, qcards, qfiles = qimages()
     head_extra = os.path.join(BRAND, 'head.html')
     # ملفات تبقى مخزنة في الجهاز بين التحديثات (للعب بدون نت)، وكل ملف ببصمته عشان لو تغيّر يتحدّث
     assets = {}
@@ -214,14 +234,18 @@ def build():
         assets['covers/%s.webp' % k] = fh(os.path.join(covd, k + '.webp'))
     for k in catids:
         assets['catimg/%s.webp' % k] = fh(os.path.join(catd, k + '.webp'))
-    for f in sorted(set(f for x in qimg.values() for f in x if f)):
+    qcjs = 'var QCARD=%s;\n%s\n%s\nif(window.qCardUp)qCardUp();\n' % (js(qcards), rd(os.path.join(SRC, 'qgeo.js')), rd(os.path.join(SRC, 'qcard.js'))) if qcards else ''
+    if qcards:
+        assets['qcards.js'] = hashlib.sha1(qcjs.encode()).hexdigest()[:10]
+        assets['qcard.woff2'] = fh(os.path.join(SRC, 'fonts', QCFONT))
+    for f in sorted(qfiles):
         assets['qimg/' + f] = fh(os.path.join(SRC, 'qimg', f))
     carsd = os.path.join(SRC, 'enjad3d', 'cars')
     if os.path.isdir(carsd):
         for f in sorted(os.listdir(carsd)):
             if os.path.isfile(os.path.join(carsd, f)):
                 assets['enjad-cars/' + f] = fh(os.path.join(carsd, f))
-    must = [n for n in ('enjad3d.js', 'madina3d.js') if n in assets]
+    must = [n for n in ('enjad3d.js', 'madina3d.js', 'qcards.js', 'qcard.woff2') if n in assets]
     offa = {'v': hashlib.sha1(json.dumps(assets, sort_keys=True).encode()).hexdigest()[:10], 'a': sorted(assets),
             'c': '%s-assets' % br.get('cache', br['id'])}
     ef = os.path.join(OUT, 'edits.json')
@@ -241,8 +265,9 @@ def build():
                        '<title>%s</title>\n'
                        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
                        '<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">\n%s'
-                       '<style>%s</style>\n</head>\n<body>\n<div class="wrap" id="app"></div>\n<script>\n%s</script>\n</body>\n</html>\n'
-                       ) % (br['title'], meta, css, body)
+                       '<style>%s</style>\n</head>\n<body>\n<div class="wrap" id="app"></div>\n<script>\n%s</script>%s\n</body>\n</html>\n'
+                       ) % (br['title'], meta, css + ('\n@font-face{font-family:"Aref Ruqaa";font-weight:700;font-display:swap;src:url(qcard.woff2) format("woff2")}' if online and qcards else ''), body,
+                            '\n<script async src="qcards.js?v=%s"></script>' % assets['qcards.js'] if online and qcards else '')
     os.makedirs(OUT, exist_ok=True)
     for name, html in pages.items():
         with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
@@ -266,10 +291,14 @@ def build():
     cd = os.path.join(SRC, 'enjad3d', 'cars')
     if os.path.isdir(cd):
         shutil.copytree(cd, os.path.join(OUT, 'enjad-cars'), dirs_exist_ok=True)
+    if qcards:
+        with open(os.path.join(OUT, 'qcards.js'), 'w', encoding='utf-8') as f:
+            f.write(qcjs)
+        shutil.copy(os.path.join(SRC, 'fonts', QCFONT), os.path.join(OUT, 'qcard.woff2'))
     if qimg:
         qd = os.path.join(OUT, 'qimg')
         os.makedirs(qd, exist_ok=True)
-        used = set(f for x in qimg.values() for f in x if f)
+        used = qfiles
         for f in used:
             shutil.copy(os.path.join(SRC, 'qimg', f), os.path.join(qd, f))
         with open(os.path.join(qd, 'credits.html'), 'w', encoding='utf-8') as fh:

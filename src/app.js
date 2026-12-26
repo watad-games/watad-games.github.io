@@ -4468,9 +4468,12 @@ function vQ(){
 /* ===== أين ذُكر ===== */
 function wdraw(){var w=G.wh;if(!w.d.length)w.d=freshDeck(AN.length,function(i){return "a"+hq(AN[i][0]);});w.cur=w.d.pop();w.rev=false;markSeen("a"+hq(AN[w.cur][0]),AN[w.cur]);}
 /* صور الأسئلة والإجابات: تنحمّل بس لما يطلع السؤال */
-function qImg(id){var m=window.QIMG,i=id&&id.charAt(0)==="b"?id.slice(1):null,x=m&&i!==null?m[i]:null;return x?[x[0]?"qimg/"+x[0]:null,x[1]?"qimg/"+x[1]:null]:[null,null];}
-function qImgHtml(u,ans){return '<div class="qimg'+(ans?' qimga':'')+'"><img src="'+u+'" alt="" decoding="async" onerror="this.parentNode.style.display=\'none\'"><a class="qimgsrc" href="qimg/credits.html" target="_blank" rel="noopener">مصدر الصورة</a></div>';}
-function qImgPre(u){try{var im=new Image();im.decoding="async";im.src=u;}catch(e){}}
+function qImg(id){var m=window.QIMG,i=id&&id.charAt(0)==="b"?id.slice(1):null,x=m&&i!==null?m[i]:null;var f=function(y){return y?(y.charAt(0)==="!"?y:"qimg/"+y):null;};return x?[f(x[0]),f(x[1])]:[null,null];}
+/* البطاقات المرسومة (خرائط، بطاقات معلومات…): "!رقم"، وتنرسم أول ما يجهز ملفها وخطها */
+function qCardIn(n){var c=window.QCARD&&window.qCard&&QCARD[+n];return c?qCard(c.slice(1),c[0])+(/^f:/.test(c[1]==="N"?c[3]:"")||/^bg:/.test(c[c.length-1])?'<a class="qimgsrc" href="qimg/credits.html" target="_blank" rel="noopener">مصدر الصورة</a>':''):'';}
+function qCardUp(){var go=function(){Array.prototype.forEach.call(document.querySelectorAll(".qimg[data-qc]"),function(d){d.innerHTML=qCardIn(d.getAttribute("data-qc"));});};go();try{document.fonts.load('700 20px "Aref Ruqaa"','سلام').then(go,function(){});}catch(e){}}
+function qImgHtml(u,ans){if(u.charAt(0)==="!")return '<div class="qimg qcd'+(ans?' qimga':'')+'" data-qc="'+u.slice(1)+'">'+qCardIn(u.slice(1))+'</div>';return '<div class="qimg'+(ans?' qimga':'')+'"><img src="'+u+'" alt="" decoding="async" onerror="this.parentNode.style.display=\'none\'"><a class="qimgsrc" href="qimg/credits.html" target="_blank" rel="noopener">مصدر الصورة</a></div>';}
+function qImgPre(u){if(u.charAt(0)==="!"){var c=window.QCARD&&QCARD[+u.slice(1)],m=c&&c[1]==="N"&&/^f:([^:]+)/.exec(c[3]);if(!m)return;u="qimg/"+m[1];}try{var im=new Image();im.decoding="async";im.src=u;}catch(e){}}
 function qCatPic(id){var r=Q(id),k=r&&r[0];if(k&&SECOF[k]&&!(window.CATIMG&&CATIMG[k]))k=SECREP[SECOF[k]];var u=k&&window.CATIMG&&CATIMG[k];return u?'<div class="qimg qimgc"><img src="'+u+'" alt="" decoding="async" onerror="this.parentNode.style.display=\'none\'"></div>':'';}
 function qPicH(id,rev,fb){var I=qImg(id);if(rev)return I[1]?qImgHtml(I[1],1):(I[0]?qImgHtml(I[0]):(fb?qCatPic(id):''));if(I[1])qImgPre(I[1]);return I[0]?qImgHtml(I[0]):(fb?qCatPic(id):'');}
 function peekBox(txt){return L.presenter?'<div class="peekbox">🔒 للمقدم فقط: <b>'+txt+'</b></div>':'';}
