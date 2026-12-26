@@ -45,7 +45,7 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
     const c = R.cars[C.i], K = Q.camK() * (po() ? 1.34 : 1), fx = Math.cos(c.yaw), fz = -Math.sin(c.yaw); let P = tmp.set(c.x, 0, c.z), a = C.ta, d, h, l, fov = 46, gy = height(c.x, c.z);
     switch (C.k) {
       case 'rest': d = 9.6 * K; h = 2.7; l = [0, 1.05, 0]; break;
-      case 'chase': C.ys += wrap(c.yaw - C.ys) * ex(1.5, dt); a = C.ys + Math.PI - .42 * C.side; d = (9.2 + c.v * .09) * K; h = 3.3; l = [Math.cos(C.ys) * 4.2, 1.35, -Math.sin(C.ys) * 4.2]; fov = 50; break;
+      case 'chase': C.ys += wrap(c.yaw - C.ys) * ex(1.5, dt); { const P0 = po(), ld = P0 ? 1.6 : 4.2; a = C.ys + Math.PI - (P0 ? .3 : .42) * C.side; d = (9.2 + c.v * .09) * K; h = 3.3; l = [Math.cos(C.ys) * ld, 1.35, -Math.sin(C.ys) * ld]; } fov = 50; break;
       case 'air': { const s = wrap(C.ta - c.yaw) > 0 ? 1 : -1; d = 5.6 * K; h = 1.35; l = [fx * .9 + fz * s * -.5, .62, fz * .9 - fx * s * -.5]; fov = 40; } break;
       case 'pull': d = 12 * K; h = 2.9; l = [fx * 3.8, .9, fz * 3.8]; fov = 44; break;
       case 'spin': d = 8.6 * K; h = 2.1; l = [-fx * .6, .8, -fz * .6]; fov = 46; break;

@@ -40,6 +40,17 @@ function height(x, z) {
   const n = HX.length, u = (x - HX[i]) / (HX[i + 1] - HX[i]), v = (z - HZ[j]) / (HZ[j + 1] - HZ[j]), a = HG[j * n + i], d = HG[j * n + i + 1], b = HG[(j + 1) * n + i], c = HG[(j + 1) * n + i + 1];
   return u + v <= 1 ? a + (d - a) * u + (b - a) * v : c + (b - c) * (1 - u) + (d - c) * (1 - v);
 }
+/* الرمل ما يوقف أكثر من ٣٣ درجة تقريباً: أي وجه أوقف من كذا ينهال لين يهدأ. وعند الدروب ينهال أكثر شوي عشان تطلعه السيارات */
+function repose() {
+  const n = HX.length, L = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const d = nearTrack(HX[i], HZ[j]), q = d[1] < 0 ? 0 : sstep(74, 58, d[0]); L[j * n + i] = .64 - .22 * q; }
+  for (let r = 0; r < 44; r++) {
+    let w = 0; const fw = r % 2 === 0;
+    for (let J = 0; J < n; J++) { const j = fw ? J : n - 1 - J; for (let I = 0; I < n; I++) { const i = fw ? I : n - 1 - I, p = j * n + i;
+      if (i < n - 1) { const m = L[p] * (HX[i + 1] - HX[i]), e = HG[p + 1] - HG[p]; if (e > m) { const k = (e - m) * .5; HG[p + 1] -= k; HG[p] += k; w = 1; } else if (e < -m) { const k = (-e - m) * .5; HG[p + 1] += k; HG[p] -= k; w = 1; } }
+      if (j < n - 1) { const m = L[p] * (HZ[j + 1] - HZ[j]), e = HG[p + n] - HG[p]; if (e > m) { const k = (e - m) * .5; HG[p + n] -= k; HG[p] += k; w = 1; } else if (e < -m) { const k = (-e - m) * .5; HG[p + n] += k; HG[p] -= k; w = 1; } } } }
+    if (!w) break;
+  }
+}
 function rawH(x, z) {
   let h = nafud(x, z) + taas(x, z);
   const dp = Math.hypot(x - PIT.x, z - PIT.z), base = TY[0];
@@ -138,6 +149,7 @@ function buildWorld(scene) {
   const pos = g.attributes.position, col = new Float32Array(pos.count * 3), cA = new THREE.Color(0xc4743c), cB = new THREE.Color(0xe39f5c), cC = new THREE.Color(0x9c5429), tmp = new THREE.Color();
   for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i); pos.setY(i, rawH(x, z)); }
   { const n = SEG + 1; HX = new Float64Array(n); HZ = new Float64Array(n); HG = new Float32Array(n * n); for (let i = 0; i < n; i++) { HX[i] = pos.getX(i); HZ[i] = pos.getZ(i * n); } for (let i = 0; i < n * n; i++) HG[i] = pos.getY(i); }
+  repose();
   LN = makeLanes({ TP, TT, NS, TL, height, midOff, pit: PIT });
   { /* أماكن وقوف: السيارة توقف دايم بأرض مستوية. نادراً ما نلقى حولها مستوي، فنمهّد مكان صغير بين الكثبان */
     const pad = p => { const y0 = height(p.x, p.z), r = 11, n = SEG + 1; for (let j = 0; j < n; j++) { if (Math.abs(HZ[j] - p.z) > r) continue; for (let i = 0; i < n; i++) { const d = Math.hypot(HX[i] - p.x, HZ[j] - p.z); if (d < r) { const k = sstep(r, 4.6, d), q = j * n + i; HG[q] += (y0 - HG[q]) * k * .92; } } } };

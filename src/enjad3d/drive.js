@@ -18,10 +18,10 @@ export function makeLanes({ TP, TT, NS, TL, height, midOff, pit }) {
   const BASE = [-9, 9, -22, 22, -35, 35, -48, 48], ST = 5, N = Math.ceil(TL / ST), LO = [];
   /* لكل سيارة درب: نختار الأسهل بين الكثبان (أقل ميلان على الجنب وأقل قمم حادة) بدل خط ثابت */
   for (let l = 0; l < 8; l++) {
-    const K = 9, C = new Float32Array(N * K + K).fill(1e9), F = new Int8Array(N * K + K), b = i => { const u = i / N, k = sstep(0, .05, u) * sstep(1, .93, u); return BASE[l] * (.3 + .7 * k) + midOff(u) * k; }, off = j => (j - 4) * 1.3;
-    const cost = (i, j) => { const o = b(i) + off(j), p = pos(i * ST, o), q = at(i * ST), h = height(p.x, p.z), e = 2.2, sd = Math.abs(height(p.x - q[3] * e, p.z + q[2] * e) - height(p.x + q[3] * e, p.z - q[2] * e)) / (2 * e), f1 = height(p.x + q[2] * 4, p.z + q[3] * 4), f0 = height(p.x - q[2] * 4, p.z - q[3] * 4); return sd * sd * 26 + Math.pow(Math.max(0, h - (f1 + f0) / 2), 2) * 5 + Math.pow(Math.max(0, Math.abs(f1 - f0) / 8 - .22), 2) * 20 + off(j) * off(j) * .01; };
-    for (let j = 0; j < K; j++) C[j] = Math.abs(j - 4) * .1;
-    for (let i = 1; i <= N; i++) for (let j = 0; j < K; j++) { const c = cost(i, j); for (let m = Math.max(0, j - 2); m <= Math.min(K - 1, j + 2); m++) { const v = C[(i - 1) * K + m] + c + (j - m) * (j - m) * .22; if (v < C[i * K + j]) { C[i * K + j] = v; F[i * K + j] = m; } } }
+    const K = 17, C = new Float32Array(N * K + K).fill(1e9), F = new Int8Array(N * K + K), b = i => { const u = i / N, k = sstep(0, .05, u) * sstep(1, .93, u); return BASE[l] * (.3 + .7 * k) + midOff(u) * k; }, off = j => (j - 8) * 1.5;
+    const cost = (i, j) => { const o = b(i) + off(j), p = pos(i * ST, o), q = at(i * ST), h = height(p.x, p.z), e = 2.2, sd = Math.abs(height(p.x - q[3] * e, p.z + q[2] * e) - height(p.x + q[3] * e, p.z - q[2] * e)) / (2 * e), f1 = height(p.x + q[2] * 4, p.z + q[3] * 4), f0 = height(p.x - q[2] * 4, p.z - q[3] * 4); return sd * sd * 26 + Math.pow(Math.max(0, h - (f1 + f0) / 2), 2) * 5 + Math.pow(Math.max(0, Math.abs(f1 - f0) / 8 - .18), 2) * 30 + /* وجه الطعس الواقف ما ينطلع: ندور حوله */ Math.pow(Math.max(0, Math.max(Math.abs(f1 - h), Math.abs(h - f0)) / 4 - .36), 2) * 160 + off(j) * off(j) * .004; };
+    for (let j = 0; j < K; j++) C[j] = Math.abs(j - 8) * .1;
+    for (let i = 1; i <= N; i++) for (let j = 0; j < K; j++) { const c = cost(i, j); for (let m = Math.max(0, j - 2); m <= Math.min(K - 1, j + 2); m++) { const v = C[(i - 1) * K + m] + c + (j - m) * (j - m) * .16; if (v < C[i * K + j]) { C[i * K + j] = v; F[i * K + j] = m; } } }
     let j = 0; for (let m = 1; m < K; m++) if (C[N * K + m] < C[N * K + j]) j = m; const A = new Float32Array(N + 1); for (let i = N; i >= 0; i--) { A[i] = off(j) * sstep(0, 6, i) * sstep(N, N - 8, i); j = F[i * K + j]; }
     for (let r = 0; r < 4; r++) { const B = A.slice(); for (let i = 1; i < N; i++) A[i] = (B[i - 1] + 2 * B[i] + B[i + 1]) / 4; } for (let i = 0; i <= N; i++) A[i] += b(i); LO.push(A);
   }
@@ -46,7 +46,7 @@ export function makeLanes({ TP, TT, NS, TL, height, midOff, pit }) {
   }
   /* موقف الغراز في البداية: صف واحد متباعد، وقدام كل سيارة طريق فاضي */
   const start = (l, n) => { const k = l % 8, side = k % 2 ? 1 : -1, r = Math.floor(k / 2) + .5, o = side * r * 8.6 - 4.2, s = -24 - Math.pow(r, 1.5) * 1.5 - (l >= 8 ? 14 : 0), p = pos(s, o); return { s, o, x: p.x, z: p.z, yaw: p.yaw + Math.sin(l * 1.7) * .1 }; };
-  return { at, pos, proj, lane, far, slope, rest, start, obs, clear, TL };
+  return { at, pos, proj, lane, far, slope, rest, start, obs, clear, TL, h: height };
 }
 
 /* ===== الحركة والمشاهد ===== */
@@ -90,7 +90,7 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
   }
   function roll(c, ds) { const y0 = c.yaw; c.x -= Math.cos(y0) * 1.35; c.z += Math.sin(y0) * 1.35; c.yaw += ds * Math.tan(c.st) / WB; c.x += Math.cos(y0) * ds; c.z -= Math.sin(y0) * ds; c.x += Math.cos(c.yaw) * 1.35; c.z -= Math.sin(c.yaw) * 1.35; }
   const sync = c => { const q = LN.proj(c.x, c.z, c.s); c.s = q[0]; c.o = q[1]; };
-  const other = (i, r) => (x, z) => { let k = 0; R.cars.forEach((c, j) => { if (j !== i && Math.hypot(c.hx - x, c.hz - z) < (r || 10)) k = 40; }); return k + (R.signP || []).reduce((m, p) => m + (Math.hypot(p[0] - x, p[1] - z) < 5.5 ? 40 : 0), 0); };
+  const other = (i, r) => (x, z) => { let k = 0; R.cars.forEach((c, j) => { if (j !== i && Math.hypot(c.hx - x, c.hz - z) < (r || 10)) k = Math.max(k, Math.hypot(c.hx - x, c.hz - z) < 6 ? 400 : 60); }); return k + (R.signP || []).reduce((m, p) => m + (Math.hypot(p[0] - x, p[1] - z) < 5.5 ? 40 : 0), 0); };
   const home = c => { c.hx = c.x; c.hz = c.z; c.hyaw = c.yaw; };
   const put = (c, p) => { c.x = p.x; c.z = p.z; c.yaw = p.yaw; c.s = p.s; c.o = p.o; c.v = c.acc = c.st = c.lat = 0; c.y = null; c.rz = null; home(c); if (c.tr) c.tr.lift(); };
   /* أول ما يفتح المشهد أو بعد العاصفة: كل سيارة بمكانها على طول */
@@ -217,5 +217,5 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
   /* مين نتابعه الحين: مشهد شغال، أو السيارة اللي تمشي، وإلا صاحب الدور (-1) */
   D.star = () => { if (G.busy) return G.busy.i; if (G.lead >= 0 && R.cars[G.lead]) return G.lead; if (R.t < (G.hold || 0) && G.last != null && R.cars[G.last]) return G.last; return -1; };
   D.scene = () => G.busy && G.busy.a.t > 0 || G.busy ? { k: G.busy.a.k, i: G.busy.i, by: G.busy.a.by, a: G.busy.a } : null;
-  D.G = G; D.put = put; D.wire = wire; return D;
+  D.G = G; D.LN = LN; D.put = put; D.wire = wire; return D;
 }
