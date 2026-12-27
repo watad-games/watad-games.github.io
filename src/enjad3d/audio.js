@@ -384,6 +384,17 @@ export function sfx(name) {
     /* مسح الزعفران على الرقبة */
     case 'saffron': for (let i = 0; i < 5; i++) { const w = 1.35 + i * .4 + Math.random() * .05; burst(.27, 5, 'bandpass', 1500 + Math.random() * 500, .6, w, 850, GR); burst(.14, .5, 'lowpass', 300, .8, w, 130, BN); } setTimeout(() => cry('grunt', .6, .1, .1), 1900); setTimeout(() => cry('camel', .5, .1, .1), 3300); break;
     case 'horn': honk(0, .45, 415, 498, .07); break;
+    /* مطبخ الكشتة: ضربة النجر، صبة القهوة، موية على الجمر، حطب يطيح على النار، حبات البن في المحماسة */
+    case 'najr': { const f = 1180 + Math.random() * 90; strike([f, f * 2.32, f * 3.71, f * 5.2], [.5, .3, .16, .08], [1, .5, .3, .14], .1); burst(.04, .3, 'bandpass', 1500, 2, 0, 700, GR); break; }
+    case 'pour': for (let i = 0; i < 11; i++) drip(i * .1 + Math.random() * .05, .03 + .01 * Math.random()); burst(1.1, .05, 'bandpass', 1500, .8, 0, 2600, PN); break;
+    case 'hiss': burst(2.2, .28, 'highpass', 2600, .6, 0, 6500, WN); burst(1.4, .2, 'bandpass', 900, .7, .05, 500, PN); break;
+    case 'logs': for (let i = 0; i < 3; i++) { const w = i * .16 + Math.random() * .05; burst(.05, .9, 'bandpass', 620 + Math.random() * 200, 5, w); burst(.07, .6, 'lowpass', 260, .8, w, 120, BN); } burst(.9, .12, 'bandpass', 1800, .7, .3, 3200, GR); break;
+    case 'fireup': burst(1.6, .3, 'lowpass', 300, .7, 0, 900, BN); for (let i = 0; i < 12; i++) burst(.02, .25 * Math.random(), 'bandpass', 2200 + Math.random() * 2600, 3, .1 + Math.random() * 1.3); break;
+    case 'roast': for (let i = 0; i < 16; i++) burst(.03, .22 * (.4 + Math.random()), 'bandpass', 2300 + Math.random() * 1500, 2.5, i * .11 + Math.random() * .05, 1500, GR); break;
+    case 'sizzle': burst(2.4, .12, 'highpass', 3800, .6, 0, 5200, WN); for (let i = 0; i < 14; i++) burst(.02, .14 * Math.random(), 'highpass', 4200, 1, Math.random() * 2); break;
+    case 'cloth': burst(.4, .35, 'bandpass', 700, .7, 0, 1600, PN); burst(.25, .25, 'lowpass', 420, .8, .25, 160, BN); break;
+    case 'sand': scoop(0, .13); break;
+    case 'gulp': burst(.05, .4, 'bandpass', 900, 1.6); strike([2350, 5100], [.16, .08], [1, .4], .05); break;
   }
 }
 /* حساب دورات المكينة: قيرات تطلع وتنزل وقت المشي، تفحيط وقت الغراز، وسلانسيه وقت الوقوف */
@@ -445,6 +456,12 @@ export function majlisFrame(dt) {
   if (!ctx || ctx.state !== 'running') return;
   caravanFrame(dt, { storm: 0, oasis: 0 }); tw(amb.wg.gain, .03, .8); tw(amb.hg.gain, 0, .6);
   if (camp) tw(camp.fg.gain, .03, .5); tw(ensureNight().cg.gain, .03, 1.5); crackle(dt, .9);
+}
+/* أصوات النفود في مطبخ الكشتة: هوا، ونار تطقطق على قد لهبها، وصراصير الليل */
+export function kashtaFrame(dt, s) {
+  if (!ctx || ctx.state !== 'running') return;
+  caravanFrame(dt, { storm: s.wind, oasis: 0 }); tw(amb.wg.gain, .035 + s.wind * .14, .8); tw(amb.hg.gain, .006 + s.wind * .03, .6); if (camp) tw(camp.fg.gain, .035 * s.fire, .5);
+  if (s.night > .3 || nite) tw(ensureNight().cg.gain, .035 * s.night * (1 - s.wind * .7), 1.5); if (s.fire > .05) crackle(dt, s.fire);
 }
 /* كل إطار: يضبط الأصوات الدائمة حسب المشهد */
 export function audioFrame(dt, s) {

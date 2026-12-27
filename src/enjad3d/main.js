@@ -689,3 +689,4 @@ window.NJ3D = { _r: () => R, _f: tick, freeCam: fcOn, freeOn: () => !!(R && R.fr
 export { signTex, particles, smoothIco, buildGarage, makeCar };
 import './hejin.js';
 import './luck.js';
+import './kashta.js';
