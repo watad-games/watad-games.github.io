@@ -5034,7 +5034,7 @@ function vPlayer(){
  else if(G.v==="tbk"&&G.tbk&&G.tbk.teams.indexOf(L.myTeam)<0)h+='<div class="buzz off">⚔️<small>الحسم بين '+G.tbk.teams.map(function(i){return esc(tname(i));}).join(' و ')+'</small></div>';
  else if(!G.bz.open)h+='<div class="buzz off">⏳<small>انتظر المقدم يفتح الجرس</small></div>';
  else if(!meIn)h+='<button class="buzz" data-a="buzz">🔔<small>اضغط!</small></button>';
- else if(ORD.list.some(function(x){return x.me&&!x.ok;}))h+='<div class="buzz done">✋<small>وصلت ضغطتك</small></div>';
+ else if(ORD.list.some(function(x){return x.me&&!x.ok;}))h+='<div class="buzz done">✋<small>نرسل ضغطتك…</small></div>';
  else h+='<div class="buzz done">'+(pos===0?'🥇':'✋')+'<small>'+(pos===0?'أسرتك الأولى!':pos>0?'أسرتك رقم '+ar(pos+1):'وصلت ضغطتك')+'</small></div>';
  h+=pvBoard();
  h+=(G.v==="ka"&&G.ka.on?'':pvRank())+pvLogCard();
