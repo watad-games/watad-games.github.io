@@ -119,7 +119,7 @@ function parse(M, e, b) {
     if (p.k !== 'p' && p.k !== 'g' && p.k !== 't' && p.k !== 'm') { g.setAttribute('cc', new THREE.BufferAttribute(cc, 4, true)); g.setAttribute('mr', new THREE.BufferAttribute(mr, 4, true)); }
     if (p.u) { const U = new Uint8Array(p.n * 8); MeshoptDecoder.decodeVertexBuffer(U, p.n, 8, at(p.u)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(U.buffer), 2)); }
     g.setIndex(new THREE.BufferAttribute(p.b === 4 ? new Uint32Array(I.buffer) : new Uint16Array(I.buffer), 1)); g.computeBoundingSphere(); G[p.k] = g;
-    if (p.img) { const u = URL.createObjectURL(new Blob([at(p.img)], { type: 'image/png' })), t = new THREE.TextureLoader().load(u, () => URL.revokeObjectURL(u)); t.colorSpace = THREE.SRGBColorSpace; t.flipY = !!p.fy; if (p.wr) { t.wrapS = p.wr[0]; t.wrapT = p.wr[1]; } e.mm = new THREE.MeshStandardMaterial({ map: t, roughness: .5, transparent: !!p.al, polygonOffset: true, polygonOffsetFactor: -1 }); env(e.mm); }
+    if (p.img) { const u = URL.createObjectURL(new Blob([at(p.img)], { type: p.it || 'image/png' })), t = new THREE.TextureLoader().load(u, () => URL.revokeObjectURL(u)); t.colorSpace = THREE.SRGBColorSpace; t.flipY = !!p.fy; if (p.wr) { t.wrapS = p.wr[0]; t.wrapT = p.wr[1]; } e.mm = new THREE.MeshStandardMaterial({ map: t, roughness: .5, transparent: !!p.al, polygonOffset: true, polygonOffsetFactor: -1 }); env(e.mm); if (p.it) { /* خطوط الجنب: تنشاف من بعيد بعد، فوق البودي الخفيف */ t.anisotropy = 4; e.mm.depthWrite = false; e.mf = e.mm.clone(); e.mf.polygonOffsetFactor = -8; e.mf.polygonOffsetUnits = -80; env(e.mf); } }
   });
   /* النسخة البعيدة (وهي اللي ترمي الظل دايم) نزيد لها كفرات بسيطة */
   const L = [G.lo]; H.wh.forEach(w => { [[1, .3, [28, 28, 29], 0, 230], [.6, .32, [150, 153, 157], 120, 110]].forEach(([k, d, c, m, r]) => { const q = new THREE.CylinderGeometry(w.R * k, w.R * k, d, k === 1 ? 18 : 12).rotateX(Math.PI / 2).translate(w.x, w.y, w.z), n = q.attributes.position.count, cc = new Uint8Array(n * 4), mr = new Uint8Array(n * 4), nr = new Int8Array(n * 4); q.deleteAttribute('uv'); for (let i = 0; i < n; i++) { cc.set([c[0], c[1], c[2], 255], i * 4); mr.set([m, r, 0, 0], i * 4); for (let j = 0; j < 3; j++) nr[i * 4 + j] = Math.round(q.attributes.normal.getComponent(i, j) * 127); } q.setAttribute('normal', new THREE.BufferAttribute(nr, 4, true)); q.setAttribute('cc', new THREE.BufferAttribute(cc, 4, true)); q.setAttribute('mr', new THREE.BufferAttribute(mr, 4, true)); L.push(q); }); });
@@ -236,7 +236,7 @@ let CM, CX, SHADOW; const mk = (g, m) => { const o = new THREE.Mesh(g, m); retur
 function assemble(car, M, hex) {
   const e = CARS[M.id], ud = car.userData, body = ud.body; if (!e || !e.g || body.userData.gw) return; const G = e.g;
   if (!CM) { CM = ccMat({ envMapIntensity: 1, side: THREE.DoubleSide }); CX = ccMat({ transparent: true, depthWrite: false }, true); SHADOW = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); }
-  const near = new THREE.Group(); [['c', CM], ['p', paintMat(hex)], ['g', MAT.glass], ['t', MAT.tailR], ['m', e.mm], ['x', CX]].forEach(([k, m]) => { if (G[k]) near.add(mk(G[k], m)); }); { const pg = plateGeo(M); if (pg) { const o = mk(pg, plateTex(ud.pi)); o.name = 'plate'; near.add(o); } } body.add(near);
+  const near = new THREE.Group(); [['c', CM], ['p', paintMat(hex)], ['g', MAT.glass], ['t', MAT.tailR], ['m', e.mf ? null : e.mm], ['x', CX]].forEach(([k, m]) => { if (G[k] && m) near.add(mk(G[k], m)); }); if (e.mf && G.m) { const o = mk(G.m, e.mm); o.castShadow = false; body.add(o); ud.dc = o; ud.dm = [e.mf, e.mm]; } { const pg = plateGeo(M); if (pg) { const o = mk(pg, plateTex(ud.pi)); o.name = 'plate'; near.add(o); } } body.add(near);
   ud.gwG = new THREE.Group(); car.add(ud.gwG); ud.air = { value: .035 };
   body.userData.gw = e.wh.map((w, i) => {
     const st = new THREE.Group(), sp = new THREE.Group(), gen = !!M.whl, Rw = gen ? (M.whl.r || w.R) : 1, flip = gen && w.sg < 0, rim = mk(gen ? rimGeo(M.whl) : G['w' + i + ':rim'], CM), tg = gen ? wheelParts(M.whl.s, M.whl.ri || .64).tyre : G['w' + i + ':tyre'];
@@ -247,7 +247,7 @@ function assemble(car, M, hex) {
   const lo = mk(G.lo, SHADOW); lo.castShadow = true; body.add(lo); ud.near = near; ud.lo = lo; ud.loM = ccMat({ envMapIntensity: 1 }, false, hex); ud.lodN = null; lod(car, ud.wantN !== false);
 }
 /* قريبة: التفاصيل كلها. بعيدة: قطعة وحدة خفيفة */
-export function lod(car, n) { const u = car.userData; u.wantN = n; if (!u.lo || u.lodN === n) return; u.lodN = n; u.near.visible = u.gwG.visible = n; u.lo.material = n ? SHADOW : u.loM; }
+export function lod(car, n) { const u = car.userData; u.wantN = n; if (!u.lo || u.lodN === n) return; u.lodN = n; u.near.visible = u.gwG.visible = n; u.lo.material = n ? SHADOW : u.loM; if (u.dc) u.dc.material = u.dm[n ? 1 : 0]; }
 /* هوا الكفرات: من ٣٥ رطل (.035) إلى ١٥ (.16). السيارة تنزل على قد ما ينبسط الكفر */
 export function setAir(car, psi) { const u = car.userData; if (!u.air) { u.psi0 = psi; return 0; } const f = .035 + (35 - psi) / 20 * .165; u.air.value = f; return (f - .035) * (u.M.r || .4); }
 export function makeCar(mi, hex, pi) {
