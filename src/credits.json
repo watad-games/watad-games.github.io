@@ -1,0 +1,37 @@
+{
+ "cars": [
+  {"n": "نيسان باترول", "t": "Nissan Patrol LE 3.0 dCi", "by": "dennisp، والأصل من mandun", "lic": "رخصة CGTrader", "u": "https://www.cgtrader.com/free-3d-models/car/suv/nissan-patrol-le-3-0-dci"},
+  {"n": "ميتسوبيشي باجيرو"},
+  {"n": "تويوتا لاند كروزر", "t": "Toyota Landcruiser 200 Series Stock .FBX", "by": "xray collection", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/toyota-landcruiser-200-series-stock-fbx-3020fa24fc0b4f0bbf2b8d79e2a0af8c"},
+  {"n": "تويوتا فورتشنر", "t": "Toyota Fortuner 2021", "by": "Asadawut.Kaewma", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/toyota-fortuner-2021-a70b997f11b7482e9affbf318a508f85"},
+  {"n": "تويوتا هايلكس", "t": "2022 Toyota Hilux GR", "by": "Nazh-Design", "lic": "رخصة المصمم على CGTrader، لغير البيع", "u": "https://www.cgtrader.com/3d-models/car/suv/2022-toyota-hilux-gr"},
+  {"n": "تويوتا إف جي"},
+  {"n": "تويوتا تاكوما"},
+  {"n": "مرسيدس جي كلاس"},
+  {"n": "تويوتا برادو", "t": "Toyota Land Cruiser Prado 5-Door J150 2009", "by": "Merc_TV", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/toyota-land-cruiser-prado-5-door-j150-2009-23c070067bbf4cfc86ec6857edb3f93d"},
+  {"n": "شفروليه تاهو", "t": "Chevrolet Tahoe 2007", "by": "David_Holiday", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/chevrolet-tahoe-2007-a11d407e141b4a88b2a424060075e357"},
+  {"n": "فورد رابتر", "t": "Ford F-150 Raptor", "by": "VTX", "lic": "CC BY-NC-SA 4.0", "u": "https://sketchfab.com/VTX_car"},
+  {"n": "جي إم سي يوكن", "t": "GMC Yukon 2000 XL", "by": "L95XP", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/gmc-yukon-2000-xl-6772d0d40e3944b1821cd930841553eb"},
+  {"n": "جي إم سي سوبربان", "t": "Chevy Suburban", "by": "David_Holiday", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/chevy-suburban-f1a2fd5b12e746179aa1069cc09ac83f"},
+  {"n": "جي إم سي سييرا", "t": "GMC Sierra Crew Cab", "by": "David_Holiday", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/gmc-sierra-crew-cab-08efe03a95634fc5ae9a8a7e716fc49e"},
+  {"n": "شفروليه سلفرادو", "t": "2019 Chevy Silverado", "by": "David_Holiday", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/2019-chevy-silverado-a0faa0f4de6d4830b3d2ef34442abae4"},
+  {"n": "لاند روفر ديفندر", "t": "2021 Land Rover Defender 110", "by": "David_Holiday", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/2021-land-rover-defender-110-26f042fcf1594890a529bfb41f0fae0d"},
+  {"n": "هافال دارجو", "t": "2022 GWM HAVAL DARGO", "by": "GARAGISTA", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/2022-gwm-haval-dargo-525392ebc8214e7da1e4592798fd025a"},
+  {"n": "نيسان باتفايندر", "t": "Nissan Pathfinder III 2005-2008", "by": "Merc_TV", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/nissan-pathfinder-iii-2005-2008-38f68a59a0314a829f6b663bffc185f9"},
+  {"n": "هايلكس غمارة تايلندي", "t": "Toyota Hilux", "by": "belmihoubm1", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/toyota-hilux-632ec54c23904417a231a07dc0c72b89"},
+  {"n": "هايلكس غمارة ياباني", "t": "2003 Toyota Hilux Tiger Tuned", "by": "Ayo850850", "lic": "CC BY 4.0", "u": "https://sketchfab.com/3d-models/2003-toyota-hilux-tiger-tuned-ba37cb7a79064be18f968879b1e63632"}
+ ],
+ "fonts": [
+  {"n": "Lalezar", "c": "Copyright 2015 The Lalezar Project Authors", "u": "https://github.com/BornaIz/Lalezar"},
+  {"n": "Readex Pro", "c": "Copyright 2018 The Readex Pro Project Authors", "u": "https://github.com/ThomasJockin/readexpro"},
+  {"n": "Aref Ruqaa", "c": "Copyright 2015-2020 The Aref Ruqaa Project Authors", "u": "https://github.com/alif-type/aref-ruqaa", "on": 1},
+  {"n": "Amiri Quran", "c": "Copyright 2010-2022 The Amiri Quran Project Authors", "u": "https://github.com/aliftype/amiri"}
+ ],
+ "mit": [
+  {"n": "الأعلام: flag-icons", "c": "Copyright (c) 2013 Panayiotis Lipiridis", "u": "https://github.com/lipis/flag-icons"},
+  {"n": "الرسمات الصغيرة: Fluent Emoji", "c": "Copyright (c) Microsoft Corporation", "u": "https://github.com/microsoft/fluentui-emoji"},
+  {"n": "عرض المجسمات: three.js", "c": "Copyright © 2010-2026 three.js authors", "u": "https://github.com/mrdoob/three.js"},
+  {"n": "ملفات المجسمات: meshoptimizer", "c": "Copyright (c) 2016-2026 Arseny Kapoulkine", "u": "https://github.com/zeux/meshoptimizer"},
+  {"n": "رمز الدخول المربع: qrcode-generator", "c": "Copyright (c) 2009 Kazuhiko Arase", "u": "https://github.com/kazuhikoarase/qrcode-generator"}
+ ]
+}
