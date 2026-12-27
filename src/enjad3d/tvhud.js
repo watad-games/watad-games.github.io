@@ -18,7 +18,7 @@ export function makeHud(root, host, shown) {
   }
   /* v: {order, gap(t), rem, unit, x[t] من ٠ إلى ١, sp, fin} */
   function live(v) {
-    if (!grab()) return; v.order.forEach((t, i) => { const r = rows[t]; if (r) put(r.querySelector('.bcg'), i ? v.gap(t) : 'الصدارة'); });
+    if (!grab()) return; v.order.forEach((t, i) => { const r = rows[t]; if (r) put(r.querySelector('.bcg'), v.st ? 'خط البداية' : i ? v.gap(t) : 'الصدارة'); });
     v.order.forEach((t, i) => { if (kids[t]) kids[t].style.zIndex = 20 - i; }); put(el.b, AR(v.rem)); put(el.u, v.unit); if (v.sp != null) put(el.sp, AR(v.sp)); if (el.m) el.m.classList.toggle('fin', !!v.fin);
     kids.forEach((k, t) => { if (v.x[t] != null) k.style.setProperty('--x', (v.x[t] * 100).toFixed(2) + '%'); }); if (el.s) el.s.style.width = ((v.x[v.order[0]] || 0) * 100).toFixed(2) + '%';
   }

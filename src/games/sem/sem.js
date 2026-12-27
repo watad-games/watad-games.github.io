@@ -120,7 +120,7 @@ function vSMset(){var x=G.sm,pass=smMode()==="pass",n=G.teams.length,h=topbar()+
  h+='<div class="card"><div class="smqs">'+SMQS.map(function(q){return '<button class="'+((x.qs||"mix")===q[0]?'on':'')+'" data-a="smqs" data-k="'+q[0]+'"><span>'+q[1]+'</span><b>'+q[2]+'</b><small>'+ar(smCount(q[0]))+' '+(q[0]==="fact"?'معلومة':'سؤال')+'</small></button>';}).join('')+'</div></div>';
  h+='<div class="card smst2">'+smStep("smn","🔢 عدد الأسئلة",x.n?ar(x.n):"مفتوح")+(pass?'':smStep("smt","✍️ وقت الكتابة",tLbl(x.t))+smStep("smvt","👆 وقت الاختيار",tLbl(x.vt)))+smStep("smpk","🍯 نقاط الجواب الصحيح",ar(x.pk))+smStep("smpb","🧪 نقاط كل أسرة تصدّقكم",ar(x.pb))+'</div>';
  if(!pass&&!ROOM)h+='<p class="muted">📵 الجوالات ما هي متصلة الحين. افتحوا غرفة من الصفحة الأولى، أو العبوا بتمرير الجوال.</p>';
- if(n>SM_MAX)h+='<p class="muted">هذي اللعبة لين ٨ فرق. اضغطوا «قسّمنا فرق» فوق عشان تلعبونها.</p>';
+ if(n>SM_MAX)h+='<p class="muted">هذي اللعبة لين ٨ أسر. اضغطوا «قسّمنا أسر» فوق عشان تلعبونها.</p>';
  return h+'<button class="g" style="width:100%;padding:14px" data-a="smgo" '+(n<2||n>SM_MAX?'disabled':'')+'>🧪 ابدأوا</button><div style="height:80px"></div>';}
 function smWriteBtns(miss,pass){var n=G.teams.length,h='';
  if(!miss.length)h+=bigBtn("smmix","🍯 اخلطوا الأجوبة واعرضوها");
@@ -164,7 +164,7 @@ function vPlayerSM(){var x=G.sm,t=L.myTeam,h='';if(!x.on||x.st==="set"||!smQ())r
   var v=smVotes()[t],my=L.smv&&L.smv.r===x.round?L.smv.i:(v?v.i:-1);return h+'<div class="card"><h2 style="text-align:center">🍯 وين العسل؟</h2><p class="muted" style="text-align:center">واحد بس صحيح، والباقي سم. تقدرون تغيّرون لين يكشف المقدم.</p>'+smPickH(t,"smpv",my)+'</div>';}
  if(!dn)return h+'<div class="card pvwait" style="text-align:center"><div style="font-size:2.6rem">👀</div><h2>شوفوا الشاشة، ينكشف السم…</h2></div>';
  var fl=0;x.op.forEach(function(o,i){if(o.o.indexOf(t)>=0)fl+=smWho(i).length;});var kn=x.vo[t]===smTi(),vi=x.vo[t];
- return h+'<div class="win smres '+(kn?'ok':'no')+'"><span>'+(kn?'🍯 لقيتوا العسل':vi===undefined?'ما اخترتوا':'🧪 شربتوا سم '+(x.op[vi].o.length?x.op[vi].o.map(function(o){return esc(tname(o));}).join(' و '):'الموقع'))+'</span><b>+'+ar(x.pts[t]||0)+'</b><span>'+(fl?'صدّقكم '+smN(fl,'فريق واحد','فريقين','فرق','فريق'):'ما أحد صدّق جوابكم')+'</span></div>';}
+ return h+'<div class="win smres '+(kn?'ok':'no')+'"><span>'+(kn?'🍯 لقيتوا العسل':vi===undefined?'ما اخترتوا':'🧪 شربتوا سم '+(x.op[vi].o.length?x.op[vi].o.map(function(o){return esc(tname(o));}).join(' و '):'الموقع'))+'</span><b>+'+ar(x.pts[t]||0)+'</b><span>'+(fl?'صدّقكم '+smN(fl,'أسرة وحدة','أسرتين','أسر','أسرة'):'ما أحد صدّق جوابكم')+'</span></div>';}
 /* ---- الأزرار ---- */
 function smVal(){var e=document.querySelector("[data-smin]");return smAns(e&&e.value);}
 function smAct(a,el,v,t){if(a.indexOf("sm")!==0||!G.sm)return false;var x=G.sm;

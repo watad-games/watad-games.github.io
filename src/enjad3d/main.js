@@ -287,9 +287,9 @@ function buildCamp(scene) {
   grp.position.set(c.x + t.x * 22, y, c.z + t.z * 22); grp.rotation.y = Math.atan2(-t.z, t.x);
   const { wood, lampM } = campKit(), tentAt = (W, tx, tz, ry) => { const t9 = tentMesh(W); t9.position.set(tx, 0, tz); t9.rotation.y = ry; grp.add(t9); };
   tentAt(16, -3, -15, 0); tentAt(11, 14, -8, -1.1); tentAt(11, 13, 10, -2.1);
-  /* بوابة نقطة النجاة: فوق الطريق، يدخل الفايز من تحتها */
+  /* بوابة المخيم: فوق الطريق، يدخل الفايز من تحتها */
   [-7.4, 7.4].forEach(z => { const p = new THREE.Mesh(new THREE.CylinderGeometry(.16, .22, 7.4, 10), wood); p.position.set(-14, 3.7, z); p.castShadow = true; grp.add(p); const lm = new THREE.Mesh(new THREE.CylinderGeometry(.22, .28, .6, 8), lampM); lm.position.set(-14, 4.6, z * .93); grp.add(lm); });
-  const bnM = new THREE.MeshStandardMaterial({ color: 0xa8a8a8, map: bannerTex('نقطة النجاة', '#b5331d', 1536, 192, 112), roughness: .8 });
+  const bnM = new THREE.MeshStandardMaterial({ color: 0xa8a8a8, map: bannerTex('المخيم', '#b5331d', 1536, 192, 112), roughness: .8 });
   const ban = new THREE.Mesh(new THREE.BoxGeometry(.16, 1.9, 14.8), [bnM, bnM, wood, wood, wood, wood]); ban.position.set(-14, 6.3, 0); ban.castShadow = true; grp.add(ban);
   /* علم يرفرف */
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(.08, .1, 11, 10), MAT.chrome); pole.position.set(4, 5.5, -10); grp.add(pole);
@@ -561,7 +561,7 @@ function frame(dt) {
   const gx = Math.round(R.camLook.x / 3) * 3, gz = Math.round(R.camLook.z / 3) * 3; R.shT -= dt; if (gx !== R.shx || gz !== R.shz) { R.shx = gx; R.shz = gz; R.sun.target.position.set(gx, Math.round(R.camLook.y), gz); R.sun.position.copy(R.sun.target.position).addScaledVector(R.sunDir, 250); R.sun.shadow.needsUpdate = true; } else if (R.act > 0 ? (Q.lv > 0 || R.shT < 0) : R.shT < 0) { R.shT = R.act > 0 ? .06 : .3; R.sun.shadow.needsUpdate = true; }
   if (!R.nr) R.renderer.render(R.scene, cam);
 }
-/* أسماء الفرق فوق السيارات: نكتب بالصفحة بس لما يتغير المكان */
+/* أسماء الأسر فوق السيارات: نكتب بالصفحة بس لما يتغير المكان */
 function labels(S, T, fi, dt) {
   const cam = R.camera, W = R.W, H = R.H, side = sideView(W, H), end = S.mode === 'end' && R.tv.live(), put = (e, v) => { if (e.__s !== v) { e.__s = v; e.style.transform = v; } };
   R.cars.forEach((c, i) => {
