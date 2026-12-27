@@ -27,7 +27,7 @@ const LOW = [
   (t, a, o) => { /* متربّع */ const s = Math.sin(a), c = Math.cos(a), y = lerp(.012, .24, Math.pow(t, .82)), kn = gs(Math.abs(wrap(a)) - 1.02, .42), fr = gs(wrap(a), .95), r = lerp(.33 + kn * .17 + fr * .06, .165, sstep(.12, 1, t)) + o, f = fold(a, t, .03 * (1 - t)); return [s * r * 1.16 * f, y + kn * .045 * sstep(0, .3, t) * (1 - t), c * r * f + .06 * (1 - t)]; }
 ];
 function lower(o, a0, a1, t0) {
-  const NR = 16, NS = a0 == null ? 40 : 34, mk = p => loft(NR, NS, (t, a) => LOW[p](lerp(t0 || 0, 1, t), a, o), a0, a1), g = mk(0), m = [mk(1), mk(2)];
+  const NR = 13, NS = a0 == null ? 30 : 26, mk = p => loft(NR, NS, (t, a) => LOW[p](lerp(t0 || 0, 1, t), a, o), a0, a1), g = mk(0), m = [mk(1), mk(2)];
   g.morphAttributes.position = m.map(x => x.attributes.position); g.morphAttributes.normal = m.map(x => x.attributes.normal); return g;
 }
 /* ===== الصدر والفروة ===== (الصفر عند الحوض) */
@@ -46,22 +46,22 @@ function kit() {
   if (K) return K; const fur = furTex();
   K = { thobe: std({ color: 0xe9e4da, side: THREE.DoubleSide }), shm: std({ map: shmTex('#b3262b'), side: THREE.DoubleSide }), skin: std({ color: 0xb27c54, roughness: .75 }), agal: std({ color: 0x101012, roughness: .7 }), fur: std({ color: 0xd9c7a3, bumpMap: fur, bumpScale: 3, side: THREE.DoubleSide }), shoe: std({ color: 0x4a2f1c, roughness: .7 }), furT: fur, G: {} };
   const G = K.G, GAP = .5;
-  G.low = lower(0); G.tor = loft(17, 30, (t, a) => torsoAt(lerp(-.1, 1, t), a, 0));
+  G.low = lower(0); G.tor = loft(12, 22, (t, a) => torsoAt(lerp(-.1, 1, t), a, 0));
   /* الفروة: مفتوحة من قدام، وفروها يبان عند الحافة والياقة */
-  G.cLow = lower(.045, GAP, TAU - GAP, .2); G.cTor = loft(13, 34, (t, a) => { return torsoAt(lerp(-.15, .86, t), a, .046 - .004 * t); }, GAP * .92, TAU - GAP * .92);
-  const edge = sg => loft(12, 7, (t, a) => { const A = sg > 0 ? GAP * .92 : TAU - GAP * .92, p = torsoAt(lerp(-.13, .86, t), A, .05 - .006 * t), r = .026; return [p[0] + Math.sin(a) * r, p[1], p[2] + Math.cos(a) * r]; }); G.e1 = edge(1); G.e2 = edge(-1);
+  G.cLow = lower(.045, GAP, TAU - GAP, .2); G.cTor = loft(11, 26, (t, a) => { return torsoAt(lerp(-.15, .86, t), a, .046 - .004 * t); }, GAP * .92, TAU - GAP * .92);
+  const edge = sg => loft(10, 6, (t, a) => { const A = sg > 0 ? GAP * .92 : TAU - GAP * .92, p = torsoAt(lerp(-.13, .86, t), A, .05 - .006 * t), r = .026; return [p[0] + Math.sin(a) * r, p[1], p[2] + Math.cos(a) * r]; }); G.e1 = edge(1); G.e2 = edge(-1);
   /* حافة الفرو تحت: تتشكّل مع الجلسة */
-  const e2 = sg => { const A = sg > 0 ? GAP : TAU - GAP, mk = q => loft(14, 7, (t, a) => { const p = LOW[q](lerp(.2, 1, t), A, .05), r = .024; return [p[0] + Math.sin(a) * r, p[1] + (t < .05 ? .006 : 0), p[2] + Math.cos(a) * r]; }), g = mk(0), m = [mk(1), mk(2)]; g.morphAttributes.position = m.map(x => x.attributes.position); g.morphAttributes.normal = m.map(x => x.attributes.normal); return g; }; G.l1 = e2(1); G.l2 = e2(-1);
-  G.col = new THREE.TorusGeometry(.098, .034, 8, 26).rotateX(Math.PI / 2).translate(0, .485, -.012);
+  const e2 = sg => { const A = sg > 0 ? GAP : TAU - GAP, mk = q => loft(12, 6, (t, a) => { const p = LOW[q](lerp(.2, 1, t), A, .05), r = .024; return [p[0] + Math.sin(a) * r, p[1] + (t < .05 ? .006 : 0), p[2] + Math.cos(a) * r]; }), g = mk(0), m = [mk(1), mk(2)]; g.morphAttributes.position = m.map(x => x.attributes.position); g.morphAttributes.normal = m.map(x => x.attributes.normal); return g; }; G.l1 = e2(1); G.l2 = e2(-1);
+  G.col = new THREE.TorusGeometry(.098, .034, 6, 20).rotateX(Math.PI / 2).translate(0, .485, -.012);
   /* اليدين: كم واسع للفروة وكم الثوب والكف */
   /* الكم: راسه مدوّر عشان الكتف والكوع ما يبان بينهم فراغ */
-  const sl = (l, r0, r1, n, cap) => loft(n || 9, 16, (t, a) => { if (cap && t < .34) { const q = t / .34 * Math.PI / 2; return [Math.sin(a) * r0 * Math.sin(q), Math.cos(q) * r0 * .82, Math.cos(a) * r0 * Math.sin(q)]; } const k = cap ? (t - .34) / .66 : t, r = lerp(r0, r1, k) * (1 + .035 * Math.sin(a * 5 + k * 6) * k); return [Math.sin(a) * r, -k * l, Math.cos(a) * r]; });
-  G.up = sl(.285, .066, .058, 9, 1); G.upC = sl(.3, .083, .082, 11, 1); G.fo = sl(.235, .056, .046, 9, 1); G.foC = sl(.165, .08, .085, 11, 1); G.cuff = new THREE.TorusGeometry(.076, .019, 8, 20).rotateX(Math.PI / 2).translate(0, -.163, 0);
-  { /* الكف: راحة وأربع أصابع وإبهام */ const F = [], cp = (r, l, x, y, z, rx, rz) => { const q = new THREE.CapsuleGeometry(r, l, 3, 7); q.rotateX(rx || 0); q.rotateZ(rz || 0); q.translate(x, y, z); F.push(q); }; const pm = new THREE.SphereGeometry(1, 12, 9).scale(.021, .044, .038); pm.translate(0, -.262, 0); F.push(pm);
+  const sl = (l, r0, r1, n, cap) => loft(Math.round((n || 9) * .8), 12, (t, a) => { if (cap && t < .34) { const q = t / .34 * Math.PI / 2; return [Math.sin(a) * r0 * Math.sin(q), Math.cos(q) * r0 * .82, Math.cos(a) * r0 * Math.sin(q)]; } const k = cap ? (t - .34) / .66 : t, r = lerp(r0, r1, k) * (1 + .035 * Math.sin(a * 5 + k * 6) * k); return [Math.sin(a) * r, -k * l, Math.cos(a) * r]; });
+  G.up = sl(.285, .066, .058, 9, 1); G.upC = sl(.3, .083, .082, 11, 1); G.fo = sl(.235, .056, .046, 9, 1); G.foC = sl(.165, .08, .085, 11, 1); G.cuff = new THREE.TorusGeometry(.076, .019, 6, 14).rotateX(Math.PI / 2).translate(0, -.163, 0);
+  { /* الكف: راحة وأربع أصابع وإبهام */ const F = [], cp = (r, l, x, y, z, rx, rz) => { const q = new THREE.CapsuleGeometry(r, l, 2, 6); q.rotateX(rx || 0); q.rotateZ(rz || 0); q.translate(x, y, z); F.push(q); }; const pm = new THREE.SphereGeometry(1, 12, 9).scale(.021, .044, .038); pm.translate(0, -.262, 0); F.push(pm);
     [-.027, -.009, .009, .026].forEach((z, i) => cp(.0098, .034 + (i === 1 || i === 2 ? .008 : 0), -.004, -.315 - (i === 1 || i === 2 ? .004 : 0), z, 0, -.18)); cp(.011, .03, -.004, -.272, .044, -.75, 0); G.hand = mergeGeometries(F); }
   /* الراس: بيضاوي أملس بدون ملامح، وفوقه الشماغ والعقال */
-  G.head = new THREE.SphereGeometry(1, 22, 16).scale(.086, .118, .098); G.neck = new THREE.CylinderGeometry(.05, .058, .12, 14).translate(0, -.12, -.008);
-  const FA = .74; G.shm = loft(20, 44, (t, a) => {
+  G.head = new THREE.SphereGeometry(1, 18, 13).scale(.086, .118, .098); G.neck = new THREE.CylinderGeometry(.05, .058, .12, 14).translate(0, -.12, -.008);
+  const FA = .74; G.shm = loft(17, 34, (t, a) => {
     /* من قمة الراس لين تحت الكتف، مفتوح عند الوجه */
     const th = t * 1.75, up = t < .5, s = Math.sin(a), c = Math.cos(a), bk = (1 - c) / 2, f = 1 + .05 * Math.sin(a * 11 + 2) * sstep(.45, .9, t) + (vnoise(a * 4 + 9, t * 5) - .5) * .06 * sstep(.4, .8, t);
     let r, y; const k = clamp(t / .52, 0, 1), ph = k * Math.PI * .5; r = Math.sin(ph) * .108; y = .128 * Math.cos(ph) + .018;
@@ -69,8 +69,8 @@ function kit() {
     return [s * r * f * 1.02, y, c * r * f * 1.06 - .006 - (t > .52 ? (t - .52) * .05 : 0)];
   }, FA, TAU - FA);
   /* طرف الشماغ من قدام فوق الجبهة */
-  G.brow = loft(8, 16, (t, a) => { const ph = t * Math.PI * .5 * .86; return [Math.sin(a) * Math.sin(ph) * .11, .128 * Math.cos(ph) + .018 + (t > .8 ? .004 : 0), Math.cos(a) * Math.sin(ph) * .1145 - .006]; }, -FA - .02, FA + .02);
-  G.agal = new THREE.TorusGeometry(.101, .0095, 8, 34).rotateX(Math.PI / 2).scale(1, 1, 1.05); G.shoe = new THREE.SphereGeometry(1, 12, 8).scale(.05, .035, .115);
+  G.brow = loft(6, 12, (t, a) => { const ph = t * Math.PI * .5 * .86; return [Math.sin(a) * Math.sin(ph) * .11, .128 * Math.cos(ph) + .018 + (t > .8 ? .004 : 0), Math.cos(a) * Math.sin(ph) * .1145 - .006]; }, -FA - .02, FA + .02);
+  G.agal = new THREE.TorusGeometry(.101, .0095, 5, 26).rotateX(Math.PI / 2).scale(1, 1, 1.05); G.shoe = new THREE.SphereGeometry(1, 12, 8).scale(.05, .035, .115);
   return K;
 }
 
