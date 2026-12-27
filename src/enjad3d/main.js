@@ -9,7 +9,7 @@ import { fbm, hash, sstep, nafud, nafudShader, cnv, sandTex, dotTex, WIND, saduB
 import { makeTV } from './tv.js';
 import { makeLife } from './life.js';
 import { Q } from './quality.js';
-import { MAT, baseMats, MODELS, makeCar, dropCar, loadCar, carReady, lod, SAND, setCarEnv } from './cars.js';
+import { MAT, baseMats, MODELS, makeCar, dropCar, loadCar, carReady, carLoad, warmCars, lod, SAND, setCarEnv } from './cars.js';
 import { makeLanes, makeDrive } from './drive.js';
 import { makeCam } from './cam.js';
 
@@ -636,10 +636,12 @@ function garage() {
 }
 function garageFrame(dt) {
   if (!R.gscene) garage(); if (R.env !== 'garage') { R.env = 'garage'; setCarEnv(R.genv, .5); } const S = R.state, g = S.garage, key = g.model + '|' + g.paint + '|' + (g.i | 0), M = MODELS[g.model] || MODELS[0], ok = carReady(M);
-  R.gwait.classList.toggle('on', !ok);
-  if (R.gkey !== key && ok) { /* نبقي السيارة القديمة لين تجهز الجديدة */
+  R.gwait.classList.toggle('on', !ok); R.gbusy = !ok;
+  if (!ok) { const l = carLoad(M), nm = window.njNm ? window.njNm(g.model) : 'السيارة', tx = 'نجيب ' + nm + (l.q > 0 ? '… ' + Math.round(l.q * 100).toLocaleString('ar-SA-u-nu-arab') + '٪' : '…') + (l.bad ? ' · النت ضعيف، نعيد المحاولة' : ''); if (R.gtx !== tx) R.gwait.textContent = R.gtx = tx; }
+  if (R.gcar) R.gcar.visible = R.gmod === g.model; /* ما تبقى السيارة القديمة واقفة مكان اللي اختاروها */
+  if (R.gkey !== key && ok) { R.gmod = g.model;
     R.gkey = key; if (R.gcar) { R.turn.remove(R.gcar); dropCar(R.gcar); } R.gcar = makeCar(g.model, g.paint, g.i); R.turn.add(R.gcar);
-  } else if (!ok) loadCar(M);
+  } else if (!ok) loadCar(M); else warmCars(g.model);
   R.turn.rotation.y += dt * .35;
   if (R.camera.fov !== 48) { R.camera.fov = 48; R.camera.updateProjectionMatrix(); }
   const a = .62 + Math.sin(R.t * .2) * .06, w = R.W, h = R.H, D = w / h < .8 ? 14.5 : 9.4; R.camera.position.set(Math.cos(a) * D, D * .245, Math.sin(a) * D); R.camera.lookAt(0, .9, 0); if (sideView(w, h)) R.camera.setViewOffset(w, h, w * .22, 0, w, h); else if (w > 860) R.camera.setViewOffset(w, h, w * .2, h * .04, w, h); else R.camera.setViewOffset(w, h, 0, h * .2, w, h);
@@ -660,7 +662,7 @@ function setState(s) {
   const race = s.mode === 'race' || s.mode === 'end', was = !!prev && (prev.mode === 'race' || prev.mode === 'end'), first = !was; R.labels.style.display = race ? '' : 'none';
   if (!race && was) { R.drive.reset(); R.cam.hide(); say(null); R.stormT = 0; }
   if (s.mode === 'garage') { R.tv.reset(); R.tv.clear(); return; }
-  if (R.gwait) R.gwait.classList.remove('on');
+  R.gbusy = false; if (R.gwait) R.gwait.classList.remove('on');
   if (prev && prev.mode === 'garage') { R.env = ''; if (R.gcar) { R.turn.remove(R.gcar); dropCar(R.gcar); R.gcar = null; R.gkey = ''; } }
   if (s.mode !== 'title') R.camera.clearViewOffset();
   if (first && race) R.cars.forEach(c => { if (c.tr) c.tr.reset(); });
@@ -683,7 +685,7 @@ function destroy() {
 }
 window.addEventListener('pointerdown', () => { try { audioInit(); } catch (e) { } }, { once: false, passive: true });
 window.addEventListener('keydown', () => { try { audioInit(); } catch (e) { } }, { passive: true });
-window.NJ3D = { _r: () => R, _f: tick, freeCam: fcOn, freeOn: () => !!(R && R.free), sfx, mute: audioMute, muted: audioMuted, vol: audioVol, quality: v => { if (v) Q.set(v); return Q.mode; }, camDist: v => { if (v) { Q.setCam(v); if (R && R.cam.C.i >= 0) R.cam.C.i = -1, R.snap = 1; } return Q.cam; }, mount, setState, unmount, models: MODELS.length, ids: MODELS.map(m => m.id) };
+window.NJ3D = { _r: () => R, busy: () => !!(R && !R.paused && R.gbusy), _f: tick, freeCam: fcOn, freeOn: () => !!(R && R.free), sfx, mute: audioMute, muted: audioMuted, vol: audioVol, quality: v => { if (v) Q.set(v); return Q.mode; }, camDist: v => { if (v) { Q.setCam(v); if (R && R.cam.C.i >= 0) R.cam.C.i = -1, R.snap = 1; } return Q.cam; }, mount, setState, unmount, models: MODELS.length, ids: MODELS.map(m => m.id) };
 
 /* سباق الهجن (hejin.js و camel.js) يشارك نفس الملف عشان three والصحراء ما يتحمّلون مرتين */
 export { signTex, particles, smoothIco, buildGarage, makeCar };

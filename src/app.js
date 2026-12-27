@@ -3037,7 +3037,8 @@ function offlinePrep(man){if(!offCan()||OFFP)return;if(man!==true&&offGuest())re
   fetch(fcss).then(function(r){return r.text();}).then(function(t){var m=t.match(/url\((https:[^)]+)\)/g)||[];return Promise.all(m.map(function(u){return fetch(u.slice(4,-1)).catch(function(){});}));}).catch(function(){}).then(function(){if(OFFP)OFFP.d++;});
   var k=0,fails=0,run=0;
   function fin(){OFFP=null;offMissing().then(function(m){var ok=!!m&&!m.length&&!fails;offSet(ok);OFFE=ok?"":"part";offUpd();});}
-  function next(){if(k>=miss.length){if(!run)fin();return;}var u=miss[k++];run++;
+  /* واحد ينتظر سيارته في كراج إنجاد: نوقف التجهيز لين توصل */
+  function next(){if(k<miss.length&&window.NJ3D&&NJ3D.busy&&NJ3D.busy()){setTimeout(next,500);return;}if(k>=miss.length){if(!run)fin();return;}var u=miss[k++];run++;
    fetch(u).then(function(r){if(!r.ok)fails++;return r.arrayBuffer();},function(){fails++;}).catch(function(){}).then(function(){run--;if(OFFP){OFFP.d++;if(OFFP.d%6===0)offUpd();}next();});}
   next();next();next();});}
 function offChip(){if(!offCan())return '';if(OFFP)return '<div class="offchip">📥 جاري التجهيز للعب بدون نت، باقي '+ar(Math.max(1,100-Math.round(OFFP.d*100/OFFP.n)))+'٪. خلك متصل ولا تقفل الصفحة</div>';

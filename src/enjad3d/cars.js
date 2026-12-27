@@ -103,11 +103,31 @@ export const MODELS = [
 const CARS = {};
 /* نقرا ملف السيارة ونفك ضغطه مرة وحدة، وكل السيارات من نفس الموديل تشترك فيه */
 export function loadCar(M) {
-  if (CARS[M.id]) return CARS[M.id].p;
-  const e = CARS[M.id] = { g: null, p: null };
-  e.p = Promise.all([fetch('enjad-cars/' + M.id + '.bin').then(r => { if (!r.ok && r.status) throw new Error(r.status); return r.arrayBuffer(); }), MeshoptDecoder.ready]).then(([b]) => { parse(M, e, b); window.dispatchEvent(new Event('njmodels')); return e; })
-    .catch(err => { console.warn('car', M.id, err); delete CARS[M.id]; e.bad = 1; return e; });
+  const o = CARS[M.id]; if (o && (!o.bad || performance.now() < o.t)) return o.p;
+  if (WB && WA && WA.id !== M.id) WA.abort();
+  const e = CARS[M.id] = { g: null, p: null, q: 0, n: o ? o.n + 1 : 0 };
+  e.p = Promise.all([pull(M, e, 0), MeshoptDecoder.ready]).then(([b]) => { parse(M, e, b); window.dispatchEvent(new Event('njmodels')); return e; })
+    .catch(err => { console.warn('car', M.id, err); e.bad = 1; e.g = null; e.t = performance.now() + Math.min(8000, 1500 * (e.n + 1)); return e; });
   return e.p;
+}
+/* ينزّل ملف السيارة ويحسب كم وصل منه. إذا وقف التحميل ٦ ثواني نقطعه ونعيده من جديد */
+async function pull(M, e, k) {
+  const ac = typeof AbortController === 'function' ? new AbortController() : null; let w; const alive = () => { clearTimeout(w); if (ac) w = setTimeout(() => ac.abort(), 6000); };
+  try {
+    alive(); const r = await fetch('enjad-cars/' + M.id + '.bin?now=' + k, ac ? { signal: ac.signal, priority: 'high' } : {}); if (!r.ok && r.status) throw new Error(r.status);
+    const n = +r.headers.get('content-length') || 0; if (!r.body || !r.body.getReader || !n) return await r.arrayBuffer();
+    const rd = r.body.getReader(), L = []; let g = 0; for (;;) { alive(); const { done, value } = await rd.read(); if (done) break; L.push(value); g += value.length; e.q = Math.min(.99, g / n); }
+    const b = new Uint8Array(g); let o = 0; L.forEach(c => { b.set(c, o); o += c.length; }); return b.buffer;
+  } catch (err) { if (k < 2) { e.q = 0; e.k = 1; return pull(M, e, k + 1); } throw err; } finally { clearTimeout(w); }
+}
+/* حال التحميل للي ينتظر: النسبة، وهل تعثّر */
+export const carLoad = M => { const e = CARS[M.id]; return { q: e ? e.q || 0 : 0, bad: !!(e && (e.bad || e.n || e.k)) }; };
+/* والمقدم يختار: ننزّل باقي السيارات على هدوء وحدة وحدة، فالتبديل يصير فوري */
+let WQ = null, WB = 0, WA = null;
+export function warmCars(i) {
+  const cn = navigator.connection; if (WB || (cn && cn.saveData)) return; if (!WQ) WQ = new Set(); let m = null;
+  for (let d = 1; d < MODELS.length && !m; d++) { const c = MODELS[(i + d) % MODELS.length]; if (!CARS[c.id] && !WQ.has(c.id)) m = c; }
+  if (!m) return; WB = 1; WA = new AbortController(); WA.id = m.id; WQ.add(m.id); fetch('enjad-cars/' + m.id + '.bin?now=0', { priority: 'low', signal: WA.signal }).then(r => r.arrayBuffer()).catch(() => { WQ.delete(m.id); return new Promise(r => setTimeout(r, 4000)); }).then(() => { WB = 0; });
 }
 export const carReady = M => !!(CARS[M.id] && CARS[M.id].g);
 function parse(M, e, b) {
@@ -228,10 +248,10 @@ export function makeCar(mi, hex, pi) {
     if (!AOT) { AOT = new THREE.TextureLoader().load('enjad-cars/ao.png'); AOT.colorSpace = THREE.SRGBColorSpace; AOM = new THREE.MeshBasicMaterial({ map: AOT, transparent: true, opacity: .8, depthWrite: false, color: 0x000000, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); }
     const ao = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.9, (front - rear) * 1.16), AOM); ao.rotation.x = -Math.PI / 2; ao.rotation.z = Math.PI / 2; ao.position.y = .04; ao.renderOrder = 3; car.add(ao); }
   car.userData = { body, wheels: [], M, front, rear, mounds, berm, kit, pi: pi | 0 };
-  if (carReady(M)) assemble(car, M, hex); else loadCar(M).then(() => { if (carReady(M)) assemble(car, M, hex); });
+  const want = () => { if (car.userData.gone) return; if (carReady(M)) return assemble(car, M, hex); loadCar(M).then(() => { if (carReady(M)) want(); else setTimeout(want, 2000); }); }; want();
   return car;
 }
-export function dropCar(car) { const u = car.userData; if (u.loM) { EM.delete(u.loM); u.loM.dispose(); } u.berm.geometry.dispose(); u.berm.material.dispose(); if (u.gwG) u.gwG.traverse(o => { if (o.isMesh && o.material.userData.A) { EM.delete(o.material); o.material.dispose(); } }); }
+export function dropCar(car) { const u = car.userData; u.gone = 1; if (u.loM) { EM.delete(u.loM); u.loM.dispose(); } u.berm.geometry.dispose(); u.berm.material.dispose(); if (u.gwG) u.gwG.traverse(o => { if (o.isMesh && o.material.userData.A) { EM.delete(o.material); o.material.dispose(); } }); }
 let AOT = null, AOM = null, _dg, _sm; const DIG = () => _dg || (_dg = digTex()), SHM = () => _sm || (_sm = new THREE.MeshBasicMaterial({ map: SHT(), transparent: true, depthWrite: false, opacity: .55 }));
 let _bm; function BERM() { return _bm || (_bm = new THREE.MeshLambertMaterial({ color: 0xd8a068, vertexColors: true, transparent: true, normalMap: SAND(), normalScale: new THREE.Vector2(.5, .5) })); }
 let _pk; function PLANK() { if (_pk) return _pk; const c = cnv(256, 64, (g, w, h) => { g.fillStyle = '#d9641c'; g.fillRect(0, 0, w, h); g.fillStyle = '#7c3208'; for (let x = 14; x < w; x += 22) for (let y = 12; y < h; y += 20) { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } g.fillStyle = 'rgba(205,140,80,.4)'; for (let k = 0; k < 70; k++) g.fillRect(Math.random() * w, Math.random() * h, 12, 3); }), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return _pk = new THREE.MeshStandardMaterial({ map: t, roughness: .7, envMapIntensity: .3 }); }
