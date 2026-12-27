@@ -1234,3 +1234,33 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .ihmate{margin:-2px 0 8px;font-size:.9rem}
 .fdrow.late{opacity:.62}
 .offchip .sm{margin-inline-start:6px}
+/* 25: سطر الكلام ما يدخل ورا الصور */
+@media (min-width:700px){.l3hero p{max-width:54%}}
+/* 31 */
+.hmx{font-style:normal}@media (max-width:640px){.top:has(>.rpb) .hmx{display:none}.top:has(>.rpb){flex-wrap:wrap;gap:4px}.top:has(>.rpb)>button,.top:has(>.rpb)>button.sm{padding-inline:7px;font-size:.76rem}.sjx .top:has(>.rpb)>button,.sjx .top:has(>.rpb)>button.sm{padding-inline:6px;font-size:.7rem}.sjx .top:has(>.rpb){gap:3px}.top:has(>.rpb)>.sp{flex:1 1 0;min-width:0}}
+/* 28: مكان تحت الصفحة بطول الشريط، وشريط الإيموجي ينزل آخر الصفحة على الجوال */
+@media (max-width:860px){.wrap:has(>.fabs){padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}.pv .rxbar{position:static}}
+/* 29: ٨ أسر على اللابتوب: الاسم في سطرين بدل ما ينقص */
+@media (min-width:900px) and (min-height:560px){.wide .sjx.many .sjteam>.top b,.wide .gx .sjteam>.top b{white-space:normal;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15;overflow:hidden;text-overflow:clip;overflow-wrap:anywhere}}
+@media (max-width:899px){.sjx .sjhb{flex-wrap:wrap;padding-inline:6px}.sjx .sjhb .hp{padding:8px 4px;font-size:.66rem}.sjx .sjhb>b{overflow-wrap:normal;min-width:max-content}}
+/* 27 */
+.njh-board.many{gap:3px;max-height:calc(100vh - 200px)}.njh .njh-board.many .njr{padding-block:3px;min-height:0}.njh .njh-board.many .njr small{display:none}
+/* 30 */
+.svlv.l200{color:#15803d}.svlv.l400{color:#b45309}.svlv.l600{color:#b91c1c}
+.svbar .svlv{background:#fffaf0;border-radius:999px;padding:1px 12px;font-weight:900}
+/* 32 */
+@media (max-width:640px){.crscene{height:320px}.crspot{min-width:52px;padding:4px 3px}.crspot small{font-size:.8rem;white-space:normal;max-width:76px;text-align:center;line-height:1.15}
+.bracket,.v-ko .bracket{flex-direction:column;overflow:visible;gap:18px}.kocol{min-width:0;width:100%}}
+/* 41 */
+.trow .tdel{flex:none;padding:8px 10px;min-width:44px;min-height:44px}
+.stask{border:2px solid var(--c2,#ff8a1f)}
+/* 186 */
+.pvwin,.pvlost{text-align:center;display:grid;gap:4px;justify-items:center;padding:22px 14px}
+.pvwin{background:var(--c)!important;color:var(--ci)!important;border:0;animation:pvw 1.1s ease-in-out 3}.pvwin i{font-style:normal;font-size:4rem;line-height:1}.pvwin b{font-size:2.6rem;line-height:1.1}.pvwin span{font-size:1.3rem;font-weight:800}
+.pvlost b{font-size:1.5rem}.pvlost span{font-size:1.15rem;font-weight:700}
+@keyframes pvw{50%{transform:scale(1.04) rotate(-1.2deg)}}
+@media (prefers-reduced-motion:reduce){.pvwin{animation:none}}
+/* 187 */
+.nstrip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 14px;margin:0 0 12px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.nstrip>div{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:200px}.nstrip span{border:1px solid var(--line);border-inline-start:6px solid var(--c);border-radius:10px;padding:3px 9px;font-weight:700}.nstrip span.ld{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.nstrip em{font-style:normal;letter-spacing:-2px}.nstrip small{color:var(--muted)}

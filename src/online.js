@@ -160,28 +160,40 @@
  /* --- قاعدة بيانات مبسطة --- */
  var cols={};
  function snapDoc(id,v){return {id:id,exists:v!=null,data:function(){return v==null?undefined:JSON.parse(JSON.stringify(v));},metadata:{fromCache:false,hasPendingWrites:false}};}
+ /* وصلنا للغرفة وما جانا شي خلال ٢.٥ ثانية = ما فيها شي. وإذا ما فيه نت نعرض نسخة الجهاز وننتظر، وما نكتب فوق اللي في الغرفة */
+ function isUp(){return FB?FBS.conn:CONNS.some(function(c){return c.alive;});}
+ function whenUp(f,off){var up=0,told=false;(function go(){if(isUp()){if(up++>=5)return f();}else{up=0;if(!told&&off){told=true;setTimeout(function(){if(!isUp())off();},2000);}}setTimeout(go,500);})();}
  function col(name){if(cols[name])return cols[name];var c={map:{},got:false,ls:[]};cols[name]=c;
   var LK=BR.sp+ROOMC+"_"+name;
   function backup(){try{localStorage.setItem(LK,JSON.stringify(c.map));}catch(e){}}
   function restore(){var m=null;try{m=JSON.parse(localStorage.getItem(LK)||"null");}catch(e){}if(CAN&&m&&Object.keys(m).length&&!Object.keys(c.map).length){c.map=m;pub(BASE+"col/"+name,{docs:m},true).catch(function(){});}}
-  READY.then(function(){sub(BASE+"col/"+name,function(_,v){c.map=(v&&v.docs)||{};if(!c.got){c.got=true;restore();}if(Object.keys(c.map).length)backup();c.ls.forEach(fire);});
-   setTimeout(function(){if(!c.got){c.got=true;restore();c.ls.forEach(fire);}},2500);});
+  READY.then(function(){sub(BASE+"col/"+name,function(_,v){c.map=(v&&v.docs)||{};var o=ops(),ks=Object.keys(o);if(ks.length&&CAN){ks.forEach(function(k){if(o[k]===null)delete c.map[k];else c.map[k]=o[k];});if(!c.got)push();}if(!c.got){c.got=true;restore();}if(Object.keys(c.map).length)backup();c.ls.forEach(fire);});
+   whenUp(function(){if(!c.got){c.got=true;restore();if(CAN&&Object.keys(ops()).length)push().catch(function(){});c.ls.forEach(fire);}},function(){if(!c.got){loadBk();c.off=true;c.ls.forEach(fire);}});});
+  /* اللي انحفظ وما انرسل يبقى في الجهاز، وينضاف للغرفة أول ما يرجع النت */
+  function ops(){try{return JSON.parse(localStorage.getItem(LK+"_ops")||"{}")||{};}catch(e){return c.ops||{};}}
+  function setOps(o){c.ops=o;try{if(Object.keys(o).length)localStorage.setItem(LK+"_ops",JSON.stringify(o));else localStorage.removeItem(LK+"_ops");}catch(e){}}
+  function loadBk(){var m=null;try{m=JSON.parse(localStorage.getItem(LK)||"null");}catch(e){}if(m&&!Object.keys(c.map).length)c.map=m;}
+  function push(){var o=ops(),sn=JSON.stringify(o);return pub(BASE+"col/"+name,{docs:JSON.parse(JSON.stringify(c.map))},true).then(function(){var n=ops();if(JSON.stringify(n)===sn)setOps({});});}
+  c.write=function(id,v){if(v===null)delete c.map[id];else c.map[id]=v;var o=ops();o[id]=v;setOps(o);backup();c.ls.forEach(fire);
+   /* بدون نت ما نرسل القائمة كلها، عشان ما تمسح اللي انضاف من جهاز ثاني: ننتظر النت ونضيف تغييرنا بس */
+   if(!isUp()){if(!c.wt){c.wt=1;whenUp(function(){c.wt=0;if(Object.keys(ops()).length)push().catch(function(){});});}return Promise.resolve({queued:true});}
+   var p=push();p.catch(function(){});return Promise.race([p,new Promise(function(r){setTimeout(function(){r({queued:true});},5000);})]).catch(function(e){if(e&&e.code==="unavailable")return {queued:true};throw e;});};
   c.backup=backup;
   function fire(f){var ids=Object.keys(c.map);f({docs:ids.map(function(id){return snapDoc(id,c.map[id]);}),size:ids.length,empty:!ids.length,metadata:{fromCache:false}});}
   c.fire=fire;return c;}
- function colWrite(name,mut){return READY.then(function(){if(!CAN)return Promise.reject({code:"invalid_argument"});var c=col(name);mut(c.map);c.backup();var m=JSON.parse(JSON.stringify(c.map));c.ls.forEach(c.fire);return pub(BASE+"col/"+name,{docs:m},true);});}
+ function colWrite(name,id,v){return READY.then(function(){if(!CAN)return Promise.reject({code:"invalid_argument"});return col(name).write(id,v);});}
  var liveL=[],liveV=null,liveGot=false;
  READY.then(function(){sub(BASE+"live",function(_,v){liveV=v;liveGot=true;liveL.forEach(function(f){f(snapDoc("state",v));});});
-  setTimeout(function(){if(!liveGot){liveGot=true;liveL.forEach(function(f){f(snapDoc("state",null));});}},2500);});
+  whenUp(function(){if(!liveGot){liveGot=true;liveL.forEach(function(f){f(snapDoc("state",null));});}});});
  var db={
   doc:function(path){
    if(path==="live/state")return {set:function(v){return READY.then(function(){if(!CAN)return Promise.reject({code:"invalid_argument"});return pub(BASE+"live",v,true);});},
     onSnapshot:function(n){liveL.push(n);if(liveGot)setTimeout(function(){n(snapDoc("state",liveV));},0);return function(){};}};
    return {set:function(){return Promise.reject({code:"invalid_argument"});},onSnapshot:function(){return function(){};}};},
   collection:function(name){var c=col(name);return {
-   add:function(v){var id=Math.random().toString(36).slice(2,12);return colWrite(name,function(m){m[id]=v;}).then(function(){return {id:id};});},
-   doc:function(id){return {delete:function(){return colWrite(name,function(m){delete m[id];});},set:function(v){return colWrite(name,function(m){m[id]=v;});}};},
-   onSnapshot:function(n){c.ls.push(n);if(c.got)setTimeout(function(){c.fire(n);},0);return function(){};}};}
+   add:function(v){var id=Math.random().toString(36).slice(2,12);return colWrite(name,id,v).then(function(){return {id:id};});},
+   doc:function(id){return {delete:function(){return colWrite(name,id,null);},set:function(v){return colWrite(name,id,v);}};},
+   onSnapshot:function(n){c.ls.push(n);if(c.got||c.off)setTimeout(function(){c.fire(n);},0);return function(){};}};}
  };
  /* --- الحضور والجرس --- */
  var ME={peer:CID,presence:{},updatedAt:Date.now()},peers={},peerL=[];

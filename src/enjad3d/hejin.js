@@ -1,4 +1,4 @@
-/* سباق الهجن (كانت رحلة القافلة): مطايا الفرق تركض بأقصى سرعتها في ميدان الهجن وعليها الراكب الآلي،
+/* سباق الهجن (كانت رحلة القافلة): مطايا الأسر تركض بأقصى سرعتها في ميدان الهجن وعليها الراكب الآلي،
    والسيارات تمشي جنبها، والكاميرا تبدّل زواياها مثل النقل المباشر. الأسئلة هي اللي تقدّم المطية.
    ينبني مع إنجاد في نفس الملف (src/enjad3d.js) ويشتغل بـ window.RH3D */
 import * as THREE from 'three';
@@ -88,7 +88,7 @@ function buildField(scene) {
   /* رايات */
   const cols = [0xc8432b, 0x1b1a4b, 0xf2a93b, 0x1f7a6d, 0x7a2a8c, 0xf4e6cf], pl = [], fl = [], add = (s, d, k, h) => { const o = tr(s, d), y = hgt(o.x, o.z); pl.push({ x: o.x, z: o.z, y: y + h / 2, sy: h }); fl.push({ x: o.x, z: o.z, y: y + h - 1.75, ry: -Math.atan2(WIND[1], WIND[0]) + .2, c: cols[k % 6] }); };
   let k = 0; for (let s = 8; s < LEN; s += 13) { add(s, -14.5, k++, 6.2); if (s < LS && Math.abs(s - FIN) > 50 || s > LS + LA && s < LS * 2 + LA) add(s + 6, 22, k + 2, 6.2); }
-  inst(new THREE.CylinderGeometry(.035, .05, 1, 6), wm, pl); const fg = new THREE.PlaneGeometry(1.15, 3.4, 10, 6); fg.translate(.6, 0, 0); inst(fg, waveMat({}), fl);
+  const pm = inst(new THREE.CylinderGeometry(.035, .05, 1, 6), wm, pl); const fg = new THREE.PlaneGeometry(1.15, 3.4, 10, 6); fg.translate(.6, 0, 0); const fm = inst(fg, waveMat({}), fl); R.flags = { m: [pm, fm], p: pl.map(o => [o.x, o.z]), k: [pm, fm].map(m => m.instanceMatrix.array.slice()), h: pl.map(() => 0) };
   /* المدرّج: درج أبيض ومظلات سدو، بدون ناس */
   { const G = new THREE.Group(); G.position.set(F.x, 0, RC + 27); scene.add(G); const conc = new THREE.MeshStandardMaterial({ color: 0xe9dfcc, roughness: .9 }), seat = [0xc8432b, 0xf4e6cf, 0x1b1a4b].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: .85 })), W = 78;
     for (let i = 0; i < 7; i++) { const b = mesh(new THREE.BoxGeometry(W, .55 * (i + 1) + .4, 1.5), conc); b.position.set(0, (.55 * (i + 1) + .4) / 2, i * 1.5); G.add(b); for (let j = 0; j < 6; j++) { const q = mesh(new THREE.BoxGeometry(W / 6 - 1.3, .12, .55), seat[(i + j) % 3]); q.position.set(-W / 2 + (j + .5) * W / 6, .55 * (i + 1) + .47, i * 1.5 + .2); G.add(q); } }
@@ -146,8 +146,8 @@ function mount(host) {
 }
 function resize() { if (!R) return; const w = R.host.clientWidth || innerWidth, h = R.host.clientHeight || innerHeight; R.renderer.setSize(w, h, false); R.renderer.domElement.style.width = R.renderer.domElement.style.height = '100%'; R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); }
 
-/* ========== الفرق ========== */
-const SP = 2.7; /* كل كيلو في اللعبة = ٢٫٧ متر فرق على المضمار */
+/* ========== الأسر ========== */
+const SP = 2.7; /* كل كيلو في اللعبة = ٢٫٧ متر أسر على المضمار */
 const laneOf = (i, n) => (i - (n - 1) / 2) * Math.min(1.95, 15 / Math.max(1, n - 1));
 function syncTeams() {
   const S = R.state, T = S.teams, n = T.length, race = S.mode === 'race';
@@ -162,10 +162,10 @@ function syncTeams() {
     c.lab.innerHTML = '<b style="--c:' + tm.col + '"><u></u>' + ESC(tm.name) + (tm.gold ? ' ⭐' : '') + '</b>'; c.labU = c.lab.querySelector('u'); c.lw = 0; c.lab.classList.toggle('cur', race && S.focus === i); c.rk = -1;
   });
 }
-/* الترتيب المباشر: يتبدل لما مطية تعدّي مطية فعلًا (ما يتبدل على فرق شعرة) */
+/* الترتيب المباشر: يتبدل لما مطية تعدّي مطية فعلًا (ما يتبدل على أسر شعرة) */
 function ranks() {
-  const n = R.cs.length; if (R.order.length !== n) R.order = R.cs.map((_, i) => i).sort((a, b) => R.cs[b].off - R.cs[a].off);
-  let ch = false; for (let p = 0; p < n; p++) for (let i = 1; i < n; i++) { const a = R.order[i - 1], b = R.order[i]; if (R.cs[b].s > R.cs[a].s + .3) { R.order[i - 1] = b; R.order[i] = a; ch = true; R.cs[b].up = R.t; } }
+  const n = R.cs.length; const T = R.state && R.state.mode === 'race' && !(R.fin && !R.fin.done) ? R.state.teams : null, ps = i => T && T[i] ? T[i].pos || 0 : 0; if (R.order.length !== n) R.order = R.cs.map((_, i) => i).sort((a, b) => T ? ps(b) - ps(a) || a - b : R.cs[b].off - R.cs[a].off);
+  let ch = false; for (let p = 0; p < n; p++) for (let i = 1; i < n; i++) { const a = R.order[i - 1], b = R.order[i]; if (R.cs[b].s > R.cs[a].s + .3 && (!T || ps(b) > ps(a))) { R.order[i - 1] = b; R.order[i] = a; ch = true; R.cs[b].up = R.t; } }
   R.order.forEach((t, i) => { const c = R.cs[t]; if (c.rk !== i) { c.rk = i; if (c.labU) c.labU.textContent = AR(i + 1); } }); return ch;
 }
 /* لوحة الترتيب والشريط في الصفحة: كيلوات أثناء السباق، وأمتار في آخر الشوط */
@@ -175,17 +175,17 @@ function liveHud() {
   const S = R.state, F = R.fin && !R.fin.done ? R.fin : null, o = R.order; if (!o.length || S.mode === 'title') return; const a = R.cs[o[0]];
   if (F) { const D = F.ph ? 0 : Math.max(0, F.D); R.hud.live({ fin: 1, order: o, gap: t => { const g = Math.max(0, a.s - R.cs[t].s); return '+' + AR(g.toFixed(1)) + ' م'; }, rem: Math.ceil(D), unit: 'متر', x: R.cs.map(c => clamp(1 - (D + Math.max(0, a.s - c.s)) / 104, 0, 1)), sp: F.ph ? 0 : Math.round(a.v * 3.6) }); return; }
   const P = R.cs.map((c, i) => S.mode === 'end' ? S.teams[i].pos : clamp(Math.round(c.off / SP * 20) / 20, 0, S.len)), f = R.cs[S.focus] || a;
-  R.hud.live({ order: o, gap: t => { const g = Math.round(P[o[0]] - P[t]); return g > 0 ? '+' + AR(g) + ' كيلو' : 'بالتساوي'; }, rem: Math.max(0, Math.round(S.len - P[o[0]])), unit: 'كيلو', x: P.map(p => p / S.len), sp: Math.round(f.v * 3.6) });
+  R.hud.live({ st: P[o[0]] < .5 && S.mode === 'race', order: o, gap: t => { const g = Math.round(P[o[0]] - P[t]); return g > 0 ? '+' + AR(g) + ' كيلو' : 'بالتساوي'; }, rem: Math.max(0, Math.round(S.len - P[o[0]])), unit: 'كيلو', x: P.map(p => p / S.len), sp: Math.round(f.v * 3.6) });
 }
 function news() { /* خبر عاجل: الصدارة تغيّرت، أو قرب خط النهاية */
-  const S = R.state, l = R.order[0]; if (S.mode !== 'race' || l == null) return; const rem = S.len - S.teams[l].pos, k = l + '|' + (rem <= 3 && rem > 0 ? 'x' : '');
+  const S = R.state, l = R.order[0]; if (S.mode !== 'race' || l == null || !(S.teams[l].pos > 0)) return; const rem = S.len - S.teams[l].pos, k = l + '|' + (rem <= 3 && rem > 0 ? 'x' : '');
   if (R.nk != null && R.nk !== k) { const n = S.teams[l].name, c = S.teams[l].col; if (rem <= 3 && rem > 0) R.hud.say('قرّب خط النهاية', n, 'باقي ' + (rem === 1 ? 'كيلو واحد' : rem === 2 ? 'كيلوين' : AR(rem) + ' كيلو'), c); else if (R.nk.split('|')[0] !== String(l)) R.hud.say('الصدارة الحين', n, R.order[1] != null ? 'قدّام ' + S.teams[R.order[1]].name : '', c); } R.nk = k;
 }
-/* سيارات تمشي جنب المضمار: غمارة الفريق اللي عليه الدور ومعها بضاعته، وسيارات المتابعة */
+/* سيارات تمشي جنب المضمار: غمارة الأسرة اللي عليه الدور ومعها بضاعته، وسيارات المتابعة */
 function carsInit() {
   if (R.cars.length || R.noCars) return; const L = R.lite ? [[19, '#e2d8c0'], [2, '#f2f2ee']] : [[19, '#e2d8c0'], [2, '#f2f2ee'], [0, '#c9b18a']];
   try { L.forEach(([m, p], i) => { const o = makeCar(m, p, i); R.scene.add(o); R.cars.push({ o, s: null, d: 13.2 + (i % 2) * 1.7, v: 9, i }); }); } catch (e) { R.noCars = true; }
-  const P = R.cars[0]; if (P) { P.cargo = new THREE.Group(); P.o.add(P.cargo); const pole = mesh(new THREE.CylinderGeometry(.02, .025, 2.4, 6), new THREE.MeshStandardMaterial({ color: 0xf5f2ea })); pole.position.set(-2.15, 1.9, .72); P.o.add(pole); const g = new THREE.PlaneGeometry(1.3, .8, 12, 4); g.translate(.65, 0, 0); P.flag = mesh(g, waveMat({ color: 0xffffff })); P.flag.position.set(-2.15, 2.7, .72); P.flag.rotation.y = Math.PI; P.o.add(P.flag); }
+  const P = R.cars[0]; if (P) { P.cargo = new THREE.Group(); P.o.add(P.cargo); const pole = mesh(new THREE.CylinderGeometry(.02, .025, 2.4, 6), new THREE.MeshStandardMaterial({ color: 0xf5f2ea })); pole.position.set(-2.15, 1.9, .72); P.o.add(pole); const g = new THREE.PlaneGeometry(1.3, .8, 12, 4); g.translate(.65, 0, 0); P.pole = pole; P.flag = mesh(g, waveMat({ color: 0xffffff })); P.flag.position.set(-2.15, 2.7, .72); P.flag.rotation.y = Math.PI; P.o.add(P.flag); }
   /* الجوال: ظل السيارات من بقعة الظل اللي تحتها بس */ if (R.lite) addEventListener('njmodels', () => R.cars.forEach(c => c.o.traverse(o => { o.castShadow = false; })));
 }
 const GM = {};
@@ -273,8 +273,17 @@ function camera(dt) {
   const cam = R.camera; cam.position.copy(R.cam); cam.lookAt(R.look); cam.fov = R.fovv; cam.updateProjectionMatrix();
   const fin = R.fin && !R.fin.done, ox = sh.k === 'fline' ? (po || land ? .2 : .2 + clamp(R.brd / w * .7, 0, .17)) : land ? (fin ? 0 : S.mode === 'title' ? .27 : .22) : po ? 0 : fin ? clamp(R.brd / w * .5, 0, .13) : S.mode === 'title' ? .2 : S.mode === 'end' ? .0 : sh.k === 'lead' ? .03 : clamp(R.brd / w * .5 + .03, .04, .16), oy = fin ? (po ? 0 : .03) : land ? 0 : po ? (S.mode === 'end' ? .06 : S.q ? .1 : .04) : S.mode === 'title' ? 0 : S.mode === 'end' ? 0 : S.q ? .16 : .12;
   if (ox || oy) cam.setViewOffset(w, h, w * (S.mode === 'end' && !land && !po ? -.12 : ox), h * oy, w, h); else if (cam.view && cam.view.enabled) cam.clearViewOffset();
+  see(sh);
   /* لو البوابة قريبة وتغطي نخفيها */ R.gate.visible = Math.abs(R.cam.x - R.gate.position.x) > 1.2 || Math.abs(R.cam.z - RC) > 13; if (sh.k === 'fline') R.gate.visible = false;
   R.dust.m.uniforms.k.value = h * R.renderer.getPixelRatio() / (2 * Math.tan(cam.fov * .00873));
+}
+/* أي علم أو سيارة يصير بين الكاميرا والمطايا يختفي لين يعدّي */
+function see(sh) {
+  const cx = R.cam.x, cz = R.cam.z, lx = R.look.x - cx, lz = R.look.z - cz, D = Math.hypot(lx, lz) || 1, ux = lx / D, uz = lz / D;
+  const blk = (x, z, r, near, m) => { const px = x - cx, pz = z - cz, f = px * ux + pz * uz, a = Math.abs(px * uz - pz * ux); return f > -r && f < D - 2.5 && (f < near ? a < f * (m ? .5 : .75) + (m || r) : a < (m || r + 2.4)); };
+  const F = R.flags; if (F && F.m[0]) { let ch = 0; F.p.forEach((p, i) => { const h = blk(p[0], p[1], 1.4, 9) ? 1 : 0; if (F.h[i] === h) return; F.h[i] = h; ch = 1; F.m.forEach((m, j) => { const a = m.instanceMatrix.array, b = F.k[j]; for (let q = 0; q < 12; q++) a[i * 16 + q] = h ? 0 : b[i * 16 + q]; }); }); if (ch) F.m.forEach(m => { m.instanceMatrix.needsUpdate = true; }); }
+  const own = sh.k === 'truck' || sh.k === 'cars';
+  R.cars.forEach((c, i) => { const p = c.o.position, b = !own && blk(p.x, p.z, 2.6, 4, 2.6); c.o.visible = !b; });
 }
 /* ========== كل إطار ========== */
 function foot(o, fx, i) { const c = o.userData.c; if (!c) return; const v = c.v; tr(c.s + fx, c.dn + (i % 2 ? -.18 : .18), A); if (v > 4) { const n = R.fq > 1 ? 1 : 3; for (let k = 0; k < n; k++) R.dust.emit(A.x, .12, A.z, A.tx * v * .28, .5 + Math.random() * .7, A.tz * v * .28, .85 + v * .04, .72, 1.1 + Math.random() * 1.2); }
