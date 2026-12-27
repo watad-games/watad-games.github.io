@@ -3544,7 +3544,7 @@ function ksCommit(){var x=G.ks,ev=x.ev[x.r],rep=[];
    else if(d.s==="on"){if(k==="mandi"||m.h>0)d.c++;else R.b.push("النار طفت و"+KSD[k].n+(k==="kabsa"?" وقفت":" وقف"));if(d.c>=KSD[k].t){d.s="done";R.g.push((k==="kabsa"?"استوت ":"استوى ")+KSD[k].n);}}}
   if(m.cof===3){if(m.h>0){m.cof=4;R.g.push("القهوة جاهزة");}else R.b.push("النار طفت والقهوة ما استوت");}
   /* النار: تهدا كل دور */
-  if(m.h>0&&!m.out){m.h--;if(!m.h){if(x.r<KS_N)R.b.push("طفت النار");};else if(m.h===2)R.g.push("اللهب صار جمر");}
+  if(m.h>0&&!m.out){m.h--;if(!m.h){if(x.r<KS_N)R.b.push("طفت النار");}else if(m.h===2)R.g.push("اللهب صار جمر");}
   if(ev==="wind"){if(ksHas(m,"ruwaq")&&m.rug)R.g.push("الرواق صد الهوا");else if(m.cov)R.g.push("غطّوا أكلهم وسلم من الرمل");else{if(m.h>0)m.h--;ksAdd(m,-4,"الهوا دخّل الرمل على الأكل");R.b.push("الهوا دخّل الرمل على الأكل −٤");}}
   if(ev==="fox"){if(!m.meat)R.g.push("اللحم في القدر، والحصني رجع فاضي");else if(ksHas(m,"cool"))R.g.push("الثلاجة حفظت اللحم من الحصني");else if(m.cov)R.g.push("غطّوا اللحم والحصني رجع فاضي");else{m.meat=0;m.lost.push([-8,"الحصني أخذ اللحم"]);m.nofox=1;R.b.push("الحصني أخذ اللحم");}}
   if(x.r===KS_N){if(ksHas(m,"bags")&&!m.tr){m.tr=1;ksAdd(m,8,"نظافة المكان");R.g.push("الأكياس جاهزة والمكان نظيف +٨");}
