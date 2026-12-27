@@ -28,12 +28,12 @@ export function duneShader(mat, SU, lite, site) {
   mat.customProgramCacheKey = () => 'dune' + (lite ? 1 : 0) + (site ? 's' : '');
   const NM = f => THREE.ShaderChunk.normal_fragment_maps.replace('vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;', f);
   mat.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, SU, { uNz: { value: noiseTex() } });
+    if (!SU.uNt) SU.uNt = { value: new THREE.Vector4(1, 1, 1, 0) }; Object.assign(sh.uniforms, SU, { uNz: { value: noiseTex() } });
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;' + (site ? 'attribute float dg;varying float vDg;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP=(modelMatrix*vec4(position,1.)).xyz;vWN=normal;' + (site ? 'vDg=dg;' : ''));
-    const HD = '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform sampler2D uNz;float n21(vec2 p){return texture2D(uNz,p*.015625).r;}' + (site ? 'varying float vDg;' : '');
+    const HD = '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform sampler2D uNz;uniform vec4 uNt;float n21(vec2 p){return texture2D(uNz,p*.015625).r;}' + (site ? 'varying float vDg;' : '');
     /* وين يبان النيم: على الأرض المكشوفة للريح، ويختفي على وجه الانهيار وببقع ناعمة */
     const BASE = `vec3 wn=normalize(vWN);float sDist=length(vWP-cameraPosition),slip=smoothstep(.925,.86,wn.y),pt=n21(vWP.xz*.09+3.),bare=smoothstep(.30,.62,pt)*(1.-slip);
-${site ? 'bare*=1.-vDg;slip*=1.-vDg;diffuseColor.rgb*=1.-vDg*(.05+.13*(n21(vWP.xz*7.)-.3));' : ''}diffuseColor.rgb*=mix(vec3(1.),vec3(1.03,.95,.86),slip);`;
+${site ? 'bare*=1.-vDg;slip*=1.-vDg;diffuseColor.rgb*=1.-vDg*(.05+.13*(n21(vWP.xz*7.)-.3));' : ''}diffuseColor.rgb*=mix(vec3(1.),vec3(1.03,.95,.86),slip);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.4,.45,.15))),uNt.w)*uNt.rgb;`;
     if (lite) { sh.fragmentShader = sh.fragmentShader.replace('#include <common>', HD).replace('#include <color_fragment>', '#include <color_fragment>\n' + BASE).replace('#include <normal_fragment_maps>', NM('vec3 mapN=texture2D(normalMap,vNormalMapUv).xyz*2.-1.;mapN.xy*=(.25+bare)*mix(.95,.12,smoothstep(12.,95.,sDist));')); return; }
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', HD + '\nuniform float uT,uWind,uGl;float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}')
       .replace('#include <color_fragment>', `#include <color_fragment>

@@ -130,7 +130,7 @@ export function makeFauna(R, { height, TP, TT, NS, lite }) {
         d.o.visible = d.st !== 'in'; if (!d.o.visible) return; d.v += (want - d.v) * Math.min(1, dt * 7);
         if (gx != null) { const a = Math.atan2(-(gz - d.z), gx - d.x); d.yaw += Math.atan2(Math.sin(a - d.yaw), Math.cos(a - d.yaw)) * Math.min(1, dt * (d.st === 'run' ? 11 : 4)); } d.x += Math.cos(d.yaw) * d.v * dt; d.z -= Math.sin(d.yaw) * d.v * dt;
         sit(d.o, d.x, d.z, d.yaw, .3); if (d.st === 'go' || d.st === 'out') { const q = Math.hypot(d.x - d.sx, d.z - d.sz), e = d.st === 'go' ? 1 - d.t / .9 : cl(d.t / 2.4 - .55, 0, 1); d.o.position.y -= e * .34 * d.h.scale.x; d.o.rotation.z -= e * .5 * (d.st === 'go' ? 1 : -1); }
-        if (d.st === 'run' && Math.random() < dt * 26) R.dust.emit(d.x - Math.cos(d.yaw) * .4, d.o.position.y + .05, d.z + Math.sin(d.yaw) * .4, -Math.cos(d.yaw) * .5, .5, Math.sin(d.yaw) * .5, .6, 1, .7);
+        if (d.st === 'run' && Math.random() < dt * 14) R.parts.emit(d.x - Math.cos(d.yaw) * .4, d.o.position.y + .05, d.z + Math.sin(d.yaw) * .4, -Math.cos(d.yaw) * .5, .5, Math.sin(d.yaw) * .5, .6, 1, .4);
         { /* البعيد يتحدّث أقل عشان الجوال */ const ds = R.camera.position.distanceTo(d.o.position), ev = ds < 8 ? 1 : ds < 16 ? 3 : ds < 34 ? 6 : 0; d.ad = (d.ad || 0) + dt; if (ev && (F.fr + k) % ev === 0) { animDab(d.o, d.ad, d.v, up, d.look, t); d.ad = 0; } }
       });
       /* الجرابيع: بالليل بس، تنقز وتوقف تتلفت */

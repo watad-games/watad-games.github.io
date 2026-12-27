@@ -21,11 +21,11 @@ function makeFalcon() {
   const W = [1, -1].map(s => { const a = new THREE.Group(); a.position.set(.04, .03, .05 * s); a.add(new THREE.Mesh(poly([[.14, 0], [.2, .3 * s], [-.12, .32 * s], [-.16, 0]]), m)); const c = new THREE.Group(); c.position.set(0, 0, .31 * s); c.add(new THREE.Mesh(poly([[.2, 0], [.1, .32 * s], [-.12, .56 * s], [-.17, .36 * s], [-.12, 0]]), m)); a.add(c); G.add(a); return { a, c, s }; });
   G.traverse(o => { if (o.isMesh) o.castShadow = true; }); G.scale.setScalar(2.1); G.userData.W = W; return G;
 }
-const MV = 'varying vec2 vu;varying float vd;varying vec3 vw;void main(){vu=uv;vec4 p=modelViewMatrix*vec4(position,1.);vd=-p.z;vw=position;gl_Position=projectionMatrix*p;}';
-const MF = `uniform float t;uniform float k;uniform vec3 c1;uniform vec3 c2;varying vec2 vu;varying float vd;varying vec3 vw;
+const MV = 'varying vec2 vu;varying float vd;varying vec3 vw;varying float vg;void main(){vu=uv;vec4 p=modelViewMatrix*vec4(position,1.);vd=-p.z;vec3 wv=(modelMatrix*vec4(position,1.)).xyz-cameraPosition;vg=-wv.y/length(wv);vw=position;gl_Position=projectionMatrix*p;}';
+const MF = `uniform float t;uniform float k;uniform vec3 c1;uniform vec3 c2;varying vec2 vu;varying float vd;varying vec3 vw;varying float vg;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
 void main(){vec2 q=vu*2.-1.;float e=1.-smoothstep(.45,1.,length(q)+(n(vu*9.+t*.25)-.5)*.5);float w=n(vec2(vw.x*.12+t*.9,vw.z*.55))*.6+n(vec2(vw.x*.3-t*1.3,vw.z*1.3))*.4;
-vec3 c=mix(c1,c2,smoothstep(.3,.75,w));c+=vec3(.35)*smoothstep(.8,.95,w);float a=e*(.62+.38*w)*k*smoothstep(30.,70.,vd);gl_FragColor=vec4(c,a);
+vec3 c=mix(c1,c2,smoothstep(.3,.75,w));c+=vec3(.35)*smoothstep(.8,.95,w);float a=e*(.62+.38*w)*k*smoothstep(30.,70.,vd)*(1.-smoothstep(.05,.12,vg));gl_FragColor=vec4(c,a);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`;
@@ -70,7 +70,7 @@ export function makeLife(R, { height, TP, TT, NS }) {
         const o = c.o, a = .8, y1 = height(c.x + Math.cos(c.yaw) * a, c.z - Math.sin(c.yaw) * a), y0 = height(c.x - Math.cos(c.yaw) * a, c.z + Math.sin(c.yaw) * a); o.position.set(c.x, Math.min(y0, y1) + Math.abs(y1 - y0) * .3 - .05, c.z); o.rotation.set(0, c.yaw, Math.atan2(y1 - y0, 2 * a) * .7, 'YZX');
         animRacer(o, dt, c.v, R.t + k * 3); /* ترعى: الرقبة تنزل للأرض وهي واقفة */ c.g += ((c.w || k === 1 ? 0 : 1) - c.g) * Math.min(1, dt * .8); const b = o.userData.bones; b[1].rotation.z -= c.g * .62; b[2].rotation.z -= c.g * .5; b[3].rotation.z += c.g * .35 + (1 - c.g) * .1; if (!c.w) b[2].rotation.z += (1 - c.g) * .2; });
       if (L.f) { const f = L.f, a = R.t * .36, r = 19 + Math.sin(R.t * .11) * 5, cx = p.x + Math.sin(R.t * .05) * 8, cz = p.z + Math.cos(R.t * .05) * 8, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r; L.y = L.y == null ? p.y + 14 : L.y + (Math.max(p.y + 11, height(x, z) + 8) + Math.sin(R.t * .23) * 2.4 - L.y) * Math.min(1, dt * .5);
-        f.position.set(x, L.y, z); f.rotation.set(-.42, -a - Math.PI / 2, .03, 'YXZ'); const cyc = R.t % 9, fl = cyc < 2.2 ? Math.sin(Math.PI * cyc / 2.2) : 0, w = Math.sin(R.t * 13) * fl * .55; f.userData.W.forEach(q => { q.a.rotation.x = -q.s * (.12 + w); q.c.rotation.x = -q.s * (-.05 + w * .8); q.c.rotation.y = q.s * .22; }); f.visible = !S.rain; }
+        f.position.set(x, L.y, z); f.rotation.set(-.42, -a - Math.PI / 2, .03, 'YXZ'); const cyc = R.t % 9, fl = cyc < 2.2 ? Math.sin(Math.PI * cyc / 2.2) : 0, w = Math.sin(R.t * 13) * fl * .55; f.userData.W.forEach(q => { q.a.rotation.x = -q.s * (.12 + w); q.c.rotation.x = -q.s * (-.05 + w * .8); q.c.rotation.y = q.s * .22; }); f.visible = !S.rain && !S.night; }
       const noon = !S.night && !S.rain && (S.hr === 1 || S.hr === 2) && S.mode === 'race'; mm.uniforms.t.value = R.t; mm.uniforms.k.value += ((noon ? .5 : 0) - mm.uniforms.k.value) * Math.min(1, dt * .6); mir.visible = mm.uniforms.k.value > .02;
       try { fa.step(dt, p, S, L.herd, R.tv.T.sh ? R.tv.T.sh.k : ''); } catch (e) { if (!L.er) { L.er = 1; console.warn('fauna', e.message); } }
       try { voices(dt, S); } catch (e) { }
