@@ -44,7 +44,7 @@ function ksWhy(m,j){var x=G.ks,r=x.r,f=ksOnF(m);
  if(j==="dal")return m.cof<2?"دقّوا البن أول":m.cof>2?"الدلة على النار":m.h<1?"تحتاج نار":"";
  if(j==="pour")return m.cof<3?"القهوة ما جهزت":m.cof===3?"القهوة تستوي الحين":m.cof>4?"صبّيتوها":m.h<1&&!m.out?"بردت، شبّوا النار":"";
  if(j==="kabsa"||j==="mandi"){if(m.main)return m.main===j?"بدأتوا فيها":"عندكم "+KSD[m.main].n;if(j==="mandi"&&!m.meat)return "الحصني أخذ اللحم";if(j==="mandi")return ksEmb(m)?r>5?"ما يمدي عليه":"":m.h<1?"تحتاج جمر":"النار لهب، يبي لها دور وتصير جمر";if(f)return "النار مشغولة ب"+KSD[f].n;return m.h<1?"تحتاج نار":r>6?"ما يمدي عليها":"";}
- if(j==="qurs"||j==="shawi"){if(m.d[j])return "سوّيتوه";if(j==="shawi"&&!m.meat)return "الحصني أخذ اللحم";if(f)return "النار مشغولة ب"+KSD[f].n;return ksEmb(m)?r>7?"ما يمدي عليه":"":m.h<1?"يحتاج جمر":"النار لهب، يبي لها دور وتصير جمر";}
+ if(j==="qurs"||j==="shawi"){if(m.d[j])return "سوّيتوه";if(j==="shawi"&&!m.meat)return m.nofox?"الحصني أخذ اللحم":"اللحم في "+KSD[m.main||"kabsa"].n;if(f)return "النار مشغولة ب"+KSD[f].n;return ksEmb(m)?r>7?"ما يمدي عليه":"":m.h<1?"يحتاج جمر":"النار لهب، يبي لها دور وتصير جمر";}
  if(j.indexOf("t_")===0){var d=m.d[j.slice(2)];return !d||d.s==="ate"?"ما فيه شي":d.s==="on"?"ما استوى":"";}
  if(j==="cover")return m.cov?"مغطّاة":r>=8?"وقت الختام":"";
  if(j==="gift")return m.gif?"وصلتهم":!m.srv?"قدّموا أكلكم أول":G.teams.length<2?"ما حولكم جيران":"";
@@ -130,7 +130,7 @@ function ksMiss(t){var m=G.ks.tm[t],o=[],d=m.main&&m.d[m.main],add=function(p,s)
  m.lost.forEach(function(l){if(l[0]<0)add(-l[0],l[1]);});
  if(!m.main)add(30,"كبسة أو مندي");else if(d.s!=="ate")add(KSD[m.main].p,KSD[m.main].n+(d.s==="on"?ksF(m.main," ما لحق يستوي"," ما لحقت تستوي"):" بدون تقديم"));
  if(m.cof<5)add(m.cof<3?20:12,m.cof<3?"القهوة ما كملت":"صب القهوة");if(!m.rug)add(8,"فرش الجلسة");
- ["shawi","qurs"].forEach(function(k){if(!m.d[k])add(KSD[k].p,KSD[k].n);else if(m.d[k].s!=="ate")add(KSD[k].p,KSD[k].n+" بدون تقديم");});
+ ["shawi","qurs"].forEach(function(k){if(!m.d[k]){if(k==="qurs")add(KSD[k].p,KSD[k].n);}else if(m.d[k].s!=="ate")add(KSD[k].p,KSD[k].n+" بدون تقديم");});
  if(m.main==="kabsa"&&d.s==="ate")add(10,"المندي بدل الكبسة");if(!m.gif&&G.teams.length>1)add(4,"ذوقة الجيران");if(!ksHas(m,"lamp"))add(5,"فانوس للضيف");
  return o.sort(function(a,b){return b[0]-a[0];}).slice(0,3).map(function(e){return e[1]+" "+ar(e[0]);});}
 function ksPts(n){return (n<0?"−":"")+ar(Math.abs(n));}
