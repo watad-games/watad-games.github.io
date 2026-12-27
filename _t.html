@@ -9107,12 +9107,12 @@ render();
 
 </script>
 <script async src="qcards.js?v=6030ed3f26"></script>
-<script>document.body.setAttribute("aria-hidden","true");setTimeout(function(){try{var P=new URLSearchParams(location.search),q=P.get("s")||"";G.prog=null;G.moments=[];G.rounds=[];G.gs={};L.hist=false;
+<script>var IDS=["patrol", "pajero", "lc", "fortuner", "hilux", "fj", "tacoma", "gclass", "prado", "tahoe", "raptor", "yukon", "suburban", "sierra", "silverado", "defender", "dargo", "pathfinder", "hiluxth", "hiluxjp"];document.body.setAttribute("aria-hidden","true");setTimeout(function(){try{var P=new URLSearchParams(location.search),q=P.get("s")||"";G.prog=null;G.moments=[];G.rounds=[];G.gs={};L.hist=false;
 L.mode="host";CANEDIT=true;L.noname=true;G.indiv=false;L.nTeams=4;L.names=["الصقور","النمور","الفهود","الوعول"];L.embs=[];L.cols=null;mk();resetGames();
-var gl=function(){njGL=function(){return true;};njGL.v=true;var PX=new Proxy(function(){},{get:function(t,k){return k===Symbol.toPrimitive?function(){return 0;}:k==="muted"?function(){return false;}:k==="order"?undefined:PX;},apply:function(){return PX;},set:function(){return true;}});["NJ3D","MD3D","RH3D","LK3D"].forEach(function(k){window[k]=PX;});document.body.style.background="#6f5b3c";};
+var gl=function(){njGL=function(){return true;};njGL.v=true;var PX=new Proxy(function(){},{get:function(t,k){return k===Symbol.toPrimitive?function(){return 0;}:k==="muted"?function(){return false;}:k==="order"?undefined:PX;},apply:function(){return PX;},set:function(){return true;}});["NJ3D","MD3D","RH3D","LK3D"].forEach(function(k){window[k]=PX;});window.NJ3D=new Proxy(function(){},{get:function(t,k){return k==="ids"?IDS:PX[k];},set:function(){return true;}});document.body.style.background="#6f5b3c";};
 var X={home:function(){G.v="home";},
 q:function(){startGame("sj");sjBuild();render();document.querySelector('[data-a="sjgo"]')&&document.querySelector('[data-a="sjgo"]').click();var i=QIDS.indexOf(P.get("id"));document.querySelector('[data-a="sjq"]:not([disabled])').click();var c=G.sj.board[G.sj.cur[0]][G.sj.cur[1]];c.q="b"+i;if(P.get("rv"))document.querySelector('[data-a="sjrv"]').click();},
 gar:function(){gl();startGame("enjad");render();document.querySelector('[data-a="njgo"]').click();},
 qs:function(){startGame("qsurah");G.qr.sel={m:"j",j:[29]};G.qr.kind="qs";G.qr.cur=[69,40];G.qr.rev=true;}};
-(X[q]||function(){})();render();}catch(e){document.title="ERR "+e.message;document.body.insertAdjacentText("afterbegin","ERR "+e.message);}},900);</script></body>
+(X[q]||function(){})();render();if(P.get("y"))setInterval(function(){var e=document.querySelector(".njg-models");if(e)e.scrollTop=+P.get("y");},300);}catch(e){document.title="ERR "+e.message;document.body.insertAdjacentText("afterbegin","ERR "+e.message);}},900);</script></body>
 </html>
