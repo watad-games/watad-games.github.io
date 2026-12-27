@@ -131,7 +131,7 @@ export function makePlay(R, H) {
     const D = Math.max(hw / (tn * as * fw), hh / (tn * fh)), ce = Math.cos(e); return [x + Math.sin(az) * ce * D, y + Math.sin(e) * D, z + Math.cos(az) * ce * D, x, y, z, (F.l + F.r) / 2 / w - .5, (F.t + F.b) / 2 / h - .5];
   }
   function camera(dt) {
-    const w = R.host.clientWidth || innerWidth, h = R.host.clientHeight || innerHeight, C = R.camera; if ((R.freeT -= dt) <= 0 || !R.freeR) { R.freeT = .3; measure(); }
+    const w = R.host.clientWidth || innerWidth, h = R.host.clientHeight || innerHeight, C = R.camera; if ((R.freeT -= dt) <= 0 || !R.freeR) { R.freeT = .8; measure(); }
     shotT += dt; modeT = S._t === S.mode + S.seq + S.r ? modeT + dt : 0; if (!modeT) mk = S.mode + S.seq + S.r; const nx = pick(); if (nx.k !== shot.k || nx.i !== shot.i) { shot = { k: nx.k, i: nx.i }; shotT = 0; }
     if (free) { const F = free; C.position.set(F.t.x + Math.sin(F.yaw) * Math.cos(F.pit) * F.dist, F.t.y + Math.sin(F.pit) * F.dist, F.t.z + Math.cos(F.yaw) * Math.cos(F.pit) * F.dist); C.position.y = Math.max(C.position.y, hgt(C.position.x, C.position.z) + .4); C.lookAt(F.t); C.clearViewOffset(); cam = null; focus = -1; return; }
     const g = goal(w, h); if (!cam) cam = g; else { const far = Math.hypot(g[3] - cam[3], g[5] - cam[5]), k = ex(far > 9 ? 1.7 : 2.3, dt); for (let i = 0; i < 8; i++) cam[i] += (g[i] - cam[i]) * k; }
