@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>r</title><style>body{margin:0;background:#777;font:12px monospace}iframe{border:0;background:#fff;position:absolute;top:0}#h{left:0;width:900px;height:640px}#p{left:905px;width:390px;height:640px}#l{position:absolute;top:642px;left:0;right:0;color:#fff;white-space:pre-wrap;margin:0}</style></head><body><iframe id="h"></iframe><iframe id="p"></iframe><pre id="l"></pre><script>
+/* غرفة حقيقية: شاشة المقدم وجوال أسرة، يلعبون لآخر الكشتة بالأزرار */
+var H=document.getElementById('h'),F=document.getElementById('p'),lg=[],er=[],W=function(ms){return new Promise(function(r){setTimeout(r,ms);});};
+function say(s){lg.push(s);document.getElementById('l').textContent=lg.slice(-9).join('\n')+(er.length?'\nERR '+er.join(' | '):'');}
+function ck(w,s,i){var b=[].filter.call(w.document.querySelectorAll(s),function(e){return !e.disabled;})[i||0];if(b)b.click();return !!b;}
+function ct(w,t){var b=[].filter.call(w.document.querySelectorAll('#app button'),function(e){return !e.disabled&&e.textContent.replace(/\s+/g,' ').indexOf(t)>=0;})[0];if(b)b.click();return !!b;}
+function H2(w){var e=w.document.querySelector('.ks2 h2');return e?e.textContent:'';}
+async function until(f,ms,n){var t=Date.now();while(Date.now()-t<ms){try{if(f())return true;}catch(e){}await W(150);}say('TIMEOUT '+n);return false;}
+function hook(w,n){w.addEventListener('error',function(e){er.push(n+':'+e.message);});}
+(async function(){var stopAt=+(location.hash.slice(1)||99);H.src='../index.html?tajriba';await until(function(){return H.contentWindow.ksStart&&H.contentWindow.document.querySelector('[data-a=mkroom]');},30000,'home');
+ ck(H.contentWindow,'[data-a=mkroom]');await until(function(){return /r=[A-Z0-9]{8}/.test(H.contentWindow.location.hash)&&H.contentWindow.ROOM&&H.contentWindow.SYNC==='on';},30000,'room');var h=H.contentWindow;hook(h,'h');
+ var code=h.location.hash.match(/r=([A-Z0-9]{8})/)[1];h.L.nTeams=3;h.L.names=['الصقور','النمور','الفهود'];h.L.embs=[];h.L.cols=null;h.L.noname=true;h.mk();h.resetGames();h.swGame('kashta');h.G.v=h.gv();h.commit();h.render();say('room '+code);
+ F.src='../index.html?tajriba#r='+code;await until(function(){return F.contentWindow.G&&F.contentWindow.L.mode==='player'&&F.contentWindow.G.v==='xks';},30000,'join');var p=F.contentWindow;hook(p,'p');await W(600);ct(p,'تخطي');await W(500);ct(p,'النمور');await W(800);say('joined team '+p.L.myTeam);
+ h.ksStart();h.commit();h.render();var x=function(){return h.G.ks;},q=function(){return p.G.ks;},lat=[],n=0;
+ for(var i=0;i<60;i++){var s=x().st,r=x().r;if(s==='end')break;if(r>=stopAt&&s==='job')break;
+  await until(function(){return q().st===s&&q().r===r;},8000,'sync '+s);
+  if(s==='pack'){ct(p,'رواق');await W(100);ct(p,'سمن');await W(100);ct(p,'فانوس');var t=Date.now();await until(function(){return (h.ksGot()[1]||{}).v&&h.ksGot()[1].v.length===3;},6000,'pack');lat.push(Date.now()-t);ck(h,'[data-a=ksgo2]');}
+  else if(s==='q'){await until(function(){return p.document.querySelectorAll('.ksans button').length===4;},6000,'answers');var ok=Math.random()<.75;ck(p,'.ksans button',ok?x().ci:(x().ci+1)%4);var t=Date.now();await until(function(){return h.ksInN()>=1;},6000,'answer');lat.push(Date.now()-t);ck(h,'[data-a=ksrev]');await W(300);if(x().ok[1]!==ok)say('WRONG MARK r'+r);}
+  else if(s==='rev')ck(h,'[data-a=ksjob]');
+  else if(s==='job'){var want=x().ok[1]?2:1;for(var j=0;j<want;j++){var b=p.document.querySelectorAll('.ksjobs button,.ksj button,[data-a=ksjob1],[data-a=kspj]');var a=[].filter.call(p.document.querySelectorAll('.ks2 button'),function(e){return !e.disabled&&!/رجّع|تراجع|↩/.test(e.textContent);});if(!a.length){say('no job btn '+H2(p));break;}var c=(((h.ksGot()[1]||{}).v)||[]).length;a[Math.floor(Math.random()*a.length)].click();await until(function(){return (((h.ksGot()[1]||{}).v)||[]).length>c;},6000,'job');}n+=(((h.ksGot()[1]||{}).v)||[]).length;ck(h,'[data-a=kscm]');}
+  else if(s==='res'||s==='stop')ck(h,'[data-a=ksnx]');
+  await W(500);if(x().st===s&&x().r===r){await W(1500);if(x().st===s&&x().r===r){say('STUCK '+s+' '+r);break;}}say(r+' '+s+' > '+x().st+' ['+x().tm.map(function(m){return m.sc;})+']');}
+ await W(1500);say('DONE st '+x().st+' phone '+q().st+' same '+(JSON.stringify(x().tm.map(function(m){return m.sc;}))===JSON.stringify(q().tm.map(function(m){return m.sc;})))+' jobs '+n+' lat '+lat.join(','));document.title='DONE '+x().st+' '+q().st+' err '+er.length;})().catch(function(e){say('FAIL '+e.message);document.title='FAIL '+e.message;});
+</script></body></html>
