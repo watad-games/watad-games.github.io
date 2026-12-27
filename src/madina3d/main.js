@@ -6,6 +6,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { audioInit, sfx, audioMute, audioMuted, madinaFrame } from '../enjad3d/audio.js';
 import { fbm, sstep, hash, nafud, nafudShader, sandTex, WIND, saduBand, woolTex, tuft, rippleTex, pondTex, sideView } from '../enjad3d/sand.js';
+import { Q, tuner, prep } from '../enjad3d/quality.js';
 
 const V3 = THREE.Vector3, PI = Math.PI;
 function rnd(seed) { let s = (seed * 9301 + 49297) % 233280; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
@@ -355,8 +356,8 @@ function buildGround(scene, flatR) {
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   if (!R.sandN) { R.sandN = sandTex(); R.sandN.repeat.set(1, 1); }
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .97, normalMap: R.sandN, normalScale: new THREE.Vector2(.5, .5), envMapIntensity: .3 });
-  nafudShader(mat, R.SU);
-  const gm = new THREE.Mesh(g, mat); gm.receiveShadow = true; gm.castShadow = true; scene.add(gm);
+  nafudShader(mat, R.SU); const ml = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .97, normalMap: R.sandN, normalScale: new THREE.Vector2(.5, .5), envMapIntensity: .3 }); nafudShader(ml, R.SU, true);
+  const gm = new THREE.Mesh(g, mat); gm.receiveShadow = true; scene.add(gm); gm.look = lv => { gm.material = lv < 1 ? ml : mat; gm.castShadow = lv > 0; }; gm.look(Q.lv);
   /* جبال طويق البعيدة */
   const mg = new THREE.CylinderGeometry(690, 740, 1, 200, 6, true); const mp = mg.attributes.position;
   for (let i = 0; i < mp.count; i++) { const x = mp.getX(i), z = mp.getZ(i), a = Math.atan2(z, x), yv = mp.getY(i) + .5; const top = 30 + fbm(a * 9 + 2, 1, 4) * 70 + (fbm(a * 3, 4, 2) > .55 ? 18 : 0); mp.setY(i, -10 + yv * top); const k = 1 - yv * .05; mp.setX(i, x * k); mp.setZ(i, z * k); }
@@ -475,7 +476,7 @@ function buildPlot(i, pl, team) {
   const fg = new THREE.PlaneGeometry(2.4, 1.4, 12, 4); fg.translate(1.2, 0, 0);
   const flag = new THREE.Mesh(fg, teamMat('flag', team.col)); flag.position.set(-11, 6.2, 13); flag.castShadow = true; g.add(flag);
   const lab = el('div', 'nj3lab md3lab', R.labels); lab.innerHTML = '<b></b><span></span>';
-  const light = new THREE.PointLight(0xffb45a, 0, 30, 1.6); light.position.set(0, 5, 3); g.add(light);
+  const light = new THREE.PointLight(0xffb45a, 0, 30, 1.6); light.position.set(0, 5, 3); light.visible = Q.lv > 0; g.add(light);
   R.scene.add(g);
   return { i, pl, g, flag, fpos: flag.geometry.attributes.position.array.slice(), lab, light, items: new Map(), col: team.col, people: [], palms: [] };
 }
@@ -489,18 +490,17 @@ function makeBuilding(P, it) {
 
 function mount(host) {
   if (R) { if (R.host !== host) { host.appendChild(R.renderer.domElement); host.appendChild(R.labels); R.host = host; } R.paused = false; return R; }
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+  Q.gpu(); const renderer = new THREE.WebGLRenderer({ antialias: Q.lv > 0 || (window.devicePixelRatio || 1) < 1.5, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .72;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   host.appendChild(renderer.domElement);
   const labels = el('div', 'nj3l', host);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, .3, 6000);
   mats();
-  const sky = new Sky(); sky.scale.setScalar(5000); scene.add(sky);
+  const sky = new Sky(); sky.scale.setScalar(5000); sky.renderOrder = 900; /* آخر شي ينرسم، فما نحسب سما ورا الأرض */ scene.add(sky);
   const su = sky.material.uniforms; su.turbidity.value = 5; su.rayleigh.value = 1.4; su.mieCoefficient.value = .004; su.mieDirectionalG.value = .86;
   const hemi = new THREE.HemisphereLight(0xcfe3ff, 0xc89a62, .8); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xfff0d6, 3.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04;
+  const sun = new THREE.DirectionalLight(0xfff0d6, 3.2); sun.castShadow = true; sun.shadow.bias = -.0004; sun.shadow.normalBias = .04;
   scene.add(sun); scene.add(sun.target);
   scene.fog = new THREE.Fog(0xe7cfa6, 220, 640);
   R = { host, renderer, labels, scene, camera, sky, su, hemi, sun, plots: [], N: -1, state: null, dayK: 1, wantDay: 1, rainK: 0, stormK: 0, t: 0, last: performance.now(), camPos: new V3(140, 90, 160), camTgt: new V3(), focus: null, focusUntil: 0, snap: 1, people: [], camels: [], caravan: null, pops: [], fireT: 0, flash: 0 };
@@ -516,7 +516,8 @@ function mount(host) {
   const ctrl = new OrbitControls(camera, renderer.domElement); ctrl.enabled = false; ctrl.enableDamping = true; ctrl.maxPolarAngle = PI * .47; ctrl.minDistance = 6; ctrl.maxDistance = 420; R.ctrl = ctrl;
   const ro = new ResizeObserver(() => resize()); ro.observe(host); R.ro = ro; resize();
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); R.lost = true; });
-  const loop = () => { R.raf = requestAnimationFrame(loop); if (R.paused || document.hidden || R.lost) { R.last = performance.now(); return; } const now = performance.now(), dt = Math.min(.08, (now - R.last) / 1000); R.last = now; frame(dt); };
+  R.tune = tuner(renderer, sun, [1024, 1536, 2048], [.2, .08, .03], lv => { if (R.ground) R.ground.gm.look(lv); R.plots.forEach(P => { P.light.visible = lv > 0; }); }); prep(R, 'نجهّز المدينة…');
+  const loop = () => { R.raf = requestAnimationFrame(loop); if (R.paused || document.hidden || R.lost || R.hold) { R.last = performance.now(); return; } const now = performance.now(), dt = Math.min(.08, (now - R.last) / 1000); R.last = now; frame(dt); R.tune(dt); };
   loop();
   return R;
 }
@@ -724,4 +725,4 @@ function unmount() { if (!R) return; R.paused = true; madinaFrame(0, { on: false
 function snapshot(w, h) { if (!R) return ''; R.renderer.render(R.scene, R.camera); return R.renderer.domElement.toDataURL('image/webp', .9); }
 window.addEventListener('pointerdown', () => { try { audioInit(true); } catch (e) { } }, { passive: true });
 window.addEventListener('keydown', () => { try { audioInit(true); } catch (e) { } }, { passive: true });
-window.MD3D = { mount, setState, unmount, freeCam, freeOn: () => !!(R && R.free), sfx, mute: audioMute, muted: audioMuted, snapshot, _R: () => R };
+window.MD3D = { mount, setState, unmount, freeCam, freeOn: () => !!(R && R.free), sfx, mute: audioMute, muted: audioMuted, snapshot, _R: () => R, _f: frame };
