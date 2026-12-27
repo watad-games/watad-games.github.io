@@ -181,7 +181,7 @@ function news() { /* خبر عاجل: الصدارة تغيّرت، أو قرب 
 /* سيارات تمشي جنب المضمار: غمارة الفريق اللي عليه الدور ومعها بضاعته، وسيارات المتابعة */
 function carsInit() {
   if (R.cars.length || R.noCars) return; const L = R.lite ? [[19, '#e2d8c0'], [2, '#f2f2ee']] : [[19, '#e2d8c0'], [2, '#f2f2ee'], [0, '#c9b18a']];
-  try { L.forEach(([m, p], i) => { const o = makeCar(m, p); R.scene.add(o); R.cars.push({ o, s: null, d: 13.2 + (i % 2) * 1.7, v: 9, i }); }); } catch (e) { R.noCars = true; }
+  try { L.forEach(([m, p], i) => { const o = makeCar(m, p, i); R.scene.add(o); R.cars.push({ o, s: null, d: 13.2 + (i % 2) * 1.7, v: 9, i }); }); } catch (e) { R.noCars = true; }
   const P = R.cars[0]; if (P) { P.cargo = new THREE.Group(); P.o.add(P.cargo); const pole = mesh(new THREE.CylinderGeometry(.02, .025, 2.4, 6), new THREE.MeshStandardMaterial({ color: 0xf5f2ea })); pole.position.set(-2.15, 1.9, .72); P.o.add(pole); const g = new THREE.PlaneGeometry(1.3, .8, 12, 4); g.translate(.65, 0, 0); P.flag = mesh(g, waveMat({ color: 0xffffff })); P.flag.position.set(-2.15, 2.7, .72); P.flag.rotation.y = Math.PI; P.o.add(P.flag); }
   /* الجوال: ظل السيارات من بقعة الظل اللي تحتها بس */ if (R.lite) addEventListener('njmodels', () => R.cars.forEach(c => c.o.traverse(o => { o.castShadow = false; })));
 }

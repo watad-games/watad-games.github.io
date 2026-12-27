@@ -471,7 +471,7 @@ function syncCars(first) {
   T.forEach((tm, i) => {
     let c = R.cars[i]; const key = tm.model + '|' + tm.paint;
     if (!c || c.key !== key) {
-      if (c) dropR(c); const obj = makeCar(tm.model, tm.paint); R.scene.add(obj);
+      if (c) dropR(c); const obj = makeCar(tm.model, tm.paint, i); R.scene.add(obj);
       c = R.cars[i] = { obj, key, slot: i, fresh: 1, lab: el('div', 'nj3lab', R.labels), x: 0, z: 0, yaw: 0, s: 0, o: 0, v: 0, acc: 0, lat: 0, st: 0, df: tm.frac, tf: tm.frac, sink: 0, sinkT: 0, psi: 35, drop: 0, slip: 0, rock: 0, todo: [], fin: 0, bp: 0, br: 0, vp: 0, vr: 0 };
       c.lab.innerHTML = '<b></b><span></span>'; const M = MODELS[tm.model] || MODELS[0]; if (!carReady(M)) loadCar(M).then(() => { R && (R.sun.shadow.needsUpdate = true); });
     }
@@ -635,10 +635,10 @@ function garage() {
   gscene.add(new THREE.HemisphereLight(0x5a64b0, 0x3a2418, .9)); R.turn = new THREE.Group(); R.turn.position.y = .12; gscene.add(R.turn); R.gwait = el('div', 'nj3wait', R.host); R.gwait.textContent = 'نجيب السيارة…';
 }
 function garageFrame(dt) {
-  if (!R.gscene) garage(); if (R.env !== 'garage') { R.env = 'garage'; setCarEnv(R.genv, .5); } const S = R.state, g = S.garage, key = g.model + '|' + g.paint, M = MODELS[g.model] || MODELS[0], ok = carReady(M);
+  if (!R.gscene) garage(); if (R.env !== 'garage') { R.env = 'garage'; setCarEnv(R.genv, .5); } const S = R.state, g = S.garage, key = g.model + '|' + g.paint + '|' + (g.i | 0), M = MODELS[g.model] || MODELS[0], ok = carReady(M);
   R.gwait.classList.toggle('on', !ok);
   if (R.gkey !== key && ok) { /* نبقي السيارة القديمة لين تجهز الجديدة */
-    R.gkey = key; if (R.gcar) { R.turn.remove(R.gcar); dropCar(R.gcar); } R.gcar = makeCar(g.model, g.paint); R.turn.add(R.gcar);
+    R.gkey = key; if (R.gcar) { R.turn.remove(R.gcar); dropCar(R.gcar); } R.gcar = makeCar(g.model, g.paint, g.i); R.turn.add(R.gcar);
   } else if (!ok) loadCar(M);
   R.turn.rotation.y += dt * .35;
   if (R.camera.fov !== 48) { R.camera.fov = 48; R.camera.updateProjectionMatrix(); }

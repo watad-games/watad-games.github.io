@@ -179,11 +179,64 @@ function rimGeo(w) {
   const key = w.s + w.ri + (w.m || '') + Q.lv; if (RIMG[key]) return RIMG[key]; const P = wheelParts(w.s, w.ri || .64), C = { dark: [43, 45, 48, .6, .6], rim: RIMC[w.m || 'rimSil'], chrome: [223, 227, 232, 1, .12], disc: [85, 88, 92, .85, .45] };
   return RIMG[key] = mergeGeometries(Object.keys(C).map(k => { const g = P[k].clone(), n = g.attributes.position.count, c = C[k], cc = new Uint8Array(n * 4), mr = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { cc.set([c[0], c[1], c[2], 255], i * 4); mr.set([c[3] * 255, c[4] * 255, 0, 0], i * 4); } g.setAttribute('cc', new THREE.BufferAttribute(cc, 4, true)); g.setAttribute('mr', new THREE.BufferAttribute(mr, 4, true)); return g; }));
 }
+/* لوحات سعودية: لكل فريق لوحة برقمها وحروفها. مكان كل لوحة على كل سيارة مقاس من السطح
+   [س، ص، ع، ٠ طويلة أو ١ مربعة، الميل] للأمام ثم الخلف */
+const PLP = {
+  patrol: [[2.407,.74,0,0,0],[-2.191,.865,-.365,1,-.03]],
+  pajero: [[2.384,.66,0,0,0],[-2.394,.94,0,0,0]],
+  lc: [[2.392,.58,0,0,.15],[-2.33,.92,0,0,-.15]],
+  fortuner: [[2.406,.59,0,0,.03],[-2.328,1,0,0,0]],
+  hilux: [[2.545,.54,0,0,0],[-2.422,.65,0,0,-.15]],
+  fj: [[2.279,.85,0,0,0],[-2.295,.59,0,0,.15]],
+  tacoma: [[2.484,.55,0,0,.15],[-2.479,.6,0,0,-.15]],
+  gclass: [[2.407,.77,0,0,.06],[-2.093,.55,0,0,0]],
+  prado: [[2.397,.54,0,0,.15],[-2.323,.96,0,0,-.03]],
+  tahoe: [[2.393,.49,0,1,.15],[-2.336,.95,0,0,-.15]],
+  raptor: [[2.401,.56,0,0,.03],[-2.394,.56,0,0,-.15]],
+  yukon: [[2.404,.54,0,0,0],[-2.382,.535,0,0,-.15]],
+  suburban: [[2.405,.49,0,1,-.03],[-2.359,.5,0,1,-.15]],
+  sierra: [[2.405,.54,0,0,0],[-2.33,.5,0,0,-.06]],
+  silverado: [[2.402,.54,0,0,0],[-2.394,.56,0,0,-.09]],
+  defender: [[2.407,.49,0,1,0],[-2.11,.58,0,1,0]],
+  dargo: [[2.4,.53,0,0,.12],[-2.397,.61,0,0,.15]],
+  pathfinder: [[2.376,.62,0,0,0],[-2.324,.81,0,0,-.15]],
+  hiluxth: [[2.391,.55,0,0,-.15],[-2.402,.6,0,0,.15]],
+  hiluxjp: [[2.346,.54,0,0,-.15],[-2.261,.5,0,0,0]]
+};
+const PLN = [['2030', 'أ س د', 'D S A'], ['1727', 'ص ق ر', 'R G X'], ['1932', 'ن س ر', 'R S N'], ['1139', 'ب ط ل', 'L T B'], ['2034', 'س ع د', 'D E S'], ['1351', 'ن ه ر', 'R H N'], ['1448', 'ب ر ق', 'G R B'], ['1446', 'ر ع د', 'D E R']], PLT = [], PLG = {};
+function plateTex(i) {
+  i = ((i | 0) % PLN.length + PLN.length) % PLN.length; if (PLT[i]) return PLT[i];
+  const [num, al, en] = PLN[i], F = '"Readex Pro",Tahoma,Arial,sans-serif', N = num.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]).split('').join(' ');
+  const paint = (g, w, h) => {
+    g.fillStyle = '#15161a'; g.fillRect(0, 0, w, h);
+    const one = (x, y, W, H) => {
+      const sw = Math.round(Math.min(W * .15, H * .62)), m = x + (W - sw) * .54, e = x + W - sw, mid = y + H / 2, fs = Math.min(H * .43, W * .125); g.save(); g.fillStyle = '#f8f8f4'; g.beginPath(); g.roundRect(x, y, W, H, 8); g.fill(); g.clip();
+      g.strokeStyle = g.fillStyle = '#14151a'; g.lineWidth = 4; g.beginPath(); g.moveTo(m, y); g.lineTo(m, y + H); g.moveTo(e, y); g.lineTo(e, y + H); g.moveTo(x, mid); g.lineTo(e, mid); g.stroke();
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 ' + fs + 'px ' + F; const cy1 = y + H * .265, cy2 = y + H * .765, c1 = (x + m) / 2, c2 = (m + e) / 2;
+      g.direction = 'ltr'; g.fillText(N, c1, cy1, m - x - 14); g.fillText(num.split('').join(' '), c1, cy2, m - x - 14); g.fillText(en, c2, cy2, e - m - 14); g.direction = 'rtl'; g.fillText(al, c2, cy1, e - m - 14);
+      /* الشريط: نخلة، السعودية، KSA */
+      const sx = e + sw / 2, u = H / 112; g.strokeStyle = g.fillStyle = '#0d5c36'; g.lineWidth = 2.6 * u; g.beginPath(); g.moveTo(sx, y + 27 * u); g.lineTo(sx, y + 14 * u); g.stroke(); g.lineWidth = 2 * u; for (let k = 0; k < 5; k++) { const a = -Math.PI * (k + .5) / 5; g.beginPath(); g.moveTo(sx, y + 14 * u); g.quadraticCurveTo(sx + Math.cos(a) * 8 * u, y + 14 * u + Math.sin(a) * 11 * u, sx + Math.cos(a) * 13 * u, y + 17 * u + Math.sin(a) * 5 * u); g.stroke(); }
+      g.fillStyle = '#14151a'; g.direction = 'rtl'; g.font = '700 ' + 13 * u + 'px ' + F; g.fillText('السعودية', sx, y + 38 * u, sw - 6); g.direction = 'ltr'; g.font = '700 ' + 17 * u + 'px ' + F; ['K', 'S', 'A'].forEach((c, k) => g.fillText(c, sx, y + (55 + k * 17.5) * u)); g.restore();
+    };
+    one(8, 8, 496, 105); one(8, 121, 254, 120);
+  };
+  const c = cnv(512, 256, paint), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Q.lv > 1 ? 8 : 4;
+  try { document.fonts.load('700 40px "Readex Pro"', 'أ1').then(() => { paint(c.getContext('2d'), 512, 256); t.needsUpdate = true; }).catch(() => {}); } catch (e) {}
+  const m = new THREE.MeshStandardMaterial({ map: t, roughness: .5 }); env(m); return PLT[i] = m;
+}
+function plateGeo(M) {
+  if (PLG[M.id]) return PLG[M.id]; const P = PLP[M.id]; if (!P) return null;
+  return PLG[M.id] = mergeGeometries(P.map(([x, y, z, sq, k], b) => {
+    const W = sq ? .335 : .52, H = sq ? .158 : .11, g = new THREE.BoxGeometry(.02, H + .012, W + .012), uv = g.attributes.uv, R = sq ? [0, 113, 270, 249] : [0, 0, 512, 121];
+    for (let i = 0; i < uv.count; i++) { if (i < 4) uv.setXY(i, (R[0] + (R[2] - R[0]) * uv.getX(i)) / 512, 1 - (R[3] + (R[1] - R[3]) * uv.getY(i)) / 256); else uv.setXY(i, .9, .2); }
+    if (b) g.rotateY(Math.PI); return g.rotateZ(b ? k : -k).translate(x - (b ? -1 : 1) * .01, y, z);
+  }));
+}
 let CM, CX, SHADOW; const mk = (g, m) => { const o = new THREE.Mesh(g, m); return o; };
 function assemble(car, M, hex) {
   const e = CARS[M.id], ud = car.userData, body = ud.body; if (!e || !e.g || body.userData.gw) return; const G = e.g;
   if (!CM) { CM = ccMat({ envMapIntensity: 1, side: THREE.DoubleSide }); CX = ccMat({ transparent: true, depthWrite: false }, true); SHADOW = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); }
-  const near = new THREE.Group(); [['c', CM], ['p', paintMat(hex)], ['g', MAT.glass], ['t', MAT.tailR], ['m', e.mm], ['x', CX]].forEach(([k, m]) => { if (G[k]) near.add(mk(G[k], m)); }); body.add(near);
+  const near = new THREE.Group(); [['c', CM], ['p', paintMat(hex)], ['g', MAT.glass], ['t', MAT.tailR], ['m', e.mm], ['x', CX]].forEach(([k, m]) => { if (G[k]) near.add(mk(G[k], m)); }); { const pg = plateGeo(M); if (pg) { const o = mk(pg, plateTex(ud.pi)); o.name = 'plate'; near.add(o); } } body.add(near);
   ud.gwG = new THREE.Group(); car.add(ud.gwG); ud.air = { value: .035 };
   body.userData.gw = e.wh.map((w, i) => {
     const st = new THREE.Group(), sp = new THREE.Group(), gen = !!M.whl, Rw = gen ? (M.whl.r || w.R) : 1, flip = gen && w.sg < 0, rim = mk(gen ? rimGeo(M.whl) : G['w' + i + ':rim'], CM), tg = gen ? wheelParts(M.whl.s, M.whl.ri || .64).tyre : G['w' + i + ':tyre'];
@@ -197,7 +250,7 @@ function assemble(car, M, hex) {
 export function lod(car, n) { const u = car.userData; u.wantN = n; if (!u.lo || u.lodN === n) return; u.lodN = n; u.near.visible = u.gwG.visible = n; u.lo.material = n ? SHADOW : u.loM; }
 /* هوا الكفرات: من ٣٥ رطل (.035) إلى ١٥ (.16). السيارة تنزل على قد ما ينبسط الكفر */
 export function setAir(car, psi) { const u = car.userData; if (!u.air) { u.psi0 = psi; return 0; } const f = .035 + (35 - psi) / 20 * .165; u.air.value = f; return (f - .035) * (u.M.r || .4); }
-export function makeCar(mi, hex) {
+export function makeCar(mi, hex, pi) {
   baseMats();
   const M = MODELS[mi] || MODELS[0], car = new THREE.Group(), body = new THREE.Group(), W = M.W, front = M.front, rear = M.rear; car.add(body);
   /* رمل الغراز حول الكفرات */
@@ -225,7 +278,7 @@ export function makeCar(mi, hex) {
   { /* ظل التلامس تحت السيارة (من صورة الظل) */
     if (!AOT) { AOT = new THREE.TextureLoader().load('enjad-cars/ao.png'); AOT.colorSpace = THREE.SRGBColorSpace; AOM = new THREE.MeshBasicMaterial({ map: AOT, transparent: true, opacity: .8, depthWrite: false, color: 0x000000, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); }
     const ao = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.9, (front - rear) * 1.16), AOM); ao.rotation.x = -Math.PI / 2; ao.rotation.z = Math.PI / 2; ao.position.y = .04; ao.renderOrder = 3; car.add(ao); }
-  car.userData = { body, wheels: [], M, front, rear, mounds, berm, kit };
+  car.userData = { body, wheels: [], M, front, rear, mounds, berm, kit, pi: pi | 0 };
   if (carReady(M)) assemble(car, M, hex); else loadCar(M).then(() => { if (carReady(M)) assemble(car, M, hex); });
   return car;
 }
