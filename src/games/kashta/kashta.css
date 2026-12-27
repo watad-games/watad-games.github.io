@@ -56,6 +56,7 @@
 .ksres.many{grid-template-columns:1fr 1fr}.ksres.many ul{font-size:.8rem;line-height:1.55}
 .card .ksres .g,.card .kspl .g{color:#17804f}.card .ksres .b,.card .kspl .b{color:#b8371f}
 [data-theme=dark] .card .ksres .g,[data-theme=dark] .card .kspl .g{color:#7fe0ad}[data-theme=dark] .card .ksres .b,[data-theme=dark] .card .kspl .b{color:#ffb09c}
+:where(.wrap,#app) .ksfin .g{color:#17804f}:where(.wrap,#app) .ksfin .b{color:#b8371f}[data-theme=dark] .ksfin .g,.ksh .ksfin .g{color:#7fe0ad}[data-theme=dark] .ksfin .b,.ksh .ksfin .b{color:#ffb09c}
 .ksstop{text-align:center}.ksstop i{font-style:normal;font-size:2.6rem;line-height:1.2;display:block}.ksstop b{font-family:Lalezar,inherit;font-weight:400;font-size:2.2rem;line-height:1.3}.ksstop p{margin:4px auto 0;font-size:1.1rem;line-height:1.75;max-width:32em}
 .ksfin{display:grid;gap:7px;text-align:start}
 .ksfin>div{border-inline-start:5px solid var(--c);background:color-mix(in srgb,currentColor 8%,transparent);border-radius:10px;padding:6px 10px}
