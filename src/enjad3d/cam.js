@@ -10,6 +10,7 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
   /* كم يغطي الرمل أو الشجر أو سيارة ثانية بين الكاميرا والهدف */
   function hidden(px, py, pz, x, y, z, me) {
     let c = 0; for (let q = .14; q < 1; q += .12) { const X = px + (x - px) * q, Z = pz + (z - pz) * q, v = height(X, Z) + .45 - (py + (y - py) * q); if (v > 0) c += v * 2.5 + .6; const o = LN.clear(X, Z); if (o[0] < .7) c += 1.6; }
+    (R.signP || []).forEach(k => { const dx = x - px, dz = z - pz, t = cl(((k[0] - px) * dx + (k[1] - pz) * dz) / (dx * dx + dz * dz), -.1, 1.15); if (Math.hypot(px + dx * t - k[0], pz + dz * t - k[1]) < 3) c += 5; });
     R.cars.forEach((k, i) => { if (i === me) return; const dx = x - px, dz = z - pz, t = cl(((k.x - px) * dx + (k.z - pz) * dz) / (dx * dx + dz * dz), 0, 1); if (Math.hypot(px + dx * t - k.x, pz + dz * t - k.z) < 2.9) c += 2.6; }); return c;
   }
   function pickA(c, i, L, d, h, keep) {
@@ -19,7 +20,7 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
   function want() {
     const S = R.state, st = R.star(), end = S.mode === 'end' && S.win >= 0, i = end ? S.win : st >= 0 ? st : S.focus, c = R.cars[i], sc = R.drive.scene(); if (!c) return null;
     if (end && (c.fin > 0 || c.df > .97 || (c.pt && c.pt.L - c.pt.d < 80))) return { i, k: 'gate' };
-    if (sc && sc.i === i) return { i, k: sc.k === 'tow' ? 'tow' : sc.k === 'air' ? 'air' : sc.k === 'self' || sc.k === 'dig' ? 'pull' : 'spin' };
+    if (sc && sc.i === i) return { i, k: sc.k === 'tow' ? 'tow' : sc.k === 'air' ? 'air' : sc.k === 'self' && sc.a.st ? 'pack' : sc.k === 'self' || sc.k === 'dig' ? 'pull' : 'spin' };
     const go = c.pt && c.todo[0] && c.todo[0].k === 'go'; if (go || S.q || S.mode !== 'race' || st >= 0) { C.na = ''; C.nt = Math.min(C.nt, 14); } return { i, k: go ? 'chase' : C.na ? 'nat' : 'rest' };
   }
   /* والكل واقف والمقدم ما طلع سؤال: كل فترة لقطة ثابتة لدواب البر القريبة ثم نرجع للسيارة */
@@ -30,14 +31,16 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
     const q = R.life.L.fa.focus(k); if (!q) return 42; if (cut) { let B = 1e9, X = 0, Z = 0; const r = q.r * (po() ? 1.35 : 1.15), h0 = height(q.x, q.z), a0 = q.a != null ? -q.a + 1.05 : Math.atan2(R.cars[C.i].z - q.z, R.cars[C.i].x - q.x) + 3.6; for (let o = -5; o < 6; o++) { const a = a0 + o * .28, x = q.x + Math.cos(a) * r, z = q.z + Math.sin(a) * r, v = Math.abs(height(x, z) - h0) + Math.abs(o) * .03 + Math.max(0, height((x + q.x) / 2, (z + q.z) / 2) - h0) * 2; if (v < B) { B = v; X = x; Z = z; } } W.set(X, Math.max(height(X, Z) + .45, h0 + (q.up || .85)), Z); }
     LK.set(q.x, height(q.x, q.z) + (q.top || .14), q.z); return 42;
   }
+  const near = () => { const L = R.signs && R.signs.children; if (!L) return; const c = R.cars[C.i], on = c && /air|pull|spin|tow|pack/.test(C.k); L.forEach(o => { const q = o.position, d = Math.hypot(q.x - R.camera.position.x, q.z - R.camera.position.z), e = c ? Math.hypot(q.x - c.x, q.z - c.z) : 99; if (!on) o.visible = true; else if (d < 8.5 || (e < 9 && d < 16)) o.visible = false; }); };
   function enter(w, cut) {
     const c = R.cars[w.i], same = !cut && C.i === w.i, p = po(); const k0 = C.k; C.i = w.i; C.k = w.k; C.t = 0; if (k0 === 'nat') { R.tv.T.sh = null; C.nt = -22; } if (w.k === 'nat') R.tv.T.sh = { k: C.na }; const K = Q.camK() * (p ? 1.34 : 1);
     if (w.k === 'rest') { C.ta = pickA(c, w.i, [.6, -.6, .85, -.85, 1.15, -1.15, 2.3, -2.3, 1.6, -1.6, .3, -.3], 9.6 * K, 2.7, same); C.rx = c.x; C.rz = c.z; }
     if (w.k === 'chase') { const a = pickA(c, w.i, [2.72, -2.72], 9.5 * K, 3.2, same); C.side = wrap(a - c.yaw) > 0 ? 1 : -1; C.ys = c.yaw; }
-    if (w.k === 'air') C.ta = pickA(c, w.i, [.95, -.95, 1.2, -1.2, .7, -.7], 5.6 * K, 1.5, same);
-    if (w.k === 'pull') C.ta = pickA(c, w.i, p ? [.62, -.62, .85, -.85] : [1.05, -1.05, 1.3, -1.3, .8, -.8], 12 * K, 2.8, same);
+    if (w.k === 'air') C.ta = pickA(c, w.i, [-.72, -.95, -.5, -1.15, .72, .95], 7.4 * K, 2.1, same);
+    if (w.k === 'pull') C.ta = pickA(c, w.i, p ? [.62, -.62, .85, -.85, .4, -.4] : [1.05, -1.05, 1.3, -1.3, .8, -.8, .55, -.55, 1.6, -1.6], 9.6 * K, 2.6, false);
+    if (w.k === 'pack') C.ta = C.a;
     if (w.k === 'spin') C.ta = pickA(c, w.i, [2.35, -2.35, 2.6, -2.6, 2, -2], 8.6 * K, 2.1, same);
-    if (w.k === 'tow') { const f = 6; C.ax = c.x + Math.cos(c.yaw) * f; C.az = c.z - Math.sin(c.yaw) * f; const m = { x: C.ax, z: C.az, yaw: c.yaw }; C.ta = pickA(m, w.i, p ? [.5, -.5, .7, -.7] : [1.45, -1.45, 1.7, -1.7, 1.2, -1.2], (p ? 18 : 14.6) * Q.camK(), 3.6, false); C.my = c.yaw; C.mf = 0; }
+    if (w.k === 'tow') { const f = 6; C.ax = c.x + Math.cos(c.yaw) * f; C.az = c.z - Math.sin(c.yaw) * f; const m = { x: C.ax, z: C.az, yaw: c.yaw }; C.ta = pickA(m, w.i, p ? [.5, -.5, .7, -.7, .35, -.35] : [1.45, -1.45, 1.7, -1.7, 1.2, -1.2, .95, -.95], (p ? 16 : 12.4) * Q.camK(), 3.2, false); C.my = c.yaw; C.mf = 0; }
     if (cut) { C.a = C.ta == null ? c.yaw + 2.7 * C.side : C.ta; if (w.k === 'chase') C.a = c.yaw + Math.PI - .42 * C.side; C.snap = 1; C.up = 0; C.y = null; }
   }
   /* نحسب المكان: زاوية وبعد وارتفاع حول هدف */
@@ -46,10 +49,11 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
     switch (C.k) {
       case 'rest': d = 9.6 * K; h = 2.7; l = [0, 1.05, 0]; break;
       case 'chase': C.ys += wrap(c.yaw - C.ys) * ex(1.5, dt); { const P0 = po(), ld = P0 ? 1.6 : 4.2; a = C.ys + Math.PI - (P0 ? .3 : .42) * C.side; d = (9.2 + c.v * .09) * K; h = 3.3; l = [Math.cos(C.ys) * ld, 1.35, -Math.sin(C.ys) * ld]; } fov = 50; break;
-      case 'air': { const s = wrap(C.ta - c.yaw) > 0 ? 1 : -1; d = 5.6 * K; h = 1.35; l = [fx * .9 + fz * s * -.5, .62, fz * .9 - fx * s * -.5]; fov = 40; } break;
-      case 'pull': d = 12 * K; h = 2.9; l = [fx * 3.8, .9, fz * 3.8]; fov = 44; break;
+      case 'air': d = 7.4 * K; h = 2.1; l = [fx * .7, .72, fz * .7]; fov = 44; break;
+      case 'pull': d = 9.6 * K; h = 2.6; l = [fx * 2.1, .85, fz * 2.1]; fov = 46; break;
+      case 'pack': d = 10.4 * K; h = 2.9; l = [-fx * 1.6, .9, -fz * 1.6]; fov = 48; break;
       case 'spin': d = 8.6 * K; h = 2.1; l = [-fx * .6, .8, -fz * .6]; fov = 46; break;
-      case 'tow': { const sc = R.drive.scene(), H = sc && sc.by != null && sc.by >= 0 ? R.cars[sc.by] : null, bx = Math.cos(C.my), bz = -Math.sin(C.my), f = q => (q.x - C.ax) * bx + (q.z - C.az) * bz; if (sc && sc.a.x != null) { const m = H && sc.a.ph > 0 && !sc.a.out ? (f(H) + f(c)) / 2 : H && !sc.a.out ? cl(f(H) * .5 + f(c) * .5, -4, 8) : f(c) + 1; C.mf += (m - C.mf) * ex(1.1, dt); } P.set(C.ax + bx * C.mf, 0, C.az + bz * C.mf); gy = height(P.x, P.z); d = (po() ? 18 : 14.6) * Q.camK(); h = 3.6; l = [0, .9, 0]; fov = po() ? 54 : 46; } break;
+      case 'tow': { const sc = R.drive.scene(), H = sc && sc.by != null && sc.by >= 0 ? R.cars[sc.by] : null, bx = Math.cos(C.my), bz = -Math.sin(C.my), f = q => (q.x - C.ax) * bx + (q.z - C.az) * bz; if (sc && sc.a.x != null) { const m = H && sc.a.ph > 0 && !sc.a.out ? (f(H) + f(c)) / 2 : H && !sc.a.out ? cl(f(H) * .5 + f(c) * .5, -4, 8) : f(c) + 1; C.mf += (m - C.mf) * ex(1.1, dt); } P.set(C.ax + bx * C.mf, 0, C.az + bz * C.mf); gy = height(P.x, P.z); d = (po() ? 16 : 12.4) * Q.camK(); h = 3.2; l = [0, .9, 0]; fov = po() ? 54 : 46; } break;
     }
     return { P, gy, a, d, h, l, fov };
   }
@@ -86,7 +90,7 @@ export function makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView 
       let need = Math.max(0, height(W.x, W.z) + 1.5 - W.y); for (let q = .25; q < .95; q += .14) { const v = height(px + (W.x - px) * q, pz + (W.z - pz) * q) + .55 - (C.y + 1 + (W.y - C.y - 1) * q); if (v > 0) need = Math.max(need, v / q); } need = Math.min(need, 9); C.up = s ? need : C.up + (need - C.up) * ex(need > C.up ? 3.4 : 1.1, dt); W.y += C.up; const g = height(W.x, W.z) + .9; if (W.y < g) W.y = g;
       LK.set(px + C.L.x, C.y + C.L.y, pz + C.L.z); R.camPos.copy(W); R.camLook.copy(LK); C.snap = 0;
     }
-    cam.position.copy(R.camPos); cam.lookAt(R.camLook); lens();
+    cam.position.copy(R.camPos); cam.lookAt(R.camLook); lens(); near();
   }
   function lens() { const w = R.W, h = R.H, cam = R.camera; if (Math.abs(cam.fov - C.fov) > .02) { cam.fov = C.fov; cam.updateProjectionMatrix(); } if (C.k === 'gate') { if (w > 860 && w / h > 1) cam.setViewOffset(w, h, w * .08, h * .03, w, h); else if (cam.view && cam.view.enabled) cam.clearViewOffset(); } else if (sideView(w, h)) cam.setViewOffset(w, h, w * .22, 0, w, h); else cam.setViewOffset(w, h, w > 860 ? w * .08 : 0, h * (w > 860 ? .1 : .07), w, h); }
   function title(dt) {

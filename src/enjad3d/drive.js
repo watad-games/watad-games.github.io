@@ -51,7 +51,7 @@ export function makeLanes({ TP, TT, NS, TL, height, midOff, pit }) {
 
 /* ===== الحركة والمشاهد ===== */
 export function makeDrive(R, { LN, height, TL, sfx, say }) {
-  const WB = 2.8, G = { busy: null, lead: -1, batch: 0 }, wire = makeWire(R.scene, height), D = {};
+  const WB = 2.8, G = { busy: null, lead: -1, batch: 0 }, wire = makeWire(R.scene, (x, z) => { const b = G.busy, S = b ? R.crew.of(b.c).S : R.cars[R.state.focus] && R.crew.of(R.cars[R.state.focus]).S; return S ? S.h(x, z) : height(x, z); }), D = {};
   const fwd = c => [Math.cos(c.yaw), -Math.sin(c.yaw)];
   /* --- درب من نقاط: السرعة عند كل نقطة حسب اللفة والطلعة والباقي --- */
   function path(P, vm, vend) {
@@ -96,12 +96,12 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
   /* أول ما يفتح المشهد أو بعد العاصفة: كل سيارة بمكانها على طول */
   function place(c, i, tm) {
     if (tm.frac <= .0005) put(c, LN.start(i, R.cars.length)); else if (R.state.mode === 'end' && R.state.win === i) { const p = LN.pos(TL + 15, 0); put(c, { ...p, s: TL + 15, o: 0 }); } else { const q = LN.rest(i, tm.frac * TL, 0, other(i)); if (tm.stuck) { const b = bogAt(i, q, 0), p = LN.pos(b.s, b.o); put(c, { ...p, s: b.s, o: b.o }); } else put(c, q); }
-    c.df = c.tf = tm.frac; c.todo = []; c.pt = null; c.sink = c.sinkT = tm.stuck ? sinkOf(tm) : 0; psi(c, tm.stuck === 'sand' ? 35 : 15);
+    c.df = c.tf = tm.frac; c.todo = []; c.pt = null; c.sink = c.sinkT = tm.stuck ? sinkOf(tm) : 0; psi(c, tm.stuck === 'sand' ? 35 : 15); R.crew.of(c).aIn = false; R.crew.site(c, tm.stuck); R.crew.settle(c, tm.stuck || 'in');
   }
   /* بعد التنسيم وتبعيد الرمل ترتفع شوي، وكل شدّة بالواير ترفعها زيادة */
-  const sinkOf = tm => tm.stuck === 'rope' ? .19 - (tm.ex || 0) / 5 * .07 : Math.min(.56, .32 + (tm.lost || 0) * .05);
+  const sinkOf = tm => tm.stuck === 'rope' ? .12 - (tm.ex || 0) / 5 * .04 : Math.min(.24, .16 + (tm.lost || 0) * .02);
   /* وين تغرّز: قبل الموقف بشوي، برمل مو واقف مرة */
-  const bogAt = (i, T, s0) => { let B = null; for (let d = 7; d < 27; d += 2) for (const e of [0, 2, -2]) { const s = T.s - d; if (s < s0) continue; const o = T.o + e, p = LN.pos(s, o), v = LN.slope(p.x, p.z) + Math.abs(d - 12) * .15 + (LN.clear(p.x, p.z)[0] < 2.6 ? 40 : 0) + other(i, 9)(p.x, p.z); if (!B || v < B.v) B = { s, o, v }; } return B || { s: s0, o: T.o }; };
+  const bogAt = (i, T, s0) => { let B = null; for (let d = 7; d < 27; d += 2) for (const e of [0, 2, -2]) { const s = T.s - d; if (s < s0) continue; const o = T.o + e, p = LN.pos(s, o), v = LN.slope(p.x, p.z) + Math.abs(d - 12) * .15 + (LN.clear(p.x, p.z)[0] < 2.6 ? 40 : 0) + other(i, 9)(p.x, p.z) + (R.signP || []).reduce((m, k) => m + Math.max(0, 13 - Math.hypot(k[0] - p.x, k[1] - p.z)) * 1.2, 0); if (!B || v < B.v) B = { s, o, v }; } return B || { s: s0, o: T.o }; };
   function psi(c, p) { c.psi = p; c.drop = setAir(c.obj, p); }
   /* لكل حدث رقم بترتيب وقوعه، والحدث ما ينتظر إلا اللي قبله: كذا مستحيل سيارتين تنتظر بعض للأبد */
   const add = (c, a) => { a.n = G.seq = (G.seq || 0) + 1; c.todo.push(a); return a; };
@@ -114,51 +114,68 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
   const hook = (c, f) => { const u = c.obj.userData; return (f ? u.front + .1 : u.rear - .1); };
   const hookP = (c, f, o) => { const u = c.obj.userData, q = o || new THREE.Vector3(); c.obj.updateWorldMatrix(false, false); q.set(hook(c, f), .55, 0).applyMatrix4(c.obj.matrixWorld); return q; };
   const A = new THREE.Vector3(), B = new THREE.Vector3();
-  const SC = {
-    /* التنسيم: الهوا يطلع من الكفرات الأربع والسيارة تنزل شوي */
+  const CR = R.crew, SC = {
+    /* وصلهم الواير: الأول ينسّم الكفرات ويحط صاجه، والثاني يحفر قدام الكفرات وتحت السيارة، ثم السواق يركب */
     air(c, a, dt) {
-      if (a.t === 0) { a.p0 = c.psi; sfx('air'); sfx('dig'); } a.t += dt; const k = sm(.7, 3.9, a.t); if (Math.abs(c.psi - 15) > .1) psi(c, a.p0 + (15 - a.p0) * k); say({ st: ST, n: 0, psi: c.psi });
-      if (a.t > .5 && a.t < 3.8 && Math.random() < dt * 26) { const [fx, fz] = fwd(c), M = c.obj.userData.M, w = M.wx[Math.random() * 2 | 0], s = Math.random() < .5 ? 1 : -1, x = c.x + fx * w + fz * s * (M.W / 2 + .1), z = c.z + fz * w - fx * s * (M.W / 2 + .1); R.parts.emit(x, c.obj.position.y + .3, z, fz * s * 2.2, .5, -fx * s * 2.2, .5, 1, .5); }
-      return a.t > 4.6;
+      const K = CR.of(c), S = K.S; if (a.t === 0) { a.p0 = c.psi; a.on = K.on; if (!S.on) { S.place(c); S.fill = 1; } CR.play(c, 'air'); sfx('air'); } a.t += dt; const L = a.on ? 6.4 : 3.2, k = sm(1.6, L, a.t); if (Math.abs(c.psi - 15) > .1) psi(c, a.p0 + (15 - a.p0) * k); say({ st: ST, n: a.t < L * .55 ? 0 : 1, psi: k < 1 ? c.psi : null });
+      const u = a.on ? sm(3.5, 11, a.t) : sm(.5, 3, a.t); for (let w = 0; w < 4; w++) S.dig[w] = Math.max(S.dig[w], u * (w > 1 ? 1 : .8)); c.sinkT = SK + (sinkOf(ROPE) - SK) * u; c.sink += (c.sinkT - c.sink) * Math.min(1, dt * 1.4);
+      if (a.t > 3 && (K.done || a.t > 24)) { S.dig = [.8, .8, 1, 1]; [0, 1].forEach(q => { if (S.bd[q].userData.st !== 'g') S.seatBoard(q, 1); }); if (!K.on && S.sv.userData.st !== 'g') S.plant(); K.st = 'rope'; if (!K.on) CR.settle(c, 'rope'); return true; } return false;
     },
-    /* دعس على الفاضي: الكفرات تحفر وتنزل */
-    spin(c, a, dt) { if (a.t === 0) sfx('dig'); a.t += dt; c.slip = 24 * sm(0, .5, a.t) * sm(2.7, 2.1, a.t); if (c.slip > 6) spray(c, .9, 3); c.rock = Math.sin(a.t * 9) * .05 * (c.slip / 24); say({ t: 'الدعس الزايد يغرّزها أكثر' }); return a.t > 3; },
-    /* لترات ما تكفي للطلعة: شدّة خفيفة بالواير وتبعيد رمل */
-    dig(c, a, dt) { if (a.t === 0) sfx('dig'); a.t += dt; const e = sm(.6, 1.2, a.t) * sm(3.6, 3, a.t); c.slip = 5 * e; c.rock = Math.sin(a.t * 3.4) * .16 * e; if (e > .5 && Math.random() < dt * 14) spray(c, .5, 1); winch(c, .3 * (1 - e)); say({ st: ST, n: a.t < 1.4 ? 1 : 3 }); return a.t > 4.2; },
-    /* الطلعة بواير السيارة نفسها: مربوط بسبير مدفون قدام، والسيارة تسحب نفسها على الهادي */
+    /* دعس على الفاضي: الكفرات تحفر وتنزل. السواق يركب أول، ورفيقه يبعد */
+    spin(c, a, dt) {
+      const K = CR.of(c); if (a.t === 0) { a.s = 0; if (K.on && !K.men[0].inn) CR.play(c, 'back'); K.aIn = true; } a.t += dt; if (!a.s) { if (K.done || a.t > 9) { a.s = a.t; sfx('dig'); } say({ t: 'السواق يركب ويجرب يطلع' }); return false; }
+      const t = a.t - a.s; c.slip = 24 * sm(0, .5, t) * sm(2.7, 2.1, t); if (c.slip > 6) spray(c, .9, 3); c.rock = Math.sin(t * 9) * .05 * (c.slip / 24); K.S.dig = K.S.dig.map(v => Math.max(0, v - dt * .15)); say({ t: 'الدعس الزايد يغرّزها أكثر' }); return t > 3;
+    },
+    /* لترات ما تكفي للطلعة: شدّة خفيفة بالواير، ورفيقه يأشّر له من الجنب */
+    dig(c, a, dt) { const K = CR.of(c); if (a.t === 0) { K.aIn = true; K.sig = 1; CR.play(c, 'sig'); a.s = 0; } a.t += dt; if (!a.s) { if (!K.on || K.men[0].inn || a.t > 8) { a.s = a.t; sfx('dig'); } winch(c, .3); say({ st: ST, n: 2 }); return false; } const t = a.t - a.s, e = sm(.4, 1, t) * sm(3.6, 3, t); c.slip = 5 * e; c.rock = Math.sin(t * 3.4) * .16 * e; if (e > .5 && Math.random() < dt * 14) spray(c, .5, 1); winch(c, .3 * (1 - e)); say({ st: ST, n: 3 }); if (t > 3.4) K.sig = 0; return t > 4.2; },
+    /* الطلعة بواير السيارة نفسها: مربوط بسبير مدفون قدام، والسيارة تسحب نفسها على الهادي فوق الصاج. وبعدها يلمّون العدّة ويركبون */
     self(c, a, dt) {
-      if (a.t === 0) { a.x = c.x; a.z = c.z; a.s0 = c.sink; a.d = 0; a.w = winchAt(c); sfx('free'); } a.t += dt; const up = a.t > 1.6; say({ st: ST, n: up ? 3 : 2 });
-      if (up) { const vt = a.d > 8.6 ? 0 : .6 + 1.5 * sm(1.5, 6, a.d); c.acc += (cl((vt - c.v) * 2, -1.2, .9) - c.acc) * Math.min(1, dt * 5); c.v = Math.max(0, c.v + c.acc * dt); c.st *= Math.exp(-dt * 3); roll(c, c.v * dt); a.d += c.v * dt; c.slip = 3.2 * sm(4, 0, a.d); c.sink = a.s0 * (1 - sm(.4, 5, a.d)); if (a.d < 4 && Math.random() < dt * 22) spray(c, .45, 1); }
-      winch(c, up ? .02 : .5 * (1 - sm(0, 1.4, a.t)), a.w); if (a.d > 7.4) { wire.hide(); }
-      if (a.d > 8.4 && c.v < .05 || a.t > 16) { c.v = c.acc = 0; c.sink = 0; wire.hide(); sync(c); home(c); return true; } return false;
+      const K = CR.of(c), S = K.S; if (a.t === 0) { a.x = c.x; a.z = c.z; a.s0 = c.sink; a.d = 0; a.w = winchAt(c); a.go = 0; if (!S.on) CR.site(c, 'rope'); K.aIn = true; K.sig = 1; CR.play(c, 'sig'); } a.t += dt;
+      if (!a.go) { winch(c, .5, a.w); say({ st: ST, n: 2 }); if (a.t > 1.2 && (!K.on || (K.men[0].inn && (!K.men[1].g || a.t > 3))) || a.t > 9) { a.go = a.t; sfx('free'); } return false; }
+      const t = a.t - a.go, up = t > .9;
+      if (!a.st) { say({ st: ST, n: 3 }); if (up) { const vt = a.d > 8.6 ? 0 : .55 + 1.5 * sm(1.5, 6, a.d); c.acc += (cl((vt - c.v) * 2, -1.2, .9) - c.acc) * Math.min(1, dt * 5); c.v = Math.max(0, c.v + c.acc * dt); c.st *= Math.exp(-dt * 3); roll(c, c.v * dt); a.d += c.v * dt; c.slip = 3.2 * sm(4, 0, a.d); c.sink = a.s0 * (1 - sm(.4, 3.4, a.d)); S.rut = sm(.6, 4.5, a.d); if (a.d < 4 && Math.random() < dt * 22) spray(c, .45, 1); }
+        winch(c, up ? .02 : .5 * (1 - sm(0, .8, t)), a.w); if (a.d > 7.4) wire.loose(); if (a.d > 8.4 && c.v < .05 || t > 16) { c.v = c.acc = 0; c.sink = 0; sync(c); home(c); a.st = a.t; K.sig = 0; a.sp = a.w; CR.play(c, 'done', gather(c, a.w)); } return false; }
+      say({ t: 'يلمّون العدّة ويركبون' }); if (K.done || a.t - a.st > 16) { wire.hide(); S.bd.forEach(b => { b.visible = false; b.userData.st = ''; }); S.sv.visible = false; S.sv.userData.st = ''; K.st = 'in'; CR.settle(c, 'in'); return true; } return false;
     },
     /* الفزعة: سيارة ثانية تجي من ورا، تعدّي وتوقف قدام على نفس الخط، يمتد الواير وفيه رخاوة، ثم تسحب بهدوء لين الأرض المستوية */
     tow(c, a, dt) {
-      const H = R.cars[a.by]; if (!H) { c.sink = 0; return true; } const [fx, fz] = [Math.cos(a.yaw == null ? c.yaw : a.yaw), -Math.sin(a.yaw == null ? c.yaw : a.yaw)], L = (f, r) => [a.x + fx * f - fz * r, a.z + fz * f + fx * r];
+      const H = R.cars[a.by], K = CR.of(c), S = K.S; if (!H) { c.sink = 0; K.st = 'in'; CR.site(c, ''); CR.settle(c, 'in'); return true; } const [fx, fz] = [Math.cos(a.yaw == null ? c.yaw : a.yaw), -Math.sin(a.yaw == null ? c.yaw : a.yaw)], L = (f, r) => [a.x + fx * f - fz * r, a.z + fz * f + fx * r];
       if (a.t === 0) {
-        a.yaw = c.yaw; a.x = c.x; a.z = c.z; a.s0 = c.sink; a.ph = 0; a.p0 = c.psi; a.back = { x: H.x, z: H.z, yaw: H.yaw, s: H.s, o: H.o }; H.help = a; if (H.tr) H.tr.lift();
+        a.yaw = c.yaw; a.x = c.x; a.z = c.z; a.s0 = c.sink; a.ph = 0; a.p0 = c.psi; a.back = { x: H.x, z: H.z, yaw: H.yaw, s: H.s, o: H.o }; H.help = a; if (H.tr) H.tr.lift(); CR.settle(H, 'in'); if (!S.on) CR.site(c, 'sand');
         const sc = sd => { let k = 0; for (let f = -20; f < 18; f += 4) { const p = L(f, sd * 4.7); k += LN.slope(p[0], p[1]) * .1 + (LN.clear(p[0], p[1])[0] < 1.6 ? 9 : 0); R.cars.forEach(q => { if (q !== c && q !== H && Math.hypot(q.x - p[0], q.z - p[1]) < 3.4) k += 20; }); } return k; }; a.sd = sc(1) <= sc(-1) ? 1 : -1;
-        const w = new THREE.CatmullRomCurve3([[-17, 5.4], [-9, 4.8], [0, 4.6], [4.6, 3.7], [9, 1.3], [12.6, .12], [14.8, 0]].map(q => { const p = L(q[0], q[1] * a.sd); return new THREE.Vector3(p[0], 0, p[1]); })).getSpacedPoints(26).map(q => [q.x, q.z]);
-        H.x = w[0][0]; H.z = w[0][1]; H.yaw = Math.atan2(-(w[1][1] - w[0][1]), w[1][0] - w[0][0]); H.v = 6; H.acc = 0; H.st = 0; H.y = null; H.rz = null; H.pt = path(w, 7); a.gap = c.obj.userData.front - H.obj.userData.rear + 4.6; sfx('horn');
+        const w = new THREE.CatmullRomCurve3([[-17, 5.4], [-9, 4.9], [0, 4.8], [4.6, 3.9], [9, 1.3], [12.6, .12], [14.8, 0]].map(q => { const p = L(q[0], q[1] * a.sd); return new THREE.Vector3(p[0], 0, p[1]); })).getSpacedPoints(26).map(q => [q.x, q.z]);
+        H.x = w[0][0]; H.z = w[0][1]; H.yaw = Math.atan2(-(w[1][1] - w[0][1]), w[1][0] - w[0][0]); H.v = 6; H.acc = 0; H.st = 0; H.y = null; H.rz = null; H.pt = path(w, 7); a.gap = c.obj.userData.front - H.obj.userData.rear + 4.6; a.len = 10.5; for (let d = 5; d <= 10.5; d += 1) { const p = L(a.gap + 2 + d, 0), q = L(d, 0); if (LN.slope(p[0], p[1]) > 15 || LN.slope(q[0], q[1]) > 13) { a.len = Math.max(5.5, d - 1); break; } } sfx('horn'); K.aIn = true; CR.play(c, 'tow', towWait(c, a.sd));
       }
       a.t += dt; H.fz = 1;
-      /* وهي جاية ننسّم المغرّزة ونبعّد الرمل */
-      if (a.ph < 2) { const k = sm(.4, 3, a.t); if (c.psi > 15.1) { if (!a.air) { a.air = 1; sfx('air'); } psi(c, a.p0 + (15 - a.p0) * k); } }
-      if (a.ph === 0) { say({ st: ST, n: a.t < 3 ? 0 : 1, psi: a.p0 > 16 && a.t < 3.2 ? c.psi : null }); if (follow(H, dt)) { a.ph = 1; a.f = (H.x - a.x) * fx + (H.z - a.z) * fz; } }
-      else if (a.ph === 1) { /* ترجع على مهلها لين تقرب */ say({ st: ST, n: 1 }); H.f = (H.x - a.x) * fx + (H.z - a.z) * fz; const rem = H.f - a.gap, vt = -Math.min(3, Math.sqrt(Math.max(0, rem) * 2) + .15); H.acc = cl((vt - H.v) * 3, -1.6, 2); H.v += H.acc * dt; H.st = 0; H.x += fx * H.v * dt; H.z += fz * H.v * dt; H.yaw += wrap(a.yaw - H.yaw) * Math.min(1, dt * 2); const lt = -(H.x - a.x) * fz + (H.z - a.z) * fx; H.x += fz * lt * dt; H.z -= fx * lt * dt; if (rem < .08) { H.v = H.acc = 0; a.ph = 2; a.h = 0; sfx('rope'); } }
-      else if (a.ph === 2) { /* ربط الواير */ a.h += dt; say({ st: ST, n: 2 }); wire.show(hookP(H, 0, A), hookP(c, 1, B), 6.4, sm(0, 1.3, a.h)); if (a.h > 1.5) { a.ph = 3; a.d = 0; sfx('tow'); } }
+      /* وهي جاية ينسّمون المغرّزة ويبعّدون الرمل */
+      { const u = sm(1, 7, a.t); for (let w = 0; w < 4; w++) S.dig[w] = Math.max(S.dig[w], u * (w > 1 ? 1 : .7)); if (a.ph < 3) c.sink = a.s0 + (Math.min(a.s0, .12) - a.s0) * u; }
+      if (a.ph < 3) { const k = sm(.6, 4.5, a.t); if (c.psi > 15.1) { if (!a.air) { a.air = 1; sfx('air'); } psi(c, a.p0 + (15 - a.p0) * k); } }
+      if (a.ph === 0) { say({ st: ST, n: a.t < 3 ? 0 : 1, psi: a.p0 > 16 && a.t < 4.6 ? c.psi : null }); if (follow(H, dt)) { a.ph = 1; a.f = (H.x - a.x) * fx + (H.z - a.z) * fz; } }
+      else if (a.ph === 1) { /* ترجع على مهلها لين تقرب */ say({ st: ST, n: 1 }); H.f = (H.x - a.x) * fx + (H.z - a.z) * fz; const rem = H.f - a.gap, vt = -Math.min(3, Math.sqrt(Math.max(0, rem) * 2) + .15); H.acc = cl((vt - H.v) * 3, -1.6, 2); H.v += H.acc * dt; H.st = 0; H.x += fx * H.v * dt; H.z += fz * H.v * dt; H.yaw += wrap(a.yaw - H.yaw) * Math.min(1, dt * 2); const lt = -(H.x - a.x) * fz + (H.z - a.z) * fx; H.x += fz * lt * dt; H.z -= fx * lt * dt; if (rem < .08) { H.v = H.acc = 0; a.ph = 2; a.h = 0; a.hk = 0; CR.play(c, 'hook', hookUp(c, H, a)); } }
+      else if (a.ph === 2) { /* ربط الواير: واحد يربطه في الثنتين ثم يبعد على الجنب */ a.h += dt; say({ st: ST, n: 2 }); if (!K.on) a.hk = Math.min(2, a.h / .75); if (a.hk > 0) wire.show(hookP(H, 0, A), a.hk < 2 && K.on ? handP(c, B) : hookP(c, 1, B), 6.4, Math.min(1, a.hk * 2)); if (a.hk >= 2 && (K.done || a.h > 12)) { a.ph = 3; a.d = 0; K.sig = 1; if (K.on) CR.play(c, 'sig', [null, sigNow]); sfx('tow'); } }
       else if (a.ph === 3) { /* السحب: السيارة اللي قدام تمشي قدام على الهادي، والواير يشد ثم الثنتين سوا */
-        say({ st: ST, n: 3 }); const g = hookP(H, 0, A).distanceTo(hookP(c, 1, B)), taut = g >= 6.3, vt = a.d > 10.5 ? 0 : taut ? 1 + 1.9 * sm(1, 5, a.d) : 1.4;
+        say({ st: ST, n: 3 }); const g = hookP(H, 0, A).distanceTo(hookP(c, 1, B)), taut = g >= 6.3, vt = a.d > a.len ? 0 : taut ? 1 + 1.9 * sm(1, 5, a.d) : 1.4;
         H.acc += (cl((vt - H.v) * 2, -1, .9) - H.acc) * Math.min(1, dt * 5); H.v = Math.max(0, H.v + H.acc * dt); H.x += fx * H.v * dt; H.z += fz * H.v * dt; H.slip = taut ? 3 * sm(5, 0, a.d) : .4; if (taut && a.d < 5 && Math.random() < dt * 26) spray(H, .55, 1);
-        if (taut) { const v = Math.max(0, H.v + (g - 6.3) * 2.2); c.acc = (v - c.v) / Math.max(dt, .01) * .2; c.v = v; c.x += fx * v * dt; c.z += fz * v * dt; a.d += v * dt; c.sink = a.s0 * (1 - sm(.2, 5, a.d)); c.slip = 2.2 * sm(4, 0, a.d); if (a.d < 4 && Math.random() < dt * 16) spray(c, .4, 1); } else { c.v *= Math.exp(-dt * 2.4); if (a.d > 2) { c.x += fx * c.v * dt; c.z += fz * c.v * dt; } }
-        wire.show(hookP(H, 0, A), hookP(c, 1, B), taut ? g * 1.001 : 6.35, 1); if (a.d > 10.5 && H.v < .06) { H.v = c.v = H.acc = c.acc = 0; H.slip = c.slip = 0; a.ph = 4; a.h = 0; c.sink = 0; } }
-      else { a.h += dt; if (a.h < 1) wire.show(hookP(H, 0, A), hookP(c, 1, B), 6.4, 1 - sm(.2, .9, a.h)); else { wire.hide(); if (!a.out) { a.out = 1; sync(c); home(c); const p = L(50, 0); H.pt = path(Array.from({ length: 20 }, (_, k) => [H.x + (p[0] - H.x) * k / 19, H.z + (p[1] - H.z) * k / 19]), 9, 6); try { sfx('horn'); } catch (e) { } } follow(H, dt); } if (a.h > 3.1) return true; }
-      return a.t > 45;
+        if (taut) { const v = Math.max(0, H.v + (g - 6.3) * 2.2); c.acc = (v - c.v) / Math.max(dt, .01) * .2; c.v = v; c.x += fx * v * dt; c.z += fz * v * dt; a.d += v * dt; c.sink = Math.min(a.s0, .12) * (1 - sm(.2, 3.6, a.d)); S.rut = sm(.6, 4.5, a.d); c.slip = 2.2 * sm(4, 0, a.d); if (a.d < 4 && Math.random() < dt * 16) spray(c, .4, 1); } else { c.v *= Math.exp(-dt * 2.4); if (a.d > 2) { c.x += fx * c.v * dt; c.z += fz * c.v * dt; } }
+        wire.show(hookP(H, 0, A), hookP(c, 1, B), taut ? g * 1.001 : 6.35, 1); if (a.d > a.len && H.v < .06) { H.v = c.v = H.acc = c.acc = 0; H.slip = c.slip = 0; a.ph = 4; a.h = 0; c.sink = 0; K.sig = 0; a.hk = 2; sync(c); home(c); CR.play(c, 'done', unhook(c, H, a)); } }
+      else { a.h += dt; say({ t: 'يفكّون الواير ويركبون' }); if (!K.on) a.hk = 2 - Math.min(2, a.h / .6); if (a.hk > 0) wire.show(hookP(H, 0, A), hookP(c, 1, B), 6.4, 1); else { wire.hide(); if (!a.out) { a.out = 1; a.h0 = a.h; const p = L(50, 0); H.pt = path(Array.from({ length: 20 }, (_, k) => [H.x + (p[0] - H.x) * k / 19, H.z + (p[1] - H.z) * k / 19]), 9, 6); try { sfx('horn'); } catch (e) { } } follow(H, dt); }
+        if (a.out && a.h - a.h0 > 2 && (K.done || a.h > 18)) { S.sv.visible = false; S.sv.userData.st = ''; S.bd.forEach(b => { b.visible = false; b.userData.st = ''; }); K.st = 'in'; CR.settle(c, 'in'); return true; } }
+      return a.t > 75;
     },
-    /* تغرّز بالدرب: تطيح سرعتها في رمل ناعم وتحفر */
-    bog(c, a, dt) { if (a.t === 0) { a.s = sinkOf(R.state.teams[c.slot] || {}); sfx('stuck'); } a.t += dt; c.slip = 20 * sm(0, .4, a.t) * sm(2.4, 1.7, a.t); c.sinkT = a.s * sm(0, 1.8, a.t); if (c.slip > 5) spray(c, .8, 2); return a.t > 2.7; }
+    /* تغرّز بالدرب: تطيح سرعتها في رمل ناعم وتحفر، وينزلون يشوفون وش صار */
+    bog(c, a, dt) { const K = CR.of(c), tm = R.state.teams[c.slot] || {}; if (a.t === 0) { a.s = SK; sfx('stuck'); K.S.place(c); K.S.fill = 0; } a.t += dt; const q = sm(0, 1.8, a.t); c.slip = 20 * sm(0, .4, a.t) * sm(2.4, 1.7, a.t); c.sinkT = a.s * q; c.sink = Math.max(c.sink, c.sinkT * .9); K.S.fill = q; if (c.slip > 5) spray(c, .8, 2); if (a.t > 2.5 && !a.o) { a.o = 1; K.aIn = false; K.st = 'sand'; CR.play(c, 'out'); } return a.t > 2.7 && (a.t > 5.6 || !K.on); }
   };
-  const endTow = a => { const H = R.cars[a.by]; if (H && H.help === a) { H.help = null; H.fz = 0; put(H, a.back); H.slip = 0; } wire.hide(); };
+  const SK = .16, ROPE = { stuck: 'rope' };
+  /* خطوات الرجال مع الواير */
+  const CK = CR.K, handP = (c, q) => { const m = CR.of(c).men[1]; return q.set(m.x + Math.cos(m.yaw) * .4, m.y + .5, m.z - Math.sin(m.yaw) * .4); };
+  const front = (c, d, r) => () => CK.carW(c, c.obj.userData.front + d, r || 0);
+  function towWait(c, sd) { return [function* (m) { yield* CK.inn(m, 2.2); }, function* (m) { const S = m.K.S, r = -sd * (S.tw + 2.4); if (S.sv.userData.st === 'h1') yield* CK.dig(m, 3, 1, 1); yield* CK.plant(m); yield* CK.walk(m, CK.at(m.K, S.wx[1] + 1.6, r), 1.9); yield* CK.turn(m, CK.face(m.K, sd * -.6)); }]; }
+  function hookUp(c, H, a) { return [null, function* (m) { if (m.K.S.sv.userData.st === 'h1') yield* CK.plant(m); yield* CK.walk(m, () => CK.carW(H, H.obj.userData.rear - .62, -a.sd * .1), 2.7); yield* CK.turn(m, H.yaw); yield* CK.wait(m, .6, CK.SQUAT, 8); a.hk = 1; sfx('rope'); yield* CK.wait(m, .25, CK.SQUAT, 8); yield* CK.walk(m, front(c, .62, -a.sd * .1), 2.4, { hr: [.32, .62, .12], hl: [.32, .62, -.1], g: [1.1, 1.1] }); yield* CK.turn(m, c.yaw + Math.PI); yield* CK.wait(m, .7, CK.SQUAT, 8); a.hk = 2; sfx('rope'); yield* CK.walk(m, CK.at(m.K, m.K.S.wx[1] + 3.2, -a.sd * 5), 2.4); yield* CK.turn(m, CK.face(m.K, a.sd > 0 ? -PIh - .5 : PIh + .5)); }]; }
+  const PIh = Math.PI / 2; function* sigNow(m) { for (; m.K.sig;) { m.cur = R.MEN.mix(m.cur, CK.COME(m.t), .2); yield; } yield* CK.wait(m, .6, CK.STOP); }
+  function unhook(c, H, a) { return [null, function* (m) { yield* CK.walk(m, front(c, .62, -a.sd * .1), 2.5); yield* CK.turn(m, c.yaw + Math.PI); yield* CK.wait(m, .7, CK.SQUAT, 8); a.hk = 0; sfx('rope'); yield* CK.walk(m, front(c, .7, -a.sd * 2.2), 2.4); yield* CK.turn(m, c.yaw); yield* CK.wait(m, .8, CK.THANKS); yield* CK.takeSv(m); if (m.has) yield* CK.stow(m); yield* CK.inn(m, 2.4); }]; }
+  /* السواق يطلع السبير المدفون، ورفيقه ياخذ الصاج والكريك */
+  function gather(c, w) { const F = CR.SC.done[1]; return [function* (m) { yield* CK.out(m); yield* CK.walk(m, [w.x - Math.cos(c.yaw) * .55, w.z + Math.sin(c.yaw) * .55], 2.2); yield* CK.turn(m, c.yaw); yield* CK.wait(m, .8, CK.KNEEL, 8); wire.hide(); wire.tyre.visible = true; m.has = [wire.tyre]; m.hold = CK.CARRY; yield* CK.wait(m, .2, Object.assign({}, CK.STAND, CK.CARRY)); yield* CK.stow(m); yield* CK.inn(m, 2.4); }, F]; }
+  const endTow = a => { const H = R.cars[a.by]; if (G.busy) { const K = CR.of(G.busy.c); K.sig = 0; } if (H && H.help === a) { H.help = null; H.fz = 0; put(H, a.back); H.slip = 0; } wire.hide(); };
   /* الواير مع السبير المدفون قدام السيارة */
   function winchAt(c) { const [fx, fz] = fwd(c), d = c.obj.userData.front + 11.5, x = c.x + fx * d, z = c.z + fz * d; return new THREE.Vector3(x, height(x, z) + .22, z); }
   function winch(c, slack, w) { w = w || winchAt(c); hookP(c, 1, B); wire.show(w, B, w.distanceTo(B) * (1 + slack * .1), 1, w, c.yaw); }
@@ -204,10 +221,10 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
     R.cars.forEach((c, i) => {
       const tm = T[i]; if (!tm) return; c.slip = (c.slip || 0) * Math.exp(-dt * 5); c.rock = (c.rock || 0) * Math.exp(-dt * 6); if (c.help) return;
       const a = c.todo[0]; if (a && a.t == null) a.t = 0;
-      if (!a) { c.v = 0; c.acc *= Math.exp(-dt * 6); c.lat = 0; c.st *= Math.exp(-dt * .5); c.sinkT = tm.stuck ? sinkOf(tm) : 0; c.sink += (c.sinkT - c.sink) * Math.min(1, dt * 1.4); if (tm.stuck === 'rope' && (!G.busy) && R.star() === i && R.camOn(i)) winch(c, .5); return; }
+      if (!a) { const K = CR.of(c), w = tm.stuck || 'in'; if (K.st !== w && !(w === 'rope' && K.run === 'air' && !K.done)) { if (!!tm.stuck !== K.S.on || w === 'rope') { if (tm.stuck) CR.site(c, w); } K.aIn = false; CR.settle(c, w); } c.v = 0; c.acc *= Math.exp(-dt * 6); c.lat = 0; c.st *= Math.exp(-dt * .5); c.sinkT = tm.stuck ? sinkOf(tm) : 0; c.sink += (c.sinkT - c.sink) * Math.min(1, dt * 1.4); if (tm.stuck === 'rope' && (!G.busy) && R.star() === i && R.camOn(i)) winch(c, .5); return; }
       if (scene(a.k)) {
         if (G.busy && G.busy.a !== a) return; if (!G.busy) { if (!ready(c, i, a)) return; G.busy = { a, c, i, w: 0 }; }
-        if (a.t === 0) { G.busy.w += dt; if (!R.camOn(i) && G.busy.w < 2.5) return; } if (a.k !== 'tow' && a.k !== 'self') { c.sinkT = tm.stuck ? sinkOf(tm) : 0; c.sink += (c.sinkT - c.sink) * Math.min(1, dt * 1.1); }
+        if (a.t === 0) { G.busy.w += dt; if (!R.camOn(i) && G.busy.w < 2.5) return; } if (a.k !== 'tow' && a.k !== 'self' && a.k !== 'air' && a.k !== 'bog') { c.sinkT = tm.stuck ? sinkOf(tm) : 0; c.sink += (c.sinkT - c.sink) * Math.min(1, dt * 1.1); }
         if (SC[a.k](c, a, dt)) { if (a.k === 'tow') { G.ret = a; } else if (a.k !== 'air') wire.hide(); c.todo.shift(); G.busy = null; G.hold = R.t + .5; say(null); }
       } else if (a.k === 'go') { if (!a.on && !c.pt && !ready(c, i, a)) return; if (G.next === i) { G.lead = i; G.next = -1; } if (go(c, i, a, dt)) { c.todo.shift(); if (G.lead === i && !c.todo.length) { G.lead = -1; G.last = i; G.hold = R.t + (S.mode === 'end' ? 4 : 1.8); } } }
       else if (a.k === 'warp') { if (a.t === 0 && !ready(c, i, a)) return; /* العاصفة تغطي كل شي، ونلقى السيارة رجعت ورا */ if (a.t === 0 && a.st) R.stormT = Math.max(R.stormT, 6); a.t += dt; const me = a.st && !R.free && (i === S.focus || i === R.star()); if (me && a.t > .7) R.cam.storm(true); if (a.t > (a.st ? 2 : 0)) { if (me) { R.cam.storm(false); R.snap = 1; } const q = LN.rest(i, a.f * TL, 0, other(i)); if (a.f <= .0005) put(c, LN.start(i)); else put(c, q); c.df = a.f; c.sink = tm.stuck ? sinkOf(tm) : 0; c.todo.shift(); } }

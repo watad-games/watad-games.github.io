@@ -332,6 +332,9 @@ export function sfx(name) {
       burst(.04, .2, 'bandpass', 2200, 1.5); startEv('start'); break; }
     case 'stuck': /* السيارة تغوص: خبطة ثقيلة ورمل ينهال والمكينة تتعب، وبعدها الرمل يستقر حولها */
       burst(.45, .35, 'lowpass', 160, .9, 0, 70, BN); burst(1.2, .14, 'bandpass', 1800, .6, .05, 700, GR); burst(.3, .2, 'lowpass', 130, .9, 1.55, 60, BN); burst(1.6, .07, 'highpass', 2400, .6, 1.7, 1200, GR); break;
+    case 'scoop': scoop(0, .13); break;
+    case 'door': burst(.05, .16, 'bandpass', 900, 1.6); burst(.05, .10, 'bandpass', 2300, 2, .05); break;
+    case 'door2': burst(.10, .42, 'lowpass', 240, .9, 0, 90); burst(.04, .16, 'bandpass', 1300, 1.4, .01); break;
     case 'dig': scoop(0, .15); scoop(.85, .13); break;
     case 'rope': /* الحبل ينربط: طقّة الحلقة الحديد ثم يشتد */
       strike([1240, 2710, 4630], [.16, .1, .06], [1, .6, .35], .16, .05); strike([1410, 3050, 5210], [.2, .12, .07], [1, .6, .3], .15, .32); creak(.6, .8, .1, 420); break;

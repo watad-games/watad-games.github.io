@@ -11,6 +11,8 @@ import { makeLife } from './life.js';
 import { Q } from './quality.js';
 import { MAT, baseMats, MODELS, makeCar, dropCar, loadCar, carReady, carLoad, warmCars, lod, SAND, setCarEnv } from './cars.js';
 import { makeLanes, makeDrive } from './drive.js';
+import * as MEN from './men.js';
+import { makeCrew } from './crew.js';
 import { makeCam } from './cam.js';
 
 
@@ -387,6 +389,7 @@ function mount(host) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   R = { host, renderer, labels, scene, camera, sky, su, hemi, sun, lamp, world, camp, parts, dust, rain, stars, dome, clouds: cloudDome(scene), conf, flare: particles(scene, 140, 2100, 0xe8502a, .6, [110, 170, 230][Q.lv]), beam: campBeam(scene), spin: particles(scene, Math.round(420 * k9), 1500, 0xe8bd86, .2, [120, 200, 280][Q.lv]), stormT: 0, near: [], nearT: 0, pmrem, envs: {}, gscene: null, cars: [], state: null, env: '', camPos: new THREE.Vector3(300, 120, 380), camLook: new THREE.Vector3(0, 0, 0), t: 0, last: performance.now(), signGoal: 0, signs: null, gcar: null, gkey: '', moving: -1, moveUntil: 0, paused: false, W: 1, H: 1, shT: 0, act: 0 };
   const ro = new ResizeObserver(() => resize()); ro.observe(host); R.ro = ro; look();
+  R.MEN = MEN; MEN.loadMen(); R.crew = makeCrew(R, { height, sandCol, sfx });
   R.drive = makeDrive(R, { LN, height, TL, sfx, say }); R.star = R.drive.star; R.camOn = i => R.cam.on(i); R.inView = (x, z) => R.cam.inView(x, z);
   R.cam = makeCam(R, { height, LN, TL, TT, TY, NS, CTR, el, esc, sideView });
   R.tv = makeTV(R, { height, TP, TT, TY, NS, TL, sfx, ar, esc, el });
@@ -464,7 +467,7 @@ function placeCar(car, x, z, yaw, sink) {
   car.position.set(x, Math.max((hF + hB + hL + hR) / 4, height(x, z) - .14) - (sink || 0), z);
   car.rotation.set(Math.atan2(hR - hL, M.W) * .9, yaw, Math.atan2(hF - hB, hb * 2), 'YZX');
 }
-function dropR(c) { R.scene.remove(c.obj); dropCar(c.obj); if (c.tr) c.tr.drop(); c.lab.remove(); if (c.pop) c.pop.d.remove(); }
+function dropR(c) { R.crew.drop(c); R.scene.remove(c.obj); dropCar(c.obj); if (c.tr) c.tr.drop(); c.lab.remove(); if (c.pop) c.pop.d.remove(); }
 function syncCars(first) {
   const S = R.state, T = S.teams;
   while (R.cars.length > T.length) dropR(R.cars.pop());
@@ -496,7 +499,6 @@ function carBody(c, i, dt, tm) {
   const pT = Math.max(-.05, Math.min(.05, c.acc * .017)) + (c.slip > 8 ? Math.sin(R.t * 31) * .006 : 0), rT = Math.max(-.05, Math.min(.05, c.lat * .011 * (c.st > 0 ? 1 : -1))), h = Math.min(dt, .034); c.vp += (-70 * (c.bp - pT) - 9 * c.vp) * h; c.bp += c.vp * h; c.vr += (-70 * (c.br - rT) - 9 * c.vr) * h; c.br += c.vr * h; c.land = Math.max(0, (c.land || 0) - dt * 2.6);
   const w = Math.min(1, c.v / 9) * (1 - .5 * soft); u.body.rotation.z = c.bp + Math.sin(R.t * 4.1 + i * 2) * .008 * w; u.body.rotation.x = c.br + Math.sin(R.t * 3.3 + i) * .011 * w; u.body.position.y = Math.sin(R.t * 5.3 + i) * .02 * w + (c.slip > 8 ? Math.sin(R.t * 40) * .012 : 0) - Math.sin(c.land * Math.PI) * .09;
   const gw = u.body.userData.gw; if (gw) gw.forEach(q => { q.sp.rotation.z -= (c.v / q.R * (c.rev || 1) + (q.front ? c.slip * .35 : c.slip)) * dt; if (q.front) q.st.rotation.y = c.st + (c.slip > 8 ? Math.sin(R.t * 2.6) * .22 : 0); });
-  const mv = c.sink > .05; if (mv && !u.mounds.visible) { sandCol(c.x, c.z); u.berm.material.color.setRGB(_sc[0] * 1.03, _sc[1] * 1.03, _sc[2] * 1.03); } u.mounds.visible = mv; if (mv) { u.mounds.position.set(-c.rock, c.sink * .95 + (c.drop || 0), 0); u.berm.scale.set(1, Math.max(.01, c.sink / .5), 1); u.kit.visible = tm.stuck === 'rope' || !!(c.todo[0] && (c.todo[0].k === 'self' || c.todo[0].k === 'tow')); u.mounds.children.forEach(o9 => { if (o9.name === 'dig') o9.visible = c.sink > .24; }); }
 }
 const lampG = () => { const g = new THREE.ConeGeometry(4.5, 22, 20, 1, true); g.translate(0, -11, 0); g.rotateZ(Math.PI / 2); return g; };
 let _lg, _lm; function lampCone(ud) { const m = new THREE.Mesh(_lg || (_lg = lampG()), _lm || (_lm = new THREE.MeshBasicMaterial({ color: 0xfff3c2, transparent: true, opacity: .16, map: coneGrad(), blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }))); m.position.set(ud.front, .95, 0); return m; }
@@ -530,6 +532,8 @@ function frame(dt) {
     if (c.fxq) { const f = c.fxq; c.fxq = null; if (c.pop) c.pop.d.remove(); const d = el('div', 'nj3fx', R.labels); d.textContent = f.i; c.pop = { d, t: 0 };
       if (f.k === 'dune') R.dust.emit(x, c.y + 1, z, 0, 1.4, 0, 6, 16, 2.4); else if (f.k !== 'storm') R.conf[1].emit(x, c.y + 2, z, 0, 3, 0, 6, 45, 1.6); try { sfx({ storm: 'storm', dune: 'stuck', well: 'well', gold: 'gold', fuel: 'barrel' }[f.k] || 'tick'); } catch (e) { } }
   });
+  /* الرجال: الأقرب للكاميرا أول، والباقي ما ننشغل فيهم */
+  { const o = R.cars.map((c, i) => [i === fi ? -1 : Math.hypot(cp.x - c.x, cp.z - c.z), c]).sort((a, b) => a[0] - b[0]); o.forEach((q, k) => { const K = R.crew.of(q[1]); K.rank = k; K.pin = q[0] < 0; }); R.crew.step(dt); }
   cam.updateMatrixWorld();
   /* الريح: رمل يطير من قمم الكثبان القريبة، والعاصفة تغطي كل شي */
   R.world.SU.uT.value = R.t; R.nearT -= dt;

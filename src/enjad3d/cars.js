@@ -2,16 +2,11 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { fbm, sstep, cnv, sandTex } from './sand.js';
+import { cnv, sandTex } from './sand.js';
 import { Q } from './quality.js';
 import { factoryRim, factoryTyre, farRim } from './wheels.js';
 
 let _st; export function SAND() { return _st || (_st = sandTex()); }
-function digTex() {
-  const c = cnv(128, 128, (g, w, h) => { const r = g.createRadialGradient(64, 64, 4, 64, 64, 64); r.addColorStop(0, 'rgba(70,38,14,.75)'); r.addColorStop(.55, 'rgba(110,62,26,.45)'); r.addColorStop(1, 'rgba(110,62,26,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); for (let i = 0; i < 220; i++) { g.fillStyle = 'rgba(60,30,10,' + Math.random() * .3 + ')'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } });
-  return new THREE.CanvasTexture(c);
-}
-
 /* ========== المواد ========== */
 export const MAT = {};
 /* انعكاس السما للسيارات بس: الرمل ما يلمع، وحسابه له يثقّل الجهاز بدون فايدة */
@@ -222,38 +217,16 @@ export function setAir(car, psi) { const u = car.userData; if (!u.air) { u.psi0 
 export function makeCar(mi, hex, pi) {
   baseMats();
   const M = MODELS[mi] || MODELS[0], car = new THREE.Group(), body = new THREE.Group(), W = M.W, front = M.front, rear = M.rear; car.add(body);
-  /* رمل الغراز حول الكفرات */
-  const mounds = new THREE.Group(); mounds.visible = false;
-  /* الرمل المتكوّم حول السيارة الغارزة: عند الكفرات، قدّام الصدام، وكومتين وراها من التفحيط */
-  const bg = new THREE.PlaneGeometry(9.6, 5.2, Q.lv ? 56 : 40, Q.lv ? 32 : 22).rotateX(-Math.PI / 2), bp = bg.attributes.position, bu = bg.attributes.uv, gs = (a, b) => Math.exp(-(a * a + b * b));
-  for (let k = 0; k < bp.count; k++) {
-    const x = bp.getX(k) - .4, z = bp.getZ(k), n = fbm(x * 1.7 + M.W * 9, z * 1.7 + 4, 3); let y = -.3 + gs(x / 2.6, z / 1) * .2 + gs((x - front - .15) / .55, z / 1.15) * .42;
-    for (const wx of M.wx) for (const sg of [-1, 1]) y += gs((x - wx - .1) / .85, (z - sg * (W / 2 + .16)) / .5) * .56;
-    for (const sg of [-1, 1]) y += gs((x - M.wx[0] + 1.75) / .95, (z - sg * (W / 2 + .02)) / .55) * .78 - gs((x - M.wx[0] + .62) / .4, (z - sg * (W / 2 - .15)) / .3) * .34;
-    bp.setXYZ(k, x, y * (.72 + n * .62) - (y > 0 ? 0 : .06), z); bu.setXY(k, x / 1900, z / 1900);
-  }
-  { const ca = new Float32Array(bp.count * 4); for (let k = 0; k < bp.count; k++) ca.set([1, 1, 1, sstep(-.16, .1, bp.getY(k)) * sstep(2.6, 2.1, Math.abs(bp.getZ(k)))], k * 4); bg.setAttribute('color', new THREE.BufferAttribute(ca, 4)); }
-  bg.computeVertexNormals(); const berm = new THREE.Mesh(bg, BERM().clone()); berm.receiveShadow = berm.castShadow = true; mounds.add(berm);
-  /* عدّة الطلعة: صاجات رمل تحت الكفرات الخلفية وكريك مغروز جنب السيارة */
-  const kit = new THREE.Group(), pm = PLANK(); kit.visible = false;
-  [-1, 1].forEach(sg => { const p = new THREE.Mesh(new THREE.BoxGeometry(1.9, .05, .42), pm); p.position.set(M.wx[0] + 1.2, .1, sg * (W / 2 + .02)); p.rotation.z = .07; p.castShadow = true; kit.add(p); });
-  const hw2 = new THREE.MeshStandardMaterial({ color: 0x7a5230, roughness: .8 }), sv = new THREE.Group(), hd = new THREE.Mesh(new THREE.CylinderGeometry(.025, .028, 1.25, 8), hw2), gr3 = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, .24, 8).rotateX(Math.PI / 2), hw2), bl = new THREE.Mesh(new THREE.BoxGeometry(.05, .42, .3), MAT.trim);
-  hd.position.y = .85; gr3.position.y = 1.48; bl.position.y = .12; sv.add(hd, gr3, bl); sv.children.forEach(o => { o.castShadow = true; }); sv.position.set(M.wx[0] - .3, .05, W / 2 + 1.05); sv.rotation.set(.22, .4, -.16); kit.add(sv); mounds.add(kit);
-  const dm = new THREE.MeshBasicMaterial({ map: DIG(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
-  M.wx.forEach((wx, wi) => [1, -1].forEach(sg => { const dg = new THREE.Mesh(new THREE.PlaneGeometry(wi ? 1.6 : 2.6, 1.1).rotateX(-Math.PI / 2), dm); dg.position.set(wx - (wi ? 0 : .5), .02, sg * (W / 2 - .12)); dg.name = 'dig'; mounds.add(dg); }));
-  car.add(mounds);
   /* ظل ناعم تحت السيارة */
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.4).rotateX(-Math.PI / 2), SHM()); sh.position.y = .03; sh.renderOrder = 1; car.add(sh);
   { /* ظل التلامس تحت السيارة (من صورة الظل) */
     if (!AOT) { AOT = new THREE.TextureLoader().load('enjad-cars/ao.png'); AOT.colorSpace = THREE.SRGBColorSpace; AOM = new THREE.MeshBasicMaterial({ map: AOT, transparent: true, opacity: .8, depthWrite: false, color: 0x000000, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); }
     const ao = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.9, (front - rear) * 1.16), AOM); ao.rotation.x = -Math.PI / 2; ao.rotation.z = Math.PI / 2; ao.position.y = .04; ao.renderOrder = 3; car.add(ao); }
-  car.userData = { body, wheels: [], M, front, rear, mounds, berm, kit, pi: pi | 0 };
+  car.userData = { body, wheels: [], M, front, rear, pi: pi | 0 };
   const want = () => { if (car.userData.gone) return; if (carReady(M)) return assemble(car, M, hex); loadCar(M).then(() => { if (carReady(M)) want(); else setTimeout(want, 2000); }); }; want();
   return car;
 }
-export function dropCar(car) { const u = car.userData; u.gone = 1; if (u.loM) { EM.delete(u.loM); u.loM.dispose(); } u.berm.geometry.dispose(); u.berm.material.dispose(); if (u.gwG) u.gwG.traverse(o => { if (o.isMesh && o.material.userData.A) { EM.delete(o.material); o.material.dispose(); } }); }
-let AOT = null, AOM = null, _dg, _sm; const DIG = () => _dg || (_dg = digTex()), SHM = () => _sm || (_sm = new THREE.MeshBasicMaterial({ map: SHT(), transparent: true, depthWrite: false, opacity: .55 }));
-let _bm; function BERM() { return _bm || (_bm = new THREE.MeshLambertMaterial({ color: 0xd8a068, vertexColors: true, transparent: true, normalMap: SAND(), normalScale: new THREE.Vector2(.5, .5) })); }
-let _pk; function PLANK() { if (_pk) return _pk; const c = cnv(256, 64, (g, w, h) => { g.fillStyle = '#d9641c'; g.fillRect(0, 0, w, h); g.fillStyle = '#7c3208'; for (let x = 14; x < w; x += 22) for (let y = 12; y < h; y += 20) { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } g.fillStyle = 'rgba(205,140,80,.4)'; for (let k = 0; k < 70; k++) g.fillRect(Math.random() * w, Math.random() * h, 12, 3); }), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return _pk = new THREE.MeshStandardMaterial({ map: t, roughness: .7, envMapIntensity: .3 }); }
+export function dropCar(car) { const u = car.userData; u.gone = 1; if (u.loM) { EM.delete(u.loM); u.loM.dispose(); } if (u.gwG) u.gwG.traverse(o => { if (o.isMesh && o.material.userData.A) { EM.delete(o.material); o.material.dispose(); } }); }
+let AOT = null, AOM = null, _sm; const SHM = () => _sm || (_sm = new THREE.MeshBasicMaterial({ map: SHT(), transparent: true, depthWrite: false, opacity: .55 }));
 let _sht; function SHT() { if (_sht) return _sht; const c = cnv(128, 64, (g) => { const r = g.createRadialGradient(64, 32, 4, 64, 32, 62); r.addColorStop(0, 'rgba(0,0,0,.8)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.save(); g.scale(1, .5); g.fillRect(0, 0, 128, 128); g.restore(); g.fillStyle = r; g.fillRect(0, 0, 128, 64); }); return _sht = new THREE.CanvasTexture(c); }
 
