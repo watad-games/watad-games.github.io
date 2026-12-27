@@ -48,7 +48,7 @@ function ksWhy(m,j){var x=G.ks,r=x.r,f=ksOnF(m);
  if(j.indexOf("t_")===0){var d=m.d[j.slice(2)];return !d||d.s==="ate"?"ما فيه شي":d.s==="on"?"ما استوى":"";}
  if(j==="cover")return m.cov?"مغطّاة":r>=8?"وقت الختام":"";
  if(j==="gift")return m.gif?"وصلتهم":!m.srv?"قدّموا أكلكم أول":G.teams.length<2?"ما حولكم جيران":"";
- if(j==="out")return r<8?"آخر دور":m.out?"طافية":"";
+ if(j==="out")return r<8?"آخر دور":m.out?"طافية":!m.f1?"ما شبّيتوا نار":"";
  if(j==="trash")return r<8?"آخر دور":m.tr?"نظيف":"";
  return "لا";}
 function ksAdd(m,p,txt){m.sc+=p;if(p>0)m.won.push([p,txt]);else if(p<0)m.lost.push([p,txt]);return p;}
@@ -105,11 +105,11 @@ function ksCommit(){var x=G.ks,ev=x.ev[x.r],rep=[];
    else if(d.s==="on"){if(k==="mandi"||m.h>0)d.c++;else R.b.push("النار طفت و"+KSD[k].n+(k==="kabsa"?" وقفت":" وقف"));if(d.c>=KSD[k].t){d.s="done";R.g.push((k==="kabsa"?"استوت ":"استوى ")+KSD[k].n);}}}
   if(m.cof===3){if(m.h>0){m.cof=4;R.g.push("القهوة جاهزة");}else R.b.push("النار طفت والقهوة ما استوت");}
   /* النار: تهدا كل دور */
-  if(m.h>0&&!m.out){m.h--;if(!m.h)R.b.push("طفت النار");else if(m.h===2)R.g.push("اللهب صار جمر");}
+  if(m.h>0&&!m.out){m.h--;if(!m.h){if(x.r<KS_N)R.b.push("طفت النار");};else if(m.h===2)R.g.push("اللهب صار جمر");}
   if(ev==="wind"){if(ksHas(m,"ruwaq")&&m.rug)R.g.push("الرواق صد الهوا");else if(m.cov)R.g.push("غطّوا أكلهم وسلم من الرمل");else{if(m.h>0)m.h--;ksAdd(m,-4,"الهوا دخّل الرمل على الأكل");R.b.push("الهوا دخّل الرمل على الأكل −٤");}}
   if(ev==="fox"){if(!m.meat)R.g.push("اللحم في القدر، والحصني رجع فاضي");else if(ksHas(m,"cool"))R.g.push("الثلاجة حفظت اللحم من الحصني");else if(m.cov)R.g.push("غطّوا اللحم والحصني رجع فاضي");else{m.meat=0;m.lost.push([-8,"الحصني أخذ اللحم"]);m.nofox=1;R.b.push("الحصني أخذ اللحم");}}
   if(x.r===KS_N){if(ksHas(m,"bags")&&!m.tr){m.tr=1;ksAdd(m,8,"نظافة المكان");R.g.push("الأكياس جاهزة والمكان نظيف +٨");}
-   if(!m.out){ksAdd(m,-6,"النار بدون إطفاء");R.b.push("مشوا والنار ما طفّوها −٦");}if(!m.tr){ksAdd(m,-4,"الزبالة باقية في المكان");R.b.push("تركوا الزبالة وراهم −٤");}
+   if(m.f1&&!m.out){ksAdd(m,-6,"النار بدون موية");R.b.push("مشوا وما صبّوا موية على النار −٦");}if(!m.tr){ksAdd(m,-4,"الزبالة باقية في المكان");R.b.push("تركوا الزبالة وراهم −٤");}
    for(k in m.d)if(m.d[k].s==="on"||m.d[k].s==="done"||m.d[k].s==="burnt")R.b.push(KSD[k].n+(m.d[k].s==="on"?ksF(k," ما لحق يستوي"," ما لحقت تستوي"):ksF(k," بقى وما قدّموه"," بقت وما قدّموها")));}
  });
  x.rep=rep;x.hit=ev==="guest"?"":ev||"";x.seq++;x.st="res";x.fo=-1;fxSet(rep.some(function(r){return r.b.length;})?"":"conf",900);}
