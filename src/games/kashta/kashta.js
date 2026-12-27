@@ -43,8 +43,8 @@ function ksWhy(m,j){var x=G.ks,r=x.r,f=ksOnF(m);
  if(j==="pound")return m.cof<1?"احمسوا البن أول":m.cof>1?"مدقوق":"";
  if(j==="dal")return m.cof<2?"دقّوا البن أول":m.cof>2?"الدلة على النار":m.h<1?"تحتاج نار":"";
  if(j==="pour")return m.cof<3?"القهوة ما جهزت":m.cof===3?"القهوة تستوي الحين":m.cof>4?"صبّيتوها":m.h<1&&!m.out?"بردت، شبّوا النار":"";
- if(j==="kabsa"||j==="mandi"){if(m.main)return m.main===j?"بدأتوا فيها":"عندكم "+KSD[m.main].n;if(j==="mandi"&&!m.meat)return "الحصني أخذ اللحم";if(j==="mandi")return ksEmb(m)?r>5?"ما يمدي عليه":"":m.h<1?"تحتاج جمر":"النار لهب، يبي لها دور وتصير جمر";if(f)return "النار مشغولة بـ"+KSD[f].n;return m.h<1?"تحتاج نار":r>6?"ما يمدي عليها":"";}
- if(j==="qurs"||j==="shawi"){if(m.d[j])return "سوّيتوه";if(j==="shawi"&&!m.meat)return "الحصني أخذ اللحم";if(f)return "النار مشغولة بـ"+KSD[f].n;return ksEmb(m)?r>7?"ما يمدي عليه":"":m.h<1?"يحتاج جمر":"النار لهب، يبي لها دور وتصير جمر";}
+ if(j==="kabsa"||j==="mandi"){if(m.main)return m.main===j?"بدأتوا فيها":"عندكم "+KSD[m.main].n;if(j==="mandi"&&!m.meat)return "الحصني أخذ اللحم";if(j==="mandi")return ksEmb(m)?r>5?"ما يمدي عليه":"":m.h<1?"تحتاج جمر":"النار لهب، يبي لها دور وتصير جمر";if(f)return "النار مشغولة ب"+KSD[f].n;return m.h<1?"تحتاج نار":r>6?"ما يمدي عليها":"";}
+ if(j==="qurs"||j==="shawi"){if(m.d[j])return "سوّيتوه";if(j==="shawi"&&!m.meat)return "الحصني أخذ اللحم";if(f)return "النار مشغولة ب"+KSD[f].n;return ksEmb(m)?r>7?"ما يمدي عليه":"":m.h<1?"يحتاج جمر":"النار لهب، يبي لها دور وتصير جمر";}
  if(j.indexOf("t_")===0){var d=m.d[j.slice(2)];return !d||d.s==="ate"?"ما فيه شي":d.s==="on"?"ما استوى":"";}
  if(j==="cover")return m.cov?"مغطّاة":r>=8?"وقت الختام":"";
  if(j==="gift")return m.gif?"وصلتهم":!m.srv?"قدّموا أكلكم أول":G.teams.length<2?"ما حولكم جيران":"";
