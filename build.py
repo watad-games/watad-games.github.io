@@ -109,15 +109,74 @@ def qimages():
     return m, d.get('credits', {}), cards, need
 
 
+MIT = ('Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. '
+       'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.')
+LICU = {'GFDL': 'https://www.gnu.org/licenses/fdl-1.3.html', 'GFDL 1.2': 'https://www.gnu.org/licenses/old-licenses/fdl-1.2.html', 'FAL': 'https://artlibre.org/licence/lal/en/',
+        'OGL v1.0': 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/', 'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/',
+        'Unsplash License': 'https://unsplash.com/license', 'Pixabay Content License': 'https://pixabay.com/service/license-summary/'}
+# بطاقات من تصميم الموقع ونص المصحف والتفسير والرسمات الصغيرة: لها سطر واحد فوق، ما تحتاج سطر لكل ملف
+OWNLIC = ('تصميم الموقع', 'نص القرآن الكريم', 'نص منشور للانتفاع', 'MIT', '-')
+
+
+def licn(x):
+    return 'CC ' + x if x.startswith('BY') else {'PD': 'ملكية عامة', 'Public domain': 'ملكية عامة'}.get(x, x)
+
+
+def licurl(x):
+    m = re.match(r'CC (BY(?:-NC)?(?:-SA)?) (\d\.\d)(?: (\w+))?$', x)
+    return 'https://creativecommons.org/licenses/%s/%s/%s' % (m[1].lower(), m[2], m[3] + '/' if m[3] else '') if m else LICU.get(x)
+
+
+def alink(u, t):
+    return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(u), html.escape(t)) if u else html.escape(t)
+
+
+def credits_text(online):
+    """الخطوط ونص المصحف: تنكتب في صفحة المصادر، ولحالها في الملف اللي بدون نت لأنه ما فيه صور ولا سيارات"""
+    c = json.loads(rd(os.path.join(SRC, 'credits.json')))
+    return ('<h3>نص القرآن الكريم</h3><p>Tanzil Quran Text, Copyright (C) 2007-2026 Tanzil Project, %s: %s. رواية حفص بالرسم العثماني%s.</p>'
+            '<h3>الخطوط</h3><p>كلها برخصة %s.</p><ul>%s</ul>') % (
+        alink('https://creativecommons.org/licenses/by/3.0/', 'CC BY 3.0'), alink('https://tanzil.net', 'tanzil.net'),
+        '، ويوصل للموقع من AlQuran Cloud و Quran.com' if online else '',
+        alink('https://openfontlicense.org', 'SIL Open Font License 1.1'),
+        ''.join('<li dir="ltr">%s: %s</li>' % (alink(f['u'], f['n']), html.escape(f['c'])) for f in c['fonts'] if online or not f.get('on')))
+
+
 def credits_page(title, cr, used):
-    rows = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (
-        html.escape(c.get('t', f)), html.escape(c.get('by', '')), html.escape(c.get('lic', '')))
-        for f, c in sorted(cr.items()) if f in used)
-    return ('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            '<title>مصادر الصور - %s</title><style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;padding:16px;line-height:1.6}'
-            'table{border-collapse:collapse;width:100%%;font-size:.9rem}td{border-bottom:1px solid #333;padding:6px;vertical-align:top}</style></head><body>'
-            '<h1>مصادر الصور</h1><p>صور الأسئلة مأخوذة من ويكيميديا كومنز وفليكر وأنسبلاش وبيكساباي بتراخيص تسمح باستخدامها، وبعضها معدّل (قص وتصغير). الأعلام من مكتبة flag-icons (ترخيص MIT). بطاقات الآيات من نص مصحف مجمع الملك فهد لطباعة المصحف الشريف (رواية حفص) بخط أميري قرآن، وبطاقات التفسير من التفسير الميسر. الرسمات الصغيرة من Fluent Emoji (ترخيص MIT)، وحدود الخرائط من Natural Earth (ملكية عامة)، وخط البطاقات «عارف رقعة» (ترخيص OFL).</p>'
-            '<table><tr><td><b>الملف</b></td><td><b>المصوّر</b></td><td><b>الترخيص</b></td></tr>%s</table></body></html>') % (html.escape(title), rows)
+    """كل الحقوق في صفحة وحدة، توصل لها كلمة «المصادر» الصغيرة آخر الصفحة الأولى. رخص الصور والسيارات تشترط بقاء الأسماء هنا"""
+    c = json.loads(rd(os.path.join(SRC, 'credits.json')))
+    names = re.findall(r'[\[{,]\{?n:"([^"]+)",d:"', re.search(r'var NJMODELS=\[(.*?)\];', rd(os.path.join(SRC, 'app.js')), re.S)[1])
+    miss = [n for n in names if n not in [x['n'] for x in c['cars']]]
+    assert names and not miss, ('سيارة بدون سطر في src/credits.json', miss)
+    lics = set(x['lic'] for x in c['cars'] if x.get('lic'))
+    cars = ''
+    for x in c['cars']:
+        if x['n'] in names:
+            cars += '<tr><td>%s</td>%s</tr>' % (html.escape(x['n']), '<td dir="auto">%s</td><td dir="auto">%s</td><td>%s</td>' % (
+                alink(x['u'], x['t']), html.escape(x['by']), html.escape(x['lic'])) if x.get('by') else '<td colspan="3">ملف مجاني من الإنترنت، واسم مصممه غير مسجّل عندنا</td>')
+    rows = ''
+    for f, x in sorted(cr.items()):
+        if f in used and x.get('lic') not in OWNLIC:
+            lics.add(licn(x['lic']))
+            rows += '<tr><td dir="auto">%s</td><td dir="auto">%s</td><td>%s</td></tr>' % (
+                html.escape(x.get('t', f).replace('_', ' ')), html.escape(x.get('by', '').strip() or 'غير مذكور في المصدر'), html.escape(licn(x['lic'])))
+    texts = ' · '.join(alink(licurl(x), x) for x in sorted(lics) if licurl(x))
+    return ('<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
+            '<title>المصادر - %s</title><style>:root{color-scheme:light}body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f7f0e2;color:#2c2a3a;margin:0 auto;padding:20px 16px 60px;max-width:900px;line-height:1.7}'
+            'h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.15rem;margin:34px 0 6px}h3{font-size:1rem;margin:22px 0 2px}p{margin:4px 0 10px}a{color:#24457f}ul{margin:0;padding:0;list-style:none}'
+            'table{border-collapse:collapse;width:100%%;font-size:.9rem}th,td{border-bottom:1px solid #dccfb4;padding:7px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}.c td:first-child{overflow-wrap:normal}th{font-size:.82rem;color:#6a5f4a}'
+            '.mit{font-size:.72rem;color:#5b5444;line-height:1.5}</style></head><body>'
+            '<p><a href="../">رجوع إلى %s</a></p><h1>المصادر</h1><p>شكر لكل من شارك عمله. هنا أسماء أصحاب الصور والمجسمات والخطوط المستخدمة في الألعاب.</p>'
+            '<h2>سيارات إنجاد</h2><p>المجسمات معدّلة: مخففة، وتغيّرت ألوانها وبعض قطعها. نسختنا المعدلة من رابتر بنفس رخصتها.</p>'
+            '<table class="c"><tr><th>السيارة</th><th>المجسم</th><th>المصمم</th><th>الرخصة</th></tr>%s</table>'
+            '%s<h2>الأعلام والرسمات والخرائط والبرامج</h2><ul>%s<li>حدود الخرائط: Natural Earth (ملكية عامة)</li><li>اللعب الجماعي: Firebase JS SDK, Copyright Google LLC, %s</li></ul>'
+            '<p>بطاقات التفسير من التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف). بقية البطاقات المرسومة وصور الألعاب والأقسام من تصميم الموقع.</p>'
+            '<h2>صور الأسئلة</h2><p>من ويكيميديا كومنز وفليكر وأنسبلاش وبيكساباي. الصور معدّلة بالقص والتصغير، والمعدّل من الصور اللي رخصتها فيها SA بنفس رخصتها.</p>'
+            '<table><tr><th>الصورة</th><th>صاحبها</th><th>الرخصة</th></tr>%s</table>'
+            '<h2>نصوص الرخص</h2><p dir="ltr">%s</p><p class="mit" dir="ltr">MIT License. %s</p></body></html>\n') % (
+        html.escape(title), html.escape(title), cars, credits_text(True).replace('<h3>', '<h2>').replace('</h3>', '</h2>'),
+        ''.join('<li>%s، <span dir="ltr">%s</span> (MIT)</li>' % (alink(x['u'], x['n']), html.escape(x['c'])) for x in c['mit']),
+        alink('https://www.apache.org/licenses/LICENSE-2.0', 'Apache License 2.0'), rows, texts, html.escape(MIT, quote=False))
 
 
 def questions(br):
@@ -256,6 +315,8 @@ def build():
         assets['qcard.woff2'] = fh(os.path.join(SRC, 'fonts', QCFONT))
     for f in sorted(qfiles):
         assets['qimg/' + f] = fh(os.path.join(SRC, 'qimg', f))
+    cpage = credits_page(br['title'], qcred, qfiles)
+    assets['qimg/credits.html'] = hashlib.sha1(cpage.encode()).hexdigest()[:10]  # تتخزن مع الصور عشان «المصادر» تفتح بدون نت
     carsd = os.path.join(SRC, 'enjad3d', 'cars')
     if os.path.isdir(carsd):
         for f in sorted(os.listdir(carsd)):
@@ -271,7 +332,7 @@ def build():
     for name, online in (('index.html', True), ('offline.html', False)):
         covmap = {k: ('covers/%s.webp?v=%s' % (k, assets['covers/%s.webp' % k]) if online else 'data:image/webp;base64,' + b64(os.path.join(covd, k + '.webp'))) for k in covids}
         catmap = {chr(int(k[1:], 16)): ('catimg/%s.webp' % k if online else 'data:image/webp;base64,' + b64(os.path.join(catd, k + '.webp'))) for k in catids}
-        body = ('var OFFA=%s;\nvar COVT=%s;\n' % (js(offa), js(covt)) if online else '') + pube + 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var BR=%s;\n' % js(BR) + ('' if online else 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + app.replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
+        body = ('var OFFA=%s;\nvar COVT=%s;\n' % (js(offa), js(covt)) if online else '') + pube + 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var BR=%s;\n' % js(BR) + ('' if online else 'var SRCT=%s;\n' % js(credits_text(False)) + 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + app.replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
         meta = ''
         if online:
             meta = (rd(head_extra) if os.path.exists(head_extra) else '') + \
@@ -311,14 +372,12 @@ def build():
         with open(os.path.join(OUT, 'qcards.js'), 'w', encoding='utf-8') as f:
             f.write(qcjs)
         shutil.copy(os.path.join(SRC, 'fonts', QCFONT), os.path.join(OUT, 'qcard.woff2'))
-    if qimg:
-        qd = os.path.join(OUT, 'qimg')
-        os.makedirs(qd, exist_ok=True)
-        used = qfiles
-        for f in used:
-            shutil.copy(os.path.join(SRC, 'qimg', f), os.path.join(qd, f))
-        with open(os.path.join(qd, 'credits.html'), 'w', encoding='utf-8') as fh:
-            fh.write(credits_page(br['title'], qcred, used))
+    qd = os.path.join(OUT, 'qimg')
+    os.makedirs(qd, exist_ok=True)
+    for f in qfiles:
+        shutil.copy(os.path.join(SRC, 'qimg', f), os.path.join(qd, f))
+    with open(os.path.join(qd, 'credits.html'), 'w', encoding='utf-8') as f:
+        f.write(cpage)
     if catids:
         os.makedirs(os.path.join(OUT, 'catimg'), exist_ok=True)
         for k in catids:
