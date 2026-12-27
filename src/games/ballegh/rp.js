@@ -15,7 +15,7 @@ function rpErr(m){m=String(m).slice(0,160);if(RPERR[RPERR.length-1]!==m)RPERR.pu
 function rpSave(){var w=RP.filter(function(x){return !x.s;}),d=RP.filter(function(x){return x.s;}).slice(-40);RP=d.concat(w.slice(-150)).sort(function(a,b){return a.t-b.t;});try{localStorage.setItem(RPK,JSON.stringify(RP));}catch(e){}}
 /* الزر: للمقدم وجوال التحكم. شاشة العرض وجوالات الطلاب ما يطلع فيها */
 function rpGame(){var v=G.v;if(!G.teams.length||/^(setup|home|win|lobby)$/.test(v))return "";return gameOfView()||(gv()===v||/^(tbk|ko|q)$/.test(v)?G.game:"")||GXV[v]||"";}
-function rpBtn(c){return L.mode==="player"||L.tv||!rpGame()?'':'<button class="'+(c||"sm")+' rpb" data-a="rpo" title="شفت خطأ؟ اكتبه هنا عشان يتصلّح"><i>🚩</i> بلّغ عن خطأ</button>';}
+function rpBtn(c){return L.mode==="player"||L.tv||!rpGame()?'':'<button class="'+(c||"sm")+' rpb" data-a="rpo" title="شفت خطأ؟ اكتبه هنا عشان نصلحه"><i>🚩</i> بلّغ عن خطأ</button>';}
 /* أي شاشة لعبة ما فيها الزر ينحط في شريطها العلوي (ومنها الألعاب ثلاثية الأبعاد) */
 function rpPut(h){if(h.indexOf('data-a="rpo"')>=0)return h;var b,i;
  if((i=h.indexOf('<div class="njh-top">'))>=0){b=rpBtn("njb ghost");var s=h.indexOf('<div class="sp"></div>',i);return !b||s<0?h:h.slice(0,s+22)+b+h.slice(s+22);}
@@ -27,12 +27,12 @@ function rpQid(x){var i=x&&x.id&&x.id.charAt(0)==="b"?+x.id.slice(1):-1;return i
 function vRep(){var f=L.rp,x=f.i>=0?RV[f.i]:null,g=f.g,ls=f.fix?[]:rpQs();
  var h='<div class="ov rpov" data-a="rpx"><div class="sheet rps" data-stop="1" role="dialog" aria-label="بلّغ عن خطأ"><div class="top"><h2>🚩 بلّغ عن خطأ</h2><div class="sp"></div><button class="sm" data-a="rpx">✕ إغلاق</button></div>';
  h+='<p class="rpl">شفت شي غلط؟ اكتبه هنا، ويوصل لصاحب الموقع عشان يصلّحه. اللعبة تكمل عادي.</p>';
- h+='<div class="rpc"><small>ينحفظ مع البلاغ لحاله:</small><div>🎮 <b>'+esc(gname(g)||g)+'</b></div>';
+ h+='<div class="rpc"><small>يُحفظ مع البلاغ لحاله:</small><div>🎮 <b>'+esc(gname(g)||g)+'</b></div>';
  if(f.pick){h+='<div class="rpq">'+ls.map(function(i){return '<button class="'+(i===f.i?'on':'')+'" data-a="rpq" data-v="'+i+'">'+esc(RV[i].q.slice(0,110))+'</button>';}).join('')+'<button class="'+(f.i<0?'on':'')+'" data-a="rpq" data-v="-1">الخطأ مو في سؤال</button></div>';}
  else h+='<div class="rpqs"><span>❓ '+(x?esc(x.q.slice(0,160)):'بدون سؤال')+'</span>'+(ls.length?'<button class="sm" data-a="rppick">غيّره</button>':'')+'</div>';
  h+='</div><h3>وش الخطأ؟</h3><div class="rpr">'+RPR.filter(function(r){return !r[2]||x;}).map(function(r){return '<button class="'+(f.r===r[0]?'on':'')+'" aria-pressed="'+(f.r===r[0])+'" data-a="rpr" data-k="'+r[0]+'">'+r[1]+'</button>';}).join('')+'</div>';
  h+='<textarea data-rpn="1" rows="3" maxlength="400" aria-label="ملاحظتك" placeholder="وش صار بالضبط؟ مثلاً: الجواب الصحيح كذا، أو ضغطت الزر وما صار شي">'+esc(f.n||"")+'</textarea><p class="rpw">⚠️ لا تكتب أسماء الطلاب.</p>'+(f.e?'<p class="rpe" role="alert">'+esc(f.e)+'</p>':'');
- return h+'<button class="g rpgo" data-a="rpgo">أرسل البلاغ</button><p class="muted rpo">'+(navigator.onLine===false?'📴 ما فيه نت الحين: ينحفظ في هذا الجهاز ويوصل أول ما يرجع النت.':'ولو ما فيه نت ينحفظ في الجهاز ويوصل بعدين.')+'</p></div></div>';}
+ return h+'<button class="g rpgo" data-a="rpgo">أرسل البلاغ</button><p class="muted rpo">'+(navigator.onLine===false?'📴 ما فيه نت الحين: يُحفظ في هذا الجهاز ويوصل أول ما يرجع النت.':'ولو ما فيه نت يُحفظ في الجهاز ويوصل بعدين.')+'</p></div></div>';}
 /* احتياط: لو انكتب اسم لاعب من أسماء الجلسة ينشال قبل الحفظ */
 function rpClean(s){var ns=[];if(G.indiv)G.teams.forEach(function(t){ns.push(t.n);});G.teams.forEach(function(t){(t.mem||[]).forEach(function(m){if(typeof m==="string")ns.push(m);});});
  try{if(ROOM)ROOM.peers().forEach(function(p){ns.push(pname(p));});}catch(e){}try{ns=ns.concat((G.sa&&G.sa.names)||[]);}catch(e){}if(L.pname)ns.push(L.pname);
@@ -53,7 +53,7 @@ function rpAct(a,el){
   if(!f.r&&!n){f.e="اختر وش الخطأ أو اكتبه، بعدها أرسل.";render();return "local";}
   var t=Date.now(),rec={id:rpId(t),t:t,g:f.g,gn:gname(f.g)||f.g,r:f.r||"o",n:rpClean(n).slice(0,400),dv:rpDev(),st:rpStage(),b:BR.built||"",s:0};
   if(x){rec.q=String(x.q).slice(0,240);rec.a=String(x.a).slice(0,140);var qi=rpQid(x);if(qi)rec.qi=qi;}if(RPERR.length)rec.er=RPERR.slice();if(navigator.onLine===false)rec.of=1;
-  RP.push(rec);rpSave();L.rp=null;L.rp0=null;render();toast(rec.of||!rpCan()?"✓ انحفظ في الجهاز، ويوصل أول ما يرجع النت":"✓ انحفظ البلاغ، شكرًا لك");rpFlush();return "local";}
+  RP.push(rec);rpSave();L.rp=null;L.rp0=null;render();toast(rec.of||!rpCan()?"✓ حُفظ في الجهاز، ويوصل أول ما يرجع النت":"✓ حُفظ البلاغ، شكرًا لك");rpFlush();return "local";}
  if(a==="rpshare"){var tx=rpText(RP.slice().reverse().map(function(r){return Object.assign({sn:BR.name},r);}));rpCopy(tx,true);return "local";}
  return "local";}
 /* ---------- الإرسال ---------- */
@@ -70,7 +70,7 @@ function rpWhen(t){var d=new Date(t);return d.toLocaleDateString("ar-SA-u-ca-gre
 function vRepMine(){if(!RP.length)return '';var w=rpWait().length;
  return '<div class="card rpmine"><div class="top"><h2>🚩 بلاغات هذا الجهاز ('+ar(RP.length)+')</h2><div class="sp"></div><button class="sm" data-a="rpshare">📤 أرسلها في الواتس</button></div><p class="muted">'+(w?'⏳ '+ar(w)+' تنتظر النت عشان توصل.':'✓ كلها وصلت لصاحب الموقع.')+'</p>'+RP.slice().reverse().slice(0,20).map(function(r){return '<div class="rprow"><b>'+esc(r.gn)+' · '+esc(rpWhy(r.r))+'</b>'+(r.q?'<div>❓ '+esc(r.q)+'</div>':'')+(r.n?'<div>💬 '+esc(r.n)+'</div>':'')+'<small class="muted">'+esc(rpWhen(r.t))+' · '+(r.s?'وصل ✓':'ينتظر النت ⏳')+'</small></div>';}).join('')+'</div>';}
 function rpText(l){return "🚩 بلاغات الأخطاء ("+l.length+")\n\n"+l.map(function(r,i){return (i+1)+". "+(r.sn?r.sn+" · ":"")+r.gn+" · "+rpWhy(r.r)+(r.c>1?" ×"+r.c:"")+(r.q?"\nالسؤال: "+r.q+(r.qi?" ["+r.qi+"]":"")+"\nالجواب المكتوب: "+r.a:"")+(r.n?"\nالملاحظة: "+r.n:"")+"\n"+rpWhen(r.t)+(r.dv?" · "+r.dv:"")+(r.er?"\nسجل: "+r.er.join(" | "):"");}).join("\n\n");}
-function rpCopy(tx,sh){try{if(sh&&navigator.share)navigator.share({text:tx}).catch(function(){});else navigator.clipboard.writeText(tx).then(function(){toast("✓ انسخت، الصقها وين تبي");},function(){});}catch(_){}}
+function rpCopy(tx,sh){try{if(sh&&navigator.share)navigator.share({text:tx}).catch(function(){});else navigator.clipboard.writeText(tx).then(function(){toast("✓ نُسخت، الصقها وين تبي");},function(){});}catch(_){}}
 /* ---------- قائمة صاحب الموقع: كل المواقع في قائمة وحدة ---------- */
 function rpSites(){return [{id:BR.rep||BR.id,n:BR.name,u:BR.fb}].concat(BR.repMore||[]);}
 function rpRange(s,p){var q=function(x){return encodeURIComponent(JSON.stringify(x));},k=p+"%2F"+s.id+"%2F";
@@ -97,7 +97,7 @@ function rpDevAct(a,el,v){
  if(a==="dv_rpf"){L.rpl.f=el.dataset.k;render();return "local";}
  if(a==="dv_rpcopy"){rpCopy(rpText(L.rpl.list.filter(function(r){return r.x===(L.rpl.f==="x");}).map(function(r){return Object.assign({},r,{t:r.at||r.t,n:r.ns.join(" / ")});})));return "local";}
  if(a==="dv_rpdone"){var r=L.rpl.list[v];if(!r)return "local";var to=!r.x;r.x=to;render();
-  Promise.all(r.ids.map(function(id){return rpPutDb("repx%2F"+r.si.id+"%2F"+id,to?"1":"0",r.si.u);})).then(function(){toast(to?"✓ انتقل لقائمة «انحلّت»":"✓ رجع للباقية");},function(){r.x=!to;render();toast("ما انحفظ، تأكد من النت");});return "local";}
+  Promise.all(r.ids.map(function(id){return rpPutDb("repx%2F"+r.si.id+"%2F"+id,to?"1":"0",r.si.u);})).then(function(){toast(to?"✓ انتقل لقائمة «انحلّت»":"✓ رجع للباقية");},function(){r.x=!to;render();toast("لم يُحفظ، تأكد من النت");});return "local";}
  return false;}
 /* رابط القائمة المباشر */
 function rpHash(){if(!/^#balaghat\b/.test(location.hash))return;L.dev=true;L.dTab="fl";L.devErr="";}

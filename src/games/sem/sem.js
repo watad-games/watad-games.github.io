@@ -114,7 +114,7 @@ function vSM(){var x=G.sm;
  return h+'<div style="height:80px"></div>';}
 function tmActive1(){return smTick()?tmHtml():'';}
 function vSMset(){var x=G.sm,pass=smMode()==="pass",n=G.teams.length,h=topbar()+'<h1>🍯 السم المدسوس</h1>';
- h+='<p class="muted">يطلع سؤال أو معلومة ناقصتها كلمة. كل أسرة تدس جواب مزيّف يقنع الباقين (السم)، وبعدها تنخلط الأجوبة وكل أسرة تدوّر الجواب الصحيح (العسل).</p>';
+ h+='<p class="muted">يطلع سؤال أو معلومة ناقصتها كلمة. كل أسرة تدس جواب مزيّف يقنع الباقين (السم)، وبعدها تُخلط الأجوبة وكل أسرة تدوّر الجواب الصحيح (العسل).</p>';
  h+='<div class="card smrule"><div><span>🍯</span><b>+'+ar(x.pk)+'</b>إذا اخترتوا الجواب الصحيح</div><div><span>🧪</span><b>+'+ar(x.pb)+'</b>عن كل أسرة صدّقت جوابكم</div></div>';
  h+='<div class="card"><div class="modes"><button class="'+(pass?'':'on')+'" data-a="smmode" data-k="phones"><span>📱</span><b>كل أسرة بجوالها</b><small>يحتاج نت</small></button><button class="'+(pass?'on':'')+'" data-a="smmode" data-k="pass"><span>🤲</span><b>مرّر الجوال</b><small>جهاز واحد، وبدون نت</small></button></div></div>';
  h+='<div class="card"><div class="smqs">'+SMQS.map(function(q){return '<button class="'+((x.qs||"mix")===q[0]?'on':'')+'" data-a="smqs" data-k="'+q[0]+'"><span>'+q[1]+'</span><b>'+q[2]+'</b><small>'+ar(smCount(q[0]))+' '+(q[0]==="fact"?'معلومة':'سؤال')+'</small></button>';}).join('')+'</div></div>';
@@ -130,7 +130,7 @@ function smWriteBtns(miss,pass){var n=G.teams.length,h='';
  return h;}
 /* مراجعة المقدم: يشيل جواب ما يناسب قبل ما يطلع للكل */
 function smOv(F){if(L.tv)return '';
- if(L.smE!=null&&G.teams[L.smE]){var t=L.smE;return '<div class="ov" data-a="smex"><div class="sheet" data-stop="1"><h2>🧪 جواب '+esc(tname(t))+'</h2><p class="muted">اكتبوه بدون ما يشوفكم أحد. الحروف تطلع نقاط عشان ما تنقرى.</p><input type="password" autocomplete="off" data-keep="1" data-smin="1" maxlength="32" class="smin" '+smNumIn()+'placeholder="'+smPh()+'">'+smMsg()+'<button class="g" style="width:100%;padding:14px;margin-bottom:8px" data-a="smset" data-t="'+t+'">دسّ الجواب ✓</button><button style="width:100%" data-a="smex">إلغاء</button></div></div>';}
+ if(L.smE!=null&&G.teams[L.smE]){var t=L.smE;return '<div class="ov" data-a="smex"><div class="sheet" data-stop="1"><h2>🧪 جواب '+esc(tname(t))+'</h2><p class="muted">اكتبوه بدون ما يشوفكم أحد. الحروف تطلع نقاط عشان ما تُقرأ.</p><input type="password" autocomplete="off" data-keep="1" data-smin="1" maxlength="32" class="smin" '+smNumIn()+'placeholder="'+smPh()+'">'+smMsg()+'<button class="g" style="width:100%;padding:14px;margin-bottom:8px" data-a="smset" data-t="'+t+'">دسّ الجواب ✓</button><button style="width:100%" data-a="smex">إلغاء</button></div></div>';}
  if(!L.smR)return '';
  return '<div class="ov" data-a="smrx"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">🕵️ للمقدم بس</h2><div class="sp"></div><button class="sm" data-a="smrx">إغلاق</button></div><p class="muted">لفّ الشاشة عن الأسر. إذا فيه جواب ما يناسب شيله، والأسرة تكتب غيره.</p>'+(Object.keys(F).map(function(t){return '<div class="smrow ok" style="--c:'+COL[t%8]+'">'+emb(+t)+'<b><bdi>'+esc(tname(+t))+'</bdi><small>'+esc(F[t].w)+'</small></b><button class="sm" data-a="smrej" data-t="'+t+'">🗑️ شيله</button></div>';}).join('')||'<p class="muted">ما فيه أجوبة للحين.</p>')+'</div></div>';}
 function smNumIn(){return smQ()[6]!=null?'inputmode="numeric" ':'';}
