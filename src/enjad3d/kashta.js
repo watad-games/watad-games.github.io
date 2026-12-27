@@ -74,7 +74,7 @@ function puffs(scene, N, add) {
 export const RUG = [-.2, -1], FIRE = [.15, 1.25], PIT = [-2.45, 1.7];
 let GLG = null, GLT = null; function glowTex() { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, 'rgba(255,140,60,.9)'); g.addColorStop(.35, 'rgba(220,90,30,.38)'); g.addColorStop(1, 'rgba(120,40,10,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 function makeCamp(i, n, col) {
-  const o = new THREE.Group(), two = n > 4, gap = two ? 4.9 : 7.9, x = (i - (n - 1) / 2) * gap, z = two ? (i % 2 ? 7.6 : -2.2) : Math.abs(i - (n - 1) / 2) * 1.1; o.position.set(x, hgt(x, z), z); o.rotation.y = -x * .006; R.scene.add(o);
+  const o = new THREE.Group(), two = n > 4, gap = two ? 4.9 : 7.9, x = (i - (n - 1) / 2) * gap, z = two ? (i % 2 ? 9 : -2.4) : Math.abs(i - (n - 1) / 2) * 1.1; o.position.set(x, hgt(x, z), z); o.rotation.y = -x * .006; R.scene.add(o);
   const sm = new THREE.Group(); o.add(sm); const c = { i, o, sm, x, z, col, it: {}, gy: (px, pz) => hgt(x + px, z + pz) - o.position.y }, A = (k, m, px, pz, ry, py) => { m.position.set(px, (py || 0) + c.gy(px, pz), pz); m.rotation.y = ry || 0; (/^(jar|naj|mih|tray|jug)$/.test(k) ? sm : o).add(m); m.userData.s = 1; c.it[k] = m; return m; }, B = P.bake;
   A('ruwaq', B(P.ruwaq([[-3, -.6], [-2.5, -2], [-.6, -2.75], [1.4, -2.7], [3, -1.9]], 1.45)), 0, 0);
   const rg = A('rug', P.rug(3.7, 2.3), RUG[0], RUG[1], .02, .018); const cu = new THREE.Group(); [[-1.35, -1.82, 0], [-.5, -1.98, 1], [.4, -1.98, 0], [1.22, -1.86, 1]].forEach(([a, b, k]) => { const q = P.cushion(.78, k); q.position.set(a, .19, b); q.rotation.set(-.22, a * .16, 0); cu.add(q); }); [[-.93, -1.5, 0], [.86, -1.5, 1]].forEach(([a, b, k]) => { const q = P.markaa(k); q.position.set(a, .165, b); q.rotation.y = (a > 0 ? -1 : 1) * .12; cu.add(q); }); A('cush', B(cu), 0, 0);
@@ -86,7 +86,7 @@ function makeCamp(i, n, col) {
   { const g = c.glow = new THREE.Mesh(GLG || (GLG = new THREE.PlaneGeometry(7, 7).rotateX(-Math.PI / 2)), new THREE.MeshBasicMaterial({ map: GLT || (GLT = glowTex()), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, fog: false })); g.position.set(FIRE[0], c.gy(...FIRE) + .06, FIRE[1]); g.visible = false; g.renderOrder = 2; o.add(g); }
   const p = c.p = makePerson(col); o.add(p); p.position.set(-.95, c.gy(-.95, 1.2), 1.25); p.rotation.y = 1.45; return c;
 }
-function dropCamp(c) { c.glow.material.dispose(); R.scene.remove(c.o); dropCar(c.it.car); }
+function dropCamp(c) { if (c.lab) c.lab.remove(); c.glow.material.dispose(); R.scene.remove(c.o); dropCar(c.it.car); }
 
 /* ========== المحرك ========== */
 function setCamps(n, cols) { const k = n + cols.join(); if (R.ck === k) return; R.ck = k; R.camps.forEach(dropCamp); R.camps = []; for (let i = 0; i < n; i++) R.camps.push(makeCamp(i, n, cols[i])); R.play.fresh(); }
@@ -99,7 +99,7 @@ function mount(host) {
   scene.fog = new THREE.FogExp2(0xffffff, .003); R.sky = buildSky(scene); R.skyO = scene.children[scene.children.length - 1]; R.sun = new THREE.DirectionalLight(0xffffff, 3); R.sun.castShadow = true; Object.assign(R.sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 140 }); R.sun.shadow.bias = -.0005; R.sun.shadow.normalBias = .025; scene.add(R.sun, R.sun.target); R.hem = new THREE.HemisphereLight(0xffffff, 0x886644, 1); scene.add(R.hem);
   R.fl = [0, 1].map(() => { const l = new THREE.PointLight(0xff8a3c, 0, 15, 1.6); scene.add(l); return l; }); buildGround(scene); R.smoke = puffs(scene, [180, 320, 460][Q.lv]); R.spark = puffs(scene, [90, 160, 240][Q.lv], true); setTod(1); R.ek = -1; envAt(1);
   R.play = makePlay(R, { hgt, setTod, envAt, el, sfx }); R.ro = new ResizeObserver(resize); R.ro.observe(host); resize();
-  R.tune = tuner(renderer, R.sun, [1024, 1536, 2048], [.12, .05, 0], lv => { R.gnd(lv); R.play.level(lv); }); document.addEventListener('pointerdown', () => { if (R && !R.paused) try { audioInit(); } catch (x) { } });
+  R.tune = tuner(renderer, R.sun, [1024, 1536, 2048], R.ev = [.25, .08, .03], lv => { R.gnd(lv); R.play.level(lv); }); document.addEventListener('pointerdown', () => { if (R && !R.paused) try { audioInit(); } catch (x) { } });
   prep(R, 'نجهّز العزبة…', 'linear-gradient(#3b2a4a,#c77b4a)'); const me = R, loop = () => { if (R !== me) return; me.raf = requestAnimationFrame(loop); if (me.paused || document.hidden || me.hold) { me.last = performance.now(); return; } const now = performance.now(), dt = Math.min(.1, (now - me.last) / 1000); me.last = now; frame(dt); me.tune(dt); }; loop(); return R;
 }
 function resize() { if (!R) return; const w = R.host.clientWidth || innerWidth, h = R.host.clientHeight || innerHeight; R.renderer.setSize(w, h, false); R.renderer.domElement.style.width = R.renderer.domElement.style.height = '100%'; R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); const k = h * R.renderer.getPixelRatio() / (2 * Math.tan(R.camera.fov * Math.PI / 360)); R.smoke.m.uniforms.k.value = R.spark.m.uniforms.k.value = k; R.freeT = 0; }
