@@ -27,10 +27,29 @@
    return SUB.importKey("raw",b.slice(0,32),"AES-GCM",false,["encrypt","decrypt"]).then(function(aes){return {aes:aes,tid:hex(b.slice(32,48))};});});}
  var ZIP=!!(window.CompressionStream&&window.DecompressionStream&&window.Response&&window.Blob);
  function zpipe(u8,T){return new Response(new Blob([u8]).stream().pipeThrough(new T("gzip"))).arrayBuffer().then(function(b){return new Uint8Array(b);});}
+ /* الآيفون القديم (قبل ١٦.٤) ما يعرف يفك الضغط لحاله، فكان يعلّق على «بانتظار المقدم». نفكه هنا بنفسنا */
+ function gunzip(u){var i=10,f=u[3];if(f&4)i+=2+(u[i]|u[i+1]<<8);if(f&8){while(u[i++]);}if(f&16){while(u[i++]);}if(f&2)i+=2;
+  var n=u.length,out=new Uint8Array((u[n-4]|u[n-3]<<8|u[n-2]<<16|u[n-1]<<24)>>>0),o=0,bb=0,bn=0;
+  function bits(k){while(bn<k){bb|=u[i++]<<bn;bn+=8;}var v=bb&((1<<k)-1);bb>>>=k;bn-=k;return v;}
+  function tree(ls){var c=new Uint16Array(16),of=new Uint16Array(16),s=new Uint16Array(ls.length),k;for(k=0;k<ls.length;k++)c[ls[k]]++;c[0]=0;for(k=1;k<16;k++)of[k]=of[k-1]+c[k-1];for(k=0;k<ls.length;k++)if(ls[k])s[of[ls[k]]++]=k;return {c:c,s:s};}
+  function sym(t){var code=0,first=0,ix=0;for(var l=1;l<16;l++){code|=bits(1);var c=t.c[l];if(code-c<first)return t.s[ix+(code-first)];ix+=c;first=(first+c)<<1;code<<=1;}throw new Error("gz");}
+  var LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LX=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+   DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],DX=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],OR=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15],last,ty,k,x;
+  do{last=bits(1);ty=bits(2);
+   if(ty===0){bb=0;bn=0;var ln=u[i]|u[i+1]<<8;i+=4;out.set(u.subarray(i,i+ln),o);o+=ln;i+=ln;continue;}
+   var lt,dt,ls=[];
+   if(ty===1){for(k=0;k<288;k++)ls.push(k<144?8:k<256?9:k<280?7:8);lt=tree(ls);dt=tree(new Array(30).fill(5));}
+   else if(ty===2){var hl=bits(5)+257,hd=bits(5)+1,hc=bits(4)+4,cl=new Array(19).fill(0);for(k=0;k<hc;k++)cl[OR[k]]=bits(3);var ct=tree(cl);
+    while(ls.length<hl+hd){x=sym(ct);if(x<16)ls.push(x);else{var pv=x===16?ls[ls.length-1]:0,rp=x===16?3+bits(2):x===17?3+bits(3):11+bits(7);while(rp--)ls.push(pv);}}
+    lt=tree(ls.slice(0,hl));dt=tree(ls.slice(hl));}
+   else throw new Error("gz");
+   while((x=sym(lt))!==256){if(x<256)out[o++]=x;else{x-=257;var len=LB[x]+bits(LX[x]),d=sym(dt),di=DB[d]+bits(DX[d]);while(len--){out[o]=out[o-di];o++;}}}
+  }while(!last);
+  return out;}
  function seal(aes,txt){var z=!!FB&&ZIP,raw=enc.encode(txt);return (z?zpipe(raw,CompressionStream):Promise.resolve(raw)).then(function(pl){var iv=crypto.getRandomValues(new Uint8Array(12));
    return SUB.encrypt({name:"AES-GCM",iv:iv},aes,pl).then(function(ct){ct=new Uint8Array(ct);var o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);return (z?"E2":"E1")+b64u(o);});});}
  function unseal(aes,txt){var t=txt.slice(0,2);if(t!=="E1"&&t!=="E2")return Promise.reject("plain");var b=ub64(txt.slice(2));
-  return SUB.decrypt({name:"AES-GCM",iv:b.slice(0,12)},aes,b.slice(12)).then(function(p){p=new Uint8Array(p);if(t==="E1")return dec.decode(p);if(!ZIP)return Promise.reject("nozip");return zpipe(p,DecompressionStream).then(function(u){return dec.decode(u);});});}
+  return SUB.decrypt({name:"AES-GCM",iv:b.slice(0,12)},aes,b.slice(12)).then(function(p){p=new Uint8Array(p);if(t==="E1")return dec.decode(p);if(!ZIP)return dec.decode(gunzip(p));return zpipe(p,DecompressionStream).then(function(u){return dec.decode(u);});});}
  var ECDSA={name:"ECDSA",namedCurve:"P-256"},SIGN={name:"ECDSA",hash:"SHA-256"};
  function pubRawOf(priv){return SUB.exportKey("jwk",priv).then(function(j){var x=ub64(j.x),y=ub64(j.y),r=new Uint8Array(65);r[0]=4;r.set(x,1);r.set(y,33);return r;});}
  /* غرفة جديدة آمنة: يرجع نص الرابط بعد # (متاحة حتى من الجلسة التجريبية عشان «تحكم من الجوال») */
@@ -127,7 +146,9 @@
    if(tf.slice(-1)==="#"){var pre=fbKey(tf.slice(0,-1)),q=db.ref("t").orderByKey().startAt(pre).endAt(pre+"\uf8ff");
     var on=function(s){fbIn(fbDec(s.key),s.val());};q.on("child_added",on);q.on("child_changed",on);q.on("child_removed",function(s){fbIn(fbDec(s.key),null);});}
    else db.ref("t/"+fbKey(tf)).on("value",function(s){fbIn(tf,s.val());});}).catch(function(){});}
+ var OWNT=null;
  function fbIn(topic,v){
+  if(v&&typeof v.t==="number"&&topic===BASE+"pres/"+CID)OWNT=v.t-FBS.off;
   if(v==null||typeof v.d!=="string"||!v.d){if(SEC&&hostTopic(topic))return;return deliver(topic,"",0,{st:null,del:true});}
   var st=typeof v.t==="number"?v.t:null,old=st!==null&&(Date.now()+FBS.off)-st>3000;
   incoming(topic,v.d,old?1:0,{st:st===null?null:st-FBS.off});}
@@ -144,7 +165,11 @@
   var body=hostTopic(topic)?(PRIV?SUB.sign(SIGN,PRIV,enc.encode(w)).then(function(s){return JSON.stringify({b:w,s:b64u(new Uint8Array(s))});}):Promise.reject({code:"invalid_argument"})):Promise.resolve(w);
   return body.then(function(b){return seal(aes,b);}).then(function(c){return send(topic,c,retain);});}
  window.WSHIM.reconnect=function(){if(FB){try{if(FBS.db)FBS.db.goOnline();else fbReady().catch(function(){});}catch(e){}}CONNS.forEach(function(c){c.kick();});};
- var HIDAT=0;document.addEventListener("visibilitychange",function(){if(document.hidden){HIDAT=Date.now();return;}if(HIDAT&&Date.now()-HIDAT>8000)CONNS.forEach(function(c){c.force();});else window.WSHIM.reconnect();});
+ /* رجع من قفل الشاشة: أحياناً يبان متصل والخط ميّت، فيبقى على سؤال قديم. نسأل الغرفة، وإذا ما ردّت خلال ثانيتين ونص نتصل من جديد */
+ function fbProbe(){if(!FB||!FBS.db||!FBS.conn||FBS.pb)return;var done=false;FBS.pb=1;function end(){done=true;FBS.pb=0;}
+  try{FBS.db.ref("t/"+fbKey(BASE+"pb/"+CID)).get().then(end,end);}catch(e){end();return;}
+  setTimeout(function(){if(done)return;FBS.pb=0;try{FBS.db.goOffline();FBS.db.goOnline();}catch(e){}},2500);}
+ var HIDAT=0;document.addEventListener("visibilitychange",function(){if(document.hidden){HIDAT=Date.now();return;}if(HIDAT&&Date.now()-HIDAT>8000){CONNS.forEach(function(c){c.force();});fbProbe();}else window.WSHIM.reconnect();});
  window.addEventListener("online",function(){window.WSHIM.reconnect();});
  window.addEventListener("pageshow",function(e){if(e.persisted)window.WSHIM.reconnect();});
 /* --- ساعة المقدم: كل جهاز يحسب فرق ساعته عن ساعة جهاز المقدم، عشان لو ساعة جوال أو لابتوب متقدمة أو متأخرة
@@ -206,6 +231,8 @@
  setInterval(function(){if(FB)return;beat();var n=Date.now(),ch=false;Object.keys(peers).forEach(function(k){if(n-peers[k].seen>14000){delete peers[k];ch=true;}});if(ch)emitPeers();},4000);
  var room={peers:allPeers,onPeers:function(f){peerL.push(f);setTimeout(emitPeers,0);return function(){};},
   presence:function(patch){Object.keys(patch).forEach(function(k){if(patch[k]===null)delete ME.presence[k];else ME.presence[k]=patch[k];});ME.presence=JSON.parse(JSON.stringify(ME.presence));ME.updatedAt=Date.now();emitPeers();return READY.then(function(){return pub(BASE+"pres/"+CID,{p:ME.presence},false);});},
+  /* وقت وصول آخر حركة من هذا الجهاز بساعة الغرفة، عشان ترتيب الجرس يكون واحد عند الكل */
+  sentAt:function(){return FB?OWNT:null;},
   connected:function(){return FB?FBS.conn:CONNS.some(function(c){return c.alive;});}};
  window.WSHIM.xpub=function(path,val,retain){return READY.then(function(){return pub(BASE+"x/"+path,val,!!retain);});};
  window.WSHIM.xsub=function(filt,cb){READY.then(function(){var pre=BASE+"x/";sub(pre+filt,function(topic,v){cb(topic.slice(pre.length),v);});});};
