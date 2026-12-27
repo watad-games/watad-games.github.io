@@ -12,7 +12,7 @@ function ksFresh(){return {on:false,st:"set",r:0,qs:"mix",rk:"",q:null,op:[],ci:
 function ksReset(){var o=G.ks||{},f=ksFresh();if(o.qs)f.qs=o.qs;G.ks=f;L.ksp=null;}
 function ksOn(){var x=G.ks;return !!(x&&x.on&&x.tm&&x.tm.length===G.teams.length);}
 function ksKey(){return "k"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
-function ksTm(){return {x:[],h:0,w:3,rug:0,cof:0,d:{},main:"",meat:1,srv:0,gst:0,gif:0,cov:0,out:0,tr:0,sc:0,lost:[],won:[]};}
+function ksTm(){return {x:[],h:0,w:3,rug:0,cof:0,d:{},main:"",meat:1,srv:0,gst:0,gif:0,cov:0,out:0,tr:0,sc:0,rt:0,lost:[],won:[]};}
 function ksAll(){return G.teams.map(function(_,t){return t;});}
 /* الكبسة مؤنثة وباقي الأكل مذكر */
 function ksF(k,a,b){return k==="kabsa"?b:a;}
@@ -93,7 +93,7 @@ function ksStart(){var o=G.ks||{},x=ksFresh();x.qs=o.qs||"mix";x.on=true;x.st="p
 function ksPacked(){var x=G.ks;x.tm.forEach(function(m,t){var p=ksPack(t),r=shuf(KSX.map(function(e){return e[0];}));while(p.length<3){var k=r.pop();if(p.indexOf(k)<0)p.push(k);}m.x=p;m.w=p.indexOf("wood")>=0?6:3;});x.r=1;ksDraw();}
 function ksRev(){var x=G.ks;ksAll().forEach(function(t){x.ok[t]=ksRight(t);});x.st="rev";}
 function ksJob(){var x=G.ks,s=x.tm.map(function(m){return m.sc;}),mn=Math.min.apply(null,s),mx=Math.max.apply(null,s),lo=ksAll().filter(function(t){return s[t]===mn;}),any=0;
- ksAll().forEach(function(t){if(x.ok[t]){any=1;addPts(t,1);}});if(x.q&&x.q.b!==undefined)qsAdd(x.q.b,!!any);
+ ksAll().forEach(function(t){if(x.ok[t]){any=1;x.tm[t].rt++;addPts(t,1);}});if(x.q&&x.q.b!==undefined)qsAdd(x.q.b,!!any);
  x.fz=x.r>=4&&mx-mn>=6&&lo.length<=Math.max(1,Math.floor(G.teams.length/3))?lo:[];x.man={};x.rk=ksKey();x.st="job";x.fo=-1;x.tm.forEach(function(m){m.cov=0;});}
 function ksCommit(){var x=G.ks,ev=x.ev[x.r],rep=[];
  var S=ksAll().map(function(t){return ksSim(t,true);});
@@ -109,7 +109,7 @@ function ksCommit(){var x=G.ks,ev=x.ev[x.r],rep=[];
   if(ev==="wind"){if(ksHas(m,"ruwaq")&&m.rug)R.g.push("الرواق صد الهوا");else if(m.cov)R.g.push("غطّوا أكلهم وسلم من الرمل");else{if(m.h>0)m.h--;ksAdd(m,-4,"الهوا دخّل الرمل على الأكل");R.b.push("الهوا دخّل الرمل على الأكل −٤");}}
   if(ev==="fox"){if(!m.meat)R.g.push("اللحم في القدر، والحصني رجع فاضي");else if(ksHas(m,"cool"))R.g.push("الثلاجة حفظت اللحم من الحصني");else if(m.cov)R.g.push("غطّوا اللحم والحصني رجع فاضي");else{m.meat=0;m.lost.push([-8,"الحصني أخذ اللحم"]);m.nofox=1;R.b.push("الحصني أخذ اللحم");}}
   if(x.r===KS_N){if(ksHas(m,"bags")&&!m.tr){m.tr=1;ksAdd(m,8,"نظافة المكان");R.g.push("الأكياس جاهزة والمكان نظيف +٨");}
-   if(!m.out){ksAdd(m,-6,"مشيتوا والنار ما طفّيتوها");R.b.push("مشوا والنار ما طفّوها −٦");}if(!m.tr){ksAdd(m,-4,"تركتوا الزبالة وراكم");R.b.push("تركوا الزبالة وراهم −٤");}
+   if(!m.out){ksAdd(m,-6,"النار بدون إطفاء");R.b.push("مشوا والنار ما طفّوها −٦");}if(!m.tr){ksAdd(m,-4,"الزبالة باقية في المكان");R.b.push("تركوا الزبالة وراهم −٤");}
    for(k in m.d)if(m.d[k].s==="on"||m.d[k].s==="done"||m.d[k].s==="burnt")R.b.push(KSD[k].n+(m.d[k].s==="on"?ksF(k," ما لحق يستوي"," ما لحقت تستوي"):ksF(k," بقى وما قدّموه"," بقت وما قدّموها")));}
  });
  x.rep=rep;x.hit=ev==="guest"?"":ev||"";x.seq++;x.st="res";x.fo=-1;fxSet(rep.some(function(r){return r.b.length;})?"":"conf",900);}
@@ -125,11 +125,14 @@ function ksNext(){var x=G.ks;x.hit="";x.rep=x.rep||[];if(x.r>=KS_N){ksFinish();r
  if(x.r===6&&!x.gu){ksGuest();return;}
  x.r++;ksDraw();}
 function ksFinish(){var x=G.ks,b=-1e9;x.tm.forEach(function(m){b=Math.max(b,m.sc);});x.wins=ksAll().filter(function(t){return x.tm[t].sc===b;});x.wins.forEach(function(t){addPts(t,5);});settle(x.tm.map(function(m){return m.sc;}),"kashta");x.st="end";x.hit="";x.fo=x.wins[0];fxSet("conf");momentAdd(x.wins.map(tname).join(" و")+TV(" كشتته أكمل كشتة"," كشتتها أكمل كشتة"),"🏕️");}
-/* وش نقصهم: يطلع في الختام */
-function ksMiss(t){var m=G.ks.tm[t],o=[],L1=m.lost.filter(function(l){return l[0]<0;}).sort(function(a,b){return a[0]-b[0];}).map(function(l){return l[1];});
- if(!m.main)o.push("ما طبختوا كبسة ولا مندي");else if(m.d[m.main].s!=="ate")o.push(KSD[m.main].n+(m.d[m.main].s==="on"?ksF(m.main," ما لحق يستوي"," ما لحقت تستوي"):ksF(m.main," ما قدّمتوه"," ما قدّمتوها")));
- if(m.cof<5)o.push(m.cof<3?"القهوة ما كملت":"القهوة ما صبّيتوها");if(!m.rug)o.push("ما فرشتوا الجلسة");if(!m.d.qurs&&!m.d.shawi)o.push("كان يمديكم على قرص جمر أو شوي");
- L1.forEach(function(s){if(o.indexOf(s)<0)o.push(s);});return o.slice(0,3);}
+/* وش نقصهم: يطلع في الختام مع نقاطه، عشان اللي ما فاز يعرف ليش */
+function ksMiss(t){var m=G.ks.tm[t],o=[],d=m.main&&m.d[m.main],add=function(p,s){if(!o.some(function(e){return e[1]===s;}))o.push([p,s]);};
+ m.lost.forEach(function(l){if(l[0]<0)add(-l[0],l[1]);});
+ if(!m.main)add(30,"كبسة أو مندي");else if(d.s!=="ate")add(KSD[m.main].p,KSD[m.main].n+(d.s==="on"?ksF(m.main," ما لحق يستوي"," ما لحقت تستوي"):" بدون تقديم"));
+ if(m.cof<5)add(m.cof<3?20:12,m.cof<3?"القهوة ما كملت":"صب القهوة");if(!m.rug)add(8,"فرش الجلسة");
+ ["shawi","qurs"].forEach(function(k){if(!m.d[k])add(KSD[k].p,KSD[k].n);else if(m.d[k].s!=="ate")add(KSD[k].p,KSD[k].n+" بدون تقديم");});
+ if(m.main==="kabsa"&&d.s==="ate")add(10,"المندي بدل الكبسة");if(!m.gif&&G.teams.length>1)add(4,"ذوقة الجيران");if(!ksHas(m,"lamp"))add(5,"فانوس للضيف");
+ return o.sort(function(a,b){return b[0]-a[0];}).slice(0,3).map(function(e){return e[1]+" "+ar(e[0]);});}
 function ksPts(n){return (n<0?"−":"")+ar(Math.abs(n));}
 /* ---- أجزاء الشاشة ---- */
 function ksSt(m){var o=[],f=m.out?["💧","طافية"]:m.h>=3?["🔥","لهب"]:m.h>=1?["♨️","جمر"+(m.h===1?" ضعيف":"")]:["⚫","بدون نار"];o.push(f);
@@ -165,7 +168,7 @@ function ksBody(b,g){var x=G.ks,n=G.teams.length,h='',q=ksQ(),big=function(a,t){
   return h+'<div class="ksact">'+big("ksgo2",k===n?'🚙 توكّلنا على الله':'🚙 امشوا، والباقين نجهّز لهم ('+ar(n-k)+')')+'</div>';}
  if(x.st==="q"||x.st==="rev"){var rv=x.st==="rev";
   h+='<div class="ksh1"><b>سؤال للكل</b><span>الصح شغلتين، والخطأ شغلة</span>'+genTimer()+'</div><h2>'+esc(q?q.q:'')+'</h2>'+(q&&q.id?qPicH(q.id,rv):'')+ksOpts(rv)+(rv?(q&&q.x?'<p class="ksx">'+esc(q.x)+(q.s?' <small>('+esc(q.s)+')</small>':'')+'</p>':''):(q?peekBox(esc(q.a)):''));
-  h+=rv?'<div class="kswho">'+(L.tv?'':'<small>إذا تغيّر حكمكم اضغطوا على اسم '+TV('اللاعب','الأسرة')+'</small>')+ksTabs2(b)+'</div><div class="ksact">'+big("ksjob","🛠️ يلا الشغل")+'</div>':'<div class="ksgot">'+ksAll().map(function(t){var ok=ksVal(t)!==undefined;return '<span class="'+(ok?'ok':'')+'" style="--c:'+COL[t%8]+'">'+esc(tname(t))+(ok?' ✓':'')+'</span>';}).join('')+'</div><div class="ksact">'+big("ksrev","👀 اعرض الجواب")+'<button class="'+b+'" data-a="kschg">🔁 غيّر السؤال</button></div>';
+  h+=rv?'<div class="kswho">'+(L.tv?'':'<small>✓ شغلتين، ✗ شغلة. تغيّر الحكم؟ اضغطوا على اسم '+TV('اللاعب','الأسرة')+'</small>')+ksTabs2(b)+'</div><div class="ksact">'+big("ksjob","🛠️ يلا الشغل")+'</div>':'<div class="ksgot">'+ksAll().map(function(t){var ok=ksVal(t)!==undefined;return '<span class="'+(ok?'ok':'')+'" style="--c:'+COL[t%8]+'">'+esc(tname(t))+(ok?' ✓':'')+'</span>';}).join('')+'</div><div class="ksact">'+big("ksrev","👀 اعرض الجواب")+'<button class="'+b+'" data-a="kschg">🔁 غيّر السؤال</button></div>';
   return h;}
  if(x.st==="job"){var lf=ksWait(function(t){return ksSim(t).left>0&&ksBest(ksSim(t).m);});
   h+='<div class="ksh1"><b>🛠️ وقت الشغل</b><span>'+(lf?'باقي '+ar(lf)+' ما خلصوا، ولو مشيتوا نكمّل عنهم':'الكل خلّص شغله')+'</span></div>'+ksTabs(b,function(t){var s=ksSim(t),n2=ksBud(t),o='';for(var i=0;i<n2;i++)o+=i<s.a.length?'●':'○';return '<em>'+o+'</em>'+(x.fz.indexOf(t)>=0?'<small>فزعة الجيران: شغلة زيادة</small>':'');});
@@ -176,9 +179,9 @@ function ksBody(b,g){var x=G.ks,n=G.teams.length,h='',q=ksQ(),big=function(a,t){
   return h+'<div class="ksact">'+big("ksnx",x.r>=KS_N?'🏁 نتيجة الكشتة':x.r===4&&!x.p1?'🕌 وقت المغرب':x.r===6&&!x.p2?'🕌 وقت العشاء':x.r===6&&!x.gu?'🚙 وصل الضيف':'الدور الجاي ⬅️')+'</div>';}
  if(x.st==="stop"){var s=ksStopT();return '<div class="ksstop"><i>🕌</i><b>'+s[0]+'</b><p>'+s[1]+'</p></div><div class="ksact">'+big("ksnx",'نكمّل الكشتة ⬅️')+'</div>';}
  return h;}
-function ksTabs2(b){var x=G.ks;return '<div class="kstabs'+(G.teams.length>4?' many':'')+'">'+ksAll().map(function(t){var ok=x.ok[t];var e=L.tv?'div':'button';return '<'+e+' class="'+(L.tv?'kstb':b)+(ok?' yes':' nope')+'" style="--c:'+COL[t%8]+'" data-a="kstg" data-t="'+t+'">'+emb(t)+'<b>'+esc(tname(t))+'</b><em>'+(ok?'✓ شغلتين':'✗ شغلة')+'</em></'+e+'>';}).join('')+'</div>';}
+function ksTabs2(b){var x=G.ks;return '<div class="kstabs'+(G.teams.length>4?' many':'')+'">'+ksAll().map(function(t){var ok=x.ok[t];var e=L.tv?'div':'button';return '<'+e+' class="'+(L.tv?'kstb':b)+(ok?' yes':' nope')+'" style="--c:'+COL[t%8]+'" data-a="kstg" data-t="'+t+'">'+emb(t)+'<b>'+esc(tname(t))+'</b><em>'+(ok?'✓':'✗')+'</em></'+e+'>';}).join('')+'</div>';}
 function ksEndH(){var x=G.ks;return '<div class="ksfin'+(G.teams.length>4?' many':'')+'">'+ksOrd().map(function(t,i){var m=x.tm[t],w={},o=[];m.won.forEach(function(p){w[p[1]]=(w[p[1]]||0)+p[0];});o=Object.keys(w).sort(function(a,b){return w[b]-w[a];}).slice(0,3);var ms=ksMiss(t);
-  return '<div style="--c:'+COL[t%8]+'"><b><i>'+ar(i+1)+'</i>'+esc(tname(t))+'<em>'+ksPts(m.sc)+'</em></b><p class="g">ضبطوا: '+(o.length?o.map(function(k){return k+' '+ar(w[k]);}).join('، '):'ما كمل شي')+'</p>'+(ms.length?'<p class="b">نقصهم: '+ms.map(esc).join('، ')+'</p>':'<p class="g">كشتة كاملة ما نقصها شي</p>')+'</div>';}).join('')+'</div>';}
+  return '<div style="--c:'+COL[t%8]+'"><b><i>'+ar(i+1)+'</i>'+esc(tname(t))+'<small>صح '+ar(m.rt)+' من '+ar(KS_N)+'</small><em>'+ksPts(m.sc)+'</em></b><p class="g">ضبطوا: '+(o.length?o.map(function(k){return k+' '+ar(w[k]);}).join('، '):'ما كمل شي')+'</p>'+(ms.length?'<p class="b">نقصهم: '+ms.map(esc).join('، ')+'</p>':'<p class="g">كشتة كاملة ما نقصها شي</p>')+'</div>';}).join('')+'</div>';}
 /* ---- العرض ثلاثي الأبعاد ---- */
 function ksFSon(){return G.v==="xks"&&!REMOTE&&!window.WOFFILE&&njGL()&&!L.ks2d;}
 function ksTod(){var x=G.ks;if(!ksOn())return .9;if(x.st==="end")return 2;if(x.st==="pack")return 0;if(x.st==="stop")return x.r>=6?2:1.3;return x.gu?2:KSR[Math.max(0,Math.min(7,x.r-1))][0];}
@@ -223,7 +226,7 @@ function vPlayerKS(){var x=G.ks,t=L.myTeam,h='',c;if(!ksOn())return '<div class=
  var m=x.tm[t],ov=x.man[t]!==undefined;if(!m)return '';
  /* اختياري يطلع عندي على طول قبل ما يوصل */
  if(!ov&&L.ksp&&L.ksp.r===x.rk){ksGot()[t]={v:L.ksp.v,at:Date.now(),by:""};}
- c=x.r?KSR[x.r-1]:null;if(x.st==="end"){var i=ksOrd().indexOf(t),ms=ksMiss(t);return '<div class="card" style="text-align:center"><div style="font-size:2.4rem">🏕️</div><h2>'+((x.wins||[]).indexOf(t)>=0?'أكمل كشتة لكم 🏆':'المركز '+ar(i+1))+'</h2><p><b>'+ksPts(m.sc)+'</b> نقطة</p>'+(ms.length?'<p class="muted">نقصكم: '+ms.map(esc).join('، ')+'</p>':'<p class="muted">كشتة كاملة ما نقصها شي</p>')+'</div>';}
+ c=x.r?KSR[x.r-1]:null;if(x.st==="end"){var i=ksOrd().indexOf(t),ms=ksMiss(t);return '<div class="card" style="text-align:center"><div style="font-size:2.4rem">🏕️</div><h2>'+((x.wins||[]).indexOf(t)>=0?'أكمل كشتة لكم 🏆':'المركز '+ar(i+1))+'</h2><p><b>'+ksPts(m.sc)+'</b> نقطة، وجوابكم صح '+ar(m.rt)+' من '+ar(KS_N)+'</p>'+(ms.length?'<p class="muted">نقصكم: '+ms.map(esc).join('، ')+'</p>':'<p class="muted">كشتة كاملة ما نقصها شي</p>')+'</div>';}
  if(x.st==="pack")return '<div class="card ks2"><h2 style="text-align:center">🎒 اختاروا ٣ أغراض</h2><p class="muted" style="text-align:center">'+(ov?'المقدم اختار لكم':'واللي تنسونه بتحتاجونه')+'</p>'+ksPackH(t,"kspp","")+'<p class="ksok">'+(ksPack(t).length===3?'✓ عزبتكم جاهزة، وتقدرون تغيّرون لين نمشي':'اخترتوا '+ar(ksPack(t).length)+' من ٣')+'</p></div>';
  h=(c?'<div class="ksph"><span>'+c[2]+' '+c[1]+'</span><span>الدور '+ar(x.r)+' من '+ar(KS_N)+'</span><b>'+ksPts((x.st==="job"?ksSim(t).m:m).sc)+' نقطة</b></div>':'');
  if(x.st==="q"){var q=ksQ(),v=ksMyV();return h+'<div class="card ks2"><h2 style="text-align:center">'+esc(q?q.q:'')+'</h2><div class="ksans">'+x.op.map(function(o,k){return '<button class="'+(v===k?'on':'')+'" style="--kc:'+KCL[k]+'" data-a="kspa" data-v="'+k+'"><i>'+KSH[k]+'</i><span>'+esc(o)+'</span></button>';}).join('')+'</div>'+(v!=null?'<p class="ksok">✓ وصل جوابكم، وتقدرون تغيّرونه لين يعرض المقدم الجواب</p>':'')+'</div>'+ksEvH();}
