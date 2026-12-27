@@ -11,11 +11,11 @@ export function loadMen() {
     const n = H.v, q = take(Uint16Array, n * 4), nr = take(Int8Array, n * 4), uv = take(Uint16Array, n * 2), si = take(Uint8Array, n * 4), sw = take(Uint8Array, n * 4), rg = take(Uint8Array, n * 4), ix = take(Uint16Array, H.i), P = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) P[i * 3 + k] = H.lo[k] + q[i * 4 + k] / 65535 * (H.hi[k] - H.lo[k]);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nr, 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2, true)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4, true)); g.setIndex(new THREE.BufferAttribute(ix, 1));
-    g.boundingSphere = new THREE.Sphere(new V3(0, .9, 0), 1.7); const tx = (f, s) => { const t = new THREE.TextureLoader().load('enjad-cars/' + f); if (s) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
-    RES = { g, rg, H, n, map: tx('man.webp', 1), nm: tx('man_n.webp') }; prep(); return RES;
+    g.boundingSphere = new THREE.Sphere(new V3(0, .9, 0), 1.7); const tx = (f, s) => { const t = new THREE.TextureLoader().load('enjad-cars/' + f, () => { if (s && RES) RES.ok = 1; }); if (s) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }; /* الرجال ما يطلعون لين تنزل صورهم، عشان ما يبانون سود */
+    RES = { g, rg, H, n, map: tx('man.webp', 1), nm: tx('man_n.webp') }; prep(); slim(); return RES;
   }).catch(e => { LP = null; console.warn('men', e); return null; });
 }
-export const menReady = () => !!RES;
+export const menReady = () => !!(RES && RES.ok);
 /* ===== الهيكل العظمي ===== */
 const BI = {}, RP = [], RL = {};
 const ax = (d, s, q) => { /* دوران يخلي المحور الأول d والثاني قريب من s */ const x = d.clone().normalize(), z = new V3().crossVectors(x, s).normalize(), y = new V3().crossVectors(z, x); return (q || new Qt()).setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); };
@@ -26,6 +26,11 @@ function prep() {
     const fd = f.clone().sub(h).normalize(), th = t.clone().sub(h); th.addScaledVector(fd, -th.dot(fd)).normalize(); const pn = new V3().crossVectors(fd, th).normalize().multiplyScalar(s === '_l' ? -1 : 1);
     RL[s] = { ua: sh.distanceTo(e), la: e.distanceTo(h), ul: hp.distanceTo(k), ll: k.distanceTo(a), qu: ax(e.clone().sub(sh), pe).invert(), ql: ax(h.clone().sub(e), pe).invert(), qt: ax(k.clone().sub(hp), new V3(1, 0, 0)).invert(), qc: ax(a.clone().sub(k), new V3(1, 0, 0)).invert(), qh: ax(fd, pn).invert(), fx: new V3().crossVectors(fd, pn).normalize() };
   }
+}
+/* الساق تحت الثوب أنحف شوي، عشان ما تطلع منه وهو واقف */
+function slim() {
+  const p = RES.g.attributes.position, L = [-1, 1].map(s => { const z = n => RP[BI[n + '_l']].z * s > 0 ? RP[BI[n + '_l']] : RP[BI[n + '_r']]; return [z('foot'), z('calf'), z('thigh')]; });
+  for (let i = 0; i < RES.n; i++) { const y = p.getY(i); if (RES.rg[i * 4] === 0 || y < .16 || y > .95) continue; const B = L[p.getZ(i) > 0 ? 1 : 0], k = y < B[1].y ? 0 : 1, t = Math.min(1, Math.max(0, (y - B[k].y) / (B[k + 1].y - B[k].y))), x0 = B[k].x + (B[k + 1].x - B[k].x) * t, z0 = B[k].z + (B[k + 1].z - B[k].z) * t, f = 1 - .42 * Math.min(1, (y - .16) / .1); if (Math.hypot(p.getX(i) - x0, p.getZ(i) - z0) > .16) continue; p.setX(i, x0 + (p.getX(i) - x0) * f); p.setZ(i, z0 + (p.getZ(i) - z0) * f); }
 }
 /* وضعية: أرقام بس، فنقدر نمزج أي ثنتين */
 export const STAND = { hip: [0, .955, 0], pr: [0, 0, 0], ch: [.03, 0, 0], hd: [0, 0], fl: [0, .092, -.12], fr: [0, .092, .12], ya: [.12, -.12], ta: [0, 0], hl: [.05, .80, -.27], hr: [.05, .80, .27], el: [-.5, -.1, -.5], er: [-.5, -.1, .5], dl: [.12, -1, .05], dr: [.12, -1, -.05], nl: [0, 0, 1], nr: [0, 0, -1], g: [.35, .35] };

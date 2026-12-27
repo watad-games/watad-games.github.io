@@ -105,4 +105,4 @@ function pondTex() { const t = new THREE.CanvasTexture(cnv(256, 256, (g) => { co
 
 /* الجوال ممسوك بالعرض: اللوحة على اليمين، فنزيح المشهد لليسار (نفس الشرط في style.css) */
 export const sideView = (w, h) => w > h && w >= 540 && h <= 520;
-export { hash, vnoise, fbm, sstep, duneH, WIND, nafud, nafudShader, cnv, sandTex, dotTex, saduBand, bannerTex, woolTex, tuft, rippleTex, pondTex };
+export { noiseTex, hash, vnoise, fbm, sstep, duneH, WIND, nafud, nafudShader, cnv, sandTex, dotTex, saduBand, bannerTex, woolTex, tuft, rippleTex, pondTex };

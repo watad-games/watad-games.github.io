@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { sstep, cnv } from './sand.js';
 import { SAND as SANDN } from './cars.js';
+import { duneShader, windUV } from './dune.js';
 import { STAND, pose, mix, makeMan, menReady } from './men.js';
 import { Q } from './quality.js';
 const cl = (v, a, b) => Math.min(b, Math.max(a, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), ss = sstep, gs = (a, b) => Math.exp(-a * a - b * b), PI = Math.PI;
@@ -26,17 +27,19 @@ function shovel() { /* الكريك: أصله عند راس الصفيحة، و�
 
 /* ===== رمل الغراز: رقعة على الأرض نفسها، ما تتحرك مع السيارة ===== */
 export function makeSite(R, { height, sandCol }) {
-  const NX = Q.lv ? 60 : 40, NZ = Q.lv ? 34 : 24, X0 = -5.4, X1 = 6.4, Z1 = 3.1, n = (NX + 1) * (NZ + 1), P = new Float32Array(n * 3), C = new Float32Array(n * 4), UV = new Float32Array(n * 2), H0 = new Float32Array(n), F = new Float32Array(n * 2), ix = [];
+  const NX = Q.lv ? 60 : 40, NZ = Q.lv ? 34 : 24, X0 = -5.8, X1 = 6.6, Z1 = 3.8, n = (NX + 1) * (NZ + 1), P = new Float32Array(n * 3), C = new Float32Array(n * 4), UV = new Float32Array(n * 2), H0 = new Float32Array(n), F = new Float32Array(n * 2), ix = [];
   const cx = i => { const u = i / NX; return X0 + (X1 - X0) * u; }, cz = j => { const u = j / NZ * 2 - 1; return Z1 * (u * .62 + u * u * u * .38); };
   for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const k = j * (NX + 1) + i; F[k * 2] = cx(i); F[k * 2 + 1] = cz(j); if (i < NX && j < NZ) { const a = k, b = k + 1, c = k + NX + 1, d = c + 1; ix.push(a, c, b, b, c, d); } }
-  const g = new THREE.BufferGeometry(), at = (nm, A, s) => { const q = new THREE.BufferAttribute(A, s); q.setUsage(THREE.DynamicDrawUsage); g.setAttribute(nm, q); return q; }, pa = at('position', P, 3); at('color', C, 4); at('uv', UV, 2); g.setIndex(ix); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, _g.sm || (_g.sm = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, normalMap: SANDN(), normalScale: new THREE.Vector2(.75, .75), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }))); m.receiveShadow = true; m.frustumCulled = false; m.visible = false; m.renderOrder = 1;
+  const g = new THREE.BufferGeometry(), at = (nm, A, s) => { const q = new THREE.BufferAttribute(A, s); q.setUsage(THREE.DynamicDrawUsage); g.setAttribute(nm, q); return q; }, pa = at('position', P, 3); at('color', C, 4); at('uv', UV, 2); const DG = new Float32Array(n), dg = at('dg', DG, 1), CC = new Float32Array(n * 3); g.setIndex(ix); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, R.siteM || (R.siteM = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, normalMap: SANDN(), normalScale: new THREE.Vector2(.85, .85), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), duneShader(R.siteM, R.world.SU, Q.lv < 1 ? 1 : 0, 1), R.siteM)); m.receiveShadow = true; m.frustumCulled = false; m.visible = false; m.renderOrder = 1;
   const G = new THREE.Group(), bd = [board(), board()], sv = shovel(); G.add(m, ...bd, sv); R.scene.add(G);
   const S = { G, m, bd, sv, on: false, x: 0, z: 0, yaw: 0, fx: 1, fz: 0, fill: 0, dig: [0, 0, 0, 0], W: 1.9, wx: [-1.4, 1.5], r: .4, tw: .8, key: '' };
   /* ارتفاع الرمل فوق الأرض الأصلية عند نقطة حول السيارة */
   const nz = (a, b) => Math.sin(a * 2.3 + b * 1.7) * .5 + Math.sin(a * 5.1 - b * 3.3 + 1.3) * .3 + Math.sin(a * 9.7 + b * 8.1) * .2;
+  /* حدود البقعة بيضاوية متعرجة، تذوب في الرمل اللي حولها */
+  S.rho = (f, r) => Math.hypot((f - .3) / (f > .3 ? 6.2 : 5.9), r / 3.7) + nz(f * .5 + S.x, r * .5 + S.z) * .07;
   S.dh = (f, r) => {
-    const q = S.fill; if (q <= .001) return 0; const e = ss(X0, X0 + 1.7, f) * ss(X1, X1 - 2.6, f) * ss(Z1, Z1 - 1.5, Math.abs(r)); if (!e) return 0; let h = .15 * q, t = 0;
+    const q = S.fill; if (q <= .001) return 0; const rh = S.rho(f, r), e = ss(.97, .36, rh); if (!e) return 0; let h = .15 * q, t = 0;
     for (let k = 0; k < 4; k++) { const wx = S.wx[k >> 1], z = (k & 1 ? 1 : -1) * S.tw, d = S.dig[k], a = f - wx, b = r - z, fr = k > 1;
       h += q * (1 - d) * .13 * gs((a - S.r * 1.15) / .34, b / .30); /* كومة قدام الكفر */ h += q * (fr ? .07 : .20) * gs((a + S.r * 1.75) / .42, b / .34) * (1 - d * .3); /* رمل التفحيط ورا الكفر */ h += q * .045 * (1 - d) * gs(a / .5, (Math.abs(b) - .26) / .12);
       const L = fr ? 1.55 : .95, tr = ss(-.34, -.12, a) * ss(L, L - .75, a) * ss(.36, .20, Math.abs(b)); t = Math.max(t, d * tr); /* الخندق قدام الكفر على مسار مايل */ h += d * .20 * gs((a - .30) / .42, (r - (k & 1 ? 1 : -1) * (S.tw + .98)) / .30); /* الرمل المشال على الجنب */ }
@@ -44,10 +47,10 @@ export function makeSite(R, { height, sandCol }) {
   };
   S.w = (f, r) => [S.x + S.fx * f - S.fz * r, S.z + S.fz * f + S.fx * r]; S.l = (x, z) => { const a = x - S.x, b = z - S.z; return [a * S.fx + b * S.fz, -a * S.fz + b * S.fx]; };
   S.h = (x, z) => { if (!S.on) return height(x, z); const q = S.l(x, z); return height(x, z) + (q[0] > X0 && q[0] < X1 && Math.abs(q[1]) < Z1 ? S.dh(q[0], q[1]) : 0); };
-  const shape = () => { for (let k = 0; k < n; k++) { const f = F[k * 2], r = F[k * 2 + 1], h = S.dh(f, r); P[k * 3 + 1] = H0[k] + h - S.y; const e = ss(X0, X0 + .9, f) * ss(X1, X1 - 1.1, f) * ss(Z1, Z1 - .8, Math.abs(r)); C[k * 4 + 3] = e * ss(0, .05, S.fill); const w = 1 - .20 * ss(-.004, -.03, h - .15 * S.fill * .4) * S.fill; C[k * 4] = S.c[0] * w; C[k * 4 + 1] = S.c[1] * w; C[k * 4 + 2] = S.c[2] * w; } pa.needsUpdate = g.attributes.color.needsUpdate = true; g.computeVertexNormals(); };
+  const shape = () => { for (let k = 0; k < n; k++) { const f = F[k * 2], r = F[k * 2 + 1], h = S.dh(f, r); P[k * 3 + 1] = H0[k] + h - S.y; const e = ss(1, .86, S.rho(f, r)); C[k * 4 + 3] = e * ss(0, .05, S.fill); const w = 1 - .20 * ss(-.004, -.03, h - .15 * S.fill * .4) * S.fill; C[k * 4] = CC[k * 3] * w; C[k * 4 + 1] = CC[k * 3 + 1] * w; C[k * 4 + 2] = CC[k * 3 + 2] * w; const bx = Math.max(0, Math.abs(f - .1) - 2.5), bz = Math.max(0, Math.abs(r) - 1.0); DG[k] = Math.max(ss(.008, .05, Math.abs(h)), ss(1.55, .45, Math.hypot(bx, bz) + nz(f * .9, r * .9) * .35)) * ss(0, .3, S.fill) * .92; } dg.needsUpdate = true; pa.needsUpdate = g.attributes.color.needsUpdate = true; g.computeVertexNormals(); };
   S.place = (c) => {
     const M = c.obj.userData.M; S.on = true; S.x = c.x; S.z = c.z; S.yaw = c.yaw; S.fx = Math.cos(c.yaw); S.fz = -Math.sin(c.yaw); S.W = M.W; S.wx = M.wx; S.r = M.r; S.tw = M.whl ? M.W / 2 - .13 : M.W / 2 - .15; S.rut = 0; S.dig = [0, 0, 0, 0]; S.y = height(c.x, c.z); G.position.set(0, 0, 0); m.position.set(S.x, S.y, S.z); const q = sandCol(S.x, S.z); S.c = [q[0], q[1], q[2]];
-    for (let k = 0; k < n; k++) { const p = S.w(F[k * 2], F[k * 2 + 1]); P[k * 3] = p[0] - S.x; P[k * 3 + 2] = p[1] - S.z; H0[k] = height(p[0], p[1]); UV[k * 2] = p[0] / 1900; UV[k * 2 + 1] = p[1] / 1900; } g.attributes.uv.needsUpdate = true; m.visible = true; S.key = ''; bd.forEach(b => { b.visible = false; b.userData.st = ''; }); sv.visible = false; sv.userData.st = '';
+    for (let k = 0; k < n; k++) { const p = S.w(F[k * 2], F[k * 2 + 1]); P[k * 3] = p[0] - S.x; P[k * 3 + 2] = p[1] - S.z; H0[k] = height(p[0], p[1]); const w9 = windUV(p[0], p[1], 1900); UV[k * 2] = w9[0]; UV[k * 2 + 1] = w9[1]; const q9 = sandCol(p[0], p[1]); CC[k * 3] = q9[0]; CC[k * 3 + 1] = q9[1]; CC[k * 3 + 2] = q9[2]; } g.attributes.uv.needsUpdate = true; m.visible = true; S.key = ''; bd.forEach(b => { b.visible = false; b.userData.st = ''; }); sv.visible = false; sv.userData.st = '';
   };
   S.off = () => { S.on = false; m.visible = false; bd.forEach(b => { b.visible = false; }); sv.visible = false; };
   /* مكان الصاج: طرفه تحت الكفر الأمامي ومايل لقدام */
@@ -62,7 +65,7 @@ const mir = P => { const z = a => [a[0], a[1], -a[2]]; return { ...P, pr: [-P.pr
 export const SQUAT = pose({ hip: [-.10, .43, 0], pr: [0, .38, 0], ch: [.24, 0, 0], hd: [0, .45], fl: [.04, .125, -.17], fr: [.0, .125, .17], ya: [.25, -.25], ta: [-.35, -.35], hl: [.44, .34, -.05], hr: [.46, .40, .05], el: [-.2, -.6, -1], er: [-.2, -.6, 1], dl: [.85, -.35, .3], dr: [.85, -.35, -.3], nl: [0, -.6, .8], nr: [0, -.6, -.8], g: [.55, .6] });
 export const KNEEL = pose({ hip: [-.18, .46, 0], pr: [0, .72, 0], ch: [.22, 0, 0], hd: [0, .75], fl: [.16, .092, -.16], fr: [-.52, .11, .13], ya: [.12, -.05], ta: [0, -1.1], hl: [.62, .20, -.14], hr: [.62, .20, .14], el: [-.3, .1, -1], er: [-.3, .1, 1], dl: [1, -.25, 0], dr: [1, -.25, 0], nl: [0, -1, 0], nr: [0, -1, 0], g: [.25, .25] });
 export const SIT = pose({ hip: [0, .60, 0], pr: [0, -.30, 0], ch: [.10, 0, 0], hd: [0, .02], fl: [.66, .24, -.12], fr: [.68, .24, .13], ya: [.05, -.08], ta: [.35, .35], hl: [.36, .62, -.16], hr: [.36, .62, .16], el: [-.4, -.5, -.7], er: [-.4, -.5, .7], dl: [1, -.05, .2], dr: [1, -.05, -.2], nl: [0, -1, 0], nr: [0, -1, 0], g: [.3, .3] });
-export const DRIVE = pose({ hl: [.43, .97, -.17], hr: [.43, .97, .17], dl: [.45, .75, .45], dr: [.45, .75, -.45], nl: [.75, -.4, .3], nr: [.75, -.4, -.3], g: [1.15, 1.15] }, SIT);
+export const DRIVE = pose({ hl: [.38, .96, -.17], hr: [.38, .96, .17], dl: [.45, .75, .45], dr: [.45, .75, -.45], nl: [.75, -.4, .3], nr: [.75, -.4, -.3], g: [1.15, 1.15] }, SIT);
 const WAIST = pose({ hl: [.04, 1.02, -.23], hr: [.04, 1.02, .23], el: [-.5, 0, -1], er: [-.5, 0, 1], dl: [.6, -.5, .6], dr: [.6, -.5, -.6], nl: [0, -.2, 1], nr: [0, -.2, -1], ch: [-.02, 0, 0] });
 const SHADE = pose({ hr: [.20, 1.70, .13], er: [.2, -.4, 1], dr: [.35, .2, -.9], nr: [0, -1, -.1], g: [.35, .15], hd: [.2, -.05] });
 const CARRY = { hl: [.18, .92, -.26], hr: [.16, .80, .30], dl: [.6, -.8, .1], dr: [.7, -.6, 0], nl: [0, 0, 1], nr: [0, 0, -1], g: [.6, .9] };
@@ -147,11 +150,11 @@ export function makeCrew(R, { height, sandCol, sfx }) {
       S.G.visible = Math.hypot(cam.x - S.x, cam.z - S.z) < 120; S.step(); if (S.bd[0].userData.st === 'g') S.seatBoard(0, S.k0 == null ? 1 : S.k0, S.rut > .3); if (S.bd[1].userData.st === 'g') S.seatBoard(1, 1, S.rut > .3);
       const lim = [30, 42, 60][Q.lv], want = menReady() && (K.pin || dc < lim || (K.on && dc < lim + 8)) && K.rank < [1, 2, 4][Q.lv];
       if (want !== K.on) { K.on = want; if (want && !K.men) { K.men = [mk(K, 0), mk(K, 1)]; } if (K.men) { K.men.forEach(m => { m.M.root.visible = want; }); if (want) D.settle(c, K.st); else { K.done = true; K.men.forEach(m => { m.g = null; m.bz = false; }); } } }
-      for (let i = 0; i < 2; i++) { K.dr[i] += cl(K.dt[i] - K.dr[i], -d * 2.4, d * 2.6); const h = c.obj.userData.doors; if (h && h[i]) h[i].rotation.y = (i ? 1 : -1) * -K.dr[i] * 1.05; }
+      for (let i = 0; i < 2; i++) { K.dr[i] += cl(K.dt[i] - K.dr[i], -d * 2.4, d * 2.6); const h = c.obj.userData.doors; if (h && h[i]) h[i].rotation.y = (i ? 1 : -1) * K.dr[i] * 1.05; }
       if (!K.on) return; let bz = false;
       K.men.forEach(m => { m.t += d; if (m.g) { const r = m.g.next(); if (r.done) { m.g = null; m.bz = false; } } if (!m.g && !m.inn) m.g = loops(m); if (m.bz) bz = true; if (m.inn && !m.g) { m.cur = mix(m.cur, sit(m, 0), 1 - Math.exp(-12 * d)); if (m.i === 0) steer(m); } apply(m, d); }); if (!bz) K.done = true; });
   };
-  const steer = m => { const a = cl(m.K.c.st * 1.6, -.9, .9), P = m.cur = Object.assign({}, m.cur), r = .19, R9 = (b) => [.43 + Math.cos(b) * 0, .97 + Math.sin(b) * r * .85, Math.cos(b) * r]; P.hr = R9(-a + .1); P.hl = R9(PI - a - .1); };
+  const steer = m => { const a = cl(m.K.c.st * 1.6, -.9, .9), P = m.cur = Object.assign({}, m.cur), r = .19, R9 = b => [.38 + Math.sin(b) * r * .44, .945 + Math.sin(b) * r * .9, Math.cos(b) * r]; P.hr = R9(-a + .1); P.hl = R9(PI - a - .1); };
   function apply(m, d) { const M = m.M, r = M.root, P = Object.assign({}, m.cur); if (m.q) { r.position.set(m.x, m.y, m.z); r.quaternion.copy(m.q); } else { if (!m.lift) { const g = gY(m, m.x, m.z); m.y = Math.abs(g - m.y) > .8 ? g : m.y + (g - m.y) * Math.min(1, d * 12); const c = Math.cos(m.yaw), s = Math.sin(m.yaw), ft = a => { const x = m.x + a[0] * c + a[2] * s, z = m.z - a[0] * s + a[2] * c; return [a[0], a[1] + cl(gY(m, x, z) - m.y, -.3, .3), a[2]]; }; P.fl = ft(P.fl); P.fr = ft(P.fr); } r.position.set(m.x, m.y, m.z); r.quaternion.setFromAxisAngle(up, m.yaw); }
     /* العدّة في يده */
     if (m.tool) { const p = toW(m, m.toolP); m.tool.position.copy(p); const c = Math.cos(m.yaw), s = Math.sin(m.yaw), q = m.toolD; tw.set(q.x * c + q.z * s, q.y, -q.x * s + q.z * c).normalize(); const f = tv.set(c, 0, -s); f.addScaledVector(tw, -f.dot(tw)).normalize(); mm.makeBasis(kx.crossVectors(tw, f), tw, f); m.tool.quaternion.setFromRotationMatrix(mm); }
