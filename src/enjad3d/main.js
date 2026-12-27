@@ -232,10 +232,13 @@ function tentMesh(W) {
   for (let k = 0; k < n * 2; k++) put(new THREE.BoxGeometry(1.5, .45, .7), new THREE.MeshStandardMaterial({ color: k % 2 ? 0x1b1a4b : 0xc8432b, roughness: 1 }), -W / 2 + (k + .5) * W / n / 2, .3, -2.6);
   return tent;
 }
+const FT = { value: 0 };
 function fireMesh() {
   const fire = new THREE.Group(), flames = [];
   for (let k = 0; k < 5; k++) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(.08, .1, 1.3, 6), new THREE.MeshStandardMaterial({ color: 0x3a2412 })); lg.rotation.z = Math.PI / 2; lg.rotation.y = k * Math.PI / 5; lg.position.y = .1; fire.add(lg); }
-  for (let k = 0; k < 3; k++) { const fl = new THREE.Mesh(new THREE.ConeGeometry(.28 - k * .06, .9 - k * .2, 8), new THREE.MeshBasicMaterial({ color: [0xff7a1a, 0xffb020, 0xffe28a][k], transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false })); fl.position.y = .5; fire.add(fl); flames.push(fl); }
+  /* لهب يتحرك على وجهين متقاطعين بدل المخاريط */
+  const FM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { t: FT }, vertexShader: 'varying vec2 u;varying float o;void main(){u=uv;o=modelMatrix[3].x*.7+position.x*2.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float t;varying vec2 u;varying float o;float hh(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1.,0.)),f.x),mix(hh(i+vec2(0.,1.)),hh(i+1.),f.x),f.y);}void main(){float y=u.y,n=vn(vec2(u.x*4.,y*3.-t*2.6))*.65+vn(vec2(u.x*9.,y*6.-t*4.3))*.35,x=(u.x-.5)*2.+(n-.5)*.9*y;float w=.62*pow(1.-y,.65)*smoothstep(-.02,.12,y);float a=smoothstep(w,w*.35,abs(x))*smoothstep(1.02,.35,y+(1.-n)*.62);if(a<.01)discard;vec3 c=mix(vec3(1.,.22,.02),vec3(1.,.72,.24),smoothstep(.25,.8,a*(1.15-y*.7)));gl_FragColor=vec4(c*1.2,a*.95);}' });
+  for (let k = 0; k < 2; k++) { const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.6), FM); fl.position.y = .84; fl.rotation.y = k * Math.PI / 2 + .4; fire.add(fl); flames.push(fl); }
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(26, 26).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff7a22, map: dotTex(), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6 })); glow.position.y = .16; fire.add(glow);
   return { fire, flames, glow };
 }
@@ -336,10 +339,10 @@ function nightDome(scene) {
 }
 let _cg; function coneGrad() { return _cg || (_cg = new THREE.CanvasTexture(cnv(4, 128, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, '#fff'); l.addColorStop(.5, '#444'); l.addColorStop(1, '#000'); g.fillStyle = l; g.fillRect(0, 0, w, h); }))); }
 function starsFx(scene) {
-  const N = 2500, g = new THREE.BufferGeometry(), p = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) { const u = Math.random(), v = Math.random() * .48 + .02, th = u * Math.PI * 2, ph = Math.acos(1 - v); p.set([Math.sin(ph) * Math.cos(th) * 4000, Math.cos(ph) * 4000, Math.sin(ph) * Math.sin(th) * 4000], i * 3); }
-  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-  const s = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 2.8, sizeAttenuation: false, transparent: true, opacity: .9, fog: false })); s.visible = false; scene.add(s);
+  const N = 3600, g = new THREE.BufferGeometry(), p = new Float32Array(N * 3), cs = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { const u = Math.random(), v = Math.random() * .955 + .01, b9 = (.16 + .84 * Math.pow(Math.random(), 5)) * Math.min(1, .15 + (1 - v) * 3.2), h9 = Math.random(), th = u * Math.PI * 2, ph = Math.acos(1 - v); cs.set([b9 * (.86 + .14 * h9), b9 * .93, b9 * (1 - .16 * h9)], i * 3); p.set([Math.sin(ph) * Math.cos(th) * 4000, Math.cos(ph) * 4000, Math.sin(ph) * Math.sin(th) * 4000], i * 3); }
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('color', new THREE.BufferAttribute(cs, 3));
+  const s = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, vertexColors: true, blending: THREE.AdditiveBlending, size: 2.4, sizeAttenuation: false, transparent: true, opacity: .9, fog: false })); s.visible = false; scene.add(s);
   const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = cnv(256, 256, (g2) => { const r = g2.createRadialGradient(128, 128, 30, 128, 128, 128); r.addColorStop(0, 'rgba(255,250,230,1)'); r.addColorStop(.28, 'rgba(255,248,225,1)'); r.addColorStop(.32, 'rgba(200,215,255,.35)'); r.addColorStop(1, 'rgba(120,140,220,0)'); g2.fillStyle = r; g2.fillRect(0, 0, 256, 256); g2.fillStyle = 'rgba(200,195,175,.5)'; [[110, 110, 9], [150, 135, 6], [125, 150, 5]].forEach(c2 => { g2.beginPath(); g2.arc(c2[0], c2[1], c2[2], 0, 7); g2.fill(); }); }); return new THREE.CanvasTexture(c); })(), fog: false, depthWrite: false }));
   moon.scale.set(520, 520, 1); moon.position.set(-1500, 1300, -2400); moon.visible = false; scene.add(moon);
   return { s, moon };
@@ -484,7 +487,7 @@ function carBody(c, i, dt, tm) {
   const gw = u.body.userData.gw; if (gw) gw.forEach(q => { q.sp.rotation.z -= (c.v / q.R * (c.rev || 1) + (q.front ? c.slip * .35 : c.slip)) * dt; if (q.front) q.st.rotation.y = c.st + (c.slip > 8 ? Math.sin(R.t * 2.6) * .22 : 0); });
 }
 const lampG = () => { const g = new THREE.ConeGeometry(4.5, 22, 20, 1, true); g.translate(0, -11, 0); g.rotateZ(Math.PI / 2); return g; };
-let _lg, _lm; function lampCone(ud) { const m = new THREE.Mesh(_lg || (_lg = lampG()), _lm || (_lm = new THREE.MeshBasicMaterial({ color: 0xfff3c2, transparent: true, opacity: .16, map: coneGrad(), blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }))); m.position.set(ud.front, .95, 0); return m; }
+let _lg, _lm; function lampCone(ud) { const m = new THREE.Mesh(_lg || (_lg = lampG()), _lm || (_lm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, vertexShader: 'varying float h,f;void main(){h=uv.y;vec4 p=modelViewMatrix*vec4(position,1.);f=abs(dot(normalize(normalMatrix*normal),normalize(-p.xyz)));gl_Position=projectionMatrix*p;}', fragmentShader: 'varying float h,f;void main(){gl_FragColor=vec4(vec3(1.,.93,.74)*.17*pow(f,2.4)*pow(h,2.2),1.);}' }))); m.position.set(ud.front, .95, 0); return m; }
 function sound(dt, S, n) {
   const f = R.cars[n], sc = R.drive.scene(), h = sc && sc.by != null && sc.by >= 0 ? R.cars[sc.by] : null, race = S.mode === 'race' || S.mode === 'end'; let c = f; if (h && h.help && h.v + h.slip > (f ? f.v + f.slip : 0)) c = h; const d = c ? Math.hypot(R.camera.position.x - c.x, R.camera.position.z - c.z) : 99, near = S.mode === 'garage' ? 0 : Math.max(0, 1 - Math.hypot(R.camera.position.x - CAMP.x, R.camera.position.z - CAMP.z) / 90);
   audioFrame(dt, { env: S.night ? 'night' : S.rain ? 'rain' : 'day', storm: S.mode === 'garage' ? 0 : Math.min(1, R.stormT / 2), mode: S.mode, t: R.t, title: S.mode === 'title', campNear: near, car: race && c ? { v: c.v, acc: c.acc, up: Math.sin(c.rz || 0), slip: c.slip, k: Math.max(.25, Math.min(1, 16 / Math.max(16, d))), id: (S.teams[c.slot] || {}).model || 0, on: c.v > .1 || c.slip > 1 || (sc && (sc.i === c.slot || h === c)) } : null });
@@ -525,7 +528,7 @@ function frame(dt) {
   R.stormT = Math.max(0, R.stormT - dt); const sk9 = Math.min(1, R.stormT / 1.6) * Math.min(1, (6 - R.stormT) / 1.2);
   if (R.fogB) { R.scene.fog.density = R.fogB + .05 * sk9; R.scene.fog.color.copy(R.fogC).lerp(STC, sk9 * (S.night ? .3 : .85)); const dm = R.dome.material, du = dm.uniforms, dy = R.env.indexOf('day') === 0; if (dy) { R.dome.visible = dm.transparent = sk9 > .01; du.ov.value = -1; } else dm.transparent = false; du.st.value = sk9 * (S.night ? .3 : .9); }
   if (sk9 > .05) { const q9 = R.camLook; for (let k = 0; k < 4; k++) R.spin.emit(q9.x - WIND[0] * 18 + (Math.random() - .5) * 30, q9.y + Math.random() * 7, q9.z - WIND[1] * 18 + (Math.random() - .5) * 30, WIND[0] * 22, 1.5, WIND[1] * 22, 3, 1, 1.8); }
-  { const u = R.beam.material.uniforms; u.d.value = night ? 0 : 1; u.t.value = R.t % 900; u.k.value = night ? .75 * (.88 + Math.sin(R.t * 1.7) * .12) : S.rain ? .22 : .5; }
+  { const u = R.beam.material.uniforms; u.d.value = night ? 0 : 1; u.t.value = R.t % 900; u.k.value = night ? .6 * THREE.MathUtils.smoothstep(Math.hypot(R.camera.position.x - R.beam.position.x, R.camera.position.z - R.beam.position.z), 45, 200) * (.88 + Math.sin(R.t * 1.7) * .12) : S.rain ? .22 : .5; }
   /* دخان الاستغاثة البرتقالي يدلّ على المغرّز من بعيد. وإذا قرّبنا منه خلاص ما له داعي */
   if (S.mode === 'race') R.cars.forEach((c, i) => { const m = T[i]; if (!m || !m.stuck || m.out || c.v > .05 || (c.todo[0] && c.todo[0].k === 'tow') || (q => q > 300 || q < 42)(Math.hypot(cp.x - c.x, cp.z - c.z))) return; c.fl = (c.fl || 0) + dt * 13; const y = c.yaw, a = -5.2, b = 3.2 * (i % 2 ? 1 : -1), x = c.x + Math.cos(y) * a + Math.sin(y) * b, z = c.z - Math.sin(y) * a + Math.cos(y) * b; while (c.fl > 1) { c.fl--; R.flare.emit(x, height(x, z) + .2, z, WIND[0] * 2.6, 6.2, WIND[1] * 2.6, 1.2, 1, 4.2); } });
   /* العلم والنار: نحركهم إذا المخيم قريب بس */
@@ -534,8 +537,7 @@ function frame(dt) {
     for (let k = 0; k < fp.count; k++) { const x0 = R.flag0[k * 3]; fp.setZ(k, Math.sin(x0 * 2.4 - R.t * 6) * .22 * (x0 / 3.2) + Math.sin(R.flag0[k * 3 + 1] * 3 + R.t * 4) * .05 * (x0 / 3.2)); }
     fp.needsUpdate = true; R.camp.flag.geometry.computeVertexNormals(); R.camp.flames.forEach((f, k) => { f.scale.set(1 + Math.sin(R.t * 13 + k) * .12, 1 + Math.sin(R.t * 9 + k * 2) * .25, 1 + Math.cos(R.t * 11 + k) * .12); });
   }
-  campMen(dt); R.camp.flames.forEach(f => { f.visible = !S.rain; }); R.camp.glow.material.opacity = night ? .5 + Math.sin(R.t * 17) * .05 + Math.sin(R.t * 7.3) * .05 : 0;
-  if (S.mode === 'end' && S.win >= 0 && R.cars[S.win] && R.cars[S.win].fin > .5 && Math.random() < dt * 7) { const p = R.cars[S.win].obj.position; R.conf[Math.random() * 4 | 0].emit(p.x + (Math.random() - .5) * 9, p.y + 6, p.z + (Math.random() - .5) * 9, 0, 3, 0, 6, 25, 2.4); }
+  campMen(dt); FT.value = R.t % 600; R.camp.flames.forEach(f => { f.visible = !S.rain; }); R.camp.glow.material.opacity = night ? .5 + Math.sin(R.t * 17) * .05 + Math.sin(R.t * 7.3) * .05 : 0;
   [R.parts, R.dust, R.spin, R.flare, ...R.conf].forEach(p => p.step(dt));
   { const f9 = R.cars[fi] || R.cars[0]; R.life.step(dt, f9 && f9.obj.position); }
   /* الكاميرا */
@@ -632,7 +634,7 @@ function garageFrame(dt) {
   R.turn.rotation.y += dt * .35;
   if (R.camera.fov !== 48) { R.camera.fov = 48; R.camera.updateProjectionMatrix(); }
   const a = .62 + Math.sin(R.t * .2) * .06, w = R.W, h = R.H, D = w / h < .8 ? 14.5 : 9.4; R.camera.position.set(Math.cos(a) * D, D * .245, Math.sin(a) * D); R.camera.lookAt(0, .9, 0); if (sideView(w, h)) R.camera.setViewOffset(w, h, w * .22, 0, w, h); else if (w > 860) R.camera.setViewOffset(w, h, w * .2, h * .04, w, h); else R.camera.setViewOffset(w, h, 0, h * .2, w, h);
-  R.gfire.flames.forEach((f, k) => { f.scale.set(1 + Math.sin(R.t * 9 + k * 2) * .15, 1 + Math.sin(R.t * 13 + k) * .22, 1); });
+  FT.value = R.t % 600; R.gfire.flames.forEach((f, k) => { f.scale.set(1 + Math.sin(R.t * 9 + k * 2) * .15, 1 + Math.sin(R.t * 13 + k) * .22, 1); });
   { /* بالمعرض: الكفرات الأمامية ملفوفة شوي */ const g9 = R.gcar && R.gcar.userData.body.userData.gw; if (g9) g9.forEach(w => { if (w.front) w.st.rotation.y = .32; }); }
   R.renderer.toneMappingExposure = 1.0;
   if (!R.nr) R.renderer.render(R.gscene, R.camera);
