@@ -71,7 +71,7 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
     const P = [], D0 = T.s - c.s, a = Math.min(30, D0 * .45), b = Math.min(34, D0 * .45), n = Math.max(2, Math.ceil(D0 / 2.5)), l0 = LN.lane(i, c.s), l1 = LN.lane(i, T.s), O = [];
     for (let k = 0; k <= n; k++) { const s = c.s + D0 * k / n; let o = LN.lane(i, s) + (c.o - l0) * (1 - sstep(0, a, s - c.s)) + (T.o - l1) * sstep(T.s - b, T.s, s); if (cut && D0 > 50) o += Math.sin(Math.PI * k / n) * 11 * (i % 2 ? 1 : -1); O.push([s, o]); }
     /* نبعد عن الشجر والصخور */
-    const near = (x, z) => { const q = LN.clear(x, z); R.cars.forEach((d, j) => { if (j === i) return; const m = Math.hypot(d.hx - x, d.hz - z) - 1.7; if (m < q[0]) { q[0] = m; q[1] = [d.hx, d.hz]; } }); return q; };
+    const near = (x, z) => { const q = LN.clear(x, z); R.cars.forEach((d, j) => { if (j === i) return; const E = d.pt && d.pt.P.length > 9 ? d.pt.P[d.pt.P.length - 1 - Math.round(EX / 2.5)] : null; [[d.hx, d.hz], [d.x, d.z], E].forEach(e => { if (!e) return; const m = Math.hypot(e[0] - x, e[1] - z) - 2.5; if (m < q[0]) { q[0] = m; q[1] = e; } }); }); return q; };
     for (let r = 0; r < 7; r++) { for (let k = 2; k < n - 1; k++) { const p = LN.pos(O[k][0], O[k][1]), q = near(p.x, p.z); if (q[0] < 1.9) { const w = LN.proj(q[1][0], q[1][1], O[k][0]); O[k][1] += (O[k][1] >= w[1] ? 1 : -1) * (2 - q[0]) * .8; } } for (let k = 2; k < n - 1; k++) O[k][1] = O[k][1] * .5 + (O[k - 1][1] + O[k + 1][1]) * .25; }
     O.forEach(q => { const p = LN.pos(q[0], q[1]); P.push([p.x, p.z]); }); return P;
   }
@@ -80,11 +80,13 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
     while (i < n - 2) { const a = p.P[i], b = p.P[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], t = ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1); if (t < 1) break; i++; }
     p.i = i; const a = p.P[i], b = p.P[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], q = dx * dx + dz * dz || 1, t = cl(((x - a[0]) * dx + (z - a[1]) * dz) / q, 0, i === n - 2 ? 1.5 : 1), d = p.S[i] + (p.S[i + 1] - p.S[i]) * t, rem = p.L - d; p.d = Math.max(p.d, d);
     /* سيارة تمشي قدامنا: نخلي بيننا مسافة أمان */
-    let lim = 99; { const f = Math.cos(c.yaw), g = -Math.sin(c.yaw); R.cars.forEach(d => { if (d === c || d.v < .3) return; const X = d.x - c.x, Z = d.z - c.z, a = X * f + Z * g, b = Math.abs(-X * g + Z * f); if (a > 0 && a < 9 + c.v * 1.3 && b < 3.4 && (Math.cos(d.yaw - c.yaw) > 0)) lim = Math.min(lim, Math.max(0, d.v * .9 + (a - 8.5) * .6)); }); c.lim = lim; }
+    let lim = c.slow || 99; { const f = Math.cos(c.yaw), g = -Math.sin(c.yaw); R.cars.forEach(d => { if (d === c || d.v < .3) return; const X = d.x - c.x, Z = d.z - c.z, a = X * f + Z * g, b = Math.abs(-X * g + Z * f); if (a > 0 && a < 9 + c.v * 1.3 && b < 3.4 && (Math.cos(d.yaw - c.yaw) > 0)) lim = Math.min(lim, Math.max(0, d.v * .9 + (a - 8.5) * .6)); }); c.lim = lim; }
     const vt = Math.min(lim, Math.max(p.end ? p.end : rem > .12 ? .5 : 0, p.V[i] + (p.V[i + 1] - p.V[i]) * Math.min(1, t))), ac = cl((vt - c.v) * 2.4, -2.1, 2.3 * (1 - .4 * cl(Math.sin(c.rz || 0) * 2.4, 0, 1)));
     c.acc += (ac - c.acc) * Math.min(1, h * 6); c.v = Math.max(0, c.v + c.acc * h);
     const Ld = cl(2.6 + c.v * .55, 3.4, 11), tg = d + Ld; let j = i; while (j < n - 2 && p.S[j + 1] < tg) j++; const e = p.P[j], f = p.P[j + 1], u = (tg - p.S[j]) / Math.max(.01, p.S[j + 1] - p.S[j]), gx = e[0] + (f[0] - e[0]) * u, gz = e[1] + (f[1] - e[1]) * u;
-    const rx = c.x - Math.cos(c.yaw) * 1.35, rz = c.z + Math.sin(c.yaw) * 1.35, al = wrap(Math.atan2(-(gz - rz), gx - rx) - c.yaw), st = cl(Math.atan(2 * WB * Math.sin(al) / Math.max(3, Math.hypot(gx - rx, gz - rz))), -.55, .55);
+    /* سيارة واقفة على طرف دربنا: نميل عنها بهدوء بدل ما نمر من جنبها ملاصقين */
+    let ox = 0, oz = 0, slow = 99; if (c.todo[0] && c.todo[0].k === 'go' && rem > 5) { const cf = Math.cos(c.yaw), sf = -Math.sin(c.yaw), tl0 = -(gx - c.x) * sf + (gz - c.z) * cf; let tl = tl0; R.cars.forEach(d => { if (d === c || d.v > 1.2) return; const X = d.x - c.x, Z = d.z - c.z, A = X * cf + Z * sf, B = -X * sf + Z * cf; if (A < -3 || A > 20 || Math.abs(B) > 7) return; const sd = Math.abs(B) < .8 ? (tl0 > B ? 1 : -1) : B > 0 ? -1 : 1, lm = B + sd * 3.7; if (sd > 0 ? tl < lm : tl > lm) tl = lm; if (A > 1 && Math.abs(B) < 2.7) slow = Math.min(slow, 2.2 + A * .22); }); ox = -sf * (tl - tl0); oz = cf * (tl - tl0); }
+    c.slow = slow < 99 ? slow : 0; const rx = c.x - Math.cos(c.yaw) * 1.35, rz = c.z + Math.sin(c.yaw) * 1.35, al = wrap(Math.atan2(-(gz + oz - rz), gx + ox - rx) - c.yaw), st = cl(Math.atan(2 * WB * Math.sin(al) / Math.max(3, Math.hypot(gx - rx, gz - rz))), -.55, .55);
     c.st += cl(st - c.st, -1.5 * h, 1.5 * h); roll(c, c.v * h); c.lat = c.v * c.v * Math.tan(c.st) / WB;
     if (p.end) return rem < .3 || i >= n - 2 && t >= 1; if (rem < .1 || (rem < .6 && c.v < .12) || t >= 1.4) { c.v = 0; c.acc = 0; return true; } return false;
   }
