@@ -180,10 +180,10 @@ function rimGeo(w) {
   return RIMG[key] = mergeGeometries(Object.keys(C).map(k => { const g = P[k].clone(), n = g.attributes.position.count, c = C[k], cc = new Uint8Array(n * 4), mr = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { cc.set([c[0], c[1], c[2], 255], i * 4); mr.set([c[3] * 255, c[4] * 255, 0, 0], i * 4); } g.setAttribute('cc', new THREE.BufferAttribute(cc, 4, true)); g.setAttribute('mr', new THREE.BufferAttribute(mr, 4, true)); return g; }));
 }
 /* لوحات سعودية: لكل فريق لوحة برقمها وحروفها. مكان كل لوحة على كل سيارة مقاس من السطح
-   [س، ص، ع، ٠ طويلة أو ١ مربعة، الميل] للأمام ثم الخلف */
+   [س، ص، ع، ٠ طويلة أو ١ مربعة أو ٢ مربعة كبيرة، الميل] للأمام ثم الخلف */
 const PLP = {
-  patrol: [[2.407,.74,0,0,0],[-2.191,.865,-.365,1,-.03]],
-  pajero: [[2.384,.66,0,0,0],[-2.394,.94,0,0,0]],
+  patrol: [[2.407,.74,0,0,0],[-2.193,.892,-.365,2,-.03]],
+  pajero: [[2.384,.66,0,0,0],[-2.394,.956,0,0,0]],
   lc: [[2.392,.58,0,0,.15],[-2.33,.92,0,0,-.15]],
   fortuner: [[2.406,.59,0,0,.03],[-2.328,1,0,0,0]],
   hilux: [[2.545,.54,0,0,0],[-2.422,.65,0,0,-.15]],
@@ -203,17 +203,17 @@ const PLP = {
   hiluxth: [[2.391,.55,0,0,-.15],[-2.402,.6,0,0,.15]],
   hiluxjp: [[2.346,.54,0,0,-.15],[-2.261,.5,0,0,0]]
 };
-const PLN = [['2030', 'أ س د', 'D S A'], ['1727', 'ص ق ر', 'R G X'], ['1932', 'ن س ر', 'R S N'], ['1139', 'ب ط ل', 'L T B'], ['2034', 'س ع د', 'D E S'], ['1351', 'ن ه ر', 'R H N'], ['1448', 'ب ر ق', 'G R B'], ['1446', 'ر ع د', 'D E R']], PLT = [], PLG = {};
+const PLN = [['2030', 'أسد', 'ASD'], ['1727', 'صقر', 'XGR'], ['1932', 'نسر', 'NSR'], ['1139', 'بطل', 'BTL'], ['2034', 'سعد', 'SED'], ['1351', 'نهر', 'NHR'], ['1448', 'برق', 'BRG'], ['1446', 'رعد', 'RED']], PLT = [], PLG = {};
 function plateTex(i) {
   i = ((i | 0) % PLN.length + PLN.length) % PLN.length; if (PLT[i]) return PLT[i];
-  const [num, al, en] = PLN[i], F = '"Readex Pro",Tahoma,Arial,sans-serif', N = num.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]).split('').join(' ');
+  const [num, al, en] = PLN[i], F = '"Readex Pro",Tahoma,Arial,sans-serif', N = num.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const paint = (g, w, h) => {
     g.fillStyle = '#15161a'; g.fillRect(0, 0, w, h);
     const one = (x, y, W, H) => {
-      const sw = Math.round(Math.min(W * .15, H * .62)), m = x + (W - sw) * .54, e = x + W - sw, mid = y + H / 2, fs = Math.min(H * .43, W * .125); g.save(); g.fillStyle = '#f8f8f4'; g.beginPath(); g.roundRect(x, y, W, H, 8); g.fill(); g.clip();
+      const sw = Math.round(Math.min(W * .15, H * .62)), m = x + (W - sw) * .54, e = x + W - sw, mid = y + H / 2, fs = Math.min(H * .5, W * .135), row = (g, t, a, b, y, r) => { const n = t.length, q = Math.min((b - a) / (n + .35), fs * .92); [...t].forEach((c, k) => g.fillText(c, (a + b) / 2 + (k - (n - 1) / 2) * q * (r ? -1 : 1), y)); }; g.save(); g.fillStyle = '#f8f8f4'; g.beginPath(); g.roundRect(x, y, W, H, 8); g.fill(); g.clip();
       g.strokeStyle = g.fillStyle = '#14151a'; g.lineWidth = 4; g.beginPath(); g.moveTo(m, y); g.lineTo(m, y + H); g.moveTo(e, y); g.lineTo(e, y + H); g.moveTo(x, mid); g.lineTo(e, mid); g.stroke();
-      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 ' + fs + 'px ' + F; const cy1 = y + H * .265, cy2 = y + H * .765, c1 = (x + m) / 2, c2 = (m + e) / 2;
-      g.direction = 'ltr'; g.fillText(N, c1, cy1, m - x - 14); g.fillText(num.split('').join(' '), c1, cy2, m - x - 14); g.fillText(en, c2, cy2, e - m - 14); g.direction = 'rtl'; g.fillText(al, c2, cy1, e - m - 14);
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 ' + fs + 'px ' + F; const cy1 = y + H * .27, cy2 = y + H * .775;
+      row(g, N, x, m, cy1); row(g, num, x, m, cy2); row(g, al, m, e, cy1, 1); row(g, en, m, e, cy2, 1);
       /* الشريط: نخلة، السعودية، KSA */
       const sx = e + sw / 2, u = H / 112; g.strokeStyle = g.fillStyle = '#0d5c36'; g.lineWidth = 2.6 * u; g.beginPath(); g.moveTo(sx, y + 27 * u); g.lineTo(sx, y + 14 * u); g.stroke(); g.lineWidth = 2 * u; for (let k = 0; k < 5; k++) { const a = -Math.PI * (k + .5) / 5; g.beginPath(); g.moveTo(sx, y + 14 * u); g.quadraticCurveTo(sx + Math.cos(a) * 8 * u, y + 14 * u + Math.sin(a) * 11 * u, sx + Math.cos(a) * 13 * u, y + 17 * u + Math.sin(a) * 5 * u); g.stroke(); }
       g.fillStyle = '#14151a'; g.direction = 'rtl'; g.font = '700 ' + 13 * u + 'px ' + F; g.fillText('السعودية', sx, y + 38 * u, sw - 6); g.direction = 'ltr'; g.font = '700 ' + 17 * u + 'px ' + F; ['K', 'S', 'A'].forEach((c, k) => g.fillText(c, sx, y + (55 + k * 17.5) * u)); g.restore();
@@ -227,7 +227,7 @@ function plateTex(i) {
 function plateGeo(M) {
   if (PLG[M.id]) return PLG[M.id]; const P = PLP[M.id]; if (!P) return null;
   return PLG[M.id] = mergeGeometries(P.map(([x, y, z, sq, k], b) => {
-    const W = sq ? .335 : .52, H = sq ? .158 : .11, g = new THREE.BoxGeometry(.02, H + .012, W + .012), uv = g.attributes.uv, R = sq ? [0, 113, 270, 249] : [0, 0, 512, 121];
+    const W = sq > 1 ? .365 : sq ? .335 : .52, H = sq > 1 ? .228 : sq ? .158 : .118, g = new THREE.BoxGeometry(.02, H + .012, W + .012), uv = g.attributes.uv, R = sq ? [0, 113, 270, 249] : [0, 0, 512, 121];
     for (let i = 0; i < uv.count; i++) { if (i < 4) uv.setXY(i, (R[0] + (R[2] - R[0]) * uv.getX(i)) / 512, 1 - (R[3] + (R[1] - R[3]) * uv.getY(i)) / 256); else uv.setXY(i, .9, .2); }
     if (b) g.rotateY(Math.PI); return g.rotateZ(b ? k : -k).translate(x - (b ? -1 : 1) * .01, y, z);
   }));
