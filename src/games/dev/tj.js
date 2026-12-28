@@ -20,7 +20,7 @@ function tjStop(){if(TJR){clearInterval(TJR.id);TJR=null;}tjSync();}
 function tjWin(){tjStop();G.teams.forEach(function(t){t.s=(1+Math.floor(Math.random()*12))*100;});G.v="win";fxSet("conf");commit();render();}
 /* o.mid: يوقف بعد ٤ أسئلة أو ٣٠ ضغطة. o.one: خطوة وحدة. غيرها يكمل لين النهاية */
 function tjRun(o){tjStop();var st=TJ.st,n0=st.n,rv=RV.length,t0=Date.now(),last=st.n,at=Date.now(),R={mid:o.mid};TJR=R;
- R.id=setInterval(function(){if(TJR!==R)return;var r=null;try{var f=TJB.P[TJ.g];r=f?f({q:6}):"end";}catch(e){r="stuck";}
+ R.id=setInterval(function(){if(TJR!==R)return;var r=null,hb=G.hwo?app.querySelector('button[data-a="howx"]'):G.v==="how"?app.querySelector('[data-a="howgo"]'):null;if(hb){st.n++;hb.click();}else try{var f=TJB.P[TJ.g];r=f?f({q:6}):"end";}catch(e){r="stuck";}
   if(st.n!==last){last=st.n;at=Date.now();}
   if(r==="end"){tjStop();if(!o.mid&&!o.one&&G.v!=="win"){G.v="win";fxSet("conf");commit();render();}else if(o.one&&G.v!=="win")toast("🧪 انتهت اللعبة، اضغط «الفائز»");return;}
   if(o.one&&st.n>n0||o.mid&&(RV.length-rv>=4||st.n-n0>=30)){tjStop();return;}

@@ -119,7 +119,7 @@ function vSMset(){var x=G.sm,pass=smMode()==="pass",n=G.teams.length,h=topbar()+
  h+='<div class="card"><div class="modes"><button class="'+(pass?'':'on')+'" data-a="smmode" data-k="phones"><span>📱</span><b>كل أسرة بجوالها</b><small>يحتاج نت</small></button><button class="'+(pass?'on':'')+'" data-a="smmode" data-k="pass"><span>🤲</span><b>مرّر الجوال</b><small>جهاز واحد، وبدون نت</small></button></div></div>';
  h+='<div class="card"><div class="smqs">'+SMQS.map(function(q){return '<button class="'+((x.qs||"mix")===q[0]?'on':'')+'" data-a="smqs" data-k="'+q[0]+'"><span>'+q[1]+'</span><b>'+q[2]+'</b><small>'+ar(smCount(q[0]))+' '+(q[0]==="fact"?'معلومة':'سؤال')+'</small></button>';}).join('')+'</div></div>';
  h+='<div class="card smst2">'+smStep("smn","🔢 عدد الأسئلة",x.n?ar(x.n):"مفتوح")+(pass?'':smStep("smt","✍️ وقت الكتابة",tLbl(x.t))+smStep("smvt","👆 وقت الاختيار",tLbl(x.vt)))+smStep("smpk","🍯 نقاط الجواب الصحيح",ar(x.pk))+smStep("smpb","🧪 نقاط كل أسرة تصدّقكم",ar(x.pb))+'</div>';
- if(!pass&&!ROOM)h+='<p class="muted">📵 الجوالات ما هي متصلة الحين. افتحوا غرفة من الصفحة الأولى، أو العبوا بتمرير الجوال.</p>';
+ if(!pass&&!ROOM)h+='<p class="muted">📵 الجوالات ما هي متصلة الحين. اربطوها من الزر، أو العبوا بتمرير الجوال.</p>'+phBtn();
  if(n>SM_MAX)h+='<p class="muted">هذي اللعبة لين ٨ أسر. اضغطوا «قسّمنا أسر» فوق عشان تلعبونها.</p>';
  return h+'<button class="g" style="width:100%;padding:14px" data-a="smgo" '+(n<2||n>SM_MAX?'disabled':'')+'>🧪 ابدأوا</button><div style="height:80px"></div>';}
 function smWriteBtns(miss,pass){var n=G.teams.length,h='';

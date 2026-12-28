@@ -294,7 +294,7 @@ html.bnon .bnav{visibility:visible;transform:none;transition:transform .24s cubi
 .gc.gfeat .gcart{width:40%;top:4%}
 .gc.gfeat .gcwm{font-size:2.6rem}
 .l3feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.l3feat div{display:flex;flex-direction:column;gap:3px;padding:14px}
+.l3feat button{display:flex;flex-direction:column;gap:3px;padding:14px}
 .l3feat span{font-size:1.6rem}
 .l3feat b{font-size:.95rem}
 .l3feat small{font-size:.74rem;opacity:.8;line-height:1.5}
@@ -1225,7 +1225,7 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 /* الصفحة الأولى: بحث وزر كل الألعاب، وواجهة أقصر على الجوال */
 .gsrch{width:100%;box-sizing:border-box;padding:13px 16px;margin:2px 0 6px;font:inherit;font-weight:700;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--text)}
 .gmore{display:block;width:100%;margin:16px 0 6px;padding:15px;font-size:1.1rem;font-weight:900}
-@media (max-width:699px){.l3hero h1{font-size:2rem;margin:4px 0}.l3hero h1 em{display:inline;margin-inline-start:8px}.l3hero p{margin:4px 0 8px}.l3feat{grid-template-columns:1fr 1fr 1fr}.l3feat div{padding:10px 8px;text-align:center;align-items:center}.l3feat small{display:none}}
+@media (max-width:699px){.l3hero h1{font-size:2rem;margin:4px 0}.l3hero h1 em{display:inline;margin-inline-start:8px}.l3hero p{margin:4px 0 8px}.l3feat{grid-template-columns:1fr 1fr 1fr}.l3feat button{padding:10px 8px;text-align:center;align-items:center}.l3feat small{display:none}}
 
 /* ارجع لغرفتك، وكلمة زميلك في إنسان حيوان جماد، والأجوبة اللي انكشفت بعد الجولة في فيود */
 .l3back{max-width:430px;margin:10px 0 0;padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.08);color:#f4e6cf}
