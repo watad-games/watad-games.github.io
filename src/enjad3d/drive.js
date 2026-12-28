@@ -73,8 +73,12 @@ export function makeDrive(R, { LN, height, TL, sfx, say }) {
     for (let k = 0; k <= n; k++) { const s = c.s + D0 * k / n; let o = LN.lane(i, s) + (c.o - l0) * (1 - sstep(0, a, s - c.s)) + (T.o - l1) * sstep(T.s - b, T.s, s); if (cut && D0 > 50) o += Math.sin(Math.PI * k / n) * 11 * (i % 2 ? 1 : -1); O.push([s, o]); }
     /* نبعد عن الشجر والصخور */
     const near = (x, z) => { const q = LN.clear(x, z); R.cars.forEach((d, j) => { if (j === i) return; const E = d.pt && d.pt.P.length > 9 ? d.pt.P[d.pt.P.length - 1 - Math.round(EX / 2.5)] : null; [[d.hx, d.hz], [d.x, d.z], E].forEach(e => { if (!e) return; const m = Math.hypot(e[0] - x, e[1] - z) - 2.5; if (m < q[0]) { q[0] = m; q[1] = e; } }); }); return q; };
-    for (let r = 0; r < 10; r++) { for (let k = 2; k < n - 1; k++) { const p = LN.pos(O[k][0], O[k][1]), q = near(p.x, p.z); if (q[0] < 1.9) { const w = LN.proj(q[1][0], q[1][1], O[k][0]); O[k][1] += (O[k][1] >= w[1] ? 1 : -1) * (2 - q[0]) * .8; } } const w = r < 7 ? .25 : .1; for (let k = 2; k < n - 1; k++) O[k][1] = O[k][1] * (1 - 2 * w) + (O[k - 1][1] + O[k + 1][1]) * w; }
-    O.forEach(q => { const p = LN.pos(q[0], q[1]); P.push([p.x, p.z]); }); return P;
+    for (let r = 0; r < 15; r++) { for (let k = 2; k < n - 1; k++) { const p = LN.pos(O[k][0], O[k][1]), q = near(p.x, p.z); if (q[0] < 1.9) { const w = LN.proj(q[1][0], q[1][1], O[k][0]); O[k][1] += (O[k][1] >= w[1] ? 1 : -1) * (2 - q[0]) * .8; } } const w = r < 7 ? .25 : r < 10 ? .1 : .04; for (let k = 2; k < n - 1; k++) O[k][1] = O[k][1] * (1 - 2 * w) + (O[k - 1][1] + O[k + 1][1]) * w; }
+    O.forEach(q => { const p = LN.pos(q[0], q[1]); P.push([p.x, p.z]); });
+    /* جحر على الدرب بالضبط: ننحرف عنه انحراف ناعم */
+    LN.soft.forEach(q => { let m = 9, w = -1, sg = 1; for (let k = 0; k < n; k++) { const a = P[k], dx = P[k + 1][0] - a[0], dz = P[k + 1][1] - a[1], L = Math.hypot(dx, dz) || 1, t = cl(((q[0] - a[0]) * dx + (q[1] - a[1]) * dz) / (L * L), 0, 1), d = Math.hypot(a[0] + dx * t - q[0], a[1] + dz * t - q[1]); if (d < m) { m = d; w = k + t; sg = dx * (q[1] - a[1]) - dz * (q[0] - a[0]) > 0 ? -1 : 1; } }
+      if (w < 0 || m > 2.6) return; const N = P.map((a, k) => { const b = P[Math.min(n, k + 1)], z = P[Math.max(0, k - 1)], dx = b[0] - z[0], dz = b[1] - z[1], L = Math.hypot(dx, dz) || 1, u = (1 - sstep(1, 6, Math.abs(k - w))) * sstep(0, 3, k) * sstep(0, 3, n - k) * (2.7 - m) * sg; return [a[0] - dz / L * u, a[1] + dx / L * u]; }); N.forEach((a, k) => { P[k] = a; }); });
+    return P;
   }
   function follow(c, h) { /* خطوة قيادة وحدة: ترجع true إذا وصلت ووقفت */
     const p = c.pt, n = p.P.length; let i = p.i; const x = c.x, z = c.z;
