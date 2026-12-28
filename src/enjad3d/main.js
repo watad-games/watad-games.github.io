@@ -9,7 +9,7 @@ import { fbm, hash, sstep, nafud, cnv, sandTex, dotTex, WIND, saduBand, bannerTe
 import { makeTV } from './tv.js';
 import { makeLife } from './life.js';
 import { Q } from './quality.js';
-import { MAT, baseMats, MODELS, makeCar, dropCar, loadCar, carReady, carLoad, warmCars, lod, SAND, setCarEnv } from './cars.js';
+import { DIR, MAT, baseMats, MODELS, makeCar, dropCar, loadCar, carReady, carLoad, warmCars, lod, SAND, setCarEnv } from './cars.js';
 import { makeLanes, makeDrive } from './drive.js';
 import * as MEN from './men.js';
 import { duneShader, windUV, plantGeo, plantMat, farRing } from './dune.js';
@@ -674,7 +674,7 @@ function destroy() {
 }
 window.addEventListener('pointerdown', () => { try { audioInit(); } catch (e) { } }, { once: false, passive: true });
 window.addEventListener('keydown', () => { try { audioInit(); } catch (e) { } }, { passive: true });
-window.NJ3D = { _r: () => R, busy: () => !!(R && !R.paused && R.gbusy), _f: tick, freeCam: fcOn, freeOn: () => !!(R && R.free), sfx, mute: audioMute, muted: audioMuted, vol: audioVol, quality: v => { if (v) Q.set(v); return Q.mode; }, camDist: v => { if (v) { Q.setCam(v); if (R && R.cam.C.i >= 0) R.cam.C.i = -1, R.snap = 1; } return Q.cam; }, mount, setState, unmount, models: MODELS.length, ids: MODELS.map(m => m.id) };
+window.NJ3D = { dir: DIR, _r: () => R, busy: () => !!(R && !R.paused && R.gbusy), _f: tick, freeCam: fcOn, freeOn: () => !!(R && R.free), sfx, mute: audioMute, muted: audioMuted, vol: audioVol, quality: v => { if (v) Q.set(v); return Q.mode; }, camDist: v => { if (v) { Q.setCam(v); if (R && R.cam.C.i >= 0) R.cam.C.i = -1, R.snap = 1; } return Q.cam; }, mount, setState, unmount, models: MODELS.length, ids: MODELS.map(m => m.id) };
 
 /* سباق الهجن (hejin.js و camel.js) يشارك نفس الملف عشان three والصحراء ما يتحمّلون مرتين */
 export { signTex, particles, smoothIco, buildGarage, makeCar };

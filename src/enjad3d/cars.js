@@ -102,6 +102,9 @@ export const MODELS = [
 MODELS.forEach(M => { if (!M) return; const k = M.k || (M.k = 1); M.W *= k; M.r *= k; M.wx = M.wx.map(v => v * k); M.front *= k; M.rear *= k; if (M.dn) M.dn *= k; if (M.whl) M.whl.r *= k; });
 /* سيارات شلناها: رقمها باقي ويعطي سيارة ثانية، عشان الألعاب المحفوظة ما تخرب */
 MODELS[6] = MODELS[4]; MODELS[7] = MODELS[2]; MODELS[15] = MODELS[8];
+/* مجلد السيارات. مهم: لو تغيّرت طريقة ملفات السيارات نغيّر الرقم هنا وفي build.py، ونخلي المجلد القديم مكانه (cars-old)،
+   لأن اللي فتح الموقع قبل يشتغل عنده محرك اللعبة القديم أول مرة، ولو أخذ ملفات جديدة تطلع السيارة ناقصة */
+export const DIR = 'enjad-cars2';
 const CARS = {};
 /* نقرا ملف السيارة ونفك ضغطه مرة وحدة، وكل السيارات من نفس الموديل تشترك فيه */
 export function loadCar(M) {
@@ -116,7 +119,7 @@ export function loadCar(M) {
 async function pull(M, e, k) {
   const ac = typeof AbortController === 'function' ? new AbortController() : null; let w; const alive = () => { clearTimeout(w); if (ac) w = setTimeout(() => ac.abort(), 6000); };
   try {
-    alive(); const r = await fetch('enjad-cars/' + M.id + '.bin?now=' + k, ac ? { signal: ac.signal, priority: 'high' } : {}); if (!r.ok && r.status) throw new Error(r.status);
+    alive(); const r = await fetch(DIR + '/' + M.id + '.bin?now=' + k, ac ? { signal: ac.signal, priority: 'high' } : {}); if (!r.ok && r.status) throw new Error(r.status);
     const n = +r.headers.get('content-length') || 0; if (!r.body || !r.body.getReader || !n) return await r.arrayBuffer();
     const rd = r.body.getReader(), L = []; let g = 0; for (;;) { alive(); const { done, value } = await rd.read(); if (done) break; L.push(value); g += value.length; e.q = Math.min(.99, g / n); }
     const b = new Uint8Array(g); let o = 0; L.forEach(c => { b.set(c, o); o += c.length; }); return b.buffer;
@@ -129,7 +132,7 @@ let WQ = null, WB = 0, WA = null;
 export function warmCars(i) {
   const cn = navigator.connection; if (WB || (cn && cn.saveData)) return; if (!WQ) WQ = new Set(); let m = null;
   for (let d = 1; d < MODELS.length && !m; d++) { const c = MODELS[(i + d) % MODELS.length]; if (!CARS[c.id] && !WQ.has(c.id)) m = c; }
-  if (!m) return; WB = 1; WA = new AbortController(); WA.id = m.id; WQ.add(m.id); fetch('enjad-cars/' + m.id + '.bin?now=0', { priority: 'low', signal: WA.signal }).then(r => r.arrayBuffer()).catch(() => { WQ.delete(m.id); return new Promise(r => setTimeout(r, 4000)); }).then(() => { WB = 0; });
+  if (!m) return; WB = 1; WA = new AbortController(); WA.id = m.id; WQ.add(m.id); fetch(DIR + '/' + m.id + '.bin?now=0', { priority: 'low', signal: WA.signal }).then(r => r.arrayBuffer()).catch(() => { WQ.delete(m.id); return new Promise(r => setTimeout(r, 4000)); }).then(() => { WB = 0; });
 }
 export const carReady = M => !!(CARS[M.id] && CARS[M.id].g);
 function parse(M, e, b) {
@@ -249,7 +252,7 @@ export function makeCar(mi, hex, pi) {
   /* ظل ناعم تحت السيارة */
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.4).rotateX(-Math.PI / 2), SHM()); sh.position.y = .03; sh.renderOrder = 1; car.add(sh);
   { /* ظل التلامس تحت السيارة (من صورة الظل) */
-    if (!AOT) { AOT = new THREE.TextureLoader().load('enjad-cars/ao.png'); AOT.colorSpace = THREE.SRGBColorSpace; AOM = new THREE.MeshBasicMaterial({ map: AOT, transparent: true, opacity: .8, depthWrite: false, color: 0x000000, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); }
+    if (!AOT) { AOT = new THREE.TextureLoader().load(DIR + '/ao.png'); AOT.colorSpace = THREE.SRGBColorSpace; AOM = new THREE.MeshBasicMaterial({ map: AOT, transparent: true, opacity: .8, depthWrite: false, color: 0x000000, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); }
     const ao = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.9, (front - rear) * 1.16), AOM); ao.rotation.x = -Math.PI / 2; ao.rotation.z = Math.PI / 2; ao.position.y = .04; ao.renderOrder = 3; car.add(ao); }
   car.userData = { body, wheels: [], M, front, rear, pi: pi | 0 };
   const want = () => { if (car.userData.gone) return; if (carReady(M)) return assemble(car, M, hex); loadCar(M).then(() => { if (carReady(M)) want(); else setTimeout(want, 2000); }); }; want();

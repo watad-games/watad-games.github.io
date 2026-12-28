@@ -321,7 +321,7 @@ def build():
     if os.path.isdir(carsd):
         for f in sorted(os.listdir(carsd)):
             if os.path.isfile(os.path.join(carsd, f)):
-                assets['enjad-cars/' + f] = fh(os.path.join(carsd, f))
+                assets['enjad-cars2/' + f] = fh(os.path.join(carsd, f))
     must = [n for n in ('enjad3d.js', 'madina3d.js', 'qcards.js', 'qcard.woff2') if n in assets]
     offa = {'v': hashlib.sha1(json.dumps(assets, sort_keys=True).encode()).hexdigest()[:10], 'a': sorted(assets),
             'c': '%s-assets' % br.get('cache', br['id'])}
@@ -367,7 +367,10 @@ def build():
         shutil.copy(os.path.join(SRC, 'madina3d.js'), os.path.join(OUT, 'madina3d.js'))
     cd = os.path.join(SRC, 'enjad3d', 'cars')
     if os.path.isdir(cd):
-        shutil.copytree(cd, os.path.join(OUT, 'enjad-cars'), dirs_exist_ok=True)
+        shutil.copytree(cd, os.path.join(OUT, 'enjad-cars2'), dirs_exist_ok=True)
+        old = os.path.join(SRC, 'enjad3d', 'cars-old')  # للي عنده محرك اللعبة القديم مخزن: ياخذ ملفاته القديمة لين يتحدّث
+        if os.path.isdir(old):
+            shutil.copytree(old, os.path.join(OUT, 'enjad-cars'), dirs_exist_ok=True)
     if qcards:
         with open(os.path.join(OUT, 'qcards.js'), 'w', encoding='utf-8') as f:
             f.write(qcjs)

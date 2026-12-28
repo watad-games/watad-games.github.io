@@ -2097,7 +2097,7 @@ window.addEventListener("njmodels",function(){try{if(G.v==="nj"&&G.nj.st==="gara
 /* كرت الشاشة علّق وما رجع: ننتقل للعرض المبسّط بدل ما تجمد اللعبة */
 window.addEventListener("njlost",function(){if(G.v!=="nj")return;njGL.v=false;try{toast("كرت الشاشة تعب، فحوّلناكم للعرض المبسّط. اللعبة مثل ما هي");}catch(e){}render();});
 /* صور السيارات جاهزة وخفيفة، والسيارة نفسها تتحمّل لما يختارونها بس */
-function njThumb(mi){return window.NJ3D&&NJ3D.ids&&NJ3D.ids[mi]?"enjad-cars/t-"+NJ3D.ids[mi]+".webp":"";}
+function njThumb(mi){return window.NJ3D&&NJ3D.ids&&NJ3D.ids[mi]?(NJ3D.dir||"enjad-cars")+"/t-"+NJ3D.ids[mi]+".webp":"";}
 /* لوحة الصوت والعرض: مستوى كل صوت على كيفهم، وخفة الرسم، وبُعد الكاميرا. تنحفظ بالجهاز */
 function njSnd(){return window.NJ3D&&NJ3D.muted&&NJ3D.muted()?"🔇":"🔊";}
 function njSetH(){if(!L.njset||!window.NJ3D||!NJ3D.vol)return "";var v=NJ3D.vol(),mu=NJ3D.muted(),row=function(k,n,big){return '<label class="njvr'+(big?' big':'')+'"><span>'+n+'</span><input type="range" min="0" max="100" step="5" value="'+v[k]+'" data-njv="'+k+'" aria-label="'+n+'"><b>'+ar(v[k])+'</b></label>';},

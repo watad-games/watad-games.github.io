@@ -1,17 +1,18 @@
 /* رجال البر: ثوب وشماغ ملفوف ما تبان منه إلا العيون. جسم واحد مشترك، والحركة تنحسب من مكان اليد والرجل، فالرجل ما تزحلق واليد تمسك الشي نفسه.
    محاور الرجال: +س قدامه، +ص فوق، +ع يمينه */
 import * as THREE from 'three';
+import { DIR } from './cars.js';
 const V3 = THREE.Vector3, Qt = THREE.Quaternion, cl = (v, a, b) => Math.min(b, Math.max(a, v)), ss = (a, b, t) => { const q = cl((t - a) / (b - a), 0, 1); return q * q * (3 - 2 * q); };
 let RES = null, LP = null;
 /* ===== الملف ===== */
 export function loadMen() {
   if (LP) return LP;
-  return LP = fetch('enjad-cars/man.bin').then(r => { if (!r.ok && r.status) throw new Error(r.status); return r.arrayBuffer(); }).then(b => {
+  return LP = fetch(DIR + '/man.bin').then(r => { if (!r.ok && r.status) throw new Error(r.status); return r.arrayBuffer(); }).then(b => {
     const n0 = new DataView(b).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n0))); let o = 4 + n0; const take = (T, n) => { const a = new T(b.slice(o, o + n * T.BYTES_PER_ELEMENT)); o += n * T.BYTES_PER_ELEMENT; return a; };
     const n = H.v, q = take(Uint16Array, n * 4), nr = take(Int8Array, n * 4), uv = take(Uint16Array, n * 2), si = take(Uint8Array, n * 4), sw = take(Uint8Array, n * 4), rg = take(Uint8Array, n * 4), ix = take(Uint16Array, H.i), P = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) P[i * 3 + k] = H.lo[k] + q[i * 4 + k] / 65535 * (H.hi[k] - H.lo[k]);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nr, 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2, true)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4, true)); g.setIndex(new THREE.BufferAttribute(ix, 1));
-    g.boundingSphere = new THREE.Sphere(new V3(0, .9, 0), 1.7); const tx = (f, s) => { const t = new THREE.TextureLoader().load('enjad-cars/' + f, () => { if (s && RES) RES.ok = 1; }); if (s) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }; /* الرجال ما يطلعون لين تنزل صورهم، عشان ما يبانون سود */
+    g.boundingSphere = new THREE.Sphere(new V3(0, .9, 0), 1.7); const tx = (f, s) => { const t = new THREE.TextureLoader().load(DIR + '/' + f, () => { if (s && RES) RES.ok = 1; }); if (s) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }; /* الرجال ما يطلعون لين تنزل صورهم، عشان ما يبانون سود */
     RES = { g, rg, H, n, map: tx('man.webp', 1), nm: tx('man_n.webp') }; prep(); slim(); return RES;
   }).catch(e => { LP = null; console.warn('men', e); return null; });
 }
