@@ -221,16 +221,17 @@ h2{font-weight:700}
 .pc.pfeat .pcplay{max-width:52%}
 .ljoin{margin:20px 0;padding:16px;border-radius:22px;background:var(--card);border:2px dashed color-mix(in srgb,var(--saf) 55%,var(--line))}
 .ljoin b{display:block;margin-bottom:8px}
-.bnav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 20px));display:flex;align-items:center;justify-content:space-around;gap:2px;padding:8px 8px;border-radius:24px;background:rgba(11,10,31,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid rgba(242,169,59,.45);box-shadow:0 14px 40px rgba(0,0,0,.55);z-index:40}
-.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px!important;background:none!important;border:none!important;box-shadow:none!important;color:rgba(255,255,255,.75)!important;font-size:.7rem;font-weight:800;min-height:0}
-.bnav button span{font-size:1.2rem}
-.bnav button.on{color:var(--saf)!important}
-.bnav .bmid{flex:0 0 auto;width:58px;height:58px;margin-top:-26px;border-radius:50%!important;background:var(--saf)!important;color:#2a1204!important;box-shadow:0 6px 0 #9a4a0f,0 0 0 5px rgba(11,10,31,.92)!important}
-.bnav .bmid span{font-size:1.5rem}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:stretch;gap:6px;padding:7px max(8px,calc(50% - 310px)) calc(7px + env(safe-area-inset-bottom,0px));background:#0b0a1f;border-top:2px solid var(--saf);box-shadow:0 -8px 24px -8px rgba(0,0,0,.45);visibility:hidden;transform:translateY(100%);transition:transform .2s ease-in,visibility 0s .2s}
+html.bnon .bnav{visibility:visible;transform:none;transition:transform .24s cubic-bezier(.2,.9,.25,1)}
+.bnav button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px!important;margin:0;min-height:54px;border:none!important;box-shadow:none!important;color:rgba(255,255,255,.88)!important;font-size:.82rem;font-weight:800;white-space:nowrap}
+.bnav button span{font-size:1.2rem;line-height:1.1}
+.bnsp{height:84px}
+@media (prefers-reduced-motion:reduce){.bnav,html.bnon .bnav{transition:none}}
 :root[data-theme="light"] .pcplay{background:#1c1846}
 @media (max-width:380px){.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pct{font-size:1.3rem}.pc{min-height:240px}.lhtxt{max-width:70%}.lhero h1{font-size:2rem}}
 .bnav button,.bnav button:hover{background:transparent!important;background-image:none!important}
-.bnav .bmid,.bnav .bmid:hover{background:var(--saf)!important}
+.bnav button:hover{background:rgba(255,255,255,.1)!important}
+.bnav .bgo,.bnav .bgo:hover{background:var(--saf)!important;color:#2a1204!important}
 .lhtxt{max-width:64%}
 .lhart{width:44%}
 .lhart svg{width:78%}
@@ -537,8 +538,8 @@ html.fxon body{background-color:transparent}
 @keyframes fxdrift3{0%{transform:translate(-10vmax,-10vmax)}to{transform:translate(12vmax,8vmax) scale(1.2)}}
 .tv #fxbg i{opacity:.1}
 /* دخول الشاشة */
-.fxin{animation:fxin .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--fxi,0)*55ms)}
-.fxin2{animation:fxin2 .5s cubic-bezier(.2,.9,.25,1.25) both;animation-delay:calc(120ms + var(--fxi,0)*45ms)}
+.fxin{animation:fxin .5s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(var(--fxi,0)*55ms)}
+.fxin2{animation:fxin2 .5s cubic-bezier(.2,.9,.25,1.25) backwards;animation-delay:calc(120ms + var(--fxi,0)*45ms)}
 @keyframes fxin{from{opacity:0;transform:translateY(18px)}}
 @keyframes fxin2{from{opacity:0;transform:translateY(22px) scale(.92)}}
 /* عناصر جديدة تظهر: جواب، خيارات، نافذة */

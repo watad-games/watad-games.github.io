@@ -83,7 +83,7 @@ html.occ body::before{top:0;height:var(--thz);background:var(--tt) center top/au
 html.occ body::after{bottom:0;height:min(420px,46vh);background:var(--ts) center bottom/max(1150px,100%) auto no-repeat}
 html.occ:not(.occg) body{padding-top:calc(var(--thz) + 6px)}
 html.occ:not(.occg) .wrap{padding-bottom:min(240px,27vh)}
-html.occ:not(.occg) .bnav~div{height:0!important}
+html.occ:not(.occg) .bnsp{height:0}
 html.occ[data-occ="cr"]:not(.occg) body{padding-inline:26px}
 html.occ[data-occ="cr"]:not(.occg) .wrap::before{content:"";position:fixed;top:6px;right:6px;bottom:6px;left:6px;z-index:-1;border:50px solid transparent;border-image:var(--tf) 56/50px;pointer-events:none}
 html.occ.occg body::before{display:none}
@@ -106,6 +106,11 @@ html.occ .evt,html.occ .wrap .evt{position:relative;overflow:hidden;border:0;bor
 font-family:Lalezar,"Readex Pro",sans-serif;font-weight:400;font-size:1.35rem;line-height:1.3;box-shadow:0 6px 0 rgba(0,0,0,.22);backdrop-filter:none;-webkit-backdrop-filter:none}
 html.occ .wrap .evt.evtb{height:clamp(150px,17vw,244px);padding:0;margin:0 0 14px;display:grid;place-items:start center;font-size:clamp(2rem,4.4vw,3.9rem);color:var(--w-saf);border-radius:20px;background:var(--tg);text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.75),0 0 40px rgba(0,0,0,.6);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 html.occ .wrap .evt.evtb>span{position:relative;z-index:2;padding-top:clamp(8px,1.3vw,20px);pointer-events:none}
+/* زر تغيير الثيم على المشهد نفسه، عشان اللي يشوف الثيم يقدر يبدله من مكانه */
+html.occ .wrap .evt.evtb>.thch,html.occ .wrap .evt.evtb>.thch:not(:disabled):hover{position:absolute;top:10px;inset-inline-start:10px;z-index:4;min-height:40px;padding:6px 14px;border:0;border-radius:12px;background:rgba(18,12,8,.74);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28);font:700 .95rem/1.2 "Readex Pro",sans-serif;text-shadow:none;transform:none;filter:none}
+html.occ .wrap .evt.evtb>.thch:not(:disabled):hover{background:rgba(18,12,8,.9)}
+html.occ .wrap .evt.evtb>.thch i{font-style:normal}html.occ .wrap .evt.evtb>span{max-width:calc(100% - 330px);text-align:center}
+html.occ .wrap .evt.evtb>.thch:focus-visible{outline:3px solid #fff;outline-offset:2px}
 html.occ .wrap .evt.evtb::after{content:"";position:absolute;inset:auto 0 0;height:18px;z-index:3;background:var(--tb) bottom/36px 18px repeat-x;pointer-events:none}
 html.occ[data-occ="rm"] .wrap .evt.evtb{background:url("@@rm-moon@@") 27% 4px/100px auto no-repeat,url("@@rm-stars@@") top/700px 420px,linear-gradient(#04151e,#0a3444 62%,#1d5a63)}
 
@@ -187,6 +192,8 @@ html.occ .wtent{--wt0:var(--w-sand);--wt1:var(--w-ind);--wt2:var(--w-saf);--wt3:
 /* لافتة المناسبة على الجوال: المشهد كله يظهر */
 @media (max-width:699px){
 html.occ .wrap .evt.evtb{height:140px;font-size:2.1rem}
+html.occ .wrap .evt.evtb>.thch,html.occ .wrap .evt.evtb>.thch:not(:disabled):hover{top:8px;inset-inline-start:8px;padding:6px 10px;font-size:.85rem}
+html.occ .wrap .evt.evtb>.thch i{display:none}html.occ .wrap .evt.evtb>span{max-width:calc(100% - 156px)}html.occ .wrap .evt.evtb.evl{font-size:1.35rem;line-height:1.2}
 }
 html.occ.hc{background:#fff}html.occ.hc .gx::before{background:#111}html.occ.hc body::after,html.occ.hc .gx::after{display:none}
 
