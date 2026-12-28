@@ -275,12 +275,6 @@ button.kopt{width:100%;cursor:pointer}
 @keyframes enter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 .tv .kopt{font-size:1.8rem;min-height:110px}.tv .ladder div{font-size:1.1rem}
 @media (prefers-reduced-motion:reduce){#app.enter,.ready{animation:none}#wtoast{transition:none}}
-html[data-occ="rm"]{--paper:#d5e9ff;--card2:#c3dfff;--pri:#fbc52b;--c1:#3f7dc4;--c4:#5ca8ff}
-html[data-occ="wd"]{--paper:#fffaf0;--card2:#fff6e1;--c1:#1f7a4f;--pri:#f4c76a}
-html[data-occ="sc"]{--paper:#e6f6ff;--card2:#cdeeff;--c1:#1c6fd1;--pri:#ffd23f}
-html[data-occ="cr"]{--paper:#eef4ec;--card2:#d9ecd3;--c1:#1f7a4f;--pri:#f2c14e}
-html[data-occ="tr"]{--paper:#fff1dd;--card2:#ffe0b5;--c1:#b5562b;--pri:#ffb84d}
-@media (prefers-color-scheme:dark){html[data-occ]:not([data-occ="def"]):not([data-theme="light"]){--paper:#070a0d;--card2:#172026}}
 /* ===== ألعاب القرآن ===== */
 .ayah{font-family:"Amiri Quran","Amiri","Traditional Arabic","Scheherazade New",serif;font-size:1.9rem;line-height:2.5;margin:12px 0;color:var(--text);word-spacing:2px}
 .ayah.sm{font-size:1.25rem;line-height:2.1;display:block}
@@ -364,7 +358,6 @@ html.hc .cat{border:3px solid #000}
 .ggrid>.cat b{display:block;min-height:0}
 .cat{border-color:var(--k)}html.hc .cat{border-color:#000}
 .wpk{border:2px dashed var(--c2)}
-html[data-occ]:not([data-occ="def"])[data-theme="dark"]{--paper:#070a0d;--card2:#172026}
 .colb{width:44px;min-width:44px;height:44px;border-radius:12px;background:var(--c)!important;border:1px solid var(--line);padding:0;font-size:1.1rem}
 .pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px;margin-top:10px}
 .pickgrid .embb{width:56px;height:56px}

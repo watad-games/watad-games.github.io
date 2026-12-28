@@ -4,7 +4,6 @@
 --pri:#f2a93b;--pri2:#e0613b;--onpri:#2a1204;--acc:#e0613b;--glow:0 0 0 2px #f2a93b,0 10px 30px -8px rgba(242,169,59,.6)}
 :root[data-theme="light"]{--paper:#f4e6cf;--card:#fffaf0;--card2:#efdfc3;--text:#1b1a4b;--muted:#6b6288;--line:rgba(27,26,75,.14);--line2:rgba(27,26,75,.24);
 --pri:#c8432b;--pri2:#e08a1e;--onpri:#fff;--acc:#e08a1e;--glow:0 0 0 2px #c8432b,0 10px 26px -10px rgba(200,67,43,.6)}
-html[data-occ]:not([data-occ="def"]):not([data-theme="light"]){--paper:#100f2a;--pri:#f2a93b;--onpri:#2a1204}
 :root[data-theme="light"] body{background-image:radial-gradient(rgba(27,26,75,.05) 1.2px,transparent 1.6px);background-size:18px 18px}
 body{background-image:radial-gradient(rgba(244,230,207,.05) 1.2px,transparent 1.6px);background-size:18px 18px}
 /* شريط السدو */
