@@ -15,7 +15,7 @@ function rpErr(m){m=String(m).slice(0,160);if(RPERR[RPERR.length-1]!==m)RPERR.pu
 function rpSave(){var w=RP.filter(function(x){return !x.s;}),d=RP.filter(function(x){return x.s;}).slice(-40);RP=d.concat(w.slice(-150)).sort(function(a,b){return a.t-b.t;});try{localStorage.setItem(RPK,JSON.stringify(RP));}catch(e){}}
 /* الزر: للمقدم وجوال التحكم. شاشة العرض وجوالات الطلاب ما يطلع فيها */
 function rpGame(){var v=G.v;if(!G.teams.length||/^(setup|home|win|lobby)$/.test(v))return "";return gameOfView()||(gv()===v||/^(tbk|ko|q)$/.test(v)?G.game:"")||GXV[v]||"";}
-function rpBtn(c){return L.mode==="player"||L.tv||!rpGame()?'':'<button class="'+(c||"sm")+' rpb" data-a="rpo" title="شفت خطأ؟ اكتبه هنا عشان نصلحه"><i>🚩</i> بلّغ عن خطأ</button>';}
+function rpBtn(c){return L.mode==="player"||L.tv||!rpGame()?'':howBtn(c)+'<button class="'+(c||"sm")+' rpb" data-a="rpo" title="شفت خطأ؟ اكتبه هنا عشان نصلحه"><i>🚩</i><u> بلّغ<em> عن خطأ</em></u></button>';}
 /* أي شاشة لعبة ما فيها الزر ينحط في شريطها العلوي (ومنها الألعاب ثلاثية الأبعاد) */
 function rpPut(h){if(h.indexOf('data-a="rpo"')>=0)return h;var b,i;
  if((i=h.indexOf('<div class="njh-top">'))>=0){b=rpBtn("njb ghost");var s=h.indexOf('<div class="sp"></div>',i);return !b||s<0?h:h.slice(0,s+22)+b+h.slice(s+22);}

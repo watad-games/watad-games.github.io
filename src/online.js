@@ -234,6 +234,9 @@
   /* وقت وصول آخر حركة من هذا الجهاز بساعة الغرفة، عشان ترتيب الجرس يكون واحد عند الكل */
   sentAt:function(){return FB?OWNT:null;},
   connected:function(){return FB?FBS.conn:CONNS.some(function(c){return c.alive;});}};
+ /* لاعب كتب رمز ما له غرفة: مفتاح المقدم (أو حالة الغرفة القديمة) يوصل خلال ثواني إذا الغرفة موجودة */
+ function nrOff(){if(window.WSHIM.noroom){window.WSHIM.noroom=false;try{render();}catch(e){}}}
+ if(!KEY)READY.then(function(){var n=0,t=setInterval(function(){if(SEC?HOSTPUB:liveV){clearInterval(t);nrOff();return;}if(isUp())n++;if(n===7&&!window.WSHIM.noroom){window.WSHIM.noroom=true;try{render();}catch(e){}}},1000);});
  window.WSHIM.xpub=function(path,val,retain){return READY.then(function(){return pub(BASE+"x/"+path,val,!!retain);});};
  window.WSHIM.xsub=function(filt,cb){READY.then(function(){var pre=BASE+"x/";sub(pre+filt,function(topic,v){cb(topic.slice(pre.length),v);});});};
  /* باقات الأسئلة المشتركة: الجديدة مشفّرة برمزها، والقديمة تنقرأ للتوافق */
