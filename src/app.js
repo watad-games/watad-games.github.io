@@ -1079,14 +1079,7 @@ function imgDl(){if(!L.img)return;fetch(L.img).then(function(r){return r.blob();
 function imgShare(){if(!L.img)return;fetch(L.img).then(function(r){return r.blob();}).then(function(b){var f=new File([b],"نتائج-الليلة.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:"نتائج الليلة"});throw 0;}).catch(function(){L.imgmsg=1;});}
 
 /* ===== شاشة الانتظار ===== */
-function vLobby(){
- var lk=window.WSHIM&&WSHIM.room?WSHIM.links().player:"",pl=players(),cnt={},nx=G.nxg&&gname(G.nxg)!==G.nxg?G.nxg:"";pl.forEach(function(p){cnt[p.presence.team]=(cnt[p.presence.team]||0)+1;});
- var go=nx?'🚀 ابدؤوا «'+esc(gname(nx))+'»':'🎮 اختر اللعبة',h='<div class="top">'+(L.tv?'':'<button class="sm" data-a="setup">👥 الأسر</button>')+'<div class="sp"></div>'+(lk&&CANEDIT&&!L.tv?'<button class="sm" data-a="share">🔗 أرسل الرابط</button>':'')+'</div><div class="lobby'+(lk?' lbr':'')+'">'+(lk?'<h1 class="lbh">📱 ادخلوا من جوالاتكم</h1>':hero(ROOM?"ادخلوا من جوالاتكم واختاروا أسرتكم":"جهّزوا أنفسكم، الجلسة بتبدأ"));
- if(lk)h+='<div class="lobbyqr">'+qrSvg(lk)+'<ol class="howl"><li><b>صوّر الرمز</b> بكاميرا جوالك وافتح الرابط.<small>ما ضبطت الكاميرا؟ افتح موقع '+esc(BR.name)+' واكتب: <b class="lbc" dir="ltr">'+esc(WSHIM.room)+'</b></small></li><li><b>اكتب اسمك</b>'+(G.indiv?'.':' واختر أسرتك.')+'</li><li><b>خلّ الصفحة مفتوحة</b>، واللعب يطلع لك فيها.</li></ol></div>';
- else if(ROOM)h+='<div class="card" style="text-align:center"><b>📱 افتحوا نفس رابط الصفحة من جوالاتكم</b></div>';
- h+=(ROOM?'<p class="lbn"><b>'+(pl.length?'دخل '+ar(pl.length):'ما دخل أحد للحين')+'</b>'+(pl.length?'':'، وأول ما يدخلون يطلع عددهم هنا')+'</p>':'')+'<div class="lteams">';G.teams.forEach(function(t,i){h+='<div class="lteam" style="--c:'+COL[i%8]+'">'+emb(i,"emb xl")+'<b>'+esc(tname(i))+'</b>'+(ROOM?'<span class="muted">'+ar(cnt[i]||0)+' متصل</span>':'')+'</div>';});
- return h+'</div></div>'+(L.tv?'':'<button class="g lbgo" data-a="lbgo">'+go+'</button>');
-}
+/* vLobby: شاشة دخول الجوالات في src/games/majlis/mj.js */
 
 /* ===== المؤقت العام ===== */
 function hnow(){var w=window.WSHIM;return Date.now()+((w&&w.toff)?w.toff():0);}
@@ -4500,7 +4493,7 @@ function fxPost(){if(!FX.on)return;var k=fxKey(),chg=k!==FX.key;FX.key=k;
  var up=0,dn=0;FXSC.forEach(function(s){[].forEach.call(app.querySelectorAll(s),function(e,i){var a=old[s+i],b=fxNum(e.textContent);if(a==null||b==null||a===b)return;fxBump(e,a,b);if(b>a)up++;else dn++;});});
  if(up||dn)fxFlash(up>=dn?"ok":"no");}
 /* دخول الشاشة: العناصر تطلع وحدة ورا الثانية */
-function fxEnter(){var i=0;var ch=[];[].forEach.call(app.children,function(e){if(e.classList.contains("gx"))ch.push.apply(ch,e.children);else ch.push(e);});ch.forEach(function(e){if(/\b(fabs|tvx|bnav|ov)\b/.test(e.className)||i>12)return;e.style.setProperty("--fxi",i++);e.classList.add("fxin");});
+function fxEnter(){var i=0;var ch=[];[].forEach.call(app.children,function(e){if(/\b(gx|mj)\b/.test(e.className))ch.push.apply(ch,e.children);else ch.push(e);});ch.forEach(function(e){if(/\b(fabs|tvx|bnav|ov)\b/.test(e.className)||i>12)return;e.style.setProperty("--fxi",i++);e.classList.add("fxin");});
  [].forEach.call(app.querySelectorAll(".ggrid2,.grid,.chips,.tstrip,.opts,.stats"),function(g){var j=0;[].forEach.call(g.children,function(c){if(j>14)return;c.style.setProperty("--fxi",j++);c.classList.add("fxin2");});});
  window.scrollY>200||0;}
 /* قفزة النقاط مع عدّ تصاعدي ورقم طاير */
@@ -4602,7 +4595,7 @@ function covWarm(){var ks=window.COVT?Object.keys(COVER):[],k=0,left=ks.length;i
 var COVIM=[];
 document.addEventListener("error",function(ev){var im=ev.target;if(!im||im.tagName!=="IMG"||!im.isConnected)return;var u=im.getAttribute("src")||"";if(!/^(covers|catimg)\//.test(u))return;
  var n=+(im.getAttribute("data-rt")||0);if(n>=4)return;im.setAttribute("data-rt",n+1);setTimeout(function(){if(im.isConnected)im.src=u.replace(/[?&]r=\d+$/,"")+(u.replace(/[?&]r=\d+$/,"").indexOf("?")<0?"?":"&")+"r="+(n+1);},800*Math.pow(2,n));},true);
-var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh nji')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}try{rhSync(h.indexOf('<div class="njh rhh')>=0);}catch(e){}try{lkSync(h.indexOf('<div class="njh lkh">')>=0);}catch(e){}try{g3Sync();}catch(e){}if(h===APPH&&app.firstChild){if((TH?TH.k:"def")!==THNOW)try{thSync();}catch(_){}return;}APPH=h;app.classList.toggle("wide",h.indexOf('<div class="sjx')>=0||h.indexOf('<div class="wnx')>=0);document.documentElement.classList.toggle("occg",/<div class="(sjx|wnx|gx)/.test(h));var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});try{fxPre();}catch(_){}app.innerHTML=covSrc(h);try{fxPost();}catch(_){}try{thSync();}catch(_){}sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
+var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh nji')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}try{rhSync(h.indexOf('<div class="njh rhh')>=0);}catch(e){}try{lkSync(h.indexOf('<div class="njh lkh">')>=0);}catch(e){}try{g3Sync();}catch(e){}if(h===APPH&&app.firstChild){if((TH?TH.k:"def")!==THNOW)try{thSync();}catch(_){}return;}APPH=h;app.classList.toggle("wide",h.indexOf('<div class="sjx')>=0||h.indexOf('<div class="wnx')>=0);document.documentElement.classList.toggle("occg",/<div class="(sjx|wnx|gx|mj )/.test(h));var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});try{fxPre();}catch(_){}app.innerHTML=covSrc(h);try{fxPost();}catch(_){}try{thSync();}catch(_){}sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
 /* شاشة العرض: الجهاز يتذكرها بعد تحديث الصفحة لين يضغط خروج (إلى ١٢ ساعة) */
 var TVK="",TVKN=BR.sp+"tv";function tvId(){return window.WSHIM&&WSHIM.room?WSHIM.room:"solo";}
 (function(){try{var x=(localStorage.getItem(TVKN)||"").split("|");if(x[0]&&x[0]===tvId()&&Date.now()-x[1]<12*36e5&&!REMOTE&&!WATCH&&!DAILYP&&!(window.WSHIM&&(WSHIM.landing||!WSHIM.key))&&!/demo=1/.test(location.hash)&&G.teams.length){L.tv=true;L.snd=true;TVK=x[0];}}catch(e){}})();
@@ -4619,7 +4612,7 @@ function renderInner(){
  if(WATCH&&(!window.WSHIM||WSHIM.room)){setApp(vWatch());return;}
  if(window.WSHIM&&WSHIM.landing){setApp((L.prac?vPrac():vLanding())+(L.landAsk?vLandAsk():"")+(L.inst?vInstallHelp():"")+(L.dev?vDev():"")+dalilOv());bnSync();return;}
  if(L.lbz){setApp(vLB());return;}
- if(L.mode==="player"){setApp('<div class="pv">'+vPlayer()+(ROOM&&L.myTeam>=0&&G.teams.length?rxBar():"")+'</div>');return;}
+ if(L.mode==="player"){setApp('<div class="pv mj" style="'+mjRug()+'">'+vPlayer()+(ROOM&&L.myTeam>=0&&G.teams.length?rxBar():"")+'</div>');return;}
  if(L.tv)L.presenter=false;
  if(REMOTE){L.tv=false;L.presenter=true;}
  var h="",v=G.v;
@@ -5126,16 +5119,16 @@ function vPlayer(){
  var h='<div class="bar">'+(BR.logo?'<img src="'+BR.logo+'" alt="">':icon("pad","ic bari"))+'<b>'+BR.name+'</b>'+(window.WSHIM?'<span class="pill" dir="ltr">'+esc(WSHIM.room)+'</span>'+syncChip():'')+'<div class="sp"></div>'+(CANEDIT&&!L.visitor?'<button class="sm" data-a="tohost">🎛️ وضع المقدم</button>':'')+'</div>';
  if(!ROOM||!DB)return h+'<div class="card" style="text-align:center"><div style="font-size:3rem">📵</div><h2>جرس الجوال غير متاح على هذا الجهاز</h2><p class="muted">'+(window.WSHIM?'تأكد إنك متصل بالإنترنت ثم حدّث الصفحة.':'جرس الجوال ما يشتغل هنا. البديل: استخدموا «جرس الطاولة» على جهاز واحد للجميع.')+'</p>'+'<button class="g" style="width:100%;padding:14px" data-a="lbon">🔔 جرس الطاولة</button></div>';
  if(window.WSHIM&&WSHIM.noroom&&!G.teams.length)return h+vNoRoom();
- if(!L.pname&&!L.noname)return h+'<div class="card pvname" style="text-align:center"><h2>👋 وش اسمك؟</h2><p class="muted">عشان يطلع اسمك لو صرت نجم الليلة</p><input data-keep="1" data-pname="1" maxlength="24" style="width:100%;text-align:center;font-size:1.2rem;margin-bottom:10px" placeholder="اسمك" value="'+esc(L.was||"")+'"><button class="g" style="width:100%;padding:14px" data-a="setname">تم ✓</button><button class="sm" style="margin-top:10px" data-a="'+(L.was?'renx">رجوع':'noname">تخطي')+'</button></div>';
+ if(!L.pname&&!L.noname)return h+'<div class="card pvname mjf" style="text-align:center"><h2>👋 وش اسمك؟</h2><p class="muted">عشان يطلع اسمك لو صرت نجم الليلة</p><input data-keep="1" data-pname="1" maxlength="24" style="width:100%;text-align:center;font-size:1.2rem;margin-bottom:10px" placeholder="اسمك" value="'+esc(L.was||"")+'"><button class="g" style="width:100%;padding:14px" data-a="setname">تم ✓</button><button class="sm" style="margin-top:10px" data-a="'+(L.was?'renx">رجوع':'noname">تخطي')+'</button></div>';
  if(G.v==="sa"){setTimeout(saInitPlayer,0);return h+vPlayerSA();}
  if(!G.teams.length)return h+'<div class="card pvwait" style="text-align:center"><div style="font-size:3rem">⏳</div><h2>بانتظار المقدم يجهز الأسر</h2><p class="muted">إذا طوّل الانتظار تأكد إنك فاتح آخر رابط أرسله المقدم</p><button data-a="relink" style="margin-top:8px">🔄 إعادة الاتصال</button></div>';
  if(G.grp&&L.pname){var gi=G.grp.save.map(function(tm){return nkey((tm.n||"").trim());}).indexOf(nkey(L.pname)),gk=-1;if(gi>=0)G.teams.forEach(function(tm,k){if((tm.mem||[]).indexOf(gi)>=0)gk=k;});if(gk>=0)L.grpT=1;if(gk>=0&&L.myTeam!==gk){L.myTeam=gk;saveLocal();if(ROOM)ROOM.presence({cid:myCid(),team:gk,buzz:null,name:L.pname}).catch(function(){});}}
  if(!G.grp&&L.grpT){L.grpT=0;L.myTeam=-1;saveLocal();}/* خلصت الأسر المؤقتة: كل جوال يرجع لاسمه */
  if((L.myTeam<0||L.myTeam>=G.teams.length)&&G.indiv&&L.pname&&!G.grp){var mi=G.teams.map(function(_,i){return nkey(tname(i));}).indexOf(nkey(L.pname));if(mi>=0){L.myTeam=mi;saveLocal();if(ROOM)ROOM.presence({cid:myCid(),team:mi,buzz:null,name:L.pname}).catch(function(){});}}
  if(L.myTeam<0||L.myTeam>=G.teams.length){h+='<h1 class="pvh">'+(G.indiv?'أنت واحد من هؤلاء؟':'اختر أسرتك')+'</h1>'+(L.pname?'<p class="muted pvhi">أهلاً '+esc(L.pname)+' · <a href="#" data-a="rename">تغيير الاسم</a></p>':'');
-  G.teams.forEach(function(t,i){h+='<button class="g pickb" style="--tc:'+COL[i%8]+';--ti:'+inkOn(COL[i%8])+'" data-a="pick" data-v="'+i+'">'+emb(i)+'<span class="pkn">'+esc(tname(i))+'</span></button>';});return h;}
+  return h+famGrid(G.teams.length,G.teams.map(function(t,i){return famCard(i,{tag:'button',at:'data-a="pick" data-v="'+i+'"',cls:'in'});}).join(''));}
  pvLogTick();var o=bzList(),meIn=ORD.list.some(function(x){return x.me;}),pos=o.indexOf(L.myTeam);
- h+='<div class="card pvme" style="text-align:center;border-color:'+COL[L.myTeam%8]+';--tc:'+COL[L.myTeam%8]+'"><div class="muted">'+(G.indiv?'أنت':'أسرتك')+'</div>'+emb(L.myTeam,"emb lg")+'<h2 style="color:'+tc(COL[L.myTeam%8])+';font-size:1.6rem;margin:4px 0">'+esc(tname(L.myTeam))+'</h2>'+(G.tlock?'<div class="muted" style="font-size:.85rem">🔒 المقدم ثبّت الأسر</div>':'<button class="sm" data-a="'+(G.indiv&&!G.grp?'rename2">✏️ عدّل اسمك':'unpick">تغيير الأسرة')+'</button> ')+'<button class="sm" data-a="ppick">🎨 '+(G.indiv?'لونك وشعارك':'لون وشعار أسرتك')+'</button></div>'+ppickSheet();
+ h+=pvMe()+ppickSheet();
  if(G.v==="win")return h+pvWin()+pvBoard()+pvRank()+pvLogCard();
  if(G.v==="mw"&&G.mw.st==="words")return h+vPlayerMW()+'<div style="height:60px"></div>';
  if(G.v==="xsm")return h+vPlayerSM()+pvBoard()+'<div style="height:60px"></div>';
