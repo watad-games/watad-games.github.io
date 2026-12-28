@@ -48,7 +48,7 @@ export function makeSite(R, { height, sandCol }) {
     for (let k = 0; k < 4; k++) { const wx = S.wx[k >> 1], z = (k & 1 ? 1 : -1) * S.tw, d = S.dig[k], a = f - wx, b = r - z, fr = k > 1;
       h += q * (1 - d) * .13 * gs((a - S.r * 1.15) / .34, b / .30); /* كومة قدام الكفر */ h += q * (fr ? .07 : .20) * gs((a + S.r * 1.75) / .42, b / .34) * (1 - d * .3); /* رمل التفحيط ورا الكفر */ h += q * .045 * (1 - d) * gs(a / .5, (Math.abs(b) - .26) / .12);
       const L = fr ? 1.55 : .95, tr = ss(-.34, -.12, a) * ss(L, L - .75, a) * ss(.36, .20, Math.abs(b)); t = Math.max(t, d * tr); /* الخندق قدام الكفر على مسار مايل */ h += S.pl[k] * .20 * gs((a - .30) / .42, (r - (k & 1 ? 1 : -1) * (S.tw + .98)) / .30); /* الرمل المشال على الجنب */ }
-    h = h * (1 - t) - .015 * t + nz(f + S.x, r + S.z) * .016 * q * (1 - t * .7); if (S.rut) { /* أثر الكفرات بعد ما طلعت */ const u = ss(.17, .10, Math.abs(Math.abs(r) - S.tw)) * ss(S.wx[0] - .4, S.wx[0], f); h = h * (1 - u * .85 * S.rut); } return h * e;
+    h = h * (1 - t) + .020 * t + nz(f + S.x, r + S.z) * .016 * q * (1 - t * .7); if (S.rut) { /* أثر الكفرات بعد ما طلعت */ const u = ss(.17, .10, Math.abs(Math.abs(r) - S.tw)) * ss(S.wx[0] - .4, S.wx[0], f); h = h * (1 - u * .85 * S.rut); } return Math.max(h, .014 * q) * e;
   };
   S.w = (f, r) => [S.x + S.fx * f - S.fz * r, S.z + S.fz * f + S.fx * r]; S.l = (x, z) => { const a = x - S.x, b = z - S.z; return [a * S.fx + b * S.fz, -a * S.fz + b * S.fx]; };
   S.h = (x, z) => { if (!S.on) return height(x, z); const q = S.l(x, z); return height(x, z) + (q[0] > X0 && q[0] < X1 && Math.abs(q[1]) < Z1 ? S.dh(q[0], q[1]) : 0); };
