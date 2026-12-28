@@ -154,7 +154,7 @@ BLD.school = (col) => {
 BLD.mosque = (col) => {
   const M = mats(), b = new Bld(), W = 7, H = 3.6;
   b.add(box(W, H, 4.2), M.mud, 0, 0, -1.4); b.add(box(W + .06, .45, 4.26), M.mudDark, 0, 0, -1.4); b.add(box(W + .1, .16, 4.3), M.plaster, 0, H - .16, -1.4); crenRect(b, M.plaster, W, 4.2, H, 0, -1.4, 0, .62);
-  for (let i = 0; i < 5; i++) { const x = -2.6 + i * 1.3; b.add(box(.8, 1.9, .1), M.dark, x, 0, .71); b.add(cone(.42, .45, 4), M.dark, x, 1.9, .71, PI / 4, new V3(1, 1, .14)); }
+  for (let i = 0; i < 5; i++) { const x = -2.6 + i * 1.3; b.add(box(.8, 1.9, .1), M.dark, x, 0, .71); b.add(cone(.42, .45, 4), M.dark, x, 1.9, .71, 0, new V3(1, 1, .14)); }
   b.add(box(W, 1.3, .3), M.mud, 0, 0, 3.35); b.add(box(.3, 1.3, 2.7), M.mud, -3.35, 0, 2.05); b.add(box(.3, 1.3, 2.7), M.mud, 3.35, 0, 2.05);
   b.add(box(1.4, .2, .5), M.plaster, 0, 1.3, 3.35); b.add(box(W - .3, .02, 2.6), M.plaster, 0, .01, 2);
   for (let i = 0; i < 6; i++) b.add(crenG(), M.plaster, -3.2 + i * 1.28, 1.3, 3.35);
@@ -188,7 +188,7 @@ BLD.rkhan = (col) => {
   const M = mats(), b = new Bld(), W = 5, H = 2.9;
   [[W, .9, 0, -2.05], [.9, 3.2, -2.05, 0], [.9, 3.2, 2.05, 0], [1.6, .9, -1.7, 2.05], [1.6, .9, 1.7, 2.05]].forEach(([w, d, x, z]) => { b.add(box(w, H, d), M.mud, x, 0, z); b.add(box(w + .06, .35, d + .06), M.mudDark, x, 0, z); b.add(box(w + .06, .12, d + .06), M.plaster, x, H - .12, z); crenRect(b, M.plaster, w, d, H, x, z, 0, .55); });
   b.add(box(2, .9, .9), M.plaster, 0, H - .3, 2.05); crenRect(b, M.plaster, 2, .9, H + .6, 0, 2.05, 0, .5); b.add(new THREE.PlaneGeometry(1.9, .5), teamMat('sadu', col), 0, H + .15, 2.52);
-  for (let i = 0; i < 3; i++) { b.add(box(.7, 1.3, .06), M.dark, -1.2 + i * 1.2, .1, -1.58); b.add(cone(.38, .4, 4), M.dark, -1.2 + i * 1.2, 1.4, -1.58, PI / 4, new V3(1, 1, .12)); }
+  for (let i = 0; i < 3; i++) { b.add(box(.7, 1.3, .06), M.dark, -1.2 + i * 1.2, .1, -1.58); b.add(cone(.38, .4, 4), M.dark, -1.2 + i * 1.2, 1.4, -1.58, 0, new V3(1, 1, .12)); }
   [[-1, .3, M.sack1], [-.6, -.5, M.sack4], [.9, .4, M.sack2], [1, -.6, M.woodL]].forEach(([x, z, m]) => b.add(cyl(.28, .34, .55, 9), m, x, 0, z));
   b.add(box(.75, .5, .5), M.woodL, 0, 0, -.9); triWin(b, -1.7, 2, 2.51, 0, .8); triWin(b, 1.7, 2, 2.51, 0, .8);
   return { g: b.mesh(), h: 4 };
