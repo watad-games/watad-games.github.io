@@ -5,7 +5,7 @@ import { loadFolk, folkReady, makeFolk, frameOf, THOBE, BISHT, COAT } from './fo
 import { lampAt } from './batch.js';
 import { step, work } from './snd.js';
 const PI = Math.PI, rn = (a, b) => a + Math.random() * (b - a), pk = a => a[Math.floor(Math.random() * a.length)];
-const wrap = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
+const wrap = a => a - 2 * PI * Math.round(a / (2 * PI));
 /* الاتجاه اللي يخلي وجهه ناحية (س،ع) */ const yawTo = (dx, dz) => Math.atan2(-dz, dx);
 /* ===== الممرات ===== */
 const ND = { S0: [0, 17.4], S1: [0, 14.3], S2: [0, 11.2], S3: [0, 8.4], S4: [0, 5.9], S5: [0, .85], S6: [0, -3.7], L1: [-4.7, 8.4], L2: [-4.6, 11], L3: [-4.8, 5.9], L4: [-6.9, .85], L5: [-6.9, -3.75], T: [-6.6, 5], R1: [2.4, 8.7], R2: [5.62, 8.9], R3: [2.2, 6], R4: [5.6, 6.6], R5: [9, 6.6], R6: [6.9, .85], R7: [6.9, -2.9] };
@@ -26,7 +26,7 @@ const JOBS = {
   wall: () => [M(1.35, 13.1, 0, 30, 'guard', 'guard')],
   fort: () => [M(-8.0, -5.55, -8, 10, 'guard', 'guard'), M(-6.3, -12.7, 20, 0, 'guard', 'guard', 6.8)],
   mosque: () => [M(-1.0, -4.75, .2, -4.75, 'talk'), M(.15, -4.75, -1, -4.75, 'hear')],
-  house: s => s % 2 ? [] : [[M(-1.35, 2.2, -.5, 2.9, 'talk'), M(-.45, 2.95, -1.4, 2.2, 'hear')], [M(1.35, 3.4, .5, 4.1, 'hear'), M(.5, 4.15, 1.4, 3.4, 'talk')], [M(-7.3, -.4, -6.7, -1.3, 'talk'), M(-6.75, -1.35, -7.3, -.4, 'hear')]][s / 2] || []
+  house: s => s % 2 ? [] : [[M(-1.5, 2.05, -1.1, 2.95, 'talk'), M(-1.08, 3.0, -1.5, 2.05, 'hear')], [M(1.5, 3.3, 1.1, 4.2, 'hear'), M(1.08, 4.25, 1.5, 3.3, 'talk')], [M(-7.75, -.5, -7.5, -1.4, 'talk'), M(-7.5, -1.45, -7.75, -.5, 'hear')]][s / 2] || []
 };
 let sid = 0;
 function newMan(job) { const i = sid++, th = pk(THOBE); return { id: i, sz: rn(.93, 1.0), c: [th[0], th[1], th[2], Math.random() < .45 ? 1 : 0], b: null, prop: '', x: 0, y: 0, z: 0, yaw: 0, clip: 'idle', ph: Math.random(), pc: 'idle', pf: 0, bk: 1, wait: rn(0, 3), path: [], off: rn(.22, .42), job, v: 0, spd: rn(.92, 1.22), st: 0 }; }
@@ -47,19 +47,24 @@ export function staff(P, bl, night) {
 }
 /* بنّايين يشتغلون عند البناء الجديد شوي ثم يروحون */
 export function builders(P, x, z, r, dir) { for (let i = 0; i < 3; i++) { const q = newMan(null), a = dir + (i - 1) * .75; q.key = 'b' + q.id; q.tmp = 11 + i; q.x = x + Math.sin(a) * r; q.z = z + Math.cos(a) * r; q.yaw = yawTo(x - q.x, z - q.z); const j = i === 1 ? 'dig' : 'mud'; q.clip = q.pc = j; q.prop = j; q.job = { clip: j, x: q.x, z: q.z, yaw: q.yaw, y: 0 }; q.c = [...pk(THOBE.slice(3, 7)), q.c[3]]; P.folk.push(q); } }
-function wander(q) { const to = pk(Object.keys(ND).filter(k => k !== q.at)); q.path = route(q.at || near(q.x, q.z), to).map(k => ND[k]); if (q.path.length > 1) q.path.shift(); q.at = to; const c = Math.random(); q.gait = q.b ? 'walk' : c < .2 ? 'sack' : c < .4 ? 'pail' : 'walk'; }
+function wander(q) { const to = pk(Object.keys(ND).filter(k => k !== q.at)); q.path = route(q.at || near(q.x, q.z), to).map(k => ND[k]); if (q.path.length > 1) q.path.shift(); { /* يوقف على جنب، مو بنص الممشى */ const e = ND[to], w = to[0] === 'S' ? .95 : .3; q.path[q.path.length - 1] = [e[0] + rn(-w, w), e[1] + rn(-.7, .7)]; } q.at = to; const c = Math.random(); q.gait = q.b ? 'walk' : c < .2 ? 'sack' : c < .4 ? 'pail' : 'walk'; }
 /* خطوة لكل واحد */
 function live(q, dt, storm, all) {
   const K = FK.F.men; if (q.bk < 1) q.bk = Math.min(1, q.bk + dt * 4);
   if (q.job && q.tmp == null) { q.ph += dt * RATE(K, q.clip) * (q.kid ? 1.1 : 1); if (q.clip === 'talk' || q.clip === 'hear') { q.sw = (q.sw || rn(4, 11)) - dt; if (q.sw < 0) { q.sw = rn(5, 12); setClip(q, q.clip === 'talk' ? 'hear' : 'talk'); } } return; }
   if (q.tmp != null) { q.tmp -= dt; q.ph += dt * RATE(K, q.clip); if (q.tmp < 0) { q.tmp = q.job ? 9 : -1; if (q.job) { q.job = null; q.at = near(q.x, q.z); q.path = [ND[q.at]]; q.gait = 'walk'; q.wait = 0; q.prop = ''; } } if (q.job || q.tmp < 0) return; }
+  /* ما يدخلون في بعض: كل واحد يبعد شوي عن اللي ملاصقه */
+  q.ct = (q.ct || 0) + dt; if (q.ct > 1.2) { const m = Math.hypot(q.x - (q.cx || 0), q.z - (q.cz || 0)); if (q.wait <= 0 && m < .3 && q.cx != null) q.gh = 1.6; q.cx = q.x; q.cz = q.z; q.ct = 0; } if (q.gh > 0) q.gh -= dt; /* زحمة ما انفكت: يتجاهلهم شوي ويمر */
+  if (!(q.gh > 0)) for (const o of all) if (o !== q) { const ex = q.x - o.x, ez = q.z - o.z; if (ex < .5 && ex > -.5 && ez < .5 && ez > -.5 && Math.abs(o.y - q.y) < 1) { const e = Math.hypot(ex, ez) || .01; if (e < .5) { const k = (.5 - e) / e * Math.min(1, dt * (o.job ? 6 : 3)); q.x += ex * k; q.z += ez * k; } } }
   if (q.wait > 0) { q.wait -= dt; q.v = 0; setClip(q, q.st % 3 ? 'idle' : 'back'); q.prop = ''; q.ph += dt * RATE(K, q.clip); if (q.wait <= 0 && !q.path.length) wander(q); return; }
   if (!q.path.length) { q.wait = rn(1.5, 6); q.st++; return; }
   /* يمشي على يمين الممر عشان ما يدخلون في بعض */
   const t = q.path[0], nx = q.path[1] || t, ax = t[0] - q.x, az = t[1] - q.z, L0 = Math.hypot(ax, az) || 1, ox = -az / L0 * q.off, oz = ax / L0 * q.off, dx = ax + ox, dz = az + oz, d = Math.hypot(dx, dz); void nx;
-  if (L0 < .55) { q.path.shift(); return; }
-  let sp = q.spd * (1 - storm * .3) * (q.gait === 'walk' ? 1 : .86); for (const o of all) if (o !== q && Math.abs(o.x - q.x) < .9 && Math.abs(o.z - q.z) < .9) { const ex = o.x - q.x, ez = o.z - q.z, e = Math.hypot(ex, ez); if (e < .75 && (ex * dx + ez * dz) > 0) { sp *= o.job || o.id < q.id ? .55 : 1; const s = (ex * dz - ez * dx) > 0 ? 1 : -1; q.x += -dz / d * s * dt * -.45; q.z += dx / d * s * dt * -.45; } }
-  const e = wrap(yawTo(dx, dz) - q.yaw); q.yaw += Math.max(-5 * dt, Math.min(5 * dt, e)); q.v += ((Math.abs(e) > .9 ? .35 : 1) * sp - q.v) * Math.min(1, dt * 5); const s = Math.min(d, q.v * dt); q.x += Math.cos(q.yaw) * s; q.z += -Math.sin(q.yaw) * s; setClip(q, q.gait); q.prop = q.gait === 'walk' ? '' : q.gait; q.ph += s / (K.d * q.sz); q.s2 = (q.s2 || 0) + s;
+  if (L0 < (q.path.length > 1 ? .55 : .25) || (q.stk = q.v < .12 ? (q.stk || 0) + dt : 0) > 2.5) { q.stk = 0; q.path.shift(); return; }
+  /* قدّامه أحد؟ ياخذ يمينه ويهدّي شوي، واللي يقابله يسوي مثله فيتعدّون */
+  let sp = q.spd * (1 - storm * .3) * (q.gait === 'walk' ? 1 : .86), gx = dx / d, gz = dz / d; const ux = gx, uz = gz;
+  if (!(q.gh > 0)) for (const o of all) if (o !== q) { const ex = o.x - q.x, ez = o.z - q.z; if (ex > 1.3 || ex < -1.3 || ez > 1.3 || ez < -1.3) continue; const e = Math.hypot(ex, ez) || .01; if (e > 1.3) continue; const f = (ex * ux + ez * uz) / e; if (f < .35) continue; const same = !o.job && Math.cos(o.yaw - q.yaw) > .5 && o.v > .2; if (same) { if (o.v < sp && e < 1) sp = Math.max(.3, o.v * .95); continue; } const sd = o.v > .2 && !o.job ? 1 : ux * ez - uz * ex > .06 * e ? -1 : 1, k = (1.3 - e) * f * 1.3 * sd; gx -= uz * k; gz += ux * k; sp *= .85; }
+  const e = wrap(yawTo(gx, gz) - q.yaw); q.yaw += Math.max(-5 * dt, Math.min(5 * dt, e)); q.v += ((Math.abs(e) > .9 ? .35 : 1) * sp - q.v) * Math.min(1, dt * 5); const s = Math.min(d, q.v * dt); q.x += Math.cos(q.yaw) * s; q.z += -Math.sin(q.yaw) * s; setClip(q, q.gait); q.prop = q.gait === 'walk' ? '' : q.gait; q.ph += s / (K.d * q.sz); q.s2 = (q.s2 || 0) + s;
 }
 const frm = q => { const f = frameOf(FK.F.men, q.clip, q.ph); return q.bk < 1 ? [q.pf, f[0], q.bk] : f; };
 const _w = [0, 0, 0, 0];

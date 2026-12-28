@@ -96,7 +96,7 @@ export const LAMP = `uniform float uNt,uLk;
 vec3 lampL(vec3 p,vec3 n){float l=0.;if(uLk>0.){vec3 a=vec3(abs(p.x),p.y,p.z),m=vec3(p.x<0.?-n.x:n.x,n.y,n.z);
 vec3 d=vec3(1.75,2.5,11.)-a;float r=dot(d,d);l+=max(0.,dot(m,d)*inversesqrt(r)*.75+.25)/(.6+r*.32);
 d.z-=5.;r=dot(d,d);l+=max(0.,dot(m,d)*inversesqrt(r)*.75+.25)/(.6+r*.32);d.z-=5.;r=dot(d,d);l+=max(0.,dot(m,d)*inversesqrt(r)*.75+.25)/(.6+r*.32);d.z-=4.5;r=dot(d,d);l+=max(0.,dot(m,d)*inversesqrt(r)*.75+.25)/(.6+r*.32);}
-vec3 h=vec3(0.,5.,3.)-p;float q=dot(h,h);l=l*2.6*uLk+max(0.,dot(n,h)*inversesqrt(q)*.7+.3)*(.10+.32*uLk)/(1.+q*.008);return vec3(1.,.58,.24)*l*uNt;}`;
+vec3 h=vec3(0.,5.,3.)-p;float q=dot(h,h);l=l*1.3*uLk+max(0.,dot(n,h)*inversesqrt(q)*.7+.3)*(.10+.32*uLk)/(1.+q*.008);return vec3(1.,.58,.24)*l*uNt;}`;
 export const lampAt = (x, z, k) => { let l = 0; if (k) for (const zz of [11, 6, 1, -3.5]) { const dx = 1.75 - Math.abs(x), dz = zz - z, r = dx * dx + dz * dz + 1.8; l += .75 / (.6 + r * .32); } return Math.min(1, (l * 2.6 + (k ? .34 : .08)) / 5); };
 /* SU: أرقام مشتركة (الوقت والهوا والليل ولون السما) */
 export function cityMat(SU, base) {
