@@ -84,7 +84,7 @@ function rpFetch(){var fail=[];
  .then(function(a){var by={},out=[];[].concat.apply([],a).sort(function(x,y){return y.t-x.t;}).forEach(function(r){var k=r.q&&!r.x?r.sn+"|"+r.g+"|"+r.q+"|"+r.r:r.sn+r.id,o=by[k];if(o){o.ids.push(r.id);o.c++;if(r.n&&o.ns.indexOf(r.n)<0)o.ns.push(r.n);return;}r.c=1;r.ids=[r.id];r.ns=r.n?[r.n]:[];by[k]=r;out.push(r);});
   return {list:out,fail:fail};});}
 function rpStTxt(s){var a=[];if(s.n)a.push(ar(+s.n||0)+(s.ind?" لاعبين":" أسر"));if(s.rm)a.push("من جوال التحكم");if(s.room)a.push("فيه جوالات متصلة");if(s.d3)a.push("عرض ثلاثي الأبعاد");a.push(s.th==="light"?"نهاري":"ليلي");return a.join(" · ");}
-function vRepList(){var f=L.rpl;if(!f){setTimeout(rpLoad,0);f={busy:true};}
+function vRepList(){var f=L.rpl;if(!f||DVN&&f.list&&!f.busy){setTimeout(rpLoad,0);f={busy:true};}
  var l=f.list||[],op=l.filter(function(r){return !r.x;}),dn=l.filter(function(r){return r.x;}),sh=f.f==="x"?dn:op;
  var h='<p class="muted">كل خطأ يبلّغ عنه أحد بزر «🚩 بلّغ عن خطأ» يوصل هنا من كل الأجهزة'+(BR.repMore?'، من '+rpSites().map(function(s){return '«'+esc(s.n)+'»';}).join(' و'):'')+'.</p><div class="top rplt"><button class="sm'+(f.f==="x"?'':' g')+'" data-a="dv_rpf" data-k="">باقية ('+ar(op.length)+')</button><button class="sm'+(f.f==="x"?' g':'')+'" data-a="dv_rpf" data-k="x">انحلّت ('+ar(dn.length)+')</button><div class="sp"></div>'+dvAnsBtn()+(sh.length?'<button class="sm" data-a="dv_rpcopy">📋 انسخها</button>':'')+'<button class="sm" data-a="dv_rpload">🔄 حدّث</button></div>';
  if(f.err)return h+'<p class="muted">'+esc(f.err)+'</p>';
