@@ -29,7 +29,7 @@ const JOBS = {
   house: s => s % 2 ? [] : [[M(-1.5, 2.05, -1.1, 2.95, 'talk'), M(-1.08, 3.0, -1.5, 2.05, 'hear')], [M(1.5, 3.3, 1.1, 4.2, 'hear'), M(1.08, 4.25, 1.5, 3.3, 'talk')], [M(-7.75, -.5, -7.5, -1.4, 'talk'), M(-7.5, -1.45, -7.75, -.5, 'hear')]][s / 2] || []
 };
 let sid = 0;
-function newMan(job) { const i = sid++, th = pk(THOBE); return { id: i, sz: rn(.93, 1.0), c: [th[0], th[1], th[2], Math.random() < .45 ? 1 : 0], b: null, prop: '', x: 0, y: 0, z: 0, yaw: 0, clip: 'idle', ph: Math.random(), pc: 'idle', pf: 0, bk: 1, wait: rn(0, 3), path: [], off: rn(.22, .42), job, v: 0, spd: rn(.92, 1.22), st: 0 }; }
+function newMan(job) { const i = sid++, th = pk(THOBE); return { id: i, sz: rn(.93, 1.0), c: [th[0], th[1], th[2], (Math.random() < .45 ? 1 : 0) + 64 * pk([0, 0, 1, 2]) /* الأبيض أو الأحمر، ولبسة الشماغ */], b: null, prop: '', x: 0, y: 0, z: 0, yaw: 0, clip: 'idle', ph: Math.random(), pc: 'idle', pf: 0, bk: 1, wait: rn(0, 3), path: [], off: rn(.22, .42), job, v: 0, spd: rn(.92, 1.22), st: 0 }; }
 /* كل كم ثانية تعيد الحركة نفسها */
 const RATE = (K, c) => 1 / K.clips[c][2];
 function setClip(q, c) { if (q.clip === c) return; const K = FK.F.men; q.pf = frameOf(K, q.clip, q.ph)[0]; q.bk = 0; q.clip = c; q.ph = Math.random(); }
