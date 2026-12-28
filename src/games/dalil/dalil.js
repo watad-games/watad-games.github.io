@@ -6,7 +6,7 @@ var HOW={
  hex:["b",["كل أسرة لها لون، ولها حدّين متقابلين في اللوحة.","اختاروا حرف، ويطلع سؤال جوابه يبدأ بهذا الحرف. اللي يجاوب صح تصير الخلية بلونه.","أول أسرة توصل حدّيها بخلايا من لونها تفوز."]],
  sj:["b",["الأسرة اللي عليها الدور تختار فئة، وتختار قيمة السؤال: ٢٠٠ أو ٤٠٠ أو ٦٠٠.","إذا جاوبت صح تاخذ القيمة، وإذا ما جاوبت تصير الفرصة لباقي الأسر.","كل أسرة لها ثلاث وسائل مساعدة، وكل وسيلة تُستعمل مرة وحدة."]],
  sem:["p",["تطلع معلومة ناقصتها كلمة، وكل أسرة تكتب جواب مزيّف يقنع الباقين. هذا السم.","تُخلط الأجوبة مع الجواب الصحيح، وكل أسرة تختار اللي تشوفه صحيح.","تاخذون نقاط إذا عرفتوا الصحيح، ونقطة عن كل أسرة صدّقت جوابكم."]],
- feud:["o",["يطلع سؤال له إجابات مشهورة، وكلها مغطّاة.","كل أسرة تذكر إجابة تتوقعها، وإذا كانت موجودة يكشفها المقدم وتزيد نقاط الجولة.","آخر الجولة المقدم يعطي نقاطها للأسرة اللي كسبت."]],
+ feud:["p",["يطلع سؤال له إجابات مشهورة، وكلها مغطّاة.","كل أسرة تذكر إجابة تتوقعها، وإذا كانت موجودة يكشفها المقدم وتزيد نقاط الجولة.","آخر الجولة المقدم يعطي نقاطها للأسرة اللي كسبت."]],
  where:["b",["يطلع اسم حيوان أو حشرة ذُكرت في القرآن.","أول أسرة تذكر الموضع اللي وردت فيه تاخذ نقطة."]],
  whoami:["b",["شخص أو مدينة أو شي ثاني مخفي، وتلميحاته الخمسة تطلع واحد ورا الثاني.","اللي يعرفه من أول تلميح ياخذ ٥ نقاط، وكل تلميح زيادة ينقّص نقطة."]],
  tf:["p",["تطلع عبارة على الشاشة، والكل يجاوب: صح أو خطأ.","الأسرة اللي أكثرها جاوب صح تاخذ نقطة."]],
@@ -36,11 +36,11 @@ var HOW={
 };
 var HOWN={m:["📱","لازم جوالات","لازم كل لاعب يكون معه جوال ويدخل برمز الغرفة."],p:["📱","بجوالات أو بدونها","الأحلى من جوالات اللاعبين، وتمشي بدونها."],b:["💻","تكفي شاشة وحدة","تكفي شاشة وحدة. اللي يعرف يرفع يده، أو يضغط الجرس من جواله إذا كنتوا في غرفة."],o:["💻","تكفي شاشة وحدة","تكفي شاشة وحدة، والمقدم يضغط على الأزرار."]};
 function howNeed(id){var x=HOW[id];return x?HOWN[x[0]]:null;}
-function howBody(id){var x=HOW[id],n=howNeed(id);return '<ol class="howl">'+x[1].map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><p class="hown"><span>'+n[0]+'</span>'+n[2]+'</p>';}
+function howBody(id){var y=id==="feud"&&FDHOW[(G.fd||{}).ph],x=y||HOW[id],n=y?y[0]:howNeed(id);return '<ol class="howl">'+x[1].map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><p class="hown"><span>'+n[0]+'</span>'+n[2]+'</p>';}
 /* ألعاب كانت تبدأ والوقت يمشي بدون أي شرح: يطلع شرحها أول، والسؤال ما يظهر إلا بعد «ابدأ». مرة وحدة لكل جلسة */
 var HOW1={feud:1,where:1,whoami:1,link:1,count:1,num:1};
 function howGate(){var g=G.game;if(HOW1[g]&&HOW[g]&&!(G.hws||{})[g]&&G.v===gv())G.v="how";}
-function vHow(){var g=G.game;return topbar()+'<h1>'+esc(gname(g))+'</h1><div class="card howc"><h2>كيف نلعب؟</h2>'+howBody(g)+'</div>'+(L.mode!=="player"?bigBtn("howgo","▶️ ابدأ"):'')+'<div style="height:80px"></div>';}
+function vHow(){var g=G.game;return topbar()+'<h1>'+esc(gname(g))+'</h1>'+(g==="feud"&&L.mode!=="player"?fdModes():'')+'<div class="card howc"><h2>كيف نلعب؟</h2>'+howBody(g)+'</div>'+(L.mode!=="player"?bigBtn("howgo","▶️ ابدأ"):'')+'<div style="height:80px"></div>';}
 /* زر «كيف نلعب؟»: يفتح الشرح على كل الشاشات (الكبيرة وجوال التحكم)، وإذا انقفل يبدأ وقت السؤال من جديد */
 function howBtn(c){return L.mode==="player"||L.tv||!HOW[G.game]||!G.teams.length||/^(setup|home|win|lobby|how)$/.test(G.v)?'':'<button class="'+(c||"sm")+' howb" data-a="how" title="شرح اللعبة">❓<i class="hwl"> كيف نلعب؟</i><i class="hws">الشرح</i></button>';}
 function vHowOv(){var g=G.hwo;if(!g||!HOW[g]||g!==G.game)return '';return '<div class="ov rpov" data-a="howx"><div class="sheet hows" data-stop="1" role="dialog" aria-label="كيف نلعب؟"><h2>❓ كيف نلعب «'+esc(gname(g))+'»؟</h2>'+howBody(g)+(L.tv?'':'<button class="g" style="width:100%;padding:14px" data-a="howx">✓ فهمنا، نكمل</button>')+'</div></div>';}
@@ -58,7 +58,7 @@ function pvNow(){var v=G.v,g=G.game,nm=esc(gname(g)),t=(GAMES.filter(function(x)
  if(v==="home"||v==="setup"||v==="hub"||v==="lobby")return ['🎮','المقدم يختار اللعبة','خلّ الصفحة مفتوحة، وأول ما تبدأ يطلع لك كل شي هنا'];
  if(v==="how")return ['📖','المقدم يشرح «'+nm+'»','شوف الشاشة الكبيرة'];
  if(t.indexOf("جرس")>=0)return ['🔔','الجرس مقفل الحين','أول ما يفتحه المقدم يطلع لك زر كبير، والأسرع يجاوب'];
- if((HOW[g]||[])[0]==="p"||g==="ka")return ['⏳','تلعبون الحين «'+nm+'»','جوالك جاهز، وإذا جاء وقت الجواب يطلع لك هنا'];
+ if(((HOW[g]||[])[0]==="p"&&(g!=="feud"||fdPh()))||g==="ka")return ['⏳','تلعبون الحين «'+nm+'»','جوالك جاهز، وإذا جاء وقت الجواب يطلع لك هنا'];
  return ['👀','تلعبون الحين «'+nm+'»','تابعوا الشاشة الكبيرة، والجواب بصوتكم'];}
 function pvWaitH(){var x=pvNow();return '<div class="buzz off pvn"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>';}
 
@@ -110,6 +110,6 @@ function dalilAct(a,el){
  if(a==="phon"){phGo();return "local";}
  if(a==="how"){G.hwo=G.game;return true;}
  if(a==="howx"){G.hwo="";if(genActive()||G.v==="sj"&&G.sj.cur&&G.sj.phase!=="rev")tmRestart();return true;}
- if(a==="howgo"){G.hws=G.hws||{};G.hws[G.game]=1;G.v=gv();return true;}
+ if(a==="howgo"){G.hws=G.hws||{};G.hws[G.game]=1;G.v=gv();window.scrollTo(0,0);return true;}
  if(a==="lbgo"){var g=G.nxg;G.nxg="";if(g&&GAMES.some(function(x){return x.id===g;}))startGame(g);else G.v="home";return true;}
  return false;}
