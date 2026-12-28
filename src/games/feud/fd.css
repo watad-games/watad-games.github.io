@@ -62,4 +62,5 @@
 .tv .v-fd .fdchips.two{display:none}
 }
 /* جوال المقدم: الدور والحكم فوق اللوحة، عشان ما ينزل لها */
+@media (max-width:899px){#app .v-fd .gxl:has(>.fdrow:only-child){grid-auto-rows:minmax(56px,84px)}}
 @media (max-width:899px),(max-height:559px){.v-fd .gxb>.fdban,.v-fd .gxb>.fdsay,.v-fd .gxb>.fdban+.gact,.v-fd .gxb>.fdsay+.gact{order:1}}
