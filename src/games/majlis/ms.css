@@ -273,3 +273,6 @@ html.mst:not(.occ) .offchip:not(.ok){background:var(--card);color:var(--text);bo
 @media (max-width:759px){.tvw .fmg:not(.fmsm){grid-template-columns:repeat(2,minmax(0,1fr))}.tvw .fmc:not(.fmsm *){--h:186px}.msh.tvm h1{font-size:3.2rem}.msh.tvm img{width:76px;height:76px}
 .mst .tour{font-size:.88rem}.mst .tour th{white-space:normal;padding:2px 4px;font-size:.76rem;line-height:1.3}.mst .tour td{padding:9px 4px}.mst .tour td:first-child{padding-inline-start:9px;width:26px}.mst .tour td:last-child b{font-size:1.35rem}}
 .tvw .fmc b,.mst .lbbtn span{color:#fff3d6;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 14px rgba(0,0,0,.45)}
+html.mst:not(.occ)[data-theme="light"] #app .njhud>span{--text:#1b1a4b!important;color:#1b1a4b;border:0}
+.wrap .card .njg-paint button.njg-sw,.wrap .card .njg-paint button.njg-sw:hover{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--p) 50%,#fff),var(--p) 55%,color-mix(in srgb,var(--p) 70%,#000))!important;border:2px solid rgba(27,26,75,.2)}.wrap .card .njg-paint button.njg-sw.on{border-color:#ff8a2a}
+html.mst:not(.occ)[data-theme="light"] #app .njgrid>div{--text:#1b1a4b!important;--muted:#6b6288;--line:rgba(27,26,75,.14)!important;color:#1b1a4b}

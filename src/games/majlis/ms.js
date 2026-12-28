@@ -1,6 +1,6 @@
 /* مسرح الشاشات حول الألعاب (الصفحة الرئيسية، تجهيز الأسر، القوائم، السجل...): نفس ليل البر اللي في الألعاب.
    html.mst يشغّله، والشكل كله في ms.css. الألعاب ولوحة الدخول لها مسرحها فما يطلع معها */
-function mstSet(h){var land=!!(window.WSHIM&&WSHIM.landing&&!L.prac);document.documentElement.classList.toggle("mst",!land&&!/<div class="(sjx|wnx|gx|pv|mj |njh)/.test(h));}
+function mstSet(h){var land=!!(window.WSHIM&&WSHIM.landing&&!L.prac);document.documentElement.classList.toggle("mst",!land&&!/<div class="(sjx|wnx|gx|pv|mj |njh )/.test(h));}
 /* الشعار المجسّم وحده */
 function crIm(k){return window.CREST&&CREST[k]?'<img src="'+CREST[k]+'" alt="" decoding="async" draggable="false">':icon(k,"ic emb xl");}
 function crVars(c){return '--c:'+c+';--n:'+mjMix(c,.58)+';--d:'+mjMix(c,.26);}
