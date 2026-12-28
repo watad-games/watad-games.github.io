@@ -102,7 +102,7 @@ export const lampAt = (x, z, k) => { let l = 0; if (k) for (const zz of [11, 6, 
 export function cityMat(SU, base) {
   const own = { uLk: { value: 0 } }, key = 'city';
   const mk = thin => {
-    const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .94, metalness: 0, side: thin ? THREE.DoubleSide : THREE.FrontSide }); m.customProgramCacheKey = () => key + (thin ? 1 : 0);
+    const m = new THREE.MeshLambertMaterial({ color: 0xffffff, side: thin ? THREE.DoubleSide : THREE.FrontSide }); m.customProgramCacheKey = () => key + (thin ? 1 : 0);
     const vs = s => s.replace('#include <common>', '#include <common>\nattribute vec4 aC,aX;varying vec4 vC;varying vec3 vX,vLp,vNl;varying vec2 vUu;uniform float uT,uWd;' + SWAY).replace('#include <begin_vertex>', '#include <begin_vertex>\nvC=aC;vX=aX.xyz*255.;vUu=uv;vLp=position;vNl=normal;' + (thin ? 'transformed=swy(transformed,aX,uv);' : ''));
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, own, { uArr: { value: arrTex() }, uT: SU.uT, uWd: SU.uWd, uNt: SU.uNt, uSky: SU.uSky }); s.vertexShader = vs(s.vertexShader);
@@ -110,7 +110,6 @@ export function cityMat(SU, base) {
         .replace('#include <color_fragment>', `float ly=floor(vX.x+.5),kd=floor(vX.y+.5);vec4 tx=texture(uArr,vec3(vUu,ly));vec3 tn=vC.rgb*vC.rgb*(vC.rgb*.305306+.682171)+vC.rgb*.012523;
 ${thin ? `if(abs(ly-${LI.leaf}.)<.5&&tx.a<.42)discard;` : ''}
 diffuseColor.rgb=(abs(ly-${LI.sadu}.)<.5||abs(ly-${LI.flag}.)<.5)?mix(tn,tx.rgb,tx.a):tx.rgb*tn;`)
-        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=roughness;if(kd>2.5)roughnessFactor=kd>3.5?.38:.12;')
         .replace('#include <emissivemap_fragment>', `vec3 nl=normalize(vNl);${thin ? 'if(!gl_FrontFacing)nl=-nl;' : ''}
 if(kd>.5&&kd<1.5)totalEmissiveRadiance+=vec3(1.,.38,.05)*2.2*uNt;else if(kd>1.5&&kd<2.5)totalEmissiveRadiance+=vec3(1.,.55,.15)*(.2+3.*uNt);
 else{if(kd>2.5){float fr=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),4.);if(kd<3.5)diffuseColor.rgb=mix(diffuseColor.rgb,uSky,.18+.6*fr);else diffuseColor.rgb*=1.25;}
@@ -132,7 +131,7 @@ let PG = null; export function plotTex() {
   })); PG.colorSpace = THREE.SRGBColorSpace; PG.anisotropy = 4; return PG;
 }
 export function groundMat(SU, own) {
-  const m = new THREE.MeshStandardMaterial({ map: plotTex(), roughness: 1, transparent: true, opacity: .97 }); m.customProgramCacheKey = () => 'plot';
+  const m = new THREE.MeshLambertMaterial({ map: plotTex() }); m.customProgramCacheKey = () => 'plot';
   m.onBeforeCompile = s => { Object.assign(s.uniforms, own, { uNt: SU.uNt }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLp=position;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vLp;' + LAMP).replace('#include <emissivemap_fragment>', 'if(uNt>.02)totalEmissiveRadiance+=diffuseColor.rgb*lampL(vLp,vec3(0.,1.,0.));'); };
   return m;
 }

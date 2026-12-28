@@ -24,7 +24,7 @@ vec3 plc(vec3 p){float c=cos(iP.w),s=sin(iP.w);return vec3(p.x*c+p.z*s,p.y,-p.x*
 /* المكان iP: س ص ع والاتجاه. الحركة iA: لقطتين ونسبة المزج والحجم. اللون iC: الثوب، ثم الشماغ (٠ أحمر، ١ أبيض) أو لون البشت */
 function mats(an, map, sadu, w, SU) {
   const U = { uAn: { value: an }, uSd: { value: sadu } };
-  const m = new THREE.MeshStandardMaterial({ map, roughness: .9, metalness: 0, side: THREE.DoubleSide });
+  const m = new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide });
   m.customProgramCacheKey = () => 'folk' + w; m.userData.U = U;
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U, SU);

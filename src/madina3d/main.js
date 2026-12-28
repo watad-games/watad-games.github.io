@@ -6,7 +6,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { mats, teamMat, Bld, drop, cityMat, groundMat } from './batch.js';
 import { loadFolk, folkReady, crowdInit, crowdFrame, builders } from './crowd.js';
 import { loadSnd, sndInit, sndFrame, sfx, sndMute, sndMuted } from './snd.js';
-import { fbm, sstep, hash, nafud, nafudShader, sandTex, saduBand, cnv, rippleTex, pondTex, sideView } from '../enjad3d/sand.js';
+import { fbm, sstep, hash, nafud, noiseTex, WIND, saduBand, cnv, rippleTex, pondTex, sideView } from '../enjad3d/sand.js';
 import { Q, tuner, prep } from '../enjad3d/quality.js';
 
 const V3 = THREE.Vector3, PI = Math.PI;
@@ -265,11 +265,43 @@ const isRare = k => k.charAt(0) === 'r';
 /* نقاط مشي الناس داخل الأرض */
 const WALK = [[0, 15], [0, 11], [0, 6], [0, 1], [0, -3.5], [-2.2, -1.5], [2.2, -1.5], [-2.2, 3.2], [2.2, 3.2], [-6.5, 9.2], [-6.5, 7], [3.2, 7.8], [-7.4, 2.6], [-7.6, -1.2], [7.5, -1], [6, 7], [0, -4.2], [-5, -6], [6, -3.2]];
 
+/* ظل ناعم بأربع قراءات بدل خمس، وبدون حساب زوايا لكل وحدة */
+THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/vec2 texelSize = vec2\( 1\.0 \) \/ shadowMapSize;[\s\S]*?\) \* 0\.2;/, `float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2;vec2 ra = vec2( cos( phi ), sin( phi ) ) * shadowRadius / shadowMapSize, rb = vec2( - ra.y, ra.x );
+shadow = ( texture( shadowMap, vec3( shadowCoord.xy + ra * .95, shadowCoord.z ) ) + texture( shadowMap, vec3( shadowCoord.xy - ra * .6, shadowCoord.z ) ) + texture( shadowMap, vec3( shadowCoord.xy + rb * .75, shadowCoord.z ) ) + texture( shadowMap, vec3( shadowCoord.xy - rb * .4, shadowCoord.z ) ) ) * .25;`);
 /* ========== الأرض والسماء ========== */
 const DX = -300, DZ = 520; /* مكان من النفود فيه عروق واضحة حول المدن */
 function groundH(x, z, flatR) {
   const d = Math.hypot(x, z), m = sstep(flatR - 2, flatR + 62, d);
   return (m > 0 ? (Math.max(-4, nafud(x + DX, z + DZ) * .8 + 4) + 3 * sstep(flatR, flatR + 40, d)) * m : 0) + (fbm(x * .07, z * .07, 2) - .4) * .2 * sstep(20, flatR, d) - .06;
+}
+/* صورة الرمل: الأحمر والأخضر ميلان تموّج الريح، والأزرق تفاوت لون الرمل. تتكرر بدون خط باين */
+function duneTex() {
+  const N = 512, H = new Float32Array(N * N), hs = (x, y, k) => hash(x * 1.7 + k * 31.3, y * 2.3 + k * 17.1), sm = t => t * t * (3 - 2 * t);
+  const vn = (u, v, p, k) => { const x = u * p, y = v * p, i = Math.floor(x), j = Math.floor(y), a = sm(x - i), b = sm(y - j), i1 = (i + 1) % p, j1 = (j + 1) % p; return (hs(i, j, k) * (1 - a) + hs(i1, j, k) * a) * (1 - b) + (hs(i, j1, k) * (1 - a) + hs(i1, j1, k) * a) * b; };
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const u = x / N, v = y / N, w = Math.sin((v * 14 + Math.sin(u * 6.283 * 2) * .35 + Math.sin(u * 6.283 * 5 + v * 6.283) * .08) * 6.283); H[y * N + x] = Math.pow((w + 1) / 2, 1.6) + (Math.random() - .5) * .18; }
+  const t = new THREE.CanvasTexture(cnv(N, N, g => { const im = g.createImageData(N, N), d = im.data;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const nx = (H[y * N + (x + N - 1) % N] - H[y * N + (x + 1) % N]) * 1.6, ny = (H[((y + N - 1) % N) * N + x] - H[((y + 1) % N) * N + x]) * 1.6, l = Math.hypot(nx, ny, 1), o = (y * N + x) * 4, u = x / N, v = y / N; d[o] = (nx / l * .5 + .5) * 255; d[o + 1] = (ny / l * .5 + .5) * 255; d[o + 2] = (vn(u, v, 3, 1) * .5 + vn(u, v, 7, 2) * .3 + vn(u, v, 24, 3) * .12 + Math.random() * .08) * 255; d[o + 3] = 255; }
+    g.putImageData(im, 0, 0); })); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.colorSpace = THREE.NoColorSpace; return t;
+}
+/* رمل النفود لهاللعبة: نفس شكل رمل إنجاد، وبحساب أقل بكثير لكل نقطة. الخيوط الزاحفة وقت العاصفة فقط */
+function duneMat(SU) {
+  const m = new THREE.MeshLambertMaterial({ vertexColors: true }); m.customProgramCacheKey = () => 'dune'; if (!R.sandN) R.sandN = duneTex(); const nz = noiseTex();
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, SU, { uSN: { value: R.sandN }, uNz: { value: nz } });
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP=position;vWN=normal;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vWP;varying vec3 vWN;uniform float uT,uWind,uGl;uniform sampler2D uSN,uNz;
+float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float n21(vec2 p){return texture2D(uNz,p*.015625).r;}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+float sDist=length(vWP-cameraPosition),slip=smoothstep(.93,.85,normalize(vWN).y);vec3 sA=texture2D(uSN,vWP.xz*.37).xyz,sB=texture2D(uSN,vWP.zx*.0507+.31).xyz;
+diffuseColor.rgb*=mix(vec3(1.03),vec3(.99,.91,.83),slip)*(.9+.12*sA.z+.08*sB.z);
+if(uWind>1.05&&sDist<110.){vec2 wq=vec2(dot(vWP.xz,vec2(${WIND[0]},${WIND[1]})),dot(vWP.xz,vec2(${-WIND[1]},${WIND[0]})));float snake=smoothstep(.6,.88,n21(vec2(wq.x*.16-uT*1.5,wq.y*1.1+n21(wq*.12+uT*.12)*3.)))*n21(vec2(wq.x*.03-uT*.35,wq.y*.05));
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.72,.46),snake*.1*uWind*smoothstep(110.,12.,sDist)*(1.-slip));}`)
+      .replace('#include <normal_fragment_maps>', `vec2 mn=((sA.xy*2.-1.)*mix(.5,1.1,sB.z)+(sB.xy*2.-1.)*.8)*(1.-slip*.85)*mix(.6,.18,smoothstep(18.,170.,sDist));normal=normalize(normal+(viewMatrix*vec4(mn.x,0.,mn.y,0.)).xyz);`)
+      .replace('#include <emissivemap_fragment>', `if(sDist<30.){vec2 gc=floor(vWP.xz*24.);float gh=h21(gc);if(gh>.965){float gp=sin(gh*917.+dot(normalize(cameraPosition-vWP),vec3(h21(gc+7.),h21(gc+13.),h21(gc+19.))-.5)*70.);totalEmissiveRadiance+=vec3(1.,.86,.62)*smoothstep(.93,1.,gp)*.9*uGl*smoothstep(30.,8.,sDist);}}`);
+  };
+  return m;
 }
 /* الأرض حلقات حول الواحة: نقاط كثيرة قريب المدن وأقل عند الأفق */
 function buildGround(scene, flatR) {
@@ -280,15 +312,12 @@ function buildGround(scene, flatR) {
   const n = NR * (NA + 1), nr = g.attributes.normal, col = new Float32Array(n * 3), cA = new THREE.Color(0xc4743c), cB = new THREE.Color(0xe39f5c), cC = new THREE.Color(0x9c5429), cT = new THREE.Color(0xb98352), cG = new THREE.Color(0x6f7d33), c = new THREE.Color();
   for (let i = 0; i < n; i++) { const x = P[i * 3], z = P[i * 3 + 2], d = Math.hypot(x, z); c.copy(cA).lerp(cB, .35 + sstep(0, 20, P[i * 3 + 1]) * .5).lerp(cC, sstep(.985, .9, nr.getY(i)) * .55).lerp(cT, sstep(flatR + 10, flatR - 12, d) * .5).lerp(cG, sstep(11, 7, d + fbm(x * .5, z * .5, 2) * 3) * .85).multiplyScalar(.93 + fbm(x * .05, z * .05, 2) * .14); col.set([c.r, c.g, c.b], i * 3); }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  if (!R.sandN) { R.sandN = sandTex(); R.sandN.repeat.set(1, 1); }
-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .97, normalMap: R.sandN, normalScale: new THREE.Vector2(.5, .5), envMapIntensity: .3 });
-  nafudShader(mat, R.SU); const ml = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .97, normalMap: R.sandN, normalScale: new THREE.Vector2(.5, .5), envMapIntensity: .3 }); nafudShader(ml, R.SU, true);
-  const gm = new THREE.Mesh(g, mat); gm.receiveShadow = true; scene.add(gm); gm.look = lv => { gm.material = lv < 1 ? ml : mat; }; gm.alt = () => gm.material === ml ? mat : ml; gm.look(Q.lv);
+  const gm = new THREE.Mesh(g, duneMat(R.SU)); gm.receiveShadow = true; gm.renderOrder = 6; scene.add(gm);
   /* جبال طويق البعيدة */
   const mg = new THREE.CylinderGeometry(690, 740, 1, 200, 6, true); const mp = mg.attributes.position;
   for (let i = 0; i < mp.count; i++) { const x = mp.getX(i), z = mp.getZ(i), a = Math.atan2(z, x), yv = mp.getY(i) + .5; const top = 30 + fbm(a * 9 + 2, 1, 4) * 70 + (fbm(a * 3, 4, 2) > .55 ? 18 : 0); mp.setY(i, -10 + yv * top); const k = 1 - yv * .05; mp.setX(i, x * k); mp.setZ(i, z * k); }
   mg.computeVertexNormals();
-  const mt = new THREE.Mesh(mg, new THREE.MeshStandardMaterial({ color: 0xb57a52, roughness: 1, side: THREE.BackSide, flatShading: true, envMapIntensity: .2 })); scene.add(mt);
+  const mt = new THREE.Mesh(mg, new THREE.MeshLambertMaterial({ color: 0xb57a52, side: THREE.BackSide, flatShading: true })); mt.renderOrder = 7; scene.add(mt);
   return { gm, mt };
 }
 const blade = (n, h, sp) => { const P = [], N = [], I = []; for (let k = 0; k < n; k++) { const a = k * 2.4, l = h * (.8 + hash(k, 1) * .8), t = (hash(k, 2) - .5) * 1.4 * sp, x = (hash(k, 3) - .5) * .4, z = (hash(k, 4) - .5) * .4, c = Math.cos(a), s = Math.sin(a), o = P.length / 3; P.push(x - c * .04, 0, z - s * .04, x + c * .04, 0, z + s * .04, x + s * t * l, l * Math.cos(t), z - c * t * l); for (let i = 0; i < 3; i++) N.push(s * .4, .9, -c * .4); I.push(o, o + 1, o + 2); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g; };
@@ -304,7 +333,7 @@ function buildOasis(scene) {
   for (let i = 0; i < 8; i++) { const a = .75 + i / 7 * (PI * 2 - 1.5), rr = 6.5 + r() * 1.3, p = BLD.palm('#000', i, 90 + i); sb.put(p.g, Math.cos(a) * rr, 0, Math.sin(a) * rr, r() * 6); }
   g.add(sb.obj(R.wm));
   const mm = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new V3(), UP = new V3(0, 1, 0), cl = new THREE.Color();
-  const field = (geo, n, r0, r1, s0, s1, sd, c1, c2) => { const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, side: THREE.DoubleSide }), n), A = new THREE.Color(c1), B = new THREE.Color(c2); for (let i = 0; i < n; i++) { const a = hash(i, sd) * 6.283, d = r0 + Math.pow(hash(i, sd + 1), 1.5) * (r1 - r0), k = s0 + hash(i, sd + 2) * (s1 - s0); sc.set(k, k, k); q.setFromAxisAngle(UP, hash(i, sd + 3) * 6); mm.compose(new V3(Math.cos(a) * d, 0, Math.sin(a) * d), q, sc); im.setMatrixAt(i, mm); im.setColorAt(i, cl.copy(A).lerp(B, hash(i, sd + 4))); } im.receiveShadow = true; g.add(im); };
+  const field = (geo, n, r0, r1, s0, s1, sd, c1, c2) => { const im = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide }), n), A = new THREE.Color(c1), B = new THREE.Color(c2); for (let i = 0; i < n; i++) { const a = hash(i, sd) * 6.283, d = r0 + Math.pow(hash(i, sd + 1), 1.5) * (r1 - r0), k = s0 + hash(i, sd + 2) * (s1 - s0); sc.set(k, k, k); q.setFromAxisAngle(UP, hash(i, sd + 3) * 6); mm.compose(new V3(Math.cos(a) * d, 0, Math.sin(a) * d), q, sc); im.setMatrixAt(i, mm); im.setColorAt(i, cl.copy(A).lerp(B, hash(i, sd + 4))); } im.receiveShadow = true; g.add(im); };
   field(blade(14, .5, 1), 420, 5.7, 9.6, .6, 1.3, 51, 0x4f7a24, 0x9aa03c); field(blade(9, 1.7, .35), 34, 5.0, 5.6, .55, 1, 71, 0x5d8a2e, 0x86a03e);
   scene.add(g); return { g, water };
 }
@@ -368,7 +397,7 @@ function plotBase(col) {
 }
 function buildPlot(i, pl, team) {
   const g = new THREE.Group(); g.position.set(pl.x, 0, pl.z); g.rotation.y = pl.ry;
-  const ms = cityMat(R.SU), base = new THREE.Mesh(R.plotG || (R.plotG = new THREE.PlaneGeometry(29.5, 29.5).rotateX(-PI / 2)), groundMat(R.SU, ms.own)); base.position.y = .03; base.receiveShadow = true; g.add(base);
+  const ms = cityMat(R.SU), base = new THREE.Mesh(R.plotG || (R.plotG = new THREE.PlaneGeometry(29.5, 29.5).rotateX(-PI / 2)), groundMat(R.SU, ms.own)); base.position.y = .03; base.receiveShadow = true; base.renderOrder = 5; g.add(base);
   const lab = el('div', 'nj3lab md3lab', R.labels); lab.innerHTML = '<b></b><span></span>'; R.scene.add(g);
   return { i, pl, g, ms, base: plotBase(team.col), city: null, lab, items: new Map(), col: team.col, folk: [], stale: 1 };
 }
@@ -409,7 +438,7 @@ function mount(host) {
   const ro = new ResizeObserver(() => resize()); ro.observe(host); R.ro = ro; resize();
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); R.lost = true; });
   renderer.domElement.addEventListener('webglcontextrestored', () => { R.lost = false; R.shD = 2; });
-  R.tune = tuner(renderer, sun, [1024, 2048, 2048], [1e9, 1e9, 1e9], lv => { R.lv = lv; R.shD = 2; if (R.ground) R.ground.gm.look(lv); });
+  R.tune = tuner(renderer, sun, [1024, 2048, 2048], [1e9, 1e9, 1e9], lv => { R.lv = lv; R.shD = 2; });
   loadSnd(DIR); warm();
   const loop = () => { R.raf = requestAnimationFrame(loop); if (R.paused || document.hidden || R.lost || R.hold) { R.last = performance.now(); return; } const now = performance.now(), dt = Math.min(.08, (now - R.last) / 1000); R.last = now; frame(dt); R.tune(dt); };
   loop();
@@ -422,8 +451,8 @@ function warm() {
   const all = () => {
     const L = [R.rain, R.sand], old = L.map(o => o.visible), ext = []; L.forEach(o => { o.visible = true; }); R.parts.emit(new V3(0, -50, 0), 1, { sp: 0, up: 0, life: .1, cols: [0xffffff] }); R.parts.step(.001);
     if (R.FK) Object.values(R.FK.L).forEach(l => [l.o, l.s].forEach(o => { if (o) { ext.push([o, o.visible, l.g, l.g.instanceCount]); o.visible = true; l.g.instanceCount = Math.max(1, l.g.instanceCount); } }));
-    const gl = R.ground && R.ground.gm, tmp = gl ? new THREE.Mesh(new THREE.PlaneGeometry(1, 1).setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(12), 3)), gl.alt()) : null; if (tmp) { tmp.position.y = -60; tmp.receiveShadow = true; R.scene.add(tmp); }
-    const fin = () => { try { R.sun.shadow.needsUpdate = true; frame(.016); R.renderer.render(R.scene, R.camera); } catch (e) { console.warn(e); } L.forEach((o, i) => { o.visible = old[i]; }); ext.forEach(([o, v, g, n]) => { o.visible = v; g.instanceCount = n; }); if (tmp) { R.scene.remove(tmp); tmp.geometry.dispose(); } go(); };
+    
+    const fin = () => { try { R.sun.shadow.needsUpdate = true; frame(.016); R.renderer.render(R.scene, R.camera); } catch (e) { console.warn(e); } L.forEach((o, i) => { o.visible = old[i]; }); ext.forEach(([o, v, g, n]) => { o.visible = v; g.instanceCount = n; }); go(); };
     try { R.renderer.compileAsync(R.scene, R.camera).then(fin, fin); } catch (e) { fin(); }
   };
   setTimeout(go, 9000); const t0 = performance.now(), w = () => { if (R.N < 0 && performance.now() - t0 < 3000) return setTimeout(w, 30); all(); };
