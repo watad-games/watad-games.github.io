@@ -139,7 +139,7 @@ function parse(M, e, b) {
     const q = new Int16Array(P.buffer), pos = new Float32Array(p.n * 3), nor = new Int8Array(p.n * 4), cc = new Uint8Array(p.n * 4), mr = new Uint8Array(p.n * 4);
     for (let i = 0; i < p.n; i++) { for (let k = 0; k < 3; k++) { pos[i * 3 + k] = q[i * 4 + k] / H.s; nor[i * 4 + k] = X[i * 12 + k]; } for (let k = 0; k < 4; k++) cc[i * 4 + k] = X[i * 12 + 4 + k]; mr[i * 4] = X[i * 12 + 8]; mr[i * 4 + 1] = X[i * 12 + 9]; mr[i * 4 + 2] = X[i * 12 + 10]; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 4, true));
-    if (p.k !== 'p' && p.k !== 'g' && p.k !== 't' && p.k !== 'm' && !/^[01]?[pgG]$/.test(p.k)) { g.setAttribute('cc', new THREE.BufferAttribute(cc, 4, true)); g.setAttribute('mr', new THREE.BufferAttribute(mr, 4, true)); }
+    if (p.k !== 'p' && p.k !== 'g' && p.k !== 't' && p.k !== 'm' && !/^[0-3]?[pgGt]$/.test(p.k)) { g.setAttribute('cc', new THREE.BufferAttribute(cc, 4, true)); g.setAttribute('mr', new THREE.BufferAttribute(mr, 4, true)); }
     if (p.u) { const U = new Uint8Array(p.n * 8); MeshoptDecoder.decodeVertexBuffer(U, p.n, 8, at(p.u)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(U.buffer), 2)); }
     g.setIndex(new THREE.BufferAttribute(p.b === 4 ? new Uint32Array(I.buffer) : new Uint16Array(I.buffer), 1)); g.computeBoundingSphere(); G[p.k] = g;
     if (p.img) { const u = URL.createObjectURL(new Blob([at(p.img)], { type: p.it || 'image/png' })), t = new THREE.TextureLoader().load(u, () => URL.revokeObjectURL(u)); t.colorSpace = THREE.SRGBColorSpace; t.flipY = !!p.fy; if (p.wr) { t.wrapS = p.wr[0]; t.wrapT = p.wr[1]; } e.mm = new THREE.MeshStandardMaterial({ map: t, roughness: .5, transparent: !!p.al, polygonOffset: true, polygonOffsetFactor: -1 }); env(e.mm); if (p.it) { /* خطوط الجنب: تنشاف من بعيد بعد، فوق البودي الخفيف */ t.anisotropy = 4; e.mm.depthWrite = false; e.mf = e.mm.clone(); e.mf.polygonOffsetFactor = -8; e.mf.polygonOffsetUnits = -80; env(e.mf); } }
@@ -150,7 +150,7 @@ function parse(M, e, b) {
   /* النسخة البعيدة (وهي اللي ترمي الظل دايم) نزيد لها كفرات بسيطة */
   const L = [G.lo], fr = M.whl ? farRim(M.whl) : [.6, [150, 153, 157, .47, .43]]; H.wh.forEach(w => { [[1, .3, [28, 28, 29], 0, 230], [fr[0], .32, fr[1], fr[1][3] * 255, fr[1][4] * 255]].forEach(([k, d, c, m, r]) => { const q = new THREE.CylinderGeometry(w.R * k, w.R * k, d, k === 1 ? 18 : 12).rotateX(Math.PI / 2).translate(w.x, w.y, w.z), n = q.attributes.position.count, cc = new Uint8Array(n * 4), mr = new Uint8Array(n * 4), nr = new Int8Array(n * 4); q.deleteAttribute('uv'); for (let i = 0; i < n; i++) { cc.set([c[0], c[1], c[2], 255], i * 4); mr.set([m, r, 0, 0], i * 4); for (let j = 0; j < 3; j++) nr[i * 4 + j] = Math.round(q.attributes.normal.getComponent(i, j) * 127); } q.setAttribute('normal', new THREE.BufferAttribute(nr, 4, true)); q.setAttribute('cc', new THREE.BufferAttribute(cc, 4, true)); q.setAttribute('mr', new THREE.BufferAttribute(mr, 4, true)); L.push(q); }); });
   G.lo = mergeGeometries(L); G.lo.computeBoundingSphere(); e.g = G; e.wh = H.wh;
-  if (H.cab) { const c = H.cab, k = M.k, dy = M.dy || 0; M.cab = { x: c.x * k, y: c.y * k + dy, z: c.z * k, h: c.h.map(q => [q[0] * k, 0, q[2] * k]), sw: [c.sw[0] * k, c.sw[1] * k + dy, c.sw[2] * k] }; if (G.m) splitDecal(G, c.dp.map(q => q.map(p => [p[0] * k, p[1] * k + dy]))); }
+  if (H.cab) { const c = H.cab, k = M.k, dy = M.dy || 0; M.cab = { x: c.x * k, y: c.y * k + dy, z: c.z * k, h: c.h.map(q => [q[0] * k, 0, q[2] * k]), sw: [c.sw[0] * k, c.sw[1] * k + dy, c.sw[2] * k] }; if (c.tg) { const t = c.tg, Y = v => [v[0] * k, v[1] * k + dy, v[2] * k]; M.tg = { t: t.t, sh: t.sh, y: t.y * k + dy, x: t.x * k, r: t.r * k, w: t.w * k, l: t.l.map(q => ({ h: Y(q.h), ax: q.ax, a: q.a, hd: Y(q.hd) })), pg: t.pg.map(q => [q[0], q[1]]) }; } if (G.m) splitDecal(G, c.dp.map(q => q.map(p => [p[0] * k, p[1] * k + dy]))); }
 }
 /* الخطوط اللي على الباب تنفتح معه */
 function splitDecal(G, D) {
@@ -209,9 +209,11 @@ function plateTex(i) {
   try { document.fonts.load('700 40px "Readex Pro"', 'أ1').then(() => { paint(c.getContext('2d'), 512, 256); t.needsUpdate = true; }).catch(() => {}); } catch (e) {}
   const m = new THREE.MeshStandardMaterial({ map: t, roughness: .5 }); env(m); return PLT[i] = m;
 }
-function plateGeo(M) {
-  if (PLG[M.id]) return PLG[M.id]; const P = PLP[M.id]; if (!P) return null;
-  return PLG[M.id] = mergeGeometries(P.map(([x, y, z, sq, k], b) => {
+/* لوحة ورا: لو كانت على باب الشنطة تنفتح معه */
+const onGate = M => { const p = PLP[M.id] && PLP[M.id][1], g = M.tg && M.tg.pg; if (!p || !g) return -1; let c = 0; for (let i = 0, j = g.length - 1; i < g.length; j = i++) if ((g[i][1] > p[1]) !== (g[j][1] > p[1]) && p[2] < (g[j][0] - g[i][0]) * (p[1] - g[i][1]) / (g[j][1] - g[i][1]) + g[i][0]) c ^= 1; return c ? (M.tg.l.length > 1 && p[2] > 0 ? 1 : 0) : -1; };
+function plateGeo(M, w) {
+  const key = M.id + (w || 0); if (key in PLG) return PLG[key]; const P = PLP[M.id]; if (!P) return null; const L = P.map((p, b) => [p, b]).filter(q => w == null || q[1] === w);
+  return PLG[key] = mergeGeometries(L.map(([[x, y, z, sq, k], b]) => {
     const W = sq > 1 ? .365 : sq ? .335 : .52, H = sq > 1 ? .228 : sq ? .158 : .118, g = new THREE.BoxGeometry(.02, H + .012, W + .012), uv = g.attributes.uv, R = sq ? [0, 113, 270, 249] : [0, 0, 512, 121];
     for (let i = 0; i < uv.count; i++) { if (i < 4) uv.setXY(i, (R[0] + (R[2] - R[0]) * uv.getX(i)) / 512, 1 - (R[3] + (R[1] - R[3]) * uv.getY(i)) / 256); else uv.setXY(i, .9, .2); }
     if (b) g.rotateY(Math.PI); return g.rotateZ(b ? k : -k).translate(x * M.k - (b ? -1 : 1) * .01, y * M.k + (M.dy || 0), z * M.k);
@@ -224,7 +226,10 @@ function assemble(car, M, hex) {
   const near = new THREE.Group(); [['c', CM], ['n', CM], ['p', paintMat(hex)], ['g', MAT.glass], ['G', MAT.glassF], ['t', MAT.tailR], ['m', e.mf ? null : e.mm], ['x', CX]].forEach(([k, m]) => { if (G[k] && m) near.add(mk(G[k], m)); }); if (e.mf && G.m) { const o = mk(G.m, e.mm); o.castShadow = false; body.add(o); ud.dc = o; ud.dm = [e.mf, e.mm]; if (G.mb) { near.add(mk(G.mb, e.mm)); ud.dsp = 1; } }
   /* البابين الأماميين على مفصلاتهم */
   if (M.cab) ud.doors = [0, 1].map(i => { const d = new THREE.Group(), h = M.cab.h[i]; d.position.set(h[0], 0, h[2]); [['p', paintMat(hex)], ['c', CM], ['n', CM], ['g', MAT.glassF], ['x', CX], ['m', e.mm]].forEach(([k, m]) => { const g = G[i + k]; if (g && m) { const o = mk(g, m); o.position.set(-h[0], 0, -h[2]); d.add(o); } }); near.add(d); return d; });
-  { const pg = plateGeo(M); if (pg) { const o = mk(pg, plateTex(ud.pi)); o.name = 'plate'; near.add(o); } } body.add(near);
+  { const w = onGate(M), pg = plateGeo(M, w < 0 ? null : 0), add = (g, p, h) => { if (!g) return; const o = mk(g, plateTex(ud.pi)); o.name = 'plate'; if (h) o.position.set(-h[0], -h[1], -h[2]); p.add(o); }; add(pg, near);
+    /* باب الشنطة أو الحوض على مفصلته: ٠ مسكّر، ١ مفتوح */
+    if (M.tg) { const T = M.tg, L = T.l.map((l, i) => { const d = new THREE.Group(), h = l.h; d.position.set(h[0], h[1], h[2]); [['p', paintMat(hex)], ['c', CM], ['n', CM], ['g', MAT.glass], ['t', MAT.tailR], ['x', CX]].forEach(([k, m]) => { const g = G[(i + 2) + k]; if (g && m) { const o = mk(g, m); o.position.set(-h[0], -h[1], -h[2]); d.add(o); } }); if (w === i) add(plateGeo(M, 1), d, h); near.add(d); return d; });
+      ud.gate = { k: 0, L, set(k) { this.k = k; L.forEach((d, i) => { d.rotation[T.l[i].ax === 2 ? 'z' : 'y'] = T.l[i].a * k; }); }, hand(i, o) { const l = T.l[i]; L[i].updateWorldMatrix(true, false); return L[i].localToWorld(o.set(l.hd[0] - l.h[0], l.hd[1] - l.h[1], l.hd[2] - l.h[2])); } }; } } body.add(near);
   ud.gwG = new THREE.Group(); car.add(ud.gwG); ud.air = { value: .035 };
   body.userData.gw = e.wh.map((w, i) => {
     const st = new THREE.Group(), sp = new THREE.Group(), gen = !!M.whl, Rw = gen ? w.R : 1, own = gen && M.whl.own, flip = gen && w.sg < 0, rim = mk(gen && !own ? factoryRim(M.whl) : G['w' + i + ':rim'], CM), tg = gen ? factoryTyre(M.whl) : G['w' + i + ':tyre'];
