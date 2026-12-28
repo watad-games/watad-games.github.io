@@ -33,10 +33,10 @@ function mats(an, map, sadu, w, SU) {
       .replace('#include <beginnormal_vertex>', 'mat4x3 M=pose();vec3 objectNormal=plc(mat3(M)*normal);vC=aC;vI=iC;')
       .replace('#include <begin_vertex>', 'vec3 transformed=plc(M*vec4(position,1.)*iA.w)+iP.xyz;vWp=transformed;vRp=position;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vC,vI;varying vec3 vWp,vRp;uniform sampler2D uSd;' + (SU.glsl || ''))
-      .replace('#include <map_fragment>', `float rg=floor(vC.a*12.75+.5);vec3 fc=vC.rgb*vC.rgb;
+      .replace('#include <map_fragment>', `float rg=floor(vC.a*12.75+.5);float bk=.3;vec3 fc=vC.rgb*vC.rgb;
 if(rg<2.5){vec3 t=texture2D(map,vMapUv).rgb;if(rg<.5)t*=vI.rgb;else if(rg<1.5){float l=dot(t,vec3(.4,.4,.2));t=mix(t,vec3(.93,.91,.86)*(.35+l*.75),step(.5,mod(vI.a,2.)));}fc=t;}
-else if(rg>5.5)fc=texture2D(uSd,vMapUv).rgb;else if(rg>3.5){float bw=.035+.1*smoothstep(1.42,.2,vRp.y),az=abs(vRp.z);bool zr=(vRp.x>-.02&&az<bw+.03&&vRp.y<1.46)||(vRp.y>1.47&&az<.13);fc=zr?vec3(.50,.33,.09):vI.rgb;}
-if(!gl_FrontFacing)fc*=.3; /* باطن القماش معتم، فما تطلع خطوط فاتحة عند الثنيات */
+else if(rg>5.5)fc=texture2D(uSd,vMapUv).rgb;else if(rg>3.5){float bw=.035+.1*smoothstep(1.42,.2,vRp.y),az=abs(vRp.z);bool zr=(vRp.x>-.02&&az<bw+.03&&vRp.y<1.46)||(vRp.y>1.47&&az<.13);fc=zr?vec3(.58,.36,.09):vI.rgb;if(zr)bk=.75;}
+if(!gl_FrontFacing)fc*=bk; /* باطن القماش معتم، فما تطلع خطوط فاتحة عند الثنيات */
 diffuseColor.rgb=fc;`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (SU.lamp || ''));
   };
