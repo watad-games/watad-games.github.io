@@ -334,6 +334,7 @@ export function sfx(name) {
       burst(.45, .35, 'lowpass', 160, .9, 0, 70, BN); burst(1.2, .14, 'bandpass', 1800, .6, .05, 700, GR); burst(.3, .2, 'lowpass', 130, .9, 1.55, 60, BN); burst(1.6, .07, 'highpass', 2400, .6, 1.7, 1200, GR); break;
     case 'scoop': scoop(0, .13); break;
     case 'door': burst(.05, .16, 'bandpass', 900, 1.6); burst(.05, .10, 'bandpass', 2300, 2, .05); break;
+    case 'drop9': burst(.05, .3, 'bandpass', 2100, 3, 0); burst(.09, .3, 'bandpass', 900, 2, .01); burst(.06, .16, 'bandpass', 2600, 3, .12); break;
     case 'door2': burst(.10, .42, 'lowpass', 240, .9, 0, 90); burst(.04, .16, 'bandpass', 1300, 1.4, .01); break;
     case 'dig': scoop(0, .15); scoop(.85, .13); break;
     case 'rope': /* الحبل ينربط: طقّة الحلقة الحديد ثم يشتد */

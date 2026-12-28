@@ -58,6 +58,13 @@ function solve(B, P) {
   }
   B[0].position.copy(WP[0]); RES.H.b.forEach((b, i) => { if (b.p < 0) B[i].quaternion.copy(WQ[i]); else B[i].quaternion.copy(WQ[b.p]).invert().multiply(WQ[i]); });
 }
+/* لو اليد ما توصل للشي: الظهر ينحني والوسط ينزل ويتقدم لين توصل. on = أي يد مشغولة */
+export function reachFit(P, on) {
+  if (!RES) return P; const rq = (y, p, r) => qa.setFromEuler(E1.set(r, y, -p, 'YZX')), d = (a, b) => T1.subVectors(RP[BI[a]], RP[BI[b]]); P.ch = P.ch.slice(); P.hip = P.hip.slice(); const c0 = P.ch[0];
+  for (let n = 0; n < 7; n++) { let e = 0, low = 0; const y0 = P.pr[0], c = P.ch; ['_l', '_r'].forEach((s, i) => { if (!on[i]) return; const p = T5.set(...P.hip); rq(P.pr[0], P.pr[1], P.pr[2]); p.add(d('spine_01', 'pelvis').applyQuaternion(qa)); rq(y0 + c[1] * .4, P.pr[1] + c[0] * .45, P.pr[2] + c[2] * .5); p.add(d('spine_03', 'spine_01').applyQuaternion(qa)); rq(y0 + c[1], P.pr[1] + c[0], P.pr[2] + c[2]); p.add(d('clavicle' + s, 'spine_03').applyQuaternion(qa)).add(d('upperarm' + s, 'clavicle' + s).applyQuaternion(qa)); const t = i ? P.hr : P.hl; if (t[0] < p.x - .28) return; const L = Math.hypot(t[0] - p.x, t[1] - p.y, t[2] - p.z) - (RL[s].ua + RL[s].la) * .97; if (L > e) { e = L; low = p.y - t[1]; } });
+    P.err = e; if (e < .004) break; P.ch[0] = Math.min(c0 + .85, 1.25, P.ch[0] + e * 1.15); if (low > .1) P.hip[1] = Math.max(.40, P.hip[1] - e * .55); P.hip[0] = Math.min(P.hip[0] + e * .3, .16); }
+  return P;
+}
 /* ===== الألوان: الثوب الشتوي والشماغ يختلفون من واحد لثاني ===== */
 const TH = [0xf4f1ea, 0xc9b495, 0x7b6a58, 0xe9e4d8, 0x5d6470, 0xa99f8e, 0x46505c, 0xd9cbb0], _m = {}; let GEO = {};
 function geo(i) { if (GEO[i]) return GEO[i]; const g = RES.g.clone(), c = new THREE.Color(TH[i % TH.length]), C = new Float32Array(RES.n * 3); for (const k of ['position', 'normal', 'uv', 'skinIndex', 'skinWeight']) g.setAttribute(k, RES.g.attributes[k]); g.setIndex(RES.g.index); for (let k = 0; k < RES.n; k++) { const t = RES.rg[k * 4] === 0; C[k * 3] = t ? c.r : 1; C[k * 3 + 1] = t ? c.g : 1; C[k * 3 + 2] = t ? c.b : 1; } g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.boundingSphere = RES.g.boundingSphere.clone(); return GEO[i] = g; }
