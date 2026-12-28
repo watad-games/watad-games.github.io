@@ -169,14 +169,16 @@ def credits_page(title, cr, used):
             '<p><a href="../">رجوع إلى %s</a></p><h1>المصادر</h1><p>شكر لكل من شارك عمله. هنا أسماء أصحاب الصور والمجسمات والخطوط المستخدمة في الألعاب.</p>'
             '<h2>سيارات إنجاد</h2><p>المجسمات معدّلة: مخففة، وتغيّرت ألوانها وبعض قطعها. نسختنا المعدلة من رابتر بنفس رخصتها.</p>'
             '<table class="c"><tr><th>السيارة</th><th>المجسم</th><th>المصمم</th><th>الرخصة</th></tr>%s</table>'
-            '%s<h2>الأعلام والرسمات والخرائط والبرامج</h2><ul>%s<li>أجسام الرجال في إنجاد: MakeHuman (ملكية عامة)، وملابسهم من تصميمنا</li><li>حدود الخرائط: Natural Earth (ملكية عامة)</li><li>اللعب الجماعي: Firebase JS SDK, Copyright Google LLC, %s</li></ul>'
+            '%s<h2>الأعلام والرسمات والخرائط والبرامج</h2><ul>%s<li>أجسام الرجال في إنجاد ومدينة الأسرة: MakeHuman (ملكية عامة)، وملابسهم من تصميمنا</li><li>حدود الخرائط: Natural Earth (ملكية عامة)</li><li>اللعب الجماعي: Firebase JS SDK, Copyright Google LLC, %s</li></ul>'
             '<p>بطاقات التفسير من التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف). بقية البطاقات المرسومة وصور الألعاب والأقسام من تصميم الموقع.</p>'
+            '<h2>أصوات مدينة الأسرة</h2><p>تسجيلات من freesound.org تركها أصحابها للجميع (%s)، وقصصناها ورتبناها.</p><ul>%s</ul>'
             '<h2>صور الأسئلة</h2><p>من ويكيميديا كومنز وفليكر وأنسبلاش وبيكساباي. الصور معدّلة بالقص والتصغير، والمعدّل من الصور اللي رخصتها فيها SA بنفس رخصتها.</p>'
             '<table><tr><th>الصورة</th><th>صاحبها</th><th>الرخصة</th></tr>%s</table>'
             '<h2>نصوص الرخص</h2><p dir="ltr">%s</p><p class="mit" dir="ltr">MIT License. %s</p></body></html>\n') % (
         html.escape(title), html.escape(title), cars, credits_text(True).replace('<h3>', '<h2>').replace('</h3>', '</h2>'),
         ''.join('<li>%s، <span dir="ltr">%s</span> (MIT)</li>' % (alink(x['u'], x['n']), html.escape(x['c'])) for x in c['mit']),
-        alink('https://www.apache.org/licenses/LICENSE-2.0', 'Apache License 2.0'), rows, texts, html.escape(MIT, quote=False))
+        alink('https://www.apache.org/licenses/LICENSE-2.0', 'Apache License 2.0'),
+        alink('https://creativecommons.org/publicdomain/zero/1.0/', 'CC0 1.0'), ''.join('<li dir="ltr">%s: %s</li>' % (alink(x['u'], x['t']), html.escape(x['by'])) for x in c.get('snd', [])), rows, texts, html.escape(MIT, quote=False))
 
 
 def questions(br):
@@ -322,6 +324,10 @@ def build():
         for f in sorted(os.listdir(carsd)):
             if os.path.isfile(os.path.join(carsd, f)):
                 assets['enjad-cars2/' + f] = fh(os.path.join(carsd, f))
+    madd = os.path.join(SRC, 'madina3d', 'files')  # أشخاص مدينة الأسرة وأصواتها. لو تغيّر شكل الملفات يتغيّر رقم المجلد (هنا وفي main.js)
+    if os.path.isdir(madd):
+        for f in sorted(os.listdir(madd)):
+            assets['madina1/' + f] = fh(os.path.join(madd, f))
     must = [n for n in ('enjad3d.js', 'madina3d.js', 'qcards.js', 'qcard.woff2') if n in assets]
     offa = {'v': hashlib.sha1(json.dumps(assets, sort_keys=True).encode()).hexdigest()[:10], 'a': sorted(assets),
             'c': '%s-assets' % br.get('cache', br['id'])}
@@ -365,6 +371,8 @@ def build():
         shutil.copy(os.path.join(SRC, 'fbsdk.js'), os.path.join(OUT, 'fbsdk.js'))  # مكتبة فاير بيس للعب الجماعي
     if os.path.exists(os.path.join(SRC, 'madina3d.js')):
         shutil.copy(os.path.join(SRC, 'madina3d.js'), os.path.join(OUT, 'madina3d.js'))
+    if os.path.isdir(madd):
+        shutil.copytree(madd, os.path.join(OUT, 'madina1'), dirs_exist_ok=True)
     cd = os.path.join(SRC, 'enjad3d', 'cars')
     if os.path.isdir(cd):
         shutil.copytree(cd, os.path.join(OUT, 'enjad-cars2'), dirs_exist_ok=True)
