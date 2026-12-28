@@ -25,7 +25,7 @@ export function makeTV(R, api) {
   /* نداءات اللاسلكي: المغرّز يطلب فزعة، واللي مشى يقول وش شاف، واللي قرّب يبشّر */
   function radio() {
     const S = R.state; if (S.mode !== 'race') return; T.seen = T.seen || [];
-    if (T.fc !== S.focus) { T.fc = S.focus; const m = S.teams[S.focus]; if (m && m.stuck && !m.out) hud.say('📻 نداء من ' + m.name, 'مغرّزين!', m.stuck === 'sand' ? 'نحتاج واير أو فزعة' : 'معنا الواير، باقي البنزين', m.col); }
+    if (T.fc !== S.focus) { T.fc = S.focus; const m = S.teams[S.focus]; if (m && m.stuck && !m.out) hud.say('📻 نداء من ' + m.name, 'مغرّزين!', m.wire ? 'معنا الواير، إجابة صح ونطلع' : 'نحتاج واير أو فزعة', m.col); }
     R.cars.forEach((c, i) => { const m = S.teams[i], k = Math.floor(c.df * S.goal / 50 + 1e-6), near = (1 - c.df) * S.goal <= 45; const o = T.seen[i]; T.seen[i] = [k, near]; if (!o || m.out || c.v < 1) return; const rem = left(m, c, S.goal);
       if (near && !o[1] && rem) hud.say('📻 ' + m.name, S.night ? 'شفنا نور المخيم!' : 'شفنا دخان المخيم!', 'باقي لنا ' + AR(rem) + ' كلم', m.col); else if (k > o[0] && !near) hud.say('📻 ' + m.name, 'لقينا لوحة ' + AR(k * 50), 'باقي لنا ' + AR(rem) + ' كلم', m.col); });
   }

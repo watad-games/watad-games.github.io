@@ -464,7 +464,7 @@ function syncCars(first) {
       c = R.cars[i] = { obj, key, slot: i, fresh: 1, lab: el('div', 'nj3lab', R.labels), x: 0, z: 0, yaw: 0, s: 0, o: 0, v: 0, acc: 0, lat: 0, st: 0, df: tm.frac, tf: tm.frac, sink: 0, sinkT: 0, psi: 35, drop: 0, slip: 0, rock: 0, todo: [], fin: 0, bp: 0, br: 0, vp: 0, vr: 0 };
       c.lab.innerHTML = '<b></b><span></span>'; const M = MODELS[tm.model] || MODELS[0]; if (!carReady(M)) loadCar(M).then(() => { R && (R.sun.shadow.needsUpdate = true); });
     }
-    const b = c.lab.firstChild, s = c.lab.lastChild, w = tm.out ? '💧 انقطع الماء' : tm.stuck === 'sand' ? '🏜️ مغرزة' : tm.stuck === 'rope' ? '🪢 مغرزة' : ar(Math.round(tm.km)) + ' كم'; b.style.setProperty('--c', tm.col); if (b.textContent !== tm.name) b.textContent = tm.name; if (s.textContent !== w) s.textContent = w;
+    const b = c.lab.firstChild, s = c.lab.lastChild, w = tm.out ? '💧 انقطع الماء' : tm.stuck ? (tm.wire ? '🪢' : '🏜️') + ' مغرزة' : ar(Math.round(tm.km)) + ' كم'; b.style.setProperty('--c', tm.col); if (b.textContent !== tm.name) b.textContent = tm.name; if (s.textContent !== w) s.textContent = w;
     c.lab.classList.toggle('cur', S.focus === i); c.lab.classList.toggle('out', !!tm.out);
   });
   R.drive.sync(S, first);
