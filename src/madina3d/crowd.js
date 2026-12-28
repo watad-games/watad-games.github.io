@@ -29,7 +29,7 @@ const JOBS = {
   house: s => s % 2 ? [] : [[M(-1.5, 2.05, -1.1, 2.95, 'talk'), M(-1.08, 3.0, -1.5, 2.05, 'hear')], [M(1.5, 3.3, 1.1, 4.2, 'hear'), M(1.08, 4.25, 1.5, 3.3, 'talk')], [M(-7.75, -.5, -7.5, -1.4, 'talk'), M(-7.5, -1.45, -7.75, -.5, 'hear')]][s / 2] || []
 };
 let sid = 0;
-function newMan(job) { const i = sid++, th = pk(THOBE); return { id: i, sz: rn(.93, 1.0), c: [th[0], th[1], th[2], (Math.random() < .45 ? 1 : 0) + 64 * pk([0, 0, 1, 2]) /* الأبيض أو الأحمر، ولبسة الشماغ */], b: null, prop: '', x: 0, y: 0, z: 0, yaw: 0, clip: 'idle', ph: Math.random(), pc: 'idle', pf: 0, bk: 1, wait: rn(0, 3), path: [], off: rn(.22, .42), job, v: 0, spd: rn(.92, 1.22), st: 0 }; }
+function newMan(job) { const i = sid++, th = pk(THOBE); return { id: i, sz: rn(.93, 1.0), c: [th[0], th[1], th[2], (Math.random() < .3 ? 1 : 0) + 64 * pk([0, 0, 0, 1, 2, 2, 3, 3, 3]) + (Math.random() < .28 ? 256 : 0) /* أبيض أو أحمر، ولبسة الشماغ (٣ متلطم)، والشايب */], b: null, prop: '', x: 0, y: 0, z: 0, yaw: 0, clip: 'idle', ph: Math.random(), pc: 'idle', pf: 0, bk: 1, wait: rn(0, 3), path: [], off: rn(.22, .42), job, v: 0, spd: rn(.92, 1.22), st: 0 }; }
 /* كل كم ثانية تعيد الحركة نفسها */
 const RATE = (K, c) => 1 / K.clips[c][2];
 function setClip(q, c) { if (q.clip === c) return; const K = FK.F.men; q.pf = frameOf(K, q.clip, q.ph)[0]; q.bk = 0; q.clip = c; q.ph = Math.random(); }
@@ -41,7 +41,7 @@ export function staff(P, bl, night) {
   const want = [], has = k => bl.some(b => b.k === k), add = (key, L) => L.forEach((j, i) => want.push([key + i, j]));
   bl.forEach(b => { const f = JOBS[b.k]; if (f && !(night && (b.k === 'farm' || b.k === 'school' || b.k === 'market' || b.k === 'well'))) add(b.k + b.s + '_', f(b.s, b)); }); if (night) add('tentN', JOBS.tentN());
   const houses = bl.filter(b => b.k === 'house').length, nw = night ? 1 + Math.min(2, houses) : Math.min(7, 2 + houses + (has('market') ? 1 : 0)), old = new Map(P.folk.map(q => [q.key, q])), out = [];
-  want.forEach(([key, j]) => { let q = old.get(key); if (q) old.delete(key); else { q = newMan(j); q.key = key; q.x = j.x; q.z = j.z; q.y = j.y; q.yaw = j.yaw; q.clip = q.pc = j.clip; if (j.sz) { q.sz = j.sz; q.kid = 1; } else if (/talk|hear|sit/.test(j.clip) && Math.random() < .5) q.b = [...pk(BISHT), 0]; if (/dig|well/.test(j.clip)) { q.c = [...pk(THOBE.slice(3, 7)), q.c[3]]; } } q.prop = j.prop || ''; q.job = j; out.push(q); });
+  want.forEach(([key, j]) => { let q = old.get(key); if (q) old.delete(key); else { q = newMan(j); q.key = key; q.x = j.x; q.z = j.z; q.y = j.y; q.yaw = j.yaw; q.clip = q.pc = j.clip; if (j.sz) { q.sz = j.sz; q.kid = 1; q.c[3] = q.c[3] % 2 + 64 * pk([0, 1, 2]) + 512; /* الطالب بدون لحية */ } else if (/talk|hear|sit/.test(j.clip) && Math.random() < .5) q.b = [...pk(BISHT), 0]; if (/dig|well/.test(j.clip)) { q.c = [...pk(THOBE.slice(3, 7)), q.c[3]]; } } q.prop = j.prop || ''; q.job = j; out.push(q); });
   for (let i = 0; i < nw; i++) { const key = 'w' + i; let q = old.get(key); if (q) old.delete(key); else { q = newMan(null); q.key = key; const k = pk(Object.keys(ND)); q.at = k; q.x = ND[k][0] + rn(-.3, .3); q.z = ND[k][1] + rn(-.3, .3); q.yaw = rn(-PI, PI); if (Math.random() < .28) q.b = [...pk(BISHT), 0]; } out.push(q); }
   old.forEach(q => { if (q.tmp > 0) out.push(q); }); P.folk = out;
 }

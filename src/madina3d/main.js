@@ -429,7 +429,7 @@ function mount(host) {
   scene.fog = new THREE.Fog(0xe7cfa6, 220, 640);
   R = { host, renderer, labels, scene, camera, sky, su, hemi, sun, plots: [], N: -1, state: null, dayK: 1, wantDay: 1, rainK: 0, stormK: 0, t: 0, last: performance.now(), camPos: new V3(140, 90, 160), camTgt: new V3(), focus: null, focusUntil: 0, snap: 1, camels: [], caravan: null, pops: [], fireT: 0, waveK: 0, flash: 0, shD: 2, lv: Q.lv, cvAt, gh: (x, z) => groundH(x, z, (R.L ? R.L.R0 : 30) + 22), near: { souk: 0, fire: 0, camel: 0 }, sunD: new V3(0, 9, 0) };
   R.SU = { uT: { value: 0 }, uWind: { value: 1 }, uGl: { value: 1 }, uWd: { value: 1 }, uNt: { value: 0 }, uSky: { value: new THREE.Color(.5, .7, .9) }, uSun: { value: new V3(0, 1, 0) }, uSh: { value: .5 } };
-  R.SU.lamp = 'if(uNt>.02)totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.58,.24)*uNt*mod(floor(vI.a*.5+.01),32.)*.085;'; R.SU.glsl = 'uniform float uNt;';
+  R.SU.lamp = 'if(uNt>.02)totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.58,.24)*uNt*mod(floor(vI.a*.5+.05),32.)*.085;'; R.SU.glsl = 'uniform float uNt;';
   R.wm = cityMat(R.SU);
   R.stars = starsFx(scene); R.rain = rainFx(scene); R.sand = sandFx(scene); R.parts = particles(scene);
   R.oasis = buildOasis(scene);

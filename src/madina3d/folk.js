@@ -21,35 +21,48 @@ mat4x3 bm(int b,int f){vec4 a=texelFetch(uAn,ivec2(b*3,f),0),c=texelFetch(uAn,iv
 mat4x3 sk(int f){return ${w > 2 ? 'bm(int(aSi.x),f)*aSw.x+bm(int(aSi.y),f)*aSw.y+bm(int(aSi.z),f)*aSw.z+bm(int(aSi.w),f)*aSw.w' : '(bm(int(aSi.x),f)*aSw.x+bm(int(aSi.y),f)*aSw.y)*(1./max(.01,aSw.x+aSw.y))'};}
 mat4x3 pose(){return sk(int(iA.x))*(1.-iA.z)+sk(int(iA.y))*iA.z;}
 vec3 plc(vec3 p){float c=cos(iP.w),s=sin(iP.w);return vec3(p.x*c+p.z*s,p.y,-p.x*s+p.z*c);}`;
-/* ثلاث لبسات للشماغ محفوظة مع كل رجال، ونخفي اللي مو لبسته */
-const PICK = 'float rc=floor(aC.a*12.75+.5);bool off=rc>6.5&&rc<9.5&&abs(rc-7.-floor(iC.a/64.+.001))>.5;';
-/* نقشة الشماغ: قناع يتكرر (١ أبيض، ٠ أحمر)، والحاشية تنحسب من مكان النقطة في القماش */
+/* كل لبسات الشماغ محفوظة مع كل رجال، ونخفي اللي مو لبسته: مسدول، مرجوع ورا، طرف قدام وطرف ورا، متلطم. والوجه للثلاث الأولى، والعيون للمتلطم */
+const PICK = 'float rc=floor(aC.a*15.+.5),ty=mod(floor(iC.a/64.+.001),4.);bool off=rc>10.5?(rc<12.5?ty>2.5:ty<2.5):rc>6.5&&abs(rc-7.-ty)>.5;';
+/* نقشة الشماغ السعودي مثل الحقيقي، والقياسات بالمتر على قماش مقاس ٥٨ (١٤٧ سم):
+   من الطرف: أبيض سادة، خطوط، شريط متعرج، خطوط، ثم النقشة الأساسية. وتقاطع الخطوط أحمر صافي */
+const T = .06, DM = .32;
+const wr=(x,m)=>((x%m)+m)%m;
+function tileAt(x,y){/* x,y بوحدة خطوة النقشة */
+ let f=0;for(let j=-1;j<=1&&!f;j++)for(let i=-1;i<=1;i++){const cx=Math.round(x)+i,cy=Math.round(y)+j;let dx=x-cx,dy=y-cy;if((cx+cy)&1){const t=dx;dx=dy;dy=t;}const a=.17,c=Math.cos(a),s=Math.sin(a),p=dx*c+dy*s,q=-dx*s+dy*c;const rg=1+.05*Math.sin(p*37)+.05*Math.sin(q*51+p*13);if(Math.pow(Math.abs(p)/(.535*rg),2.3)+Math.pow(Math.abs(q)/(.295*rg),2.3)<1){f=1;break;}}
+ if(!f){const a=Math.abs(x-Math.round(x)),b=Math.abs(y-Math.round(y));if(a<.035||b<.035)f=.8;}
+ const s=4/3,n=Math.floor(x),fx=x-n,m=wr(y+n,s),w=.085+.03*Math.sin(x*19+y*7);let z=1;if(Math.min(m,s-m)<w)z=0;else if(fx<w&&m<1+w)z=0;else if(1-fx<w&&m>s-1-w)z=0;
+ const tr=t=>{const k=wr(t,2)/2;return 1-Math.abs(k*2-1);};return [f,z,tr(x-y),tr(x+y)];}
+function tile(N=256,S=3){const d=new Uint8Array(N*N*4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const s=[0,0,0,0];for(let b=0;b<S;b++)for(let a=0;a<S;a++){const v=tileAt((i+(a+.5)/S)/N*4,(j+(b+.5)/S)/N*4);for(let k=0;k<4;k++)s[k]+=v[k];}for(let k=0;k<4;k++)d[(j*N+i)*4+k]=Math.round(s[k]/(S*S)*255);}return d;}
+/* مقطع الخطوط من طرف القماش لداخله: أحمر = قوة الخط، أخضر = تدرج بداية النقش ونهايته، أزرق = المتعرج ولا الأساسي */
+const LN=[[.0116,.0122,.25],[.0600,.0630,.30],[.0715,.0750,.85],[.0785,.0990,1],[.1025,.1058,.9],[.2270,.2303,.9],[.2338,.2545,1],[.2580,.2613,.85]];
+function prof(N=512){const d=new Uint8Array(N*4);for(let i=0;i<N;i++){let r=0;for(let k=0;k<8;k++){const x=(i+(k+.5)/8)/N*DM;for(const l of LN)if(x>=l[0]&&x<l[1])r+=l[2]/8;}const x=(i+.5)/N*DM,up=(a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));const g=Math.max(Math.min(up(.110,.122),1-up(.212,.224)),up(.266,.278));d[i*4]=Math.round(r*255);d[i*4+1]=Math.round(g*255);d[i*4+2]=x>.245?255:0;d[i*4+3]=255;}return d;}
+const SHM = (L => `vec3 shm(vec2 cu,float wh){vec2 dd=(vec2(${L.toFixed(4)}-cu.y)+vec2(-cu.x,cu.x))*.70711;vec4 a=texture2D(uSl,vec2(dd.x*${(1/DM).toFixed(4)},.5)),b=texture2D(uSl,vec2(dd.y*${(1/DM).toFixed(4)},.5)),m=texture2D(uSm,cu*${(1/T).toFixed(4)});
+if(wh>.5)return vec3(.80,.79,.75)*(1.-.045*min(1.5,a.r+b.r));
+float mo=smoothstep(-.08,.08,a.g-m.b*.9-.05)*smoothstep(-.08,.08,b.g-m.a*.9-.05),r=max(min(1.,.60*(a.r+b.r)),mo*mix(m.g,m.r,step(.5,min(a.b,b.b))));
+vec3 c=mix(vec3(.93,.89,.88),vec3(.70,.028,.055),r);return c*c*(c*.305306+.682171)+c*.012523;}`)(1.0416);
 let SM = null; function shmTex() {
-  if (SM) return SM; const N = 128, d = new Uint8Array(N * N * 4); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const a = (x >> 3) & 7, b = (y >> 3) & 7, v = (((a - b + 8) & 3) < 2 ? a < 4 : b < 4) ? 0 : 255, o = (y * N + x) * 4; d[o] = d[o + 1] = d[o + 2] = v; d[o + 3] = 255; }
-  SM = new THREE.DataTexture(d, N, N); SM.wrapS = SM.wrapT = THREE.RepeatWrapping; SM.magFilter = THREE.LinearFilter; SM.minFilter = THREE.LinearMipmapLinearFilter; SM.generateMipmaps = true; SM.anisotropy = 4; SM.needsUpdate = true; return SM;
+  if (SM) return SM; const mk = (d, w, h, wrap) => { const t = new THREE.DataTexture(d, w, h); t.wrapS = t.wrapT = wrap; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; };
+  SM = [mk(tile(256, 2), 256, 256, THREE.RepeatWrapping), mk(prof(), 512, 1, THREE.ClampToEdgeWrapping)]; return SM;
 }
-const SHM = `vec3 shm(vec2 cu,float wh){float hd=(.76-cu.y-abs(cu.x))*.7071,mk=texture2D(uSm,cu*44.,.7).r;
-if(wh>.5)return vec3(.80,.79,.75)*(hd<.05?1.-.10*step(abs(hd-.012),.0022)-.05*step(abs(hd-.020),.0012):1.);
-if(hd<.0505){float al=(cu.y-abs(cu.x))*.7071,fw=smoothstep(.0008,.005,fwidth(hd)),ln=step(.0035,abs(hd-.0485))*step(.0025,abs(hd-.0135)),sq=step(abs(fract(al*42.)-.5)+abs((hd-.031)*42.)*.8,.42),e=ln*(1.-sq);e=hd<.011?step(.5,fract(al*90.)):e;mk=mix(e,.60,fw);}
-vec3 c=mix(vec3(.64,.03,.06),vec3(.95,.92,.88),mk*sqrt(mk));return c*c*(c*.305306+.682171)+c*.012523;}`;
 /* المكان iP: س ص ع والاتجاه. الحركة iA: لقطتين ونسبة المزج والحجم. اللون iC: الثوب، ثم الشماغ (٠ أحمر، ١ أبيض) أو لون البشت */
 function mats(an, map, sadu, w, SU) {
-  const U = { uAn: { value: an }, uSd: { value: sadu }, uSm: { value: shmTex() } };
+  const U = { uAn: { value: an }, uSd: { value: sadu }, uSm: { value: shmTex()[0] }, uSl: { value: shmTex()[1] } };
   const m = new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide });
   m.customProgramCacheKey = () => 'folk' + w; m.userData.U = U;
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U, SU);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + SKIN(w) + 'varying vec4 vC,vI;varying vec3 vWp,vRp;')
       .replace('#include <uv_vertex>', 'vMapUv=uv*4.;')
-      .replace('#include <beginnormal_vertex>', 'mat4x3 M=pose();vec3 objectNormal=plc(mat3(M)*normal);vC=aC;vI=iC;')
-      .replace('#include <begin_vertex>', 'vec3 transformed=plc(M*vec4(position,1.)*iA.w)+iP.xyz;vWp=transformed;vRp=position;' + PICK + 'if(off)transformed=vec3(0.,-90.,0.);')
+      .replace('#include <beginnormal_vertex>', 'mat4x3 M=pose();vec3 nm=normal;if(abs(aC.a*15.-12.)<.5&&iC.a>511.5)nm=normalize((position-vec3(.056,1.65,0.))/vec3(.0106,.0137,.0062));vec3 objectNormal=plc(mat3(M)*nm);vC=aC;vI=iC;')
+      .replace('#include <begin_vertex>', PICK + 'vec3 ps=position;if(rc>11.5&&rc<12.5&&iC.a>511.5){ps.xz-=normalize(ps.xz-vec2(.056,0.))*uv.x*4.;ps.y+=uv.y*4.;}vec3 transformed=plc(M*vec4(ps,1.)*iA.w)+iP.xyz;vWp=transformed;vRp=position;if(off)transformed=vec3(0.,-90.,0.);')
       /* الشماغ فوق البشت والثوب دايم: نقرّبه للعين ثلاث سم في العمق بس */
-      .replace('#include <project_vertex>', '#include <project_vertex>\nfloat bz=rc>6.5?.032:abs(rc-3.)<.5&&position.y>1.68?.05:0.;if(bz>0.){vec4 q=projectionMatrix*vec4(mvPosition.xyz*(1.-bz/length(mvPosition.xyz)),1.);gl_Position.z=q.z/q.w*gl_Position.w;}');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vC,vI;varying vec3 vWp,vRp;uniform sampler2D uSd,uSm;' + (SU.glsl || '') + SHM)
-      .replace('#include <map_fragment>', `float rg=floor(vC.a*12.75+.5);float bk=.3;vec3 fc=vC.rgb*vC.rgb;
-if(rg>6.5||abs(rg-1.)<.5){fc=shm(vMapUv,mod(vI.a,2.));if(rg>6.5)fc*=vC.r*vC.r*1.12;bk=.72;}
-else if(rg<2.5){fc=texture2D(map,vMapUv).rgb;if(rg<.5)fc*=vI.rgb;}
-else if(rg>5.5)fc=texture2D(uSd,vMapUv).rgb;else if(rg>3.5){float bw=.035+.1*smoothstep(1.42,.2,vRp.y),az=abs(vRp.z);bool zr=(vRp.x>-.02&&az<bw+.03&&vRp.y<1.46)||(vRp.y>1.47&&az<.13);fc=zr?vec3(.58,.36,.09):vI.rgb;if(zr)bk=.75;}
+      .replace('#include <project_vertex>', '#include <project_vertex>\nfloat bz=rc>6.5&&rc<11.5?mix(.032,.006,smoothstep(1.52,1.62,position.y)):abs(rc-4.)<.5?.012:0.;if(bz>0.){vec4 q=projectionMatrix*vec4(mvPosition.xyz*(1.-bz/length(mvPosition.xyz)),1.);gl_Position.z=q.z/q.w*gl_Position.w;}');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vC,vI;varying vec3 vWp,vRp;uniform sampler2D uSd,uSm,uSl;' + (SU.glsl || '') + SHM)
+      .replace('#include <map_fragment>', `float rg=floor(vC.a*15.+.5);float bk=.3;vec3 fc=vC.rgb*vC.rgb;
+if(rg>6.5&&rg<11.5){fc=shm(vMapUv,mod(floor(vI.a+.5),2.))*vC.r*vC.r*1.12;bk=.72;}
+else if(rg>11.5&&rg<12.5){/* اللحية: شعر خفيف التفاوت، وبعضهم شايب */float hb=smoothstep(.52,.24,vC.r);vec3 h=floor(vRp*vec3(700.,130.,700.));float hn=fract(sin(dot(h,vec3(12.9,78.2,37.7)))*4375.5),fw=smoothstep(.012,.003,length(fwidth(vRp)));fc=vI.a>511.5?vec3(.45,.20,.088):mix(fc,vec3(.42,.41,.39),hb*.8*step(255.5,vI.a))*mix(1.,.55+.9*hn,hb*fw);bk=1.;}
+else if(rg<2.5||rg>12.5){fc=texture2D(map,vMapUv).rgb;if(rg<.5)fc*=vI.rgb;}
+else if(rg>5.5)fc=texture2D(uSd,vMapUv).rgb;else if(rg>3.5){float bw=.035+.1*smoothstep(1.42,.2,vRp.y),az=abs(vRp.z);bool zr=(vRp.x>-.02&&az<bw+.03&&vRp.y<1.49)||(vRp.y>1.45&&length(vRp.xz-vec2(.025,0.))<.118);fc=zr?vec3(.58,.36,.09):vI.rgb;if(zr)bk=.75;}
 bool bf=!gl_FrontFacing&&dot(normalize(vNormal),normalize(vViewPosition))<-.12;if(bf)fc*=bk; /* باطن القماش معتم، فما تطلع خطوط فاتحة عند الثنيات */
 diffuseColor.rgb=fc;`)
       .replace('#include <normal_fragment_begin>', 'float faceDirection=bf?-1.:1.;vec3 normal=normalize(vNormal)*faceDirection;vec3 nonPerturbedNormal=normal;')
