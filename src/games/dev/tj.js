@@ -11,7 +11,9 @@ function tjPick(){var g=L.tjG||(dvGame()?rpGame():"")||"sj",n=L.tjN||4;if(!GAMES
 function tjAct(a,el,v){if(a==="dv_tj"){tjOpen(el.dataset.k,v||0);return "local";}if(a==="dv_tjn"){L.tjN=Math.max(2,Math.min(8,(L.tjN||4)+v));render();return "local";}return false;}
 /* ---------- داخل التجربة ---------- */
 function tjSync(){if(!TJ||!devOn())return;if(!TJ.on){TJ.on=1;setTimeout(tjStart,60);return;}
- if(!TJE){TJE=document.createElement("div");TJE.id="tjb";document.body.appendChild(TJE);TJE.addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(b)tjBtn(b.dataset.t);});}
+ if(!TJE){TJE=document.createElement("div");TJE.id="tjb";document.body.appendChild(TJE);TJE.addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(b)tjBtn(b.dataset.t);});
+  /* إذا لعب بيده يصغر الشريط لحاله، عشان ما يغطي أزرار اللعبة */
+  document.addEventListener("pointerdown",function(e){if(TJ.min||TJR||!e.target.closest||e.target.closest("#tjb,#dvb,#dvr"))return;TJ.min=true;setTimeout(tjSync,350);},true);}
  var run=TJR&&TJR.id,h=TJ.min?'<button class="sm" data-t="min" aria-label="أظهر أزرار التجربة">🧪</button>':'<b>🧪 تجربة</b>'+(run?'<button class="sm" data-t="stop">⏸️ وقّف</button>'+(TJR.mid?'<span>نوصل لوسط اللعبة…</span>':''):'<button class="sm" data-t="step">⏭️ خطوة</button><button class="sm" data-t="auto">▶️ تلعب لحالها</button><button class="sm" data-t="win">🏆 الفائز</button><button class="sm" data-t="again">🔁 من البداية</button><button class="sm" data-t="other">🎮 لعبة ثانية</button>')+'<button class="sm" data-t="min" aria-label="صغّر">−</button>';
  if(TJE._h!==h){TJE._h=h;TJE.innerHTML=h;}TJE.classList.toggle("m",!!TJ.min);}
 function tjStart(){if(!GAMES.some(function(x){return x.id===TJ.g;})){TJ.g="sj";}G.indiv=tjInd(TJ.g);L.nTeams=G.indiv?Math.max(6,TJ.n):Math.min(8,TJ.n);L.names=[];L.embs=[];L.cols=null;mk();resetGames();L.mode="host";if(TJ.g==="saalu"){L.saNames=G.teams.map(function(_,i){return "اللاعب "+ar(i+1);}).join("\n");G.sa.mode="pass";}G.v="home";startGame(TJ.g);
