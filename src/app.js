@@ -1079,14 +1079,7 @@ function imgDl(){if(!L.img)return;fetch(L.img).then(function(r){return r.blob();
 function imgShare(){if(!L.img)return;fetch(L.img).then(function(r){return r.blob();}).then(function(b){var f=new File([b],"نتائج-الليلة.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:"نتائج الليلة"});throw 0;}).catch(function(){L.imgmsg=1;});}
 
 /* ===== شاشة الانتظار ===== */
-function vLobby(){
- var lk=window.WSHIM&&WSHIM.room?WSHIM.links().player:"",pl=players(),cnt={},nx=G.nxg&&gname(G.nxg)!==G.nxg?G.nxg:"";pl.forEach(function(p){cnt[p.presence.team]=(cnt[p.presence.team]||0)+1;});
- var go=nx?'🚀 ابدؤوا «'+esc(gname(nx))+'»':'🎮 اختر اللعبة',h='<div class="top">'+(L.tv?'':'<button class="sm" data-a="setup">👥 الأسر</button>')+'<div class="sp"></div>'+(lk&&CANEDIT&&!L.tv?'<button class="sm" data-a="share">🔗 أرسل الرابط</button>':'')+'</div><div class="lobby'+(lk?' lbr':'')+'">'+(lk?'<h1 class="lbh">📱 ادخلوا من جوالاتكم</h1>':hero(ROOM?"ادخلوا من جوالاتكم واختاروا أسرتكم":"جهّزوا أنفسكم، الجلسة بتبدأ"));
- if(lk)h+='<div class="lobbyqr">'+qrSvg(lk)+'<ol class="howl"><li><b>صوّر الرمز</b> بكاميرا جوالك وافتح الرابط.<small>ما ضبطت الكاميرا؟ افتح موقع '+esc(BR.name)+' واكتب: <b class="lbc" dir="ltr">'+esc(WSHIM.room)+'</b></small></li><li><b>اكتب اسمك</b>'+(G.indiv?'.':' واختر أسرتك.')+'</li><li><b>خلّ الصفحة مفتوحة</b>، واللعب يطلع لك فيها.</li></ol></div>';
- else if(ROOM)h+='<div class="card" style="text-align:center"><b>📱 افتحوا نفس رابط الصفحة من جوالاتكم</b></div>';
- h+=(ROOM?'<p class="lbn"><b>'+(pl.length?'دخل '+ar(pl.length):'ما دخل أحد للحين')+'</b>'+(pl.length?'':'، وأول ما يدخلون يطلع عددهم هنا')+'</p>':'')+'<div class="lteams">';G.teams.forEach(function(t,i){h+='<div class="lteam" style="--c:'+COL[i%8]+'">'+emb(i,"emb xl")+'<b>'+esc(tname(i))+'</b>'+(ROOM?'<span class="muted">'+ar(cnt[i]||0)+' متصل</span>':'')+'</div>';});
- return h+'</div></div>'+(L.tv?'':'<button class="g lbgo" data-a="lbgo">'+go+'</button>');
-}
+/* vLobby: شاشة دخول الجوالات في src/games/majlis/mj.js */
 
 /* ===== المؤقت العام ===== */
 function hnow(){var w=window.WSHIM;return Date.now()+((w&&w.toff)?w.toff():0);}
@@ -1260,7 +1253,7 @@ function swatchStyle(v){var f=colFx(v);return f?'background:'+colHex(v)+'" class
 function syncCol(){if(!BASECOL)BASECOL=COL.slice();for(var i=0;i<BASECOL.length;i++){var t=G&&G.teams&&G.teams[i];COL[i]=colHex(t&&t.col)||BASECOL[i];}}
 function setupCol(i){if(!BASECOL)BASECOL=COL.slice();return colHex(L.cols&&L.cols[i])||BASECOL[i%BASECOL.length];}
 function pickSheet(){var p=L.pick;if(!p)return "";var nm=(L.names[p.i]||"").trim()||((G.indiv?"اللاعب ":"الأسرة ")+ar(p.i+1));var h='<div class="ov" data-a="pickx"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">'+(p.k==="emb"?"🛡️ اختر شعار ":"🎨 اختر لون ")+esc(nm)+'</h2><div class="sp"></div><button class="sm" data-a="pickx">إغلاق</button></div>';
- if(p.k==="emb"){var cur=L.embs[p.i]!=null?L.embs[p.i]:p.i;h+='<div class="pickgrid">'+EMB.map(function(e,k){return '<button class="embb'+(k===cur%EMB.length?' on':'')+'" style="--c:'+setupCol(p.i)+'" data-a="pickemb" data-v="'+k+'">'+icon(e,"ic emb")+'</button>';}).join('')+'</div>';}
+ if(p.k==="emb"){var cur=L.embs[p.i]!=null?L.embs[p.i]:p.i;h+='<div class="pickgrid">'+EMB.map(function(e,k){return '<button class="embb'+(k===cur%EMB.length?' on':'')+'" style="'+crVars(setupCol(p.i))+'" data-a="pickemb" data-v="'+k+'">'+crIm(e)+'</button>';}).join('')+'</div>';}
  else{var cc=(L.cols&&L.cols[p.i])||setupCol(p.i);h+=palGrid("pickcol",cc,-1)+'<button class="sm" style="margin-top:10px" data-a="pickcol" data-v="-">↺ اللون الأصلي</button>';}
  return h+'</div></div>';}
 
@@ -1338,7 +1331,7 @@ function palGrid(act,cur,me){var used={};G.teams.forEach(function(t,i){if(i!==me
  return '<div class="pickgrid">'+TPAL.map(function(c){var f=colFx(c),u=used[c]&&c!==cur;return '<button class="swatch'+(f?' fx-'+f:'')+(c===cur?' on':'')+'" style="background:'+colHex(c)+'" data-a="'+act+'" data-k="'+c+'" '+(u?'disabled title="مأخوذ"':'')+' aria-label="'+colName(c)+'"><i>'+colName(c)+'</i></button>';}).join('')+'</div>';}
 /* اللاعب يختار لون أسرته وشعاره من جواله، والمقدم يعتمدها تلقائياً */
 function ppickSheet(){if(!L.ppick||L.myTeam<0||!G.teams[L.myTeam])return "";var i=L.myTeam,t=G.teams[i],cur=t.col||null,ce=t.em!=null?t.em:i;
- return '<div class="ov" data-a="ppickx"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">🎨 '+(G.indiv?'لونك':'لون أسرتك')+'</h2><div class="sp"></div><button class="sm" data-a="ppickx">تم</button></div>'+palGrid("pcol",cur,i)+'<h2 style="margin-top:14px">🛡️ الشعار</h2><div class="pickgrid">'+EMB.map(function(e,k){return '<button class="embb'+(k===ce%EMB.length?' on':'')+'" style="--c:'+COL[i%COL.length]+'" data-a="pemb" data-v="'+k+'">'+icon(e,"ic emb")+'</button>';}).join('')+'</div><p class="muted" style="margin-top:10px;font-size:.85rem">الألوان الباهتة مأخوذة من '+(G.indiv?'لاعبين':'أسر')+' ثانية.</p></div></div>';}
+ return '<div class="ov" data-a="ppickx"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">🎨 '+(G.indiv?'لونك':'لون أسرتك')+'</h2><div class="sp"></div><button class="sm" data-a="ppickx">تم</button></div>'+palGrid("pcol",cur,i)+'<h2 style="margin-top:14px">🛡️ الشعار</h2><div class="pickgrid">'+EMB.map(function(e,k){return '<button class="embb'+(k===ce%EMB.length?' on':'')+'" style="'+crVars(COL[i%COL.length])+'" data-a="pemb" data-v="'+k+'">'+crIm(e)+'</button>';}).join('')+'</div><p class="muted" style="margin-top:10px;font-size:.85rem">الألوان الباهتة مأخوذة من '+(G.indiv?'لاعبين':'أسر')+' ثانية.</p></div></div>';}
 function teamPrefApply(){if(!ROOM||L.mode==="player"||L.tv||!CANEDIT||!G.teams.length)return;var ch=false;
  ROOM.peers().forEach(function(p){var pr=p.presence||{},i=pr.team;if(p.isMe||typeof i!=="number"||!G.teams[i]||!pr.tat)return;var t=G.teams[i];if((t.cat||0)>=pr.tat)return;t.cat=pr.tat;
   if(pr.tcol!==undefined){var c=pr.tcol||null;if(c&&G.teams.some(function(o,j){return j!==i&&o.col===c;}))c=t.col||null;if(c===null||colHex(c)){t.col=c;ch=true;}}
@@ -2462,7 +2455,7 @@ function bzFastCheck(){if(!CANEDIT||L.mode!=="host"||L.tv||!ORD.list.length)retu
 function vWatch(){var l=sorted(),h='<div class="bar">'+(BR.logo?'<img src="'+BR.logo+'" alt="">':icon("pad","ic bari"))+'<b>'+BR.name+'</b>'+syncChip()+'</div>'+evtBanner()+'<h1 style="text-align:center">👀 متابعة مباشرة</h1>';
  if(!G.teams.length)return h+'<div class="card" style="text-align:center"><h2>⏳ الجلسة ما بدأت</h2></div>';
  h+='<p class="muted" style="text-align:center">'+(G.v==="home"||G.v==="setup"?'بين الألعاب':'يلعبون الحين: <b>'+esc(gname(G.game))+'</b>')+'</p>';
- l.forEach(function(x,i){h+='<div class="sc wsc" style="--c:'+COL[x.i%8]+'"><span class="rk" style="margin:0">'+(["🥇","🥈","🥉"][i]||ar(i+1))+'</span>'+emb(x.i)+'<span class="n">'+esc(x.n)+'</span><span class="v">'+ar(x.s)+'</span></div>';});
+ l.forEach(function(x,i){h+='<div class="sc wsc" style="'+crVars(COL[x.i%8])+'"><span class="rk" style="margin:0">'+(["🥇","🥈","🥉"][i]||ar(i+1))+'</span>'+crIm(EMB[embIx(x.i)])+'<span class="n">'+esc(x.n)+'</span><span class="v">'+ar(x.s)+'</span></div>';});
  var st=starOf();if(st)h+=vStar();if(G.fast)h+='<div class="card" style="text-align:center">⚡ أسرع جرس الليلة: <b>'+esc(G.fast.n)+'</b> ('+fmtMs(G.fast.ms)+')</div>';
  return h+rxBar()+'<p class="muted" style="text-align:center">أرسل تفاعلك للشاشة الكبيرة 👆 · الصفحة تتحدّث لحالها</p>';}
 
@@ -4507,7 +4500,7 @@ function fxPost(){if(!FX.on)return;var k=fxKey(),chg=k!==FX.key;FX.key=k;
  var up=0,dn=0;FXSC.forEach(function(s){[].forEach.call(app.querySelectorAll(s),function(e,i){var a=old[s+i],b=fxNum(e.textContent);if(a==null||b==null||a===b)return;fxBump(e,a,b);if(b>a)up++;else dn++;});});
  if(up||dn)fxFlash(up>=dn?"ok":"no");}
 /* دخول الشاشة: العناصر تطلع وحدة ورا الثانية */
-function fxEnter(){var i=0;var ch=[];[].forEach.call(app.children,function(e){if(e.classList.contains("gx"))ch.push.apply(ch,e.children);else ch.push(e);});ch.forEach(function(e){if(/\b(fabs|tvx|bnav|ov)\b/.test(e.className)||i>12)return;e.style.setProperty("--fxi",i++);e.classList.add("fxin");});
+function fxEnter(){var i=0;var ch=[];[].forEach.call(app.children,function(e){if(/\b(gx|mj)\b/.test(e.className))ch.push.apply(ch,e.children);else ch.push(e);});ch.forEach(function(e){if(/\b(fabs|tvx|bnav|ov)\b/.test(e.className)||i>12)return;e.style.setProperty("--fxi",i++);e.classList.add("fxin");});
  [].forEach.call(app.querySelectorAll(".ggrid2,.grid,.chips,.tstrip,.opts,.stats"),function(g){var j=0;[].forEach.call(g.children,function(c){if(j>14)return;c.style.setProperty("--fxi",j++);c.classList.add("fxin2");});});
  window.scrollY>200||0;}
 /* قفزة النقاط مع عدّ تصاعدي ورقم طاير */
@@ -4541,10 +4534,10 @@ function gxTeams(v){if(!G.teams.length||/^(xsv|xbm|ko|au|sa)$/.test(v)||(v==="ka
  if(l.length>8)l=l.slice().sort(function(a,b){return (b===on)-(a===on)||G.teams[b].s-G.teams[a].s;}).slice(0,8);
  return '<div class="sjteams gxt">'+l.map(function(i){return '<div class="sjteam'+(i===on?' turn':'')+'" style="--c:'+COL[i%8]+'"><div class="top" style="margin:0">'+emb(i)+'<b>'+esc(tname(i))+'</b><div class="sp"></div><span class="sjsc">'+ar(G.teams[i].s||0)+'</span></div></div>';}).join('')+'</div>';}
 function x_mmq(){return G.mm&&G.mm.st==="q";}
-function gFrame(v,h){var id=v==="how"?G.game:GXV[v];if(!id||!G.teams.length||(v==="xlc"&&lkFSon()))return h;
+function gFrame(v,h){var ST=gxStart(v),id=v==="how"?G.game:ST||GXV[v];if(!id||!G.teams.length||(v==="xlc"&&lkFSon()))return h;
  var d=document.createElement("template");d.innerHTML=h;var R=d.content,D=R.ownerDocument,S="",each=function(q,f,r){[].forEach.call((r||R).querySelectorAll(q),f);};
  var mk=function(c,x){var e=D.createElement("div");e.className=c;if(x)e.innerHTML=x;return e;},is=function(e,q){return e.matches(q);};
- var set=v==="fq"||(v==="ko"&&!R.querySelector(".bracket"))||!!R.querySelector(GXSET),top=R.querySelector(".top"),n=G.teams.length;
+ var set=!!ST||v==="fq"||(v==="ko"&&!R.querySelector(".bracket"))||!!R.querySelector(GXSET),top=R.querySelector(".top"),n=G.teams.length;
  var g=GAMES.filter(function(x){return x.id===id;})[0]||{},cov=window.COVER&&COVER[id]?covU(id):"";
  each(".gban,.tstrip",function(e){e.remove();});
  [].forEach.call(R.children,function(e){if(e.tagName==="DIV"&&!e.className&&!e.firstChild)e.remove();});
@@ -4609,7 +4602,7 @@ function covWarm(){var ks=window.COVT?Object.keys(COVER):[],k=0,left=ks.length;i
 var COVIM=[];
 document.addEventListener("error",function(ev){var im=ev.target;if(!im||im.tagName!=="IMG"||!im.isConnected)return;var u=im.getAttribute("src")||"";if(!/^(covers|catimg)\//.test(u))return;
  var n=+(im.getAttribute("data-rt")||0);if(n>=4)return;im.setAttribute("data-rt",n+1);setTimeout(function(){if(im.isConnected)im.src=u.replace(/[?&]r=\d+$/,"")+(u.replace(/[?&]r=\d+$/,"").indexOf("?")<0?"?":"&")+"r="+(n+1);},800*Math.pow(2,n));},true);
-var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh nji')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}try{rhSync(h.indexOf('<div class="njh rhh')>=0);}catch(e){}try{lkSync(h.indexOf('<div class="njh lkh">')>=0);}catch(e){}try{g3Sync();}catch(e){}if(h===APPH&&app.firstChild){if((TH?TH.k:"def")!==THNOW)try{thSync();}catch(_){}return;}APPH=h;app.classList.toggle("wide",h.indexOf('<div class="sjx')>=0||h.indexOf('<div class="wnx')>=0);document.documentElement.classList.toggle("occg",/<div class="(sjx|wnx|gx)/.test(h));var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});try{fxPre();}catch(_){}app.innerHTML=covSrc(h);try{fxPost();}catch(_){}try{thSync();}catch(_){}sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
+var APPH=null;function setApp(h){try{njSync(h.indexOf('<div class="njh nji')>=0);}catch(e){}try{mdSync(h.indexOf('<div class="njh mdh')>=0);}catch(e){}try{rhSync(h.indexOf('<div class="njh rhh')>=0);}catch(e){}try{lkSync(h.indexOf('<div class="njh lkh">')>=0);}catch(e){}try{g3Sync();}catch(e){}if(h===APPH&&app.firstChild){if((TH?TH.k:"def")!==THNOW)try{thSync();}catch(_){}return;}APPH=h;app.classList.toggle("wide",h.indexOf('<div class="sjx')>=0||h.indexOf('<div class="wnx')>=0);document.documentElement.classList.toggle("occg",/<div class="(sjx|wnx|gx|mj )/.test(h));mstSet(h);var sk=[].map.call(app.querySelectorAll('[data-keepscroll]'),function(e){return [e.getAttribute('data-keepscroll'),e.scrollTop];});try{fxPre();}catch(_){}app.innerHTML=covSrc(h);try{fxPost();}catch(_){}try{thSync();}catch(_){}sk.forEach(function(k){var e=app.querySelector('[data-keepscroll="'+k[0]+'"]');if(e)e.scrollTop=k[1];});}
 /* شاشة العرض: الجهاز يتذكرها بعد تحديث الصفحة لين يضغط خروج (إلى ١٢ ساعة) */
 var TVK="",TVKN=BR.sp+"tv";function tvId(){return window.WSHIM&&WSHIM.room?WSHIM.room:"solo";}
 (function(){try{var x=(localStorage.getItem(TVKN)||"").split("|");if(x[0]&&x[0]===tvId()&&Date.now()-x[1]<12*36e5&&!REMOTE&&!WATCH&&!DAILYP&&!(window.WSHIM&&(WSHIM.landing||!WSHIM.key))&&!/demo=1/.test(location.hash)&&G.teams.length){L.tv=true;L.snd=true;TVK=x[0];}}catch(e){}})();
@@ -4626,7 +4619,7 @@ function renderInner(){
  if(WATCH&&(!window.WSHIM||WSHIM.room)){setApp(vWatch());return;}
  if(window.WSHIM&&WSHIM.landing){setApp((L.prac?vPrac():vLanding())+(L.landAsk?vLandAsk():"")+(L.inst?vInstallHelp():"")+dalilOv());bnSync();return;}
  if(L.lbz){setApp(vLB());return;}
- if(L.mode==="player"){setApp('<div class="pv">'+vPlayer()+(ROOM&&L.myTeam>=0&&G.teams.length?rxBar():"")+'</div>');return;}
+ if(L.mode==="player"){setApp('<div class="pv mj" style="'+mjRug()+'">'+vPlayer()+(ROOM&&L.myTeam>=0&&G.teams.length?rxBar():"")+'</div>');return;}
  if(L.tv)L.presenter=false;
  if(REMOTE){L.tv=false;L.presenter=true;}
  var h="",v=G.v;
@@ -4646,7 +4639,7 @@ function renderInner(){
  if(L.daily)h=vDailyHost();
  if(L.prac)h=vPrac();
  if(!L.myq&&!L.hist&&!L.league&&!L.print&&!L.daily&&!L.prac&&v!=="setup")h=progBar()+h;
- if(L.tv&&G.teams.length&&G.v!=="setup")h=tvBar()+h+'<button class="tvx sm" data-a="tvoff">✕ خروج من شاشة العرض</button>';
+ if(L.tv&&G.teams.length&&G.v!=="setup")h=(G.v==="home"?'':tvBar())+h+'<button class="tvx sm" data-a="tvoff">✕ خروج من شاشة العرض</button>';
  if(v!=="setup"&&v!=="win"&&v!=="lobby"&&!L.myq&&!L.hist&&!L.league&&!L.print&&!L.daily&&!L.prac){h+='<div class="fabs">'+(UNDO.length&&L.mode!=="player"?'<button data-a="undo" title="تراجع عن آخر خطوة">↩️<i class="ftx"> تراجع</i><i class="fts">تراجع</i></button>':'')+(!REMOTE&&!L.tv&&L.mode!=="player"&&CANEDIT!==false?'<button data-a="rmt" title="تحكم من جوالك، وهذا الجهاز يصير شاشة عرض">📱<i class="ftx"> تحكم من الجوال</i><i class="fts">تحكم</i></button>':'')+'<button class="g" data-a="panel">⭐<i> النقاط</i></button>'+(L.mode!=="player"&&CANEDIT!==false?'<button data-a="addp" title="أضف مشارك" aria-label="أضف مشارك">➕<i class="ftx"> أضف مشارك</i><i class="fts">مشارك</i></button>':'')+''+(ROOM&&G.teams.length?'<button class="g bzb'+(G.bz.open?' live':'')+'" data-a="bzp">🔔'+(G.bz.open&&bzList().length?' '+ar(bzList().length):'')+'<i> الجرس</i></button>':'')+'</div>';}
  if(L.addp)h+=vAddP();
  if(L.grpOpen)h+=vGrp();
@@ -4706,7 +4699,7 @@ function gLand(){var q=gNorm(L.gq||""),all=(L.filter||"الكل")==="الكل",g
 function gSearch(){return '<input id="gsrch" class="gsrch" type="search" placeholder="🔍 دوّر على لعبة" aria-label="دوّر على لعبة" autocomplete="off" value="'+esc(L.gq||"")+'">';}
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="gsrch"){L.gq=e.target.value;var o=document.getElementById("gland");if(o)o.outerHTML=covSrc(gLand());}});
 function gGrid(act){var gl=gList();return '<div class="ggrid2">'+gl.map(function(g,i){return posterCard(g,i,act,i===0&&(L.filter||"الكل")==="الكل");}).join('')+'</div>';}
-function teamStrip(){if(!G.teams.length)return '';return '<div class="tstrip">'+G.teams.map(function(t,i){return '<span style="--c:'+COL[i%8]+'">'+emb(i)+'<b>'+esc(tname(i))+'</b><em>'+ar(t.s||0)+'</em></span>';}).join('')+'</div>';}
+/* teamStrip: src/games/majlis/ms.js */
 /* «سباق الليلة»: كم لعبة فاز فيها كل واحد. التعادل ينحسب للكل، ونقاط الألعاب ما تنخلط */
 function nightWins(){var g=Object.assign({},G.gs||{}),w=G.teams.map(function(){return 0;}),n=0;if(G.game)g[G.game]=G.teams.map(function(t){return t.s||0;});
  Object.keys(g).forEach(function(k){if(k==="eve"||!gname(k)||gname(k)===k)return;var a=g[k]||[],m=Math.max.apply(null,[0].concat(a.slice(0,G.teams.length).map(function(x){return +x||0;})));if(m<=0)return;n++;a.forEach(function(x,i){if(x===m&&w[i]!==undefined)w[i]++;});});return {w:w,n:n};}
@@ -4726,22 +4719,13 @@ function sStart(keep){var src=sSrc(),same=sSame(),old=G.teams,mp=function(a){ret
   else{G.gs={};G.rounds=[];G.by={};G.ps={};G.prog=null;resetAll();thNew();}G.open={};rvReset();}
  L.indD=null;L.src=null;L.stAsk=false;L.names=G.teams.map(function(x){return x.n;});}
 function vStAsk(){return '<div class="card stask" role="alertdialog" aria-label="النقاط"><h2>تحتفظون بالنقاط أو تبدؤون من صفر؟</h2><button class="g" style="width:100%;padding:14px;margin-bottom:8px" data-a="stkeep">احتفظوا بالنقاط</button><button style="width:100%;padding:12px" data-a="stzero">ابدؤوا من صفر</button></div>';}
-function vSetup(){
- var ind=sInd(),h='<div class="top">'+landBtn()+'<div class="sp"></div>'+(thK()!=="def"&&CANEDIT!==false?'<button class="sm" data-a="thpop">🎨 غيّر الثيم</button>':'')+schemeBtn()+'</div>'+(window.WSHIM&&CANEDIT?'<div class="bzstrip live"><span>'+(G.teams.length?'غرفتك: <b dir="ltr">'+esc(WSHIM.room)+'</b>':'<b>جهّز الأسر واضغط «ابدأ»</b>، وبعدها يطلع لك رمز كبير يدخل به الطلاب من جوالاتهم')+'</span><div class="sp"></div><button class="sm" data-a="share">🔗 روابط الغرفة</button></div>':'')+hero("جهّز الجلسة وابدأ")+noticeBox();
- h+='<div class="card"><h2>🎮 طريقة اللعب</h2><div class="modes"><button class="'+(ind?'':'on')+'" data-a="indiv" data-v="0"><span>👥</span><b>أسر</b><small>كل مجموعة أسرة</small></button><button class="'+(ind?'on':'')+'" data-a="indiv" data-v="1"><span>🙋</span><b>فردي</b><small>كل شخص يلعب لنفسه</small></button></div></div>';
- h+='<div class="card"><h2>'+(ind?'🙋 عدد اللاعبين':'👥 عدد الأسر')+'</h2><div class="step"><button data-a="nt" data-v="-1">−</button><b>'+ar(L.nTeams)+'</b><button data-a="nt" data-v="1">+</button><span class="muted">من ٢ إلى '+(ind?'٥٠':'٨')+'</span></div>';
- if(!ind)h+='<h2 style="margin-top:14px">🙋 عدد اللاعبين كلهم</h2><div class="step"><button data-a="np" data-v="-1">−</button><b>'+ar(G.players)+'</b><button data-a="np" data-v="1">+</button><span class="muted">'+cw(Math.max(1,Math.round(G.players/L.nTeams)),"لاعب")+' تقريباً بكل أسرة</span></div>';
- h+='</div><div class="card"><h2>'+(ind?'🏷️ أسماء اللاعبين':'🏷️ أسماء الأسر وشعاراتها')+'</h2><p class="muted">'+(ind?'اكتب الأسماء، أو خل اللاعبين يدخلون من جوالاتهم بأسمائهم ويُضافون هنا تلقائياً.':'اختر شعار ولون كل أسرة')+'</p>'+(ind&&ROOM?'<button class="sm g" style="margin-bottom:8px" data-a="addconn">📲 أضف المتصلين ('+ar(ROOM?ROOM.peers().filter(function(q){return pname(q);}).length:0)+')</button>':'');
- var RMP=!!(window.WSHIM&&WSHIM.room);if(RMP)h+='<p class="muted" style="margin:0 0 8px">🎨 كل '+(ind?'لاعب يختار لونه وشعاره من جواله بعد ما يدخل':'أسرة تختار لونها وشعارها من جوالها بعد ما تدخل')+'.</p>';
- for(var i=0;i<L.nTeams;i++)h+='<div class="trow">'+(RMP?'<span class="embb" style="--c:'+setupCol(i)+';display:inline-flex;align-items:center;justify-content:center">'+icon(EMB[(L.embs[i]!=null?L.embs[i]:i)%EMB.length],"ic emb")+'</span>':'<button class="embb" style="--c:'+setupCol(i)+'" data-a="tpick" data-k="emb" data-v="'+i+'" title="اختر الشعار">'+icon(EMB[(L.embs[i]!=null?L.embs[i]:i)%EMB.length],"ic emb")+'</button><button class="colb" style="--c:'+setupCol(i)+'" data-a="tpick" data-k="col" data-v="'+i+'" title="اختر اللون">🎨</button>')+'<input data-n="'+i+'" placeholder="'+((ind?"اللاعب ":"الأسرة ")+ar(i+1))+'" value="'+esc(L.names[i]||"")+'">'+(L.nTeams>2?'<button class="sm tdel" data-a="tdel" data-v="'+i+'" aria-label="احذف '+esc((L.names[i]||"").trim()||((ind?"اللاعب ":"الأسرة ")+ar(i+1)))+'" title="احذف">🗑️</button>':'')+'</div>';
- return h+'</div>'+pickSheet()+wpkBox()+(L.stAsk?vStAsk():'<button class="g" style="width:100%;padding:15px;font-size:1.2rem" data-a="start">🚀 ابدأ</button>')+(G.teams.length?'<button style="width:100%;margin-top:10px" data-a="home">رجوع بدون تغيير</button>':'');
-}
+/* vSetup: src/games/majlis/ms.js */
 function vHome(){
+ if(L.tv)return vTvWait();
  var h='<div class="lhead">'+(BR.logo?'<img src="'+BR.logo+'" alt="" data-a="devtap">':'')+'<div class="lwm"><b>'+BR.name+'</b><span>'+(G.teams.length?cw(G.teams.length,G.indiv?'لاعب':'أسرة')+(G.indiv?' جاهزين':' جاهزة'):'جهّز الأسر وابدأ')+'</span></div>'+syncChip()+'<div class="sp"></div>'+(window.WSHIM&&CANEDIT?'<button class="sm g" data-a="lobby">📲 رمز الدخول<i class="hmx lbk" dir="ltr">'+esc(WSHIM.room)+'</i></button>':'')+'<button class="sm" data-a="setup">👥 الأسر</button></div>'+teamStrip()+nightStrip();
  h+=noticeBox()+evtBanner(1)+'<div class="top">'+landBtn()+'<button class="sm g" data-a="prog">🎬 السهرة الجاهزة</button>'+(!REMOTE?'<button class="sm" data-a="tvon">📺 شاشة العرض</button>':'')+(!REMOTE?'<button class="sm g" data-a="rmt">📱 تحكم من الجوال</button>':'')+'<button class="sm'+(L.snd?' g':'')+'" data-a="snd" title="الصوت" aria-label="الصوت">'+(L.snd?'🔊':'🔇')+'</button><button class="sm'+(L.more?' g':'')+'" data-a="moremenu">☰ المزيد</button></div>';
  if(L.more)h+=moreMenu();h+=roundBox(false);
  if(ROOM&&G.teams.length)h+='<div class="card" style="padding:10px 14px"><b>🔔 الجرس من الجوال</b><div class="muted">اللاعبين يفتحون نفس الرابط من جوالاتهم ويختارون أسرتهم. المتصلين الحين: <b data-pcnt="'+players().length+'">'+ar(players().length)+'</b></div>'+'<div class="top" style="margin:6px 0 0;flex-wrap:wrap;gap:6px">'+(!G.indiv?'<button class="sm g" data-a="tasgx">👥 حدّد أسر اللاعبين</button>':'')+(players().length>=2&&G.teams.length>=2&&!G.indiv?'<button class="sm" data-a="shuf">🔀 وزّع عشوائي بالتساوي</button>':'')+'</div></div>'+tasgSheet();h+=phCard();
- if(L.tv){h+='<div class="card tvwait"><b>📱 اختاروا اللعبة من جوال التحكم</b><span class="muted">أول ما تبدأ اللعبة تظهر هنا</span></div>';return h;}
  h+='<div class="lsec"><h2>وش نلعب؟</h2>'+gFilters()+'</div>'+gGrid("game")+sadu()+wpkBox();
  return h+'<div class="stats"><div><b>'+ar(gAvail())+'</b><span class="muted">لعبة</span></div><div><b>'+ar(qTotal()+CUSTOM.length)+'</b><span class="muted">سؤال في البنك</span></div><div><b>'+ar(CATS.length+FEUD.length)+'</b><span class="muted">فئة واستبيان</span></div></div>'+(newThisWeek()?'<div class="card" style="text-align:center">🆕 <b>جديد هالأسبوع: '+cw(newThisWeek(),"سؤال")+'</b></div>':'')+'<div class="card" style="padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="n" style="flex:1">♻️ الموقع يتجنب الأسئلة اللي طُرحت قبل. المستعمل لين الحين: <b>'+ar(seenCount())+'</b></span><button class="sm" data-a="seenreset">'+(L.seenAsk?'متأكد؟ صفّرها':'تصفير')+'</button></div>'+(window.WSOLO?'<p class="muted" style="text-align:center">📴 وضع جهاز واحد بدون إنترنت.'+(location.protocol==="file:"||window.WOFFILE?' للجرس من الجوالات افتح الموقع'+(SITE_URL?': '+SITE_URL.replace(/^https?:\/\//,"").replace(/\/$/,""):' الأونلاين')+'.':' <a href="#" data-a="online">ارجع للغرف الأونلاين</a>')+'</p>':'')+offChip()+srcLnk()+'<div style="height:80px"></div>';
 }
@@ -4994,9 +4978,9 @@ function sjDone(){var s=G.sj;return s.board.length&&s.board.every(function(col){
 function vSJS(){
  var s=G.sj,tm=sjNorm();
  var h=topbar()+'<h1>❓ سين جيم</h1><p class="muted">لوحة فئات بأسئلة ٢٠٠ و٤٠٠ و٦٠٠. الأسر تتناوب على اختيار السؤال، وإذا ما جاوبت الأسرة صاحبة الدور تنفتح الفرصة لباقي الأسر. لكل أسرة ثلاث وسائل مساعدة تُستعمل مرة وحدة.</p>';
- h+='<div class="card"><h2>الأسر المشاركة ('+ar(tm.length)+')</h2>';
- G.teams.forEach(function(t,i){var on=tm.indexOf(i)>=0;h+='<div class="opt">'+emb(i)+'<span class="n">'+esc(tname(i))+'</span><button class="sm'+(on?' g':'')+'" data-a="sjm" data-v="'+i+'">'+(on?'✓ مشارك':'غير مشارك')+'</button></div>';});
- h+='</div><div class="card"><h2>🛟 وسائل المساعدة</h2><p class="muted">كل أسرة تختار ٣ من ٥، وكل وسيلة تُستعمل مرة وحدة.</p>'+tm.map(function(ti,k){var hs=sjHsel(k);return '<div class="sjhs"><b style="color:'+tc(COL[ti%8])+'">'+emb(ti)+' '+esc(tname(ti))+'</b><div class="chips">'+HELPS.map(function(hp){var o=hs.indexOf(hp[0])>=0;return '<button class="sm'+(o?' g':'')+'" data-a="sjhs" data-k="'+hp[0]+'" data-v="'+k+'" title="'+hp[3]+'">'+hp[1]+' '+hp[2]+'</button>';}).join('')+'</div></div>';}).join('')+'<details class="sjhd"><summary>وش تسوي كل وسيلة؟</summary>'+HELPS.map(function(hp){return '<div>'+hp[1]+' <b>'+hp[2]+'</b>: '+hp[3]+'</div>';}).join('')+'</details></div>'
+ h+='<div class="card"><h2>الأسر المشاركة ('+ar(tm.length)+')</h2><div class="sjmg">';
+ G.teams.forEach(function(t,i){var on=tm.indexOf(i)>=0;h+='<div class="opt sjmb'+(on?'':' off')+'" style="'+crVars(COL[i%8])+'">'+crIm(EMB[embIx(i)])+'<span class="n">'+esc(tname(i))+'</span><button class="sm'+(on?' g':'')+'" data-a="sjm" data-v="'+i+'">'+(on?'✓ مشارك':'غير مشارك')+'</button></div>';});
+ h+='</div></div><div class="card"><h2>🛟 وسائل المساعدة</h2><p class="muted">كل أسرة تختار ٣ من ٥، وكل وسيلة تُستعمل مرة وحدة.</p>'+tm.map(function(ti,k){var hs=sjHsel(k);return '<div class="sjhs"><b style="color:'+tc(COL[ti%8])+'">'+emb(ti)+' '+esc(tname(ti))+'</b><div class="chips">'+HELPS.map(function(hp){var o=hs.indexOf(hp[0])>=0;return '<button class="sm'+(o?' g':'')+'" data-a="sjhs" data-k="'+hp[0]+'" data-v="'+k+'" title="'+hp[3]+'">'+hp[1]+' '+hp[2]+'</button>';}).join('')+'</div></div>';}).join('')+'<details class="sjhd"><summary>وش تسوي كل وسيلة؟</summary>'+HELPS.map(function(hp){return '<div>'+hp[1]+' <b>'+hp[2]+'</b>: '+hp[3]+'</div>';}).join('')+'</details></div>'
  +(G.wonly?'':'<div class="card"><h2>🎯 مين يختار الفئات؟</h2><div class="chips"><button class="sm'+(!s.pickTeam?' g':'')+'" data-a="sjpm" data-v="0">👤 واحد يختار الكل</button><button class="sm'+(s.pickTeam?' g':'')+'" data-a="sjpm" data-v="1">👥 كل أسرة تختار فئاتها</button></div>'+(s.pickTeam?'<p class="muted">'+(sjQuota(0,tm.length)?'كل أسرة تختار '+ar(sjQuota(0,tm.length))+(sjQuota(0,tm.length)>1?' فئات':' فئة')+' بالتناوب':'عدد الأسر كبير، فـ')+(sjHostQ(tm.length)?(sjQuota(0,tm.length)?'، و':'')+'المقدّم يختار '+(sjHostQ(tm.length)>1?ar(sjHostQ(tm.length))+' فئات':'فئة')+(sjQuota(0,tm.length)?' الباقية':''):'')+'.</p>':'')+'</div>')
  +''+(G.wonly?'<div class="card wpk on"><b>📦 اللوحة من أسئلة '+esc(BR.name)+' فقط</b></div>':'')+(G.wonly||s.pickTeam?'<div>':'<div class="card"><h2>📦 باقات جاهزة</h2><div class="chips">'+PACKS.map(function(pk,i){return '<button class="sjc" data-a="sjpack" data-v="'+i+'">'+catArt({bulb:"ث",moon:"ر",star:"ز",tent:"ش"}[pk[1]]||pk[2][0],"sm")+pk[0]+'</button>';}).join('')+'</div></div>')+(G.wonly||s.pickTeam?'</div>':'');
  s.cats=s.cats.filter(function(k){return G.wonly?!!SECN[k]:!SECN[k];});if(!G.wonly){s.cats=s.cats.map(sjKey).filter(function(k,i,a){return a.indexOf(k)===i;});}if(G.wonly&&!s.cats.length&&!s.cleared)s.cats=Object.keys(SECN).filter(function(k){return allIds().filter(function(id){var r=Q(id);return r&&sjOf(r)===k;}).length>=6;});else if(!G.wonly&&!s.cats.length&&!s.cleared&&!s.pickTeam)s.cats=freshG().sj.cats;
@@ -5134,16 +5118,16 @@ function vPlayer(){
  var h='<div class="bar">'+(BR.logo?'<img src="'+BR.logo+'" alt="">':icon("pad","ic bari"))+'<b>'+BR.name+'</b>'+(window.WSHIM?'<span class="pill" dir="ltr">'+esc(WSHIM.room)+'</span>'+syncChip():'')+'<div class="sp"></div>'+(CANEDIT&&!L.visitor?'<button class="sm" data-a="tohost">🎛️ وضع المقدم</button>':'')+'</div>';
  if(!ROOM||!DB)return h+'<div class="card" style="text-align:center"><div style="font-size:3rem">📵</div><h2>جرس الجوال غير متاح على هذا الجهاز</h2><p class="muted">'+(window.WSHIM?'تأكد إنك متصل بالإنترنت ثم حدّث الصفحة.':'جرس الجوال ما يشتغل هنا. البديل: استخدموا «جرس الطاولة» على جهاز واحد للجميع.')+'</p>'+'<button class="g" style="width:100%;padding:14px" data-a="lbon">🔔 جرس الطاولة</button></div>';
  if(window.WSHIM&&WSHIM.noroom&&!G.teams.length)return h+vNoRoom();
- if(!L.pname&&!L.noname)return h+'<div class="card pvname" style="text-align:center"><h2>👋 وش اسمك؟</h2><p class="muted">عشان يطلع اسمك لو صرت نجم الليلة</p><input data-keep="1" data-pname="1" maxlength="24" style="width:100%;text-align:center;font-size:1.2rem;margin-bottom:10px" placeholder="اسمك" value="'+esc(L.was||"")+'"><button class="g" style="width:100%;padding:14px" data-a="setname">تم ✓</button><button class="sm" style="margin-top:10px" data-a="'+(L.was?'renx">رجوع':'noname">تخطي')+'</button></div>';
+ if(!L.pname&&!L.noname)return h+'<div class="card pvname mjf" style="text-align:center"><h2>👋 وش اسمك؟</h2><p class="muted">عشان يطلع اسمك لو صرت نجم الليلة</p><input data-keep="1" data-pname="1" maxlength="24" style="width:100%;text-align:center;font-size:1.2rem;margin-bottom:10px" placeholder="اسمك" value="'+esc(L.was||"")+'"><button class="g" style="width:100%;padding:14px" data-a="setname">تم ✓</button><button class="sm" style="margin-top:10px" data-a="'+(L.was?'renx">رجوع':'noname">تخطي')+'</button></div>';
  if(G.v==="sa"){setTimeout(saInitPlayer,0);return h+vPlayerSA();}
  if(!G.teams.length)return h+'<div class="card pvwait" style="text-align:center"><div style="font-size:3rem">⏳</div><h2>بانتظار المقدم يجهز الأسر</h2><p class="muted">إذا طوّل الانتظار تأكد إنك فاتح آخر رابط أرسله المقدم</p><button data-a="relink" style="margin-top:8px">🔄 إعادة الاتصال</button></div>';
  if(G.grp&&L.pname){var gi=G.grp.save.map(function(tm){return nkey((tm.n||"").trim());}).indexOf(nkey(L.pname)),gk=-1;if(gi>=0)G.teams.forEach(function(tm,k){if((tm.mem||[]).indexOf(gi)>=0)gk=k;});if(gk>=0)L.grpT=1;if(gk>=0&&L.myTeam!==gk){L.myTeam=gk;saveLocal();if(ROOM)ROOM.presence({cid:myCid(),team:gk,buzz:null,name:L.pname}).catch(function(){});}}
  if(!G.grp&&L.grpT){L.grpT=0;L.myTeam=-1;saveLocal();}/* خلصت الأسر المؤقتة: كل جوال يرجع لاسمه */
  if((L.myTeam<0||L.myTeam>=G.teams.length)&&G.indiv&&L.pname&&!G.grp){var mi=G.teams.map(function(_,i){return nkey(tname(i));}).indexOf(nkey(L.pname));if(mi>=0){L.myTeam=mi;saveLocal();if(ROOM)ROOM.presence({cid:myCid(),team:mi,buzz:null,name:L.pname}).catch(function(){});}}
  if(L.myTeam<0||L.myTeam>=G.teams.length){h+='<h1 class="pvh">'+(G.indiv?'أنت واحد من هؤلاء؟':'اختر أسرتك')+'</h1>'+(L.pname?'<p class="muted pvhi">أهلاً '+esc(L.pname)+' · <a href="#" data-a="rename">تغيير الاسم</a></p>':'');
-  G.teams.forEach(function(t,i){h+='<button class="g pickb" style="--tc:'+COL[i%8]+';--ti:'+inkOn(COL[i%8])+'" data-a="pick" data-v="'+i+'">'+emb(i)+'<span class="pkn">'+esc(tname(i))+'</span></button>';});return h;}
+  return h+famGrid(G.teams.length,G.teams.map(function(t,i){return famCard(i,{tag:'button',at:'data-a="pick" data-v="'+i+'"',cls:'in'});}).join(''));}
  pvLogTick();var o=bzList(),meIn=ORD.list.some(function(x){return x.me;}),pos=o.indexOf(L.myTeam);
- var h0=h;h+='<div class="card pvme" style="text-align:center;border-color:'+COL[L.myTeam%8]+';--tc:'+COL[L.myTeam%8]+'"><div class="muted">'+(G.indiv?'أنت':'أسرتك')+'</div>'+emb(L.myTeam,"emb lg")+'<h2 style="color:'+tc(COL[L.myTeam%8])+';font-size:1.6rem;margin:4px 0">'+esc(tname(L.myTeam))+'</h2>'+(G.tlock?'<div class="muted" style="font-size:.85rem">🔒 المقدم ثبّت الأسر</div>':'<button class="sm" data-a="'+(G.indiv&&!G.grp?'rename2">✏️ عدّل اسمك':'unpick">تغيير الأسرة')+'</button> ')+'<button class="sm" data-a="ppick">🎨 '+(G.indiv?'لونك وشعارك':'لون وشعار أسرتك')+'</button></div>'+ppickSheet();
+ var h0=h;h+=pvMe()+ppickSheet();
  if(G.v==="win")return h+pvWin()+pvBoard()+pvRank()+pvLogCard();
  if(G.v==="mw"&&G.mw.st==="words")return h+vPlayerMW()+'<div style="height:60px"></div>';
  if(G.v==="xsm")return h+vPlayerSM()+pvBoard()+'<div style="height:60px"></div>';
@@ -5282,9 +5266,9 @@ function lbReset(){LB={win:-1,at:0,lock:false};}
 function lbHit(t){if(LB.lock||t<0||t>=G.teams.length)return;LB.lock=true;LB.win=t;LB.at=Date.now();audioUnlock();var o=L.snd;L.snd=true;sfx("buzz");L.snd=o;if(navigator.vibrate)try{navigator.vibrate(120);}catch(_){}render();}
 function vLB(){
  var n=G.teams.length,h='<div class="lbtop"><button class="sm" data-a="lbx">✕ خروج</button><b>🔔 جرس الطاولة</b><button class="sm g" data-a="lbr">🔄 جولة جديدة</button></div>';
- if(LB.win>=0){h+='<div class="lbwin" style="--c:'+COL[LB.win%8]+'"><small>أول من ضغط</small><b>'+esc(tname(LB.win))+'</b>'+(CANEDIT?'<div class="lbact"><button class="g" data-a="lbp" data-v="1">✓ +١ نقطة</button><button data-a="lbr">✗ خطأ، جولة جديدة</button></div>':'')+'</div>';return h;}
+ if(LB.win>=0){h+='<div class="lbwin" style="'+crVars(COL[LB.win%8])+'">'+crIm(EMB[embIx(LB.win)])+'<small>أول من ضغط</small><b>'+esc(tname(LB.win))+'</b>'+(CANEDIT?'<div class="lbact"><button class="g" data-a="lbp" data-v="1">✓ +١ نقطة</button><button data-a="lbr">✗ خطأ، جولة جديدة</button></div>':'')+'</div>';return h;}
  h+='<div class="lbgrid lb'+n+'">';
- G.teams.forEach(function(t,i){h+='<button class="lbbtn" style="--c:'+COL[i%8]+'" data-lb="'+i+'"><span>'+esc(tname(i))+'</span><small>'+ar(i+1)+'</small></button>';});
+ G.teams.forEach(function(t,i){h+='<button class="lbbtn" style="'+crVars(COL[i%8])+'" data-lb="'+i+'">'+crIm(EMB[embIx(i)])+'<span>'+esc(tname(i))+'</span><small>'+ar(i+1)+'</small></button>';});
  return h+'</div><p class="muted" style="text-align:center;margin:8px 0 0">حطوا الجهاز في النص، وكل أسرة تضغط زرها. من الكيبورد: الأرقام ١ إلى '+ar(n)+'</p>';
 }
 /* ===== الجرس: لوحة المقدم ===== */
@@ -5326,7 +5310,7 @@ function vWin(){
 function vPanel(){
  var h='<div class="ov" data-a="closepanel"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">⭐ نقاط «'+esc(gname(G.game)||"اللعبة")+'»</h2><div class="sp"></div><button class="sm" data-a="closepanel">إغلاق</button></div>'+roundBox(true);
  G.teams.forEach(function(t,i){
-  h+='<div class="sc" style="--c:'+COL[i%8]+'"><input class="n" data-tn="'+i+'" placeholder="'+("الأسرة "+ar(i+1))+'" value="'+esc(t.n||"")+'"><span class="v" id="v'+i+'">'+ar(t.s)+'</span><div class="qb">';
+  h+='<div class="sc ptr" style="'+crVars(COL[i%8])+'"><div class="pth">'+crIm(EMB[embIx(i)])+'<input class="n" data-tn="'+i+'" placeholder="'+("الأسرة "+ar(i+1))+'" value="'+esc(t.n||"")+'"><span class="v" id="v'+i+'">'+ar(t.s)+'</span></div><div class="qb">';
   [-10,-5,-1,1,5,10].forEach(function(v){h+='<button data-a="pt" data-t="'+i+'" data-v="'+v+'">'+(v>0?'+':'−')+ar(Math.abs(v))+'</button>';});
   h+='</div><div class="cu"><input type="number" inputmode="numeric" id="c'+i+'" placeholder="رقم مخصص"><button class="g" data-a="cpt" data-t="'+i+'" data-v="1">إضافة</button><button data-a="cpt" data-t="'+i+'" data-v="-1">خصم</button></div></div>';
  });
