@@ -57,7 +57,7 @@ function rpAct(a,el){
  if(a==="rpshare"){var tx=rpText(RP.slice().reverse().map(function(r){return Object.assign({sn:BR.name},r);}));rpCopy(tx,true);return "local";}
  return "local";}
 /* ---------- الإرسال ---------- */
-function rpCan(){return !!(BR.fb&&window.fetch);}
+function rpCan(){return !!(BR.fb&&window.fetch)&&!TJ;}
 function rpUrl(k,u){return (u||BR.fb).replace(/\/$/,"")+"/t/"+encodeURIComponent(k)+".json";}
 function rpPutDb(k,d,u){return fetch(rpUrl(k,u),{method:"PUT",body:JSON.stringify({d:d,t:{".sv":"timestamp"}})}).then(function(r){if(!r.ok)throw new Error("db "+r.status);});}
 function rpWait(){return RP.filter(function(x){return !x.s;});}
@@ -75,22 +75,24 @@ function rpCopy(tx,sh){try{if(sh&&navigator.share)navigator.share({text:tx}).cat
 function rpSites(){return [{id:BR.rep||BR.id,n:BR.name,u:BR.fb}].concat(BR.repMore||[]);}
 function rpRange(s,p){var q=function(x){return encodeURIComponent(JSON.stringify(x));},k=p+"%2F"+s.id+"%2F";
  return fetch(s.u.replace(/\/$/,"")+"/t.json?orderBy="+q("$key")+"&startAt="+q(k+"2026")+"&endAt="+q(k+"~")+"&limitToLast=400",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("db "+r.status);return r.json();}).then(function(j){var o={};Object.keys(j||{}).forEach(function(x){var v=j[x];if(v&&typeof v.d==="string")o[x.slice(k.length)]=v;});return o;});}
-function rpLoad(){if(!BR.fb||!window.fetch){L.rpl={err:"القائمة تفتح في الموقع نفسه وفيه نت."};render();return;}var old=L.rpl&&L.rpl.list;L.rpl={busy:true,list:old,f:(L.rpl&&L.rpl.f)||""};render();var fail=[];
- Promise.all(rpSites().map(function(s){return Promise.all([rpRange(s,"rep"),rpRange(s,"repx")]).then(function(a){var l=[];Object.keys(a[0]).forEach(function(id){var d;try{d=JSON.parse(a[0][id].d);}catch(_){return;}if(!d||typeof d!=="object")return;
+function rpLoad(){if(!BR.fb||!window.fetch){L.rpl={err:"القائمة تفتح في الموقع نفسه وفيه نت."};render();return;}var old=L.rpl&&L.rpl.list;L.rpl={busy:true,list:old,f:(L.rpl&&L.rpl.f)||""};render();
+ rpFetch().then(function(o){L.rpl={list:o.list,fail:o.fail,f:(L.rpl&&L.rpl.f)||""};if(L.dev&&devOn())dvRead(o.list);render();});}
+function rpFetch(){var fail=[];
+ return Promise.all(rpSites().map(function(s){return Promise.all([rpRange(s,"rep"),rpRange(s,"repx")]).then(function(a){var l=[];Object.keys(a[0]).forEach(function(id){var d;try{d=JSON.parse(a[0][id].d);}catch(_){return;}if(!d||typeof d!=="object")return;
    var T=function(x,n){return x==null?"":String(x).slice(0,n);};
    l.push({id:id,si:s,sn:s.n,t:+a[0][id].t||+d.t||0,at:+d.t||0,g:T(d.g,20),gn:T(d.gn,40)||"لعبة",r:T(d.r,2),n:T(d.n,400),q:T(d.q,240),a:T(d.a,140),qi:T(d.qi,40),dv:T(d.dv,80),st:d.st&&typeof d.st==="object"?d.st:{},b:T(d.b,20),er:Array.isArray(d.er)?d.er.slice(0,4).map(function(e){return T(e,160);}):null,of:!!d.of,x:!!(a[1][id]&&a[1][id].d==="1")});});return l;},function(){fail.push(s.n);return [];});}))
  .then(function(a){var by={},out=[];[].concat.apply([],a).sort(function(x,y){return y.t-x.t;}).forEach(function(r){var k=r.q&&!r.x?r.sn+"|"+r.g+"|"+r.q+"|"+r.r:r.sn+r.id,o=by[k];if(o){o.ids.push(r.id);o.c++;if(r.n&&o.ns.indexOf(r.n)<0)o.ns.push(r.n);return;}r.c=1;r.ids=[r.id];r.ns=r.n?[r.n]:[];by[k]=r;out.push(r);});
-  L.rpl={list:out,fail:fail,f:(L.rpl&&L.rpl.f)||""};render();});}
+  return {list:out,fail:fail};});}
 function rpStTxt(s){var a=[];if(s.n)a.push(ar(+s.n||0)+(s.ind?" لاعبين":" أسر"));if(s.rm)a.push("من جوال التحكم");if(s.room)a.push("فيه جوالات متصلة");if(s.d3)a.push("عرض ثلاثي الأبعاد");a.push(s.th==="light"?"نهاري":"ليلي");return a.join(" · ");}
-function vRepList(){var f=L.rpl;if(!f){setTimeout(rpLoad,0);f={busy:true};}
+function vRepList(){var f=L.rpl;if(!f||DVN&&f.list&&!f.busy){setTimeout(rpLoad,0);f={busy:true};}
  var l=f.list||[],op=l.filter(function(r){return !r.x;}),dn=l.filter(function(r){return r.x;}),sh=f.f==="x"?dn:op;
- var h='<p class="muted">كل خطأ يبلّغ عنه أحد بزر «🚩 بلّغ عن خطأ» يوصل هنا من كل الأجهزة'+(BR.repMore?'، من '+rpSites().map(function(s){return '«'+esc(s.n)+'»';}).join(' و'):'')+'.</p><div class="top rplt"><button class="sm'+(f.f==="x"?'':' g')+'" data-a="dv_rpf" data-k="">باقية ('+ar(op.length)+')</button><button class="sm'+(f.f==="x"?' g':'')+'" data-a="dv_rpf" data-k="x">انحلّت ('+ar(dn.length)+')</button><div class="sp"></div>'+(sh.length?'<button class="sm" data-a="dv_rpcopy">📋 انسخها</button>':'')+'<button class="sm" data-a="dv_rpload">🔄 حدّث</button></div>';
+ var h='<p class="muted">كل خطأ يبلّغ عنه أحد بزر «🚩 بلّغ عن خطأ» يوصل هنا من كل الأجهزة'+(BR.repMore?'، من '+rpSites().map(function(s){return '«'+esc(s.n)+'»';}).join(' و'):'')+'.</p><div class="top rplt"><button class="sm'+(f.f==="x"?'':' g')+'" data-a="dv_rpf" data-k="">باقية ('+ar(op.length)+')</button><button class="sm'+(f.f==="x"?' g':'')+'" data-a="dv_rpf" data-k="x">انحلّت ('+ar(dn.length)+')</button><div class="sp"></div>'+dvAnsBtn()+(sh.length?'<button class="sm" data-a="dv_rpcopy">📋 انسخها</button>':'')+'<button class="sm" data-a="dv_rpload">🔄 حدّث</button></div>';
  if(f.err)return h+'<p class="muted">'+esc(f.err)+'</p>';
  if(f.fail&&f.fail.length)h+='<p class="rpe">ما قدرت أجيب بلاغات '+f.fail.map(esc).join(' و')+'. تأكد من النت واضغط «حدّث».</p>';
  if(f.busy)h+='<p class="muted">⏳ جاري التحميل…</p>';
  if(!sh.length)return h+(f.busy||(f.fail&&f.fail.length)?'':'<p class="rpn">'+(f.f==="x"?'ما فيه شي هنا للحين.':'ما فيه بلاغات باقية 👍')+'</p>');
  return h+'<div data-keepscroll="devf" class="rplist">'+sh.map(function(r){var i=l.indexOf(r),bi=r.qi&&r.sn===BR.name&&typeof QIDS!=="undefined"?QIDS.indexOf(r.qi):-1;
-  return '<div class="rprow"><div class="rph"><b>'+esc(r.gn)+'</b><span class="chip">'+esc(rpWhy(r.r)||"شي ثاني")+'</span>'+(BR.repMore?'<span class="chip rpsn">'+esc(r.sn)+'</span>':'')+(r.c>1?'<span class="chip">×'+ar(r.c)+'</span>':'')+'</div>'+(r.q?'<div>❓ '+esc(r.q)+'</div><div class="muted">الجواب المكتوب: '+esc(r.a)+'</div>':'')+r.ns.slice(0,6).map(function(n){return '<div>💬 '+esc(n)+'</div>';}).join('')
+  return '<div class="rprow"><div class="rph"><b>'+esc(r.gn)+'</b><span class="chip">'+esc(rpWhy(r.r)||"شي ثاني")+'</span>'+(BR.repMore?'<span class="chip rpsn">'+esc(r.sn)+'</span>':'')+(r.c>1?'<span class="chip">×'+ar(r.c)+'</span>':'')+'</div>'+(r.q?'<div>❓ '+esc(r.q)+'</div><div class="muted">الجواب المكتوب: '+(dvMask()?'•••':esc(r.a))+'</div>':'')+r.ns.slice(0,6).map(function(n){return '<div>💬 '+esc(n)+'</div>';}).join('')
   +'<small class="muted">'+esc(rpWhen(r.at||r.t))+(r.of?' · كان بدون نت':'')+'<br>'+esc(r.dv)+' · '+esc(rpStTxt(r.st))+'</small><div class="top"><button class="sm'+(r.x?'':' g')+'" data-a="dv_rpdone" data-v="'+i+'">'+(r.x?'↩️ رجّعه للباقية':'✓ انحل')+'</button>'+(bi>=0&&!dLocked(bi)?'<button class="sm" data-a="dv_dedit" data-v="'+bi+'">✏️ عدّل السؤال</button>':'')+'</div></div>';}).join('')+'</div>';}
 function rpDevAct(a,el,v){
  if(a==="dv_rpload"){rpLoad();return "local";}
