@@ -160,6 +160,10 @@ def credits_page(title, cr, used):
             lics.add(licn(x['lic']))
             rows += '<tr><td dir="auto">%s</td><td dir="auto">%s</td><td>%s</td></tr>' % (
                 html.escape(x.get('t', f).replace('_', ' ')), html.escape(x.get('by', '').strip() or 'غير مذكور في المصدر'), html.escape(licn(x['lic'])))
+    snds = ''
+    if c.get('themesnd'):
+        lics.update(x['lic'] for x in c['themesnd'])
+        snds = '<li>أصوات ثيم الزواج: %s (Freesound)</li>' % '، '.join('%s <span dir="ltr">%s</span> (%s)' % (alink(x['u'], x['t']), html.escape(x['by']), x['lic']) for x in c['themesnd'])
     texts = ' · '.join(alink(licurl(x), x) for x in sorted(lics) if licurl(x))
     return ('<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
             '<title>المصادر - %s</title><style>:root{color-scheme:light}body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f7f0e2;color:#2c2a3a;margin:0 auto;padding:20px 16px 60px;max-width:900px;line-height:1.7}'
@@ -169,14 +173,14 @@ def credits_page(title, cr, used):
             '<p><a href="../">رجوع إلى %s</a></p><h1>المصادر</h1><p>شكر لكل من شارك عمله. هنا أسماء أصحاب الصور والمجسمات والخطوط المستخدمة في الألعاب.</p>'
             '<h2>سيارات إنجاد</h2><p>المجسمات معدّلة: مخففة، وتغيّرت ألوانها وبعض قطعها. نسختنا المعدلة من رابتر بنفس رخصتها.</p>'
             '<table class="c"><tr><th>السيارة</th><th>المجسم</th><th>المصمم</th><th>الرخصة</th></tr>%s</table>'
-            '%s<h2>الأعلام والرسمات والخرائط والبرامج</h2><ul>%s<li>أجسام الرجال في إنجاد: MakeHuman (ملكية عامة)، وملابسهم من تصميمنا</li><li>حدود الخرائط: Natural Earth (ملكية عامة)</li><li>اللعب الجماعي: Firebase JS SDK, Copyright Google LLC, %s</li></ul>'
+            '%s<h2>الأعلام والرسمات والخرائط والبرامج</h2><ul>%s<li>أجسام الرجال في إنجاد: MakeHuman (ملكية عامة)، وملابسهم من تصميمنا</li><li>حدود الخرائط: Natural Earth (ملكية عامة)</li><li>اللعب الجماعي: Firebase JS SDK, Copyright Google LLC, %s</li>%s</ul>'
             '<p>بطاقات التفسير من التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف). بقية البطاقات المرسومة وصور الألعاب والأقسام من تصميم الموقع.</p>'
             '<h2>صور الأسئلة</h2><p>من ويكيميديا كومنز وفليكر وأنسبلاش وبيكساباي. الصور معدّلة بالقص والتصغير، والمعدّل من الصور اللي رخصتها فيها SA بنفس رخصتها.</p>'
             '<table><tr><th>الصورة</th><th>صاحبها</th><th>الرخصة</th></tr>%s</table>'
             '<h2>نصوص الرخص</h2><p dir="ltr">%s</p><p class="mit" dir="ltr">MIT License. %s</p></body></html>\n') % (
         html.escape(title), html.escape(title), cars, credits_text(True).replace('<h3>', '<h2>').replace('</h3>', '</h2>'),
         ''.join('<li>%s، <span dir="ltr">%s</span> (MIT)</li>' % (alink(x['u'], x['n']), html.escape(x['c'])) for x in c['mit']),
-        alink('https://www.apache.org/licenses/LICENSE-2.0', 'Apache License 2.0'), rows, texts, html.escape(MIT, quote=False))
+        alink('https://www.apache.org/licenses/LICENSE-2.0', 'Apache License 2.0'), snds, rows, texts, html.escape(MIT, quote=False))
 
 
 def questions(br):
@@ -241,6 +245,30 @@ def games():
             elif f.endswith('.css'):
                 css += re.sub(r'/\*.*?\*/', '', rd(os.path.join(d, g, f)), flags=re.S) + '\n'
     return code, css
+
+
+THD = os.path.join(SRC, 'themes')
+
+
+def themesnd(code, online):
+    """أصوات الثيمات (@@snd:اسم@@): ملف لحاله بالموقع ينزل وقت الحاجة، وداخل الملف نفسه في نسخة بدون نت"""
+    def u(m):
+        w = os.path.join(THD, m[1] + '.mp3')
+        return 'themes/%s.mp3?v=%s' % (m[1], hashlib.sha1(rd(w, 'rb')).hexdigest()[:10]) if online else 'data:audio/mpeg;base64,' + b64(w)
+    return re.sub(r'@@snd:([\w-]+)@@', u, code)
+
+
+def themes(online):
+    """ثيمات المناسبات: src/themes.css والرسمات من src/themes/*.svg داخل الملف نفسه.
+    والصور الواقعية (*.webp) ملفات لحالها تنزل وقت اختيار ثيمها بس، وفي نسخة بدون نت تنحط داخل الملف"""
+    c = re.sub(r'/\*.*?\*/', '', rd(os.path.join(SRC, 'themes.css')), flags=re.S)
+
+    def svg(m):
+        w = os.path.join(THD, m[1] + '.webp')
+        if os.path.exists(w):
+            return 'themes/%s.webp?v=%s' % (m[1], hashlib.sha1(rd(w, 'rb')).hexdigest()[:10]) if online else 'data:image/webp;base64,' + b64(w)
+        return 'data:image/svg+xml,' + rd(os.path.join(SRC, 'themes', m[1] + '.svg')).replace('%', '%25').replace('#', '%23').replace('<', '%3C').replace('>', '%3E')
+    return '\n' + re.sub(r'@@([\w-]+)@@', svg, c)
 
 
 def light(path):
@@ -309,6 +337,9 @@ def build():
         assets['covers/%s.webp' % k] = fh(os.path.join(covd, k + '.webp'))
     for k in catids:
         assets['catimg/%s.webp' % k] = fh(os.path.join(catd, k + '.webp'))
+    thids = sorted(f for f in os.listdir(THD) if f.endswith(('.webp', '.mp3')))
+    for f in thids:
+        assets['themes/' + f] = fh(os.path.join(THD, f))
     qcjs = 'var QCARD=%s;\n%s\n%s\nif(window.qCardUp)qCardUp();\n' % (js(qcards), rd(os.path.join(SRC, 'qgeo.js')), rd(os.path.join(SRC, 'qcard.js'))) if qcards else ''
     if qcards:
         assets['qcards.js'] = hashlib.sha1(qcjs.encode()).hexdigest()[:10]
@@ -332,7 +363,7 @@ def build():
     for name, online in (('index.html', True), ('offline.html', False)):
         covmap = {k: ('covers/%s.webp?v=%s' % (k, assets['covers/%s.webp' % k]) if online else 'data:image/webp;base64,' + b64(os.path.join(covd, k + '.webp'))) for k in covids}
         catmap = {chr(int(k[1:], 16)): ('catimg/%s.webp' % k if online else 'data:image/webp;base64,' + b64(os.path.join(catd, k + '.webp'))) for k in catids}
-        body = ('var OFFA=%s;\nvar COVT=%s;\n' % (js(offa), js(covt)) if online else '') + pube + 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var BR=%s;\n' % js(BR) + ('' if online else 'var SRCT=%s;\n' % js(credits_text(False)) + 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + app.replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
+        body = ('var OFFA=%s;\nvar COVT=%s;\n' % (js(offa), js(covt)) if online else '') + pube + 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var BR=%s;\n' % js(BR) + ('' if online else 'var SRCT=%s;\n' % js(credits_text(False)) + 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + themesnd(app, online).replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
         meta = ''
         if online:
             meta = (rd(head_extra) if os.path.exists(head_extra) else '') + \
@@ -343,7 +374,7 @@ def build():
                        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
                        '<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">\n%s'
                        '<style>%s</style>\n</head>\n<body>\n<div class="wrap" id="app"></div>\n%s<script>\n%s</script>%s\n</body>\n</html>\n'
-                       ) % (br['title'], meta, css + ('\n@font-face{font-family:"Aref Ruqaa";font-weight:700;font-display:swap;src:url(qcard.woff2) format("woff2")}' if online and qcards else ''), errjs(br, BR['built']) if online else '', body,
+                       ) % (br['title'], meta, css + themes(online) + ('\n@font-face{font-family:"Aref Ruqaa";font-weight:700;font-display:swap;src:url(qcard.woff2) format("woff2")}' if online and qcards else ''), errjs(br, BR['built']) if online else '', body,
                             '\n<script async src="qcards.js?v=%s"></script>' % assets['qcards.js'] if online and qcards else '')
     os.makedirs(OUT, exist_ok=True)
     for name, html in pages.items():
@@ -389,6 +420,10 @@ def build():
         os.makedirs(os.path.join(OUT, 'covers'), exist_ok=True)
         for k in covids:
             shutil.copy(os.path.join(covd, k + '.webp'), os.path.join(OUT, 'covers', k + '.webp'))
+    shutil.rmtree(os.path.join(OUT, 'themes'), ignore_errors=True)
+    os.makedirs(os.path.join(OUT, 'themes'))
+    for f in thids:
+        shutil.copy(os.path.join(THD, f), os.path.join(OUT, 'themes', f))
     icons = os.path.join(BRAND, 'icons')
     if os.path.isdir(icons):
         for fn in os.listdir(icons):
