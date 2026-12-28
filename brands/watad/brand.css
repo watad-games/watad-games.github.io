@@ -66,11 +66,9 @@ body{background-image:radial-gradient(rgba(244,230,207,.05) 1.2px,transparent 1.
 .l3feat div{background:var(--card);border-radius:16px;border-top:5px solid var(--w-saf);box-shadow:4px 4px 0 var(--line2)}
 .l3feat div:nth-child(3n+2){border-top-color:var(--w-ter)}.l3feat div:nth-child(3n){border-top-color:var(--w-teal)}
 /* الشريط السفلي */
-.bnav{background:var(--w-ind)!important;border:2px solid var(--w-saf)!important;border-radius:18px!important}
-.bnav button{color:rgba(244,230,207,.7)!important}
-.bnav button.on{color:var(--w-saf)!important}
-.bnav .bmid,.bnav .bmid:hover{background:var(--w-saf)!important;color:var(--w-ind)!important;border-radius:18px 6px 18px 6px!important;transform:none;width:62px;height:62px;margin-top:-30px;box-shadow:0 0 0 5px var(--w-ind),0 6px 0 5px var(--w-ter)!important}
-.bnav .bmid span{transform:none}
+.bnav{background:var(--w-ind);border-top-color:var(--w-saf)}
+.bnav button{color:rgba(244,230,207,.9)!important;border-radius:12px 4px 12px 4px}
+.bnav .bgo,.bnav .bgo:hover{background:var(--w-saf)!important;color:var(--w-ind)!important}
 /* بطاقات عامة داخل الموقع */
 .card{border-radius:18px}
 button.g,.btn.g{border-radius:12px 4px 12px 4px}

@@ -83,7 +83,7 @@ html.occ body::before{top:0;height:var(--thz);background:var(--tt) center top/au
 html.occ body::after{bottom:0;height:min(420px,46vh);background:var(--ts) center bottom/max(1150px,100%) auto no-repeat}
 html.occ:not(.occg) body{padding-top:calc(var(--thz) + 6px)}
 html.occ:not(.occg) .wrap{padding-bottom:min(240px,27vh)}
-html.occ:not(.occg) .bnav~div{height:0!important}
+html.occ:not(.occg) .bnsp{height:0}
 html.occ[data-occ="cr"]:not(.occg) body{padding-inline:26px}
 html.occ[data-occ="cr"]:not(.occg) .wrap::before{content:"";position:fixed;top:6px;right:6px;bottom:6px;left:6px;z-index:-1;border:50px solid transparent;border-image:var(--tf) 56/50px;pointer-events:none}
 html.occ.occg body::before{display:none}
