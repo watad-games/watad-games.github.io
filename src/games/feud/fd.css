@@ -1,0 +1,54 @@
+/* فيود: طريقة الإجابة، والأدوار، وجوال اللاعب */
+.tv .fdmode,.tv .fdchips.two{display:none}
+.fdmode{display:flex;gap:6px;margin:0 0 10px;padding:5px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.fdmode button{flex:1 1 auto;margin:0;min-height:42px;padding:6px 8px;border:0;border-radius:10px;box-shadow:none;background:transparent;color:var(--text);font-size:.95rem;font-weight:700;line-height:1.25}
+.fdmode button span{margin-inline-end:5px}
+.fdmode button.on{background:var(--pri);color:var(--onpri)}
+.fdban{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:12px 16px;border-radius:16px;background:var(--card);color:var(--text);border-inline-start:10px solid var(--c)}
+.fdban .emb{width:44px;height:44px;flex:none;margin:0}
+.fdban div{flex:1;min-width:0}
+.fdban b{display:block;font-family:Lalezar,Readex Pro,sans-serif;font-weight:400;font-size:1.6rem;line-height:1.25;overflow-wrap:anywhere}
+.fdban small{display:block;font-size:1rem;font-weight:600;line-height:1.45;color:var(--muted)}
+.fdsay{display:grid;justify-items:center;gap:2px;margin:0 0 10px;padding:10px 14px;border-radius:16px;background:var(--card);color:var(--text);border:2px solid var(--line);text-align:center}
+.fdsay span{font-family:Lalezar,Readex Pro,sans-serif;font-size:1.8rem;line-height:1.3;overflow-wrap:anywhere}
+.fdsay span i{font-style:normal;opacity:.6}
+.fdsay small{font-size:.95rem;font-weight:600;color:var(--muted)}
+.fdsay.ok{border-color:#1f9d57}.fdsay.no{border-color:#d62828}.fdsay.wait{border-color:#e0a325}
+.fdsay.in{animation:fdin .28s ease-out}
+@keyframes fdin{from{transform:scale(.94);opacity:.4}}
+.fdsay button{margin-top:4px}
+.fdnote{width:fit-content;max-width:100%;margin:0 auto 10px;padding:6px 16px;border-radius:12px;background:var(--card);color:var(--text);text-align:center;font-weight:700}
+.fdme{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 14px;border-radius:14px;background:var(--card);color:var(--text);border-inline-start:9px solid var(--c)}
+.fdme .emb{width:30px;height:30px;margin:0;flex:none}.fdme b{flex:1;min-width:0;font-size:1.1rem;overflow-wrap:anywhere}.fdme span{font-weight:800;font-size:1.1rem}
+.fdchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.fdchip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:12px;background:var(--card);color:var(--text);border-inline-start:7px solid var(--c);font-weight:800}
+.fdchip .emb{width:24px;height:24px;margin:0}
+.fdchip i{font-style:normal;font-weight:600;font-size:.9rem;color:var(--muted)}
+.fdchip.off:not(.fdhi){opacity:.6}.fdchip.fdhi{outline:3px solid #e0a325;outline-offset:-1px}.fdchip.fdhi i{color:var(--text);font-weight:800}.fdchip button.sm{margin:0;min-width:38px}
+.fdin,.fdwait,.fdq{text-align:center}
+.fdin h2,.fdwait h2{margin:0 0 4px;overflow-wrap:anywhere}.fdin p.muted,.fdwait p{margin:0 0 10px}
+.fdwait span{font-size:2.4rem;line-height:1.2}
+.fdq h2{font-size:1.3rem;margin:0 0 4px}.fdq p{margin:0}.fdq .fdx{letter-spacing:3px}
+.fdgive{display:flex;justify-content:center;gap:6px;width:100%;margin-bottom:8px;padding:12px;border-inline-start:9px solid var(--c)!important}
+@media (prefers-reduced-motion:reduce){.fdsay.in{animation:none}}
+@media (min-width:900px) and (min-height:560px){
+.wide .gx.v-fd:has(.fdban) .gq{flex:1 0 auto!important;padding:48px 22px 46px;min-height:96px}
+.wide .gx.v-fd:has(.fdban) .gq .x:not(:empty){font-size:2rem;line-height:1.2}
+.v-fd .fdban{padding:9px 16px}.v-fd .fdsay{padding:7px 14px}.v-fd .fdsay span{font-size:1.55rem}
+}
+/* شاشة العرض: الدور واضح من آخر المجلس */
+@media (min-width:900px) and (min-height:560px){.tv .v-fd .fdban b{font-size:clamp(1.7rem,2.3vw,2.7rem)}.tv .v-fd .fdban small{font-size:clamp(1.05rem,1.35vw,1.6rem)}.tv .v-fd .fdsay span{font-size:clamp(1.6rem,2.1vw,2.5rem)}.tv .v-fd .fdsay small{font-size:clamp(1rem,1.2vw,1.4rem)}.tv .v-fd .fdchip{font-size:clamp(1rem,1.2vw,1.4rem)}}
+/* شاشات قصيرة (لابتوب وشاشة عرض ٧٢٠): نرصّ اللوحة عشان ما تنزل تحت الشاشة */
+@media (min-width:900px) and (min-height:560px) and (max-height:800px){
+.wide .gx.v-fd:has(.fdban) .gq{padding:28px 18px 26px;min-height:80px;gap:6px}
+.wide .gx.v-fd:has(.fdban) .gq::before,.wide .gx.v-fd:has(.fdban) .gq::after{height:22px;background-size:22px 22px}
+.wide .gx.v-fd:has(.fdban) .gq .x:not(:empty){font-size:1.6rem}
+.v-fd .gxb{gap:8px}
+.v-fd .fdban{padding:6px 14px}:is(#app:not(.tv) .v-fd,.tv .v-fd:has(.fdchips:not(.two))) .fdban b{font-size:1.35rem}:is(#app:not(.tv) .v-fd,.tv .v-fd:has(.fdchips:not(.two))) .fdban small{font-size:.92rem;line-height:1.35}:is(#app:not(.tv) .v-fd,.tv .v-fd:has(.fdchips:not(.two))) .fdban .emb{width:34px;height:34px}
+.v-fd .fdsay:not(.wait){display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 12px;padding:4px 12px}:is(#app:not(.tv) .v-fd,.tv .v-fd:has(.fdchips:not(.two))) .fdsay span{font-size:1.35rem}.tv .v-fd:has(.fdchips:not(.two)) .fdsay small{font-size:.92rem}
+.v-fd .fdchips{gap:5px}.wide .v-fd .fdchip{padding:3px 8px;gap:5px;font-size:.9rem}.v-fd .fdchip .emb{width:20px;height:20px}.v-fd .fdchip i{font-size:.8rem}
+.tv .v-fd .fdchips{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.tv .v-fd .fdchip bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tv .v-fd .fdchip i{margin-inline-start:auto;flex:none}
+.tv .v-fd .fdchips.two{display:none}
+}
+/* جوال المقدم: الدور والحكم فوق اللوحة، عشان ما ينزل لها */
+@media (max-width:899px),(max-height:559px){.v-fd .gxb>.fdban,.v-fd .gxb>.fdsay,.v-fd .gxb>.fdban+.gact,.v-fd .gxb>.fdsay+.gact{order:1}}
