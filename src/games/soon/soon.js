@@ -59,7 +59,7 @@ function vDevSn(){var d=L.snD||{},ch=snCh(),n=Object.keys(ch).length,on=function
 function snDv(a,el){
  if(a==="dv_sn"){if(L.snB)return "local";var k=el.dataset.k;L.snD=L.snD||{};L.snD[k]=!(L.snD[k]!=null?L.snD[k]:soonOn(k));L.snM="";render();return "local";}
  if(a==="dv_sn0"){L.snD=null;L.snRe=false;L.snM="";render();return "local";}
- if(a==="dv_snk"){var e=document.getElementById("snpin"),c=(e&&e.value||"").trim();if(!c||L.snB)return "local";L.snB=true;L.snM="";render();snUnlock(c).then(function(){L.snB=false;render();},function(){L.snB=false;L.snM="الرمز غلط، اكتبه مرة ثانية";render();});return "local";}
+ if(a==="dv_snk"){var e=document.getElementById("snpin"),c=devNorm(e&&e.value);if(!c||L.snB)return "local";L.snB=true;L.snM="";render();snUnlock(c).then(function(){L.snB=false;render();},function(){L.snB=false;L.snM="الرمز غلط، اكتبه مرة ثانية";render();});return "local";}
  if(a==="dv_sngo"){if(L.snB)return "local";if(navigator.onLine===false){L.snM="📴 ما فيه نت الحين. اختيارك محفوظ هنا، طبّقه إذا رجع النت.";render();return "local";}
   var ch=snCh();if(!Object.keys(ch).length)return "local";L.snB=true;L.snM="";render();
   snPub(ch).then(function(r){L.snB=false;L.snRe=r.fail.length>0;if(!r.fail.length)L.snD=null;L.snM=r.fail.length?(r.done?"وصل إلى موقع ولم يصل إلى "+r.fail.join(" و")+". اضغط «طبّقها» مرة ثانية.":"ما وصل. تأكد من النت واضغط مرة ثانية."):"✅ تم. كل الأجهزة اللي فيها نت تتغير خلال دقيقتين.";render();},function(){L.snB=false;try{localStorage.removeItem(SNPK);}catch(e){}L.snM="ما قدرت أستعمل رمزك في هذا الجهاز، اكتبه مرة ثانية.";render();});return "local";}
