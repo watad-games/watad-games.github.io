@@ -2924,6 +2924,8 @@ function sha256h(s){var K=[],H=[],i,j,P=function(n){for(var d=2;d*d<=n;d++)if(n%
   var t1=(a[7]+(r(a[4],6)^r(a[4],11)^r(a[4],25))+((a[4]&a[5])^(~a[4]&a[6]))+K[j]+W[j])|0,t2=((r(a[0],2)^r(a[0],13)^r(a[0],22))+((a[0]&a[1])^(a[0]&a[2])^(a[1]&a[2])))|0;
   a=[(t1+t2)|0].concat(a.slice(0,7));a[4]=(a[4]+t1)|0;}for(j=0;j<8;j++)H[j]=(H[j]+a[j])|0;}
  return H.map(function(x){return ("00000000"+(x>>>0).toString(16)).slice(-8);}).join("");}
+/* الرمز نفسه لو كُتب بأرقام عربية أو بحرف كبير أو بفراغ زائد (نفس صفحة تغيير الرمز) */
+function devNorm(s){s=String(s||"").replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\u0640]/g,"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);}).replace(/\s+/g," ").trim().toLowerCase();return s.normalize?s.normalize("NFC"):s;}
 function devOn(){try{return localStorage.getItem(BR.sp+"dev")===DEVH.slice(0,16);}catch(e){return false;}}
 var DEVT={n:0,t:0};
 function dAddId(i){for(var id in EADD)if(EADD[id]===i)return id;return null;}
@@ -2998,7 +3000,7 @@ function vDevGen(){var st=devStats(),sc=0;try{sc=seenCount();}catch(_){}
  return x+dvBox()+vDevVis();}
 function vDev(){
  var x='<div class="ov" data-a="devx"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">🛠️ وضع المطور</h2><div class="sp"></div><button class="sm" data-a="devx">إغلاق</button></div>';
- if(!devOn()){return x+'<p class="muted">هذا القسم خاص بصاحب الموقع. اكتب الرمز السري:</p><div class="top" style="gap:8px"><input id="devpin" data-devpin="1" type="password" inputmode="numeric" autocomplete="off" placeholder="الرمز" style="flex:1;min-width:0"><button class="sm g" data-a="devgo">فتح</button></div>'+(L.devErr?'<p style="color:#e5484d">'+esc(L.devErr)+'</p>':'')+'</div></div>';}
+ if(!devOn()){return x+'<p class="muted">هذا القسم خاص بصاحب الموقع. اكتب الرمز السري:</p><div class="top" style="gap:8px"><input id="devpin" data-devpin="1" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="الرمز" style="flex:1;min-width:0"><button class="sm g" data-a="devgo">فتح</button></div>'+(L.devErr?'<p style="color:#e5484d">'+esc(L.devErr)+'</p>':'')+'</div></div>';}
  var t=L.dTab||"gen";x+=dvNote()+dTabs()+(L.dE&&t!=="q"?vDevEdit():t==="now"?vDevNow():t==="cs"?vDevCs():t==="st"?vDevSt():t==="tj"?vDevTj():t==="q"?vDevQ():t==="cat"?vDevCat():t==="fl"?vRepList():t==="g"?vDevG():t==="pub"?vDevPub():vDevGen());
  return x+'</div></div>';}
 function b64u(s){return btoa(unescape(encodeURIComponent(s)));}
@@ -3022,7 +3024,7 @@ function devAct(a,el,v,t){
  if(a==="devtap"){var n=Date.now();DEVT.n=(n-DEVT.t<1500)?DEVT.n+1:1;DEVT.t=n;if(devOn()||DEVT.n>=7){DEVT.n=0;dvOpen();render();}return "local";}
  if(a==="dev"){dvOpen();render();return "local";}
  if(a==="devx"){L.dev=false;L.devErr="";L.dAns=false;L.dE=null;L.dG=null;render();return "local";}
- if(a==="devgo"){var p=document.getElementById("devpin"),c=(p&&p.value||"").trim();
+ if(a==="devgo"){var p=document.getElementById("devpin"),c=devNorm(p&&p.value);
   if(Date.now()<(L.devWait||0)){L.devErr="انتظر شوي قبل ما تحاول مرة ثانية";render();return "local";}
   if(c&&sha256h("wtdDev:"+c)===DEVH){try{localStorage.setItem(BR.sp+"dev",DEVH.slice(0,16));}catch(_){}L.devErr="";L.devTry=0;eApply();toast("🛠️ انفتح وضع المطور في هالجهاز");}
   else{L.devTry=(L.devTry||0)+1;if(L.devTry>=3){L.devWait=Date.now()+30000;L.devTry=0;}L.devErr="الرمز غلط";}
