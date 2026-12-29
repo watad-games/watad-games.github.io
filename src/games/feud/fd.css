@@ -25,6 +25,12 @@
 .fdchip .emb{width:24px;height:24px;margin:0}
 .fdchip i{font-style:normal;font-weight:600;font-size:.9rem;color:var(--muted)}
 .fdchip.off:not(.fdhi){opacity:.6}.fdchip.fdhi{outline:3px solid #e0a325;outline-offset:-1px}.fdchip.fdhi i{color:var(--text);font-weight:800}.fdchip button.sm{margin:0;min-width:38px}
+/* سطر الجولة: عادي في الأولى والثانية، وظاهر إذا كبرت النقاط */
+.fdrnd{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 7px;width:fit-content;max-width:100%;margin:0 auto 8px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);font-size:.95rem;line-height:1.4;color:var(--text)}
+.v-fd .gq .fdrnd{font-size:clamp(.95rem,1.25vw,1.35rem);line-height:1.5;white-space:nowrap;word-spacing:0}.v-fd .gq .fdrnd :is(b,em){font-size:inherit;line-height:inherit;word-spacing:0}.fdrnd b{font-weight:800}.fdrnd em{font-style:normal;font-weight:800}
+.fdrnd.up{background:#ffd34d;border-color:#ffd34d;color:#2a1c00}
+.fdwh{text-align:center;margin:4px 0 6px}
+.fdvs{justify-content:center}.fdvs .fdchip>span{display:flex;flex-direction:column;line-height:1.3;min-width:0}.fdvs .fdchip b{font-size:1.15rem;overflow-wrap:anywhere}.fdvs .fdchip small{font-weight:600;color:var(--muted);font-size:.85rem}
 .fdin,.fdwait,.fdq{text-align:center}
 .fdin h2,.fdwait h2{margin:0 0 4px;overflow-wrap:anywhere}.fdin p.muted,.fdwait p{margin:0 0 10px}
 .fdwait span{font-size:2.4rem;line-height:1.2}
@@ -36,7 +42,22 @@
 .wide .gx.v-fd:has(.fdban) .gq .x:not(:empty){font-size:2rem;line-height:1.2}
 .v-fd .fdban{padding:9px 16px}.v-fd .fdsay{padding:7px 14px}.v-fd .fdsay span{font-size:1.55rem}
 }
+/* اختيار المقدم: عدد الجولات والمضاعفة */
+.tv .fdset{display:none}
+.fdset{display:grid;gap:10px;margin:0 0 10px;padding:12px 14px;border-radius:14px;background:var(--card);color:var(--text);border:1px solid var(--line)}
+.fdset p{margin:0;font-size:.95rem;line-height:1.6}
+.fdsr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.fdsr>b{flex:0 0 auto;min-width:7.2em;font-size:1rem}
+.fdstp{display:inline-flex;align-items:center;gap:4px}.fdstp i{min-width:2em;text-align:center;font-style:normal;font-weight:800;font-size:1.35rem;line-height:1}
+#app .fdset button{width:auto;margin:0;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:11px;box-shadow:none;background:transparent;color:var(--text);font-size:.98rem;font-weight:700;line-height:1.3}
+#app .fdset .fdstp button{min-width:44px;padding:4px;font-size:1.4rem}
+#app .fdset button.on{background:var(--pri);border-color:var(--pri);color:var(--onpri)}#app .fdset button:disabled{opacity:.4}
+.sheet>.fdset{border:0;padding:4px 0;background:none}
+/* سؤال التعادل: خانة واحدة كبيرة في وسط اللوحة، لا تتمدد على طولها */
+.v-fd .gxl:has(>.fdrow:only-child){align-content:center;grid-auto-rows:minmax(56px,110px)}.wide .v-fd .gxl:has(>.fdrow:only-child){grid-auto-rows:minmax(56px,min(34vh,260px))}.wide .v-fd .fdrow:only-child .a{font-size:clamp(1.8rem,3vw,3.4rem)}.wide .v-fd .fdrow:only-child .no{width:64px;height:64px;font-size:2.2rem}
+.tv .fdwh{display:none}
+@media (min-width:900px) and (min-height:560px) and (max-height:750px){.wide .gx.v-fd:has(.fdchips:not(.two):not(.fdvs)) .gq{position:relative;padding:32px 18px 28px}.wide .gx.v-fd:has(.fdchips:not(.two):not(.fdvs)) .gq .x:not(:empty){font-size:1.7rem}.wide .v-fd:has(.fdchips:not(.two):not(.fdvs)) .fdrnd{position:absolute;top:2px;inset-inline:0;margin:auto;padding:0 14px;z-index:2}.wide .v-fd:has(.fdchips:not(.two):not(.fdvs)) .fdrnd:not(.up){background:#fffaf0;color:#17164a}}
 /* شاشة العرض: الدور واضح من آخر المجلس */
+@media (min-width:900px) and (min-height:560px){.tv .v-fd .gq .fdrnd{font-size:clamp(1.2rem,1.5vw,1.9rem)}}
 @media (min-width:900px) and (min-height:560px){.tv .v-fd .fdban b{font-size:clamp(1.7rem,2.3vw,2.7rem)}.tv .v-fd .fdban small{font-size:clamp(1.05rem,1.35vw,1.6rem)}.tv .v-fd .fdsay span{font-size:clamp(1.6rem,2.1vw,2.5rem)}.tv .v-fd .fdsay small{font-size:clamp(1rem,1.2vw,1.4rem)}.tv .v-fd .fdchip{font-size:clamp(1rem,1.2vw,1.4rem)}}
 /* شاشات قصيرة (لابتوب وشاشة عرض ٧٢٠): نرصّ اللوحة عشان ما تنزل تحت الشاشة */
 @media (min-width:900px) and (min-height:560px) and (max-height:800px){
@@ -51,4 +72,5 @@
 .tv .v-fd .fdchips.two{display:none}
 }
 /* جوال المقدم: الدور والحكم فوق اللوحة، عشان ما ينزل لها */
+@media (max-width:899px){#app .v-fd .gxl:has(>.fdrow:only-child){grid-auto-rows:minmax(56px,84px)}}
 @media (max-width:899px),(max-height:559px){.v-fd .gxb>.fdban,.v-fd .gxb>.fdsay,.v-fd .gxb>.fdban+.gact,.v-fd .gxb>.fdsay+.gact{order:1}}
