@@ -1189,7 +1189,7 @@ function moreAct(a,el,v,t){
  if(a==="tbkw"){var tb=G.tbk;if(tb){addPts(+el.dataset.v,1);G.v="win";G.tbk=null;G.bz={round:null,open:false};L.panel=false;L.rendAsk=false;L.saved=false;fxSet("conf");}return true;}
  if(a==="tbkx"){var tb2=G.tbk;G.v=(tb2&&tb2.back)||"home";G.tbk=null;return true;}
  if(a==="wpk"){if(G.sj)G.sj.cleared=false;G.wonly=!G.wonly;LMAP=null;if(G.sj){if(G.wonly){G.sj.cats=Object.keys(SECN).filter(function(k){return allIds().filter(function(id){var r=Q(id);return r&&sjOf(r)===k;}).length>=6;});}else{G.sj.cats=(G.sj.cats||[]).filter(function(k){return !SECN[k];});if(G.sj.cats.length<2)G.sj.cats=freshG().sj.cats;}}return true;}
- if(a==="scheme"){var nx=schemeGet()==="light"?"dark":"light";try{localStorage.setItem(schemeKey(),nx);}catch(e){}schemeApply();render();return "local";}
+ 
  if(a==="wmk"){if(w.k<5)w.k++;}else if(a==="wmr"){w.rev=true;}else if(a==="wmn"){wmNext();}
  else if(a==="lkk"){if(k.k<4)k.k++;}else if(a==="lkr"){k.rev=true;}else if(a==="lkn"){lkNext();}
  else if(a==="tfn"){f.n=cyc(f.n,[10,15,20,5]);}else if(a==="tft"){f.t=cyc(f.t,[15,20,10,0]);}
@@ -1230,17 +1230,16 @@ function vBankEdit(){
  return h;
 }
 
-/* كل ثيم مناسبة له وضع يناسبه، والجهاز يتذكر اختيار النهاري والليلي لكل ثيم لحاله */
-var THSCH={rm:"dark",wd:"light",sc:"light",cr:"light",tr:"light"},THNOW="def";
-function schemeKey(){return BR.sp+"scheme"+(THNOW==="def"?"":"-"+THNOW);}
-function schemeGet(){try{return localStorage.getItem(schemeKey())||THSCH[THNOW]||BR.scheme||"dark";}catch(e){return THSCH[THNOW]||"dark";}}
+/* الموقع كله ليلي. الثيمات وحدها لها نهار وليل: كل ثيم يبدأ بما يناسبه، والمقدم يختار غيره من صفحة الثيم (G.thD) ويوصل كل الأجهزة */
+var THSCH={rm:"dark",wd:"light",sc:"light",cr:"light",tr:"light"},THNOW="def",SCNOW="";
+function schemeGet(){return THNOW==="def"?"dark":G.thD==="light"||G.thD==="dark"?G.thD:THSCH[THNOW]||"dark";}
 /* الثيم ما يظهر إلا لمن اختاره: الاختيار محفوظ مع وقته (thAt)، واللي كان محفوظ قبل المشاهد الجديدة ما ينحسب.
    الصفحة الأولى دايم بشكل الموقع، والجلسة الجديدة ترجع للشكل العادي إذا الاختيار قديم */
 function thK(){return G.thAt&&THSCH[G.theme]?G.theme:"def";}
-function thNew(){if(!G.thAt||Date.now()-G.thAt>12*36e5){G.theme="def";G.thAt=0;G.evt="";}}
-function themeApply(){var t=window.WSHIM&&WSHIM.landing?"def":thK(),r=document.documentElement;r.setAttribute("data-occ",t);r.classList.toggle("occ",t!=="def");if(t!==THNOW){THNOW=t;schemeApply();}}
-function schemeApply(){var s=schemeGet(),r=document.documentElement;if(s==="auto"){if(r.getAttribute("data-wgs")){r.removeAttribute("data-theme");r.removeAttribute("data-wgs");}}else{r.setAttribute("data-theme",s);r.setAttribute("data-wgs","1");}}
-function schemeBtn(){var s=schemeGet();return '<button class="sm" data-a="scheme" title="الوضع الليلي أو النهاري">'+(s==="light"?"☀️ نهاري":"🌙 ليلي")+'</button>';}
+function thNew(){if(!G.thAt||Date.now()-G.thAt>12*36e5){G.theme="def";G.thAt=0;G.thD="";G.evt="";}}
+function themeApply(){var t=window.WSHIM&&WSHIM.landing?"def":thK(),r=document.documentElement;r.setAttribute("data-occ",t);r.classList.toggle("occ",t!=="def");THNOW=t;if(schemeGet()!==SCNOW)schemeApply();}
+/* «ألوان عالية الوضوح» بطاقاتها بيضاء، فتاخذ ألوان النهار عشان تنقرأ */
+function schemeApply(){var r=document.documentElement;SCNOW=schemeGet();r.setAttribute("data-theme",r.classList.contains("hc")?"light":SCNOW);}
 schemeApply();
 
 var BASECOL=null,TPAL=["#2a62d0","#1d3466","#3f7dc4","#00a7c4","#2cc9d0","#0f7a99","#1f9d74","#16855a","#7bc043","#6b8e23","#fbc52b","#ff8a1f","#e86a10","#b87333","#8a5326","#c8a165","#6b7280","#3a3f47","#17121b","fx:gold","fx:silver","fx:rainbow","fx:fire","fx:ocean"];
@@ -1288,7 +1287,7 @@ function resBtn(g){return resOk(g)?'<button class="g" style="width:100%;padding:
 
 /* ===== تراجع ===== */
 var FDR=null;
-var UNDO=[],UNDO_SKIP=["devtap","dev","devx","devgo","devlock","devfresh","tmpop","snd","moremenu","pres","panel","closepanel","tvon","tvoff","share","hist","league","print","myq","inst","a11","thpop","scheme","bzp","rmt","rcx","rctv","rccopy","how","howx","howgo","lbgo"];
+var UNDO=[],UNDO_SKIP=["devtap","dev","devx","devgo","devlock","devfresh","tmpop","snd","moremenu","pres","panel","closepanel","tvon","tvoff","share","hist","league","print","myq","inst","a11","thpop","bzp","rmt","rcx","rctv","rccopy","how","howx","howgo","lbgo"];
 /* UNDOL: أسرار السعلو (الأدوار واختيارات الليل) اللي ما تنحفظ مع اللعبة، ترجع معها خطوة بخطوة */
 var UNDOL=[];
 function undoGo(){if(!UNDO.length)return;var s=JSON.parse(UNDO.pop()),lx=UNDOL.pop();if(lx){lx=JSON.parse(lx);var r0=JSON.stringify((L.saSt||{}).r||0);L.saNight=lx.n||{};L.saSt=lx.s;L.saSwapShow=lx.w;L.saShow=false;if(lx.s){saSave();if(s.sa&&s.sa.mode==="phones"&&r0!==JSON.stringify(lx.s.r))setTimeout(saSend,0);}}Object.keys(G).forEach(function(k){delete G[k];});Object.assign(G,s);if(G.fd&&G.fd.ph)fdRid();LMAP=null;L.rendAsk=false;try{toast&&toast("↩️ رجعنا خطوة");}catch(e){}commit();render();}
@@ -2565,7 +2564,8 @@ function thSync(){var b=thHost(),p=b&&b.querySelector(".ths"),d=THS[THNOW];if(!p
 var THDA=0;
 function thDash(){var d=THS[THNOW];if(!d||thCalm()||document.hidden||Date.now()-THDA<(d.gap||2600)||/^(nj|md|rh|ld)$/.test(G.v)||document.documentElement.classList.contains("njfs"))return;THDA=Date.now();d.up();}
 
-function vTheme(){var h='<div class="ov" data-a="thx"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">🎨 ثيم المناسبة</h2><div class="sp"></div><button class="sm" data-a="thx">إغلاق</button></div><p class="muted" style="margin:0 0 10px">يتغير معه شكل هذا الجهاز وشاشة العرض وجوالات اللاعبين.</p><div class="thg">'+Object.keys(THEMES).map(function(k){var on=thK()===k;return '<button class="thk'+(on?' on':'')+'" data-occ="'+k+'" data-a="theme" data-k="'+k+'" aria-pressed="'+on+'"><b>'+THEMES[k][0]+'</b></button>';}).join('')+'</div><label class="muted">اسم المناسبة (يطلع فوق في الشاشة)</label><input data-keep="1" data-evt="1" maxlength="40" style="width:100%" placeholder="مثلاً: زواج أبو فلان" value="'+esc(G.evt||"")+'"></div></div>';return h;}
+function thDay(){if(thK()==="def")return "";var s=G.thD||THSCH[thK()];return '<div class="thd"><span>'+THEMES[thK()][0]+'</span><div role="group" aria-label="وقت الثيم">'+[["dark","🌙 ليلي"],["light","☀️ نهاري"]].map(function(x){return '<button class="'+(s===x[0]?"on":"")+'" data-a="thday" data-v="'+x[0]+'" aria-pressed="'+(s===x[0])+'">'+x[1]+'</button>';}).join("")+'</div></div>';}
+function vTheme(){var h='<div class="ov" data-a="thx"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">🎨 ثيم المناسبة</h2><div class="sp"></div><button class="sm" data-a="thx">إغلاق</button></div><p class="muted" style="margin:0 0 10px">يتغير معه شكل هذا الجهاز وشاشة العرض وجوالات اللاعبين.</p><div class="thg">'+Object.keys(THEMES).map(function(k){var on=thK()===k;return '<button class="thk'+(on?' on':'')+'" data-occ="'+k+'" data-a="theme" data-k="'+k+'" aria-pressed="'+on+'"><b>'+THEMES[k][0]+'</b></button>';}).join('')+'</div>'+thDay()+'<label class="muted">اسم المناسبة (يطلع فوق في الشاشة)</label><input data-keep="1" data-evt="1" maxlength="40" style="width:100%" placeholder="مثلاً: زواج أبو فلان" value="'+esc(G.evt||"")+'"></div></div>';return h;}
 
 /* ---------- الألقاب ---------- */
 function titlesFrom(recs){var P={};function get(n){return P[n]||(P[n]={n:n,star:0,c:0,k:0,nn:0,l:0,fast:null});}
@@ -2654,7 +2654,8 @@ function more3Act(a,el,v,t){
  else if(a==="kocur"){G.ko.cur=[v,+el.dataset.k];var mm=G.ko.rounds[v][+el.dataset.k];G.sj.tm=[mm.a,mm.b].sort(function(p,q){return p-q;});G.sj.on=false;}
  else if(a==="kosj"){G.ko.cur=[v,+el.dataset.k];var m2=G.ko.rounds[v][+el.dataset.k];G.sj.tm=[m2.a,m2.b].sort(function(p,q){return p-q;});G.sj.on=false;G.sj.board=[];G.sj.cur=null;G.sj.sc=[0,0];G.sj.turn=0;G.sj.helps=[{},{}];swGame("sj");G.v="sj";}
  else if(a==="kosjw"){var c3=G.ko.cur;if(c3){var m3=G.ko.rounds[c3[0]][c3[1]];if(m3&&m3.w<0){m3.w=+el.dataset.v;G.ko.cur=null;koAdvance();}}swGame("ko");G.v="ko";}
- else if(a==="theme"){G.theme=el.dataset.k;G.thAt=Date.now();}
+ else if(a==="theme"){if(G.theme!==el.dataset.k)G.thD="";G.theme=el.dataset.k;G.thAt=Date.now();}
+ else if(a==="thday"){G.thD=el.dataset.v==="light"?"light":"dark";}
  else if(a==="dpx"){L.dA=false;render();return "local";}
  else if(a==="dpub"){if(!L.dA&&dCount(today())){L.dA=true;render();return "local";}L.dA=false;dailyPublish();return "local";}
  else if(a==="dn"){L.dn=cyc(L.dn||5,[5,10,3]);render();return "local";}
@@ -2822,7 +2823,7 @@ function roomKeep(){if(!window.WSHIM||!WSHIM.key||!WSHIM.room||REMOTE)return;var
 function roomsBox(){var a=roomsGet();if(!a.length)return "";return '<div class="l3back"><b>▶️ ارجع لغرفتك</b>'+a.map(function(x,i){var d="";try{d=new Date(x.at).toLocaleDateString("ar-SA-u-ca-gregory-nu-arab",{weekday:"long",hour:"numeric",minute:"2-digit"});}catch(_){}return '<div><button class="g" data-a="rmback" data-v="'+i+'"><span dir="ltr">'+esc(x.r)+'</span>'+(d?'<small>'+esc(d)+'</small>':'')+'</button><button class="sm" data-a="rmdel" data-v="'+i+'" aria-label="احذف الغرفة '+esc(x.r)+' من القائمة">✕</button></div>';}).join('')+'</div>';}
 function vLanding(){
  HM_LAND=true;
- var h='<header class="l3top">'+(BR.logo?'<img src="'+BR.logo+'" alt="" data-a="devtap">':'')+'<div class="l3wm"><b>'+BR.name+'</b><span>'+esc(BR.tagline||"ألعاب المجالس والجلسات")+'</span></div><div class="sp"></div>'+schemeBtn()+'</header>'+noticeBox();
+ var h='<header class="l3top">'+(BR.logo?'<img src="'+BR.logo+'" alt="" data-a="devtap">':'')+'<div class="l3wm"><b>'+BR.name+'</b><span>'+esc(BR.tagline||"ألعاب المجالس والجلسات")+'</span></div><div class="sp"></div></header>'+noticeBox();
  h+='<section class="l3hero"><div class="l3deco"></div><div class="l3art'+(window.COVER&&COVER.sj?' l3cov':'')+'">'+["hex","rank","sj"].map(function(k){return window.COVER&&COVER[k]?'<img src="'+covU(k)+'" alt="" decoding="async"'+'>':(ART[k]||'');}).join('')+'</div><div class="l3txt"><span class="l3kick">'+esc(BR.heroKick||"")+'</span><h1>'+esc(BR.hero1||"اجمع ربعك")+'<em>'+esc(BR.hero2||"والباقي علينا")+'</em></h1><p>'+ar(gAvail())+' لعبة و'+cw(qTotal(),"سؤال")+'، من جوال واحد أو من جوالات الكل. بدون حسابات وبدون تطبيقات.</p><div class="l3mode"><small>كيف تلعبون؟</small><button class="'+(hmGet()==="fam"?'on':'')+'" data-a="hm" data-v="fam"><span>👥</span><b>أسري</b><em>مجموعات، وكل مجموعة اسمها أسرة</em></button><button class="'+(hmGet()==="ind"?'on':'')+'" data-a="hm" data-v="ind"><span>🙋</span><b>فردي</b><em>كل واحد يلعب لنفسه</em></button></div><div class="l3cta"><button class="l3go" data-a="demo"><b>▶ ابدأ الحين</b><small>💻 شاشة وحدة للكل: أنت تقرأ وهم يجاوبون بأصواتهم</small></button><button class="l3room" data-a="mkroom"><b>✨ أنشئ غرفة</b><small>📱 كل واحد بجواله: يطلع لك رمز يصوّرونه ويدخلون</small></button></div><div class="l3join" id="ljoin"><span>🙋 عندك رمز؟</span><input id="jcode" placeholder="رمز الغرفة" maxlength="8" autocomplete="off"><button data-a="join">دخول</button></div>'+gdBtn()+(hasSess()?'<div class="l3back"><b>▶️ كمّل جلستكم</b><div><button class="g" data-a="lcont"><span>'+sessNames()+'</span></button></div></div>':'')+roomsBox()+'</div></section>';
  h+='<div class="l3stats"><div><b>'+ar(gAvail())+'</b><span>لعبة</span></div><div><b>'+ar(qTotal())+'</b><span>سؤال</span></div><div><b>٥٠</b><span>لاعب بنفس الوقت</span></div><div><b>٠</b><span>ريال، مجاني</span></div></div>';
  h+='<div class="l3sec"><h2>اختر لعبتك</h2><span>'+ar(gAvail())+' تجربة، كل وحدة بطابعها</span></div>'+gSearch()+gFilters()+gLand();
@@ -2904,7 +2905,7 @@ function weekTopic(){var w=Math.floor((Date.now()/864e5+4)/7);return WEEKT[w%WEE
 function newThisWeek(){var t=Date.now()-7*864e5;return CUSTOM.filter(function(c){return (c.at||0)>t;}).length;}
 
 /* ---------- وضع الوضوح ---------- */
-function a11yApply(){var r=document.documentElement;r.classList.toggle("big",!!L.big);r.classList.toggle("hc",!!L.hc);}
+function a11yApply(){var r=document.documentElement;r.classList.toggle("big",!!L.big);r.classList.toggle("hc",!!L.hc);schemeApply();}
 function vA11y(){return '<div class="ov" data-a="a11x"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">👓 الوضوح وسهولة الاستخدام</h2><div class="sp"></div><button class="sm" data-a="a11x">إغلاق</button></div>'
  +'<div class="opt"><span class="n">🔠 خط كبير جداً (لهذا الجهاز)</span><button class="sm'+(L.big?' g':'')+'" data-a="a11big">'+(L.big?'شغّال':'مقفل')+'</button></div>'
  +'<div class="opt"><span class="n">🌓 ألوان عالية الوضوح (لهذا الجهاز)</span><button class="sm'+(L.hc?' g':'')+'" data-a="a11hc">'+(L.hc?'شغّال':'مقفل')+'</button></div>'
@@ -4297,7 +4298,7 @@ function freshG(){return {sm:smFresh(),v:"setup",game:"rank",teams:[],players:8,
  au:{on:false,n:10,start:1000,mode:"open",st:"setup",w:[],lot:null,bid:{},man:{},lead:-1,win:-1,price:0,round:"",used:{},wins:[]},
  rh:{on:false,len:20,pos:[],turn:0,st:"pick",q:null,lv:200,gold:{},win:-1,log:""},
  ld:{on:false,team:0,step:0,q:null,opts:[],ci:0,sel:-1,st:"q",hide:[],aud:null,life:{h:0,a:0,c:0},used:{},round:"",call:0,qAt:0,res:0},
- ko:{on:false,rounds:[],cur:null,champ:-1},sa:{on:false,phase:"setup",mode:"phones",names:[],alive:[],round:1,ann:"",dt:120,enc:{},hpk:"",id:"",step:0,vr:"",winner:"",reveal:null,dayAt:0},qr:{sel:{m:"j",j:[30]},kind:"",cur:null,rev:false,k:0,opts:false,dirPref:"r",dir:"a",ch:null},theme:"def",thAt:0,evt:"",indiv:false,fast:null};}
+ ko:{on:false,rounds:[],cur:null,champ:-1},sa:{on:false,phase:"setup",mode:"phones",names:[],alive:[],round:1,ann:"",dt:120,enc:{},hpk:"",id:"",step:0,vr:"",winner:"",reveal:null,dayAt:0},qr:{sel:{m:"j",j:[30]},kind:"",cur:null,rev:false,k:0,opts:false,dirPref:"r",dir:"a",ch:null},theme:"def",thAt:0,thD:"",evt:"",indiv:false,fast:null};}
 var G=freshG();
 var L={tv:false,snd:false,hist:false,saved:false,presenter:false,panel:false,award:null,filter:"الكل",confirmNew:false,nTeams:4,names:[],mode:"host",myTeam:-1,bzPanel:false,embs:[],ed:null,bq:"",big:(function(){try{return localStorage.getItem(BR.sp+"big")==="1";}catch(e){return false;}})(),hc:(function(){try{return localStorage.getItem(BR.sp+"hc")==="1";}catch(e){return false;}})(),studio:(function(){try{return localStorage.getItem(BR.sp+"studio")!=="0";}catch(e){return true;}})(),tts:(function(){try{return localStorage.getItem(BR.sp+"tts")==="1";}catch(e){return false;}})(),pname:(function(){try{return localStorage.getItem(BR.sp+"pname")||"";}catch(e){return "";}})(),qf:{c:"ق",q:"",a:"",l:"",nohex:false,v:"400"},qmsg:""};
 var SK=BR.hub+BR.id+(window.WSHIM&&WSHIM.room?"_"+WSHIM.room:"");

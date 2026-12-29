@@ -1108,7 +1108,7 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .v-xmm .gxa{width:min(50%,calc((100dvh - 200px)*var(--mr,1.25)))}
 .v-xmm .mmhead{margin-top:-64px!important}
 }
-.gxb>.muted,.ldmain>.muted{color:#fbeed8}.gx .top>.muted{color:#fbeed8}
+.gxb>.muted,.ldmain>.muted{color:#fbeed8}.gx .top>.muted{color:#fbeed8}html.hc :is(.gxs,.gxpan,.gxb,.ldmain,.gx .top)>.muted{color:#fff!important}
 .gx .card .muted{color:var(--muted)}
 @media (min-width:900px) and (min-height:560px){
 .v-fd .gxl{grid-auto-rows:minmax(48px,1fr);gap:9px}

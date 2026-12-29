@@ -77,7 +77,7 @@ function dalilOv(){return (L.gd?vGuide():'')+(L.ftip!=null?vFeat():'');}
 
 /* «المزيد»: مجموعات، وتحت كل زر سطر يشرحه */
 function mmRow(a,ic,t,d,on,x){return '<button class="mmr'+(on?' on':'')+'" data-a="'+a+'"'+(x||'')+'><span>'+ic+'</span><b>'+t+'</b><small>'+d+'</small></button>';}
-function moreMenu(){var S=schemeGet()==="light",g=[
+function moreMenu(){var g=[
  ["الشاشة والجوالات",[
   mmRow("lobby",ROOM?"📲":"🖥️",ROOM?"رمز الدخول":"شاشة الانتظار",ROOM?"الرمز كبير على الشاشة، ومين دخل من كل أسرة":"الشعار وأسماء الأسر قبل ما تبدؤون"),
   mmRow("pres",L.presenter?"👁️":"🙈",L.presenter?"الأجوبة ظاهرة لك":"الأجوبة مخفية",L.presenter?"اضغط لإخفائها عن هذا الجهاز":"اضغط لإظهارها على هذا الجهاز بس",L.presenter),
@@ -90,8 +90,7 @@ function moreMenu(){var S=schemeGet()==="light",g=[
   CANEDIT?mmRow("myq","📝","أسئلتي"+(CUSTOM.length?" ("+ar(CUSTOM.length)+")":"")+(FL.length?" · 🚩"+ar(FL.length):""),"أسئلة تكتبها أنت وتدخل في الألعاب"):"",
   mmRow("print","🖨️","بطاقات للطباعة","أسئلة على ورق للعب بدون شاشة")]],
  ["الشكل والصوت",[
-  mmRow("scheme",S?"☀️":"🌙",S?"ألوان نهارية":"ألوان ليلية",S?"اضغط للألوان الليلية":"اضغط للألوان النهارية"),
-  mmRow("thpop","🎨","ثيم المناسبة","رمضان، زواج، كشتة وغيرها"),
+  mmRow("thpop","🎨","ثيم المناسبة","رمضان، زواج، كشتة وغيرها، ليلي أو نهاري"),
   mmRow("studio","🎉","حركات الاحتفال: "+(studioOn()?"شغّالة":"مقفلة"),"قصاصات ملونة وقت الفوز وتفاعل الجوالات",studioOn()),
   mmRow("ttson","🗣️","قراءة الأسئلة: "+(L.tts?"شغّالة":"مقفلة"),"الجهاز يقرأ السؤال بصوت",L.tts),
   mmRow("a11","👓","الوضوح","خط أكبر وألوان أوضح ووقت أطول")]],
