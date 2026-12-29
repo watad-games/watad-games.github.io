@@ -12,7 +12,7 @@ function snLk(id){return soonOn(id)&&!devOn();}
 /* قبل بدء أي لعبة: ترجع false إذا مقفلة على هذا الجهاز */
 function snGo(id){if(snLk(id)){L.soon=id;L.snN=0;return false;}G.sk=soonOn(id)?id:"";return true;}
 /* جولة محفوظة أو وصلت من جهاز ثاني: ما تكمل إلا إذا بدأها جهاز المطور، أو كانوا يلعبونها وقت ما اختار «قريبًا» */
-function snGuard(){if(L.mode==="player")return;var g=G.game,play=!/^(setup|home|lobby|win)$/.test(G.v);if(!play||L.sng!==g)L.sng=null;if(play&&g&&snLk(g)&&G.sk!==g&&L.sng!==g){G.v=G.teams.length?"home":"setup";L.soon=g;L.snN=0;}}
+function snGuard(){if(L.mode==="player")return;var g=G.game,play=!/^(setup|home|lobby|win)$/.test(G.v);if(!play||L.sng!==g)L.sng=null;if(play&&g&&snLk(g)&&G.sk!==g&&L.sng!==g){G.v=G.teams.length?"home":"setup";L.soon=g;L.snN=0;}else if(play)L.soon=null;}
 /* ---------- الوصول لكل الأجهزة ---------- */
 function snB(s){s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var t=atob(s),b=new Uint8Array(t.length);for(var i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b;}
 function snU(b){b=new Uint8Array(b);var s="";for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
