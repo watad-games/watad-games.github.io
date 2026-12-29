@@ -232,7 +232,6 @@ button.g,.btn.g{border-radius:12px 4px 12px 4px}
 .gc .gcplay,:root:not([data-theme="light"]) .gc .gcplay{margin:0;padding:7px 20px 8px;font-family:Lalezar,"Readex Pro",sans-serif;font-weight:400;font-size:1.25rem;line-height:1.25;background:var(--w-saf);color:var(--w-ind);border-radius:13px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .gc .gcbadge{font-size:.74rem;top:12px;inset-inline-start:12px}
 .gc .gclock{top:12px;bottom:auto;inset-inline-end:12px}
-.gc.glocked .gcplay{font-size:.85rem;padding:9px 10px}
 .gc.gfeat,.gc.gfeat .gccov.scene{aspect-ratio:auto}
 .gc.gfeat .gccov .gcscene{object-position:50% 40%}
 .gc.gfeat .gcbody{background:linear-gradient(transparent 30%,rgba(0,0,0,.5))}
