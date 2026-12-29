@@ -137,8 +137,7 @@ function fdPanel(){var f=G.fd,ph=fdPh(),n=G.teams.length,tn=f.tn,h='',two=n===2,
   h+='<div class="sjacts gact"><button data-a="fdx">❌ خطأ</button>'+(m.length>1?'<button data-a="fdskip">⏭️ يكتب غيره</button>':'')+'</div>';}
  else if(f.st==="steal")h+=fdBan(tn,'ثلاثة أخطاء على '+fdTm(tn),(two?'فرصة '+op:'فرصة باقي '+TWS())+': إجابة واحدة صحيحة تأخذ الرصيد')+fdLast()+fdChips();
  h+='<div class="sjacts gact">'+(f.st==="chance"||f.st==="steal"?'<button data-a="fdcl">'+(f.st==="chance"?'⏭️ انتهت الفرصة':'⏭️ لم يعرفوها، يبقى الرصيد مع '+fdTm(tn))+'</button>':'')+'<button data-a="fdall">👁️ اكشف الباقي</button><button data-a="fdn">سؤال آخر ⬅️</button></div>';
- h+='<div class="top fdml" style="justify-content:center;align-items:center"><span class="muted">مضاعفة النقاط:</span>'+[1,2,3].map(function(k){return '<button class="sm'+(f.mult===k?' g':'')+'" data-a="fdm" data-v="'+k+'">×'+ar(k)+'</button>';}).join('')+'</div>';
- return h;}
+ return h+fdMulR();}
 function fdPkOv(){var i=L.fdPk,f=G.fd;if(i==null||L.tv||!(fdOn()||f.tie)||f.rev[i]||f.st==="end")return '';return '<div class="ov" data-a="fdpkx"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">من أجاب؟</h2><div class="sp"></div><button class="sm" data-a="fdpkx">إلغاء</button></div>'+fdLeftT().map(function(t){return awB(t,'data-a="fdpk" data-v="'+t+'"','');}).join('')+'</div></div>';}
 /* ---- جوال اللاعب ---- */
 function fdMeC(){var c=myCid();if(ROOM)ROOM.peers().forEach(function(p){if(p.isMe&&!(p.presence||{}).cid&&!L.fdCid){L.fdCid=1;ROOM.presence({cid:c}).catch(function(){});}});return c;}
@@ -192,6 +191,9 @@ function fdAct(a,el,v,t){var f=G.fd;
  if(L.mode==="player")return "local";
  if(a==="fdmode"){if(v===1&&!ROOM){fdRoom();return "local";}if((f.ph||0)===v)return "local";f.ph=v;if(f.tie)f.q=null;f.qon=false;if(v===1)G.bz.open=false;if(v&&f.paid==null)fdNew();return true;}
  if(a==="fdnew"){fdNew4();return true;}
+ if(a==="fdst"){L.fdSt=!L.fdSt;render();return "local";}
+ if(a==="fdr"||a==="fdd"){fdSetR(a,v);return true;}
+ if(a==="fdend"){fdStep(1);return true;}
  if(a==="fdtw"){if(f.tie&&f.tie.indexOf(v)>=0)fdHit(0,v,f.q&&f.q.t===v?f.q.w:"",f.q&&f.q.t===v?f.q.by:"");return true;}
  if(!fdOn()&&!f.tie)return false;
  if(a==="fdrv")return fdTap(v);

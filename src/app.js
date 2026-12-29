@@ -5046,12 +5046,10 @@ function vFD(){
  var h=topbar()+'<h1>👨‍👩‍👧‍👦 '+BR.feud+'</h1>';
  h+='<div class="card" style="text-align:center">'+fdRnd()+'<h2 style="font-size:1.35rem">'+q[0]+'</h2>'+(ROOM&&!ph?'<button class="sm'+(f.qon?' g':'')+'" style="margin:6px 0" data-a="fdqon">'+(f.qon?'✓ السؤال ظاهر على الجوالات':'📱 اعرض السؤال على الجوالات')+'</button>':'')+(f.tie?'':'<div class="x">'+(f.strikes?'❌'.repeat(f.strikes):'')+'</div><div class="muted">رصيد الجولة: <b style="color:var(--ct,var(--c1));font-size:1.3rem">'+ar(fdBank())+'</b></div>')+'</div>'+(on?'':bzStrip());
  q[1].forEach(function(a,i){if(f.tie&&i)return;var o=f.rev[i],peek=!o&&L.presenter;h+='<div class="fdrow'+(o||peek?' open':'')+(o===2?' late':'')+'"><span class="no">'+ar(i+1)+'</span><span class="a">'+a[0]+(peek?' <small class="peek">مخفي</small>':'')+'</span><span class="p">'+ar(a[1])+'</span>'+(peek?'<button class="sm" style="margin-inline-end:8px" data-a="fdrv" data-v="'+i+'">👁️</button>':'')+(o||peek?'':'<button class="cv" data-a="fdrv" data-v="'+i+'"><span class="cvn">'+ar(i+1)+'</span><span class="cvq"><i></i><i></i><i></i></span><span class="cvp">؟</span></button>')+'</div>';});
- if((on||f.tie)&&f.paid==null)return h+fdPanel()+fdModes()+fdPkOv()+'<div style="height:80px"></div>';
+ if((on||f.tie)&&f.paid==null)return h+fdPanel()+fdModes()+fdPkOv()+fdSetOv()+'<div style="height:80px"></div>';
  h+=f.paid!=null?'':'<div class="top" style="margin-top:10px"><button data-a="fdx" '+(f.strikes>=3?'disabled':'')+'>❌ خطأ</button><button data-a="fdall">👁️ اكشف الباقي</button></div>';
- if(f.paid!=null)return h+'<div class="win" style="margin:10px 0"><span>✓ '+(f.tie?'الفائز بسؤال التعادل':'أخذ رصيد الجولة')+'</span><b>'+esc(tname(f.paid))+'</b><span>+'+ar(fdBank())+'</span></div>'+fdNxB()+'<div style="height:80px"></div>';
- h+='<div class="top" style="justify-content:center;align-items:center"><span class="muted" style="font-size:.85rem">مضاعفة النقاط:</span>';
- [1,2,3].forEach(function(m){h+='<button class="sm'+(f.mult===m?' g':'')+'" data-a="fdm" data-v="'+m+'">×'+ar(m)+'</button>';});
- h+='</div><p class="muted">أعطِ رصيد الجولة لـ:</p><div class="sjacts gaws">'+G.teams.map(function(t,i){return awB(i,'data-a="fdg" data-v="'+i+'"',fdBank()?'+'+ar(fdBank()):'');}).join('')+'</div><button style="width:100%" data-a="fdn">سؤال آخر ⬅️</button><p class="muted" style="text-align:center">الإجابات والنقاط تقديرية لتسلية الجلسة</p>'+fdModes()+'<div style="height:80px"></div>';
+ if(f.paid!=null)return h+'<div class="win" style="margin:10px 0"><span>✓ '+(f.tie?'الفائز بسؤال التعادل':'أخذ رصيد الجولة')+'</span><b>'+esc(tname(f.paid))+'</b><span>+'+ar(fdBank())+'</span></div>'+fdNxB()+fdSetOv()+'<div style="height:80px"></div>';
+ h+=fdMulR()+'<p class="muted">أعطِ رصيد الجولة لـ:</p><div class="sjacts gaws">'+G.teams.map(function(t,i){return awB(i,'data-a="fdg" data-v="'+i+'"',fdBank()?'+'+ar(fdBank()):'');}).join('')+'</div><button style="width:100%" data-a="fdn">سؤال آخر ⬅️</button><p class="muted" style="text-align:center">الإجابات والنقاط تقديرية لتسلية الجلسة</p>'+fdModes()+fdSetOv()+'<div style="height:80px"></div>';
  return h;
 }
 /* ===== أسئلتي ===== */
@@ -5324,7 +5322,7 @@ function vAward(){
  return h+'<button style="width:100%" data-a="closeaward">إلغاء</button></div></div>';
 }
 function mk(keep){var old=G.teams;G.teams=[];for(var i=0;i<L.nTeams;i++)G.teams.push({n:(L.names[i]||"").trim(),s:keep&&old[i]?old[i].s:0,w:keep&&old[i]?old[i].w||0:0,em:L.embs[i]!=null?L.embs[i]:i,col:(L.cols&&L.cols[i])||null});if(!keep)G.by={};}
-function resetGames(){G.wh={d:[],cur:-1,rev:false};G.hx=freshG().hx;var c=G.sj.cats;G.sj=freshG().sj;G.sj.cats=c;var fdm=G.fd&&G.fd.ph;G.fd=freshG().fd;if(fdm)G.fd.ph=fdm;G.bz={round:null,open:false};var F=freshG();G.wm=F.wm;G.lk=F.lk;var tf=G.tf;G.tf=F.tf;G.tf.n=tf.n||10;G.tf.t=tf.t;var ct=G.ct;G.ct=F.ct;G.ct.t=ct.t;var ih=G.ih;G.ih=F.ih;G.ih.t=ih.t;var mwn=G.mw&&G.mw.n;G.mw=F.mw;if(mwn)G.mw.n=mwn;G.tb=F.tb;G.nm=F.nm;G.pv=F.pv;G.bl=F.bl;G.sv=null;G.bm=null;smReset();}
+function resetGames(){G.wh={d:[],cur:-1,rev:false};G.hx=freshG().hx;var c=G.sj.cats;G.sj=freshG().sj;G.sj.cats=c;var fdo=G.fd||{};G.fd=freshG().fd;["ph","r","ru","dm"].forEach(function(k){if(fdo[k]!=null)G.fd[k]=fdo[k];});G.bz={round:null,open:false};var F=freshG();G.wm=F.wm;G.lk=F.lk;var tf=G.tf;G.tf=F.tf;G.tf.n=tf.n||10;G.tf.t=tf.t;var ct=G.ct;G.ct=F.ct;G.ct.t=ct.t;var ih=G.ih;G.ih=F.ih;G.ih.t=ih.t;var mwn=G.mw&&G.mw.n;G.mw=F.mw;if(mwn)G.mw.n=mwn;G.tb=F.tb;G.nm=F.nm;G.pv=F.pv;G.bl=F.bl;G.sv=null;G.bm=null;smReset();}
 /* «لعبة جديدة»: كل لعبة ترجع لصفحة بدايتها، والإعدادات اللي اختاروها تبقى */
 function resetAll(){resetGames();var F=freshG(),k=function(o,f,ks){ks.forEach(function(x){if(o&&o[x]!==undefined)f[x]=o[x];});return f;};
  ["lg","shq","scw","lc","ld","ko","pv"].forEach(function(x){G[x]=F[x];});G.cr=k(G.cr,F.cr,["f","mode","how"]);G.mm=k(G.mm,F.mm,["t","n"]);G.ka=k(G.ka,F.ka,["n","t"]);
@@ -5487,7 +5485,7 @@ app.addEventListener("click",function(e){
  else if(a==="fdqon"){G.fd.qon=!G.fd.qon;}
  else if(a==="fdx"){if(G.fd.strikes<3)G.fd.strikes++;}
  else if(a==="fdall"){fdShow();}
- else if(a==="fdm"){G.fd.mult=v;}
+ else if(a==="fdm"){G.fd.mult=v;G.fd.mm=1;}
  else if(a==="fdg"){if(G.fd.paid==null&&fdBank()>0){addPts(v,fdBank());G.fd.paid=v;fdShow();}else ch=false;}
  else if(a==="fdn"){fdStep();}
  else if(a==="aw"){L.award=v;ch=false;}

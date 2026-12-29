@@ -36,11 +36,11 @@ var HOW={
 };
 var HOWN={m:["📱","لازم جوالات","لازم كل لاعب يكون معه جوال ويدخل برمز الغرفة."],p:["📱","بجوالات أو بدونها","الأحلى من جوالات اللاعبين، وتمشي بدونها."],b:["💻","تكفي شاشة وحدة","تكفي شاشة وحدة. اللي يعرف يرفع يده، أو يضغط الجرس من جواله إذا كنتوا في غرفة."],o:["💻","تكفي شاشة وحدة","تكفي شاشة وحدة، والمقدم يضغط على الأزرار."]};
 function howNeed(id){var x=HOW[id];return x?HOWN[x[0]]:null;}
-function howBody(id){var y=id==="feud"&&FDHOW[(G.fd||{}).ph],x=y||HOW[id],n=y?y[0]:howNeed(id);return '<ol class="howl">'+x[1].map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><p class="hown"><span>'+n[0]+'</span>'+n[2]+'</p>';}
+function howBody(id){var y=id==="feud"&&FDHOW[(G.fd||{}).ph],x=y||HOW[id],n=y?y[0]:howNeed(id);return '<ol class="howl">'+x[1].map(function(s){return '<li>'+(typeof s==="function"?s():s)+'</li>';}).join('')+'</ol><p class="hown"><span>'+n[0]+'</span>'+n[2]+'</p>';}
 /* ألعاب كانت تبدأ والوقت يمشي بدون أي شرح: يطلع شرحها أول، والسؤال ما يظهر إلا بعد «ابدأ». مرة وحدة لكل جلسة */
 var HOW1={feud:1,where:1,whoami:1,link:1,count:1,num:1};
 function howGate(){var g=G.game;if(HOW1[g]&&HOW[g]&&!(G.hws||{})[g]&&G.v===gv())G.v="how";}
-function vHow(){var g=G.game;return topbar()+'<h1>'+esc(gname(g))+'</h1>'+(g==="feud"&&L.mode!=="player"?fdModes():'')+'<div class="card howc"><h2>كيف نلعب؟</h2>'+howBody(g)+'</div>'+(L.mode!=="player"?bigBtn("howgo","▶️ ابدأ"):'')+'<div style="height:80px"></div>';}
+function vHow(){var g=G.game;return topbar()+'<h1>'+esc(gname(g))+'</h1>'+(g==="feud"&&L.mode!=="player"?fdModes()+fdSet():'')+'<div class="card howc"><h2>كيف نلعب؟</h2>'+howBody(g)+'</div>'+(L.mode!=="player"?bigBtn("howgo","▶️ ابدأ"):'')+'<div style="height:80px"></div>';}
 /* زر «كيف نلعب؟»: يفتح الشرح على كل الشاشات (الكبيرة وجوال التحكم)، وإذا انقفل يبدأ وقت السؤال من جديد */
 function howBtn(c){return L.mode==="player"||L.tv||!HOW[G.game]||!G.teams.length||/^(setup|home|win|lobby|how)$/.test(G.v)?'':'<button class="'+(c||"sm")+' howb" data-a="how" title="شرح اللعبة">❓<i class="hwl"> كيف نلعب؟</i><i class="hws">الشرح</i></button>';}
 function vHowOv(){var g=G.hwo;if(!g||!HOW[g]||g!==G.game)return '';return '<div class="ov rpov" data-a="howx"><div class="sheet hows" data-stop="1" role="dialog" aria-label="كيف نلعب؟"><h2>❓ كيف نلعب «'+esc(gname(g))+'»؟</h2>'+howBody(g)+(L.tv?'':'<button class="g" style="width:100%;padding:14px" data-a="howx">✓ فهمنا، نكمل</button>')+'</div></div>';}
