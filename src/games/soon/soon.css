@@ -1,0 +1,36 @@
+/* «قريبًا»: باب خيمة عليه ستارة سدو (src/soon/flap.webp)، واللعبة تبين من الفتحة */
+.sndoor{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:radial-gradient(42% 40% at 50% 46%,transparent 30%,rgba(9,6,28,.72))}
+.sndoor i{position:absolute;top:-1%;height:102%;width:60%;background:0 0/100% 100% no-repeat;transform-origin:0 0;transition:transform .7s cubic-bezier(.3,1.25,.5,1)}
+@supports (aspect-ratio:1){.sndoor i,.snst .sndoor i{height:auto!important;aspect-ratio:360/780;background-size:100% 100%!important}}
+.sndoor i.l{left:0}.sndoor i.r{left:100%;transform:scaleX(-1)}
+.snw{position:absolute;z-index:3;top:.8%;inset-inline:0;text-align:center;font-family:Lalezar,"Readex Pro",sans-serif;font-weight:400;font-size:clamp(1.7rem,2.9vw,2.6rem);line-height:1.2;color:#ffc45c;text-shadow:0 3px 0 rgba(0,0,0,.55)}
+.gc.snc .gcbody{z-index:3;padding-top:34px;background:linear-gradient(transparent,var(--s) 82%)}
+.gc.snc .gcplay{grid-column:1/-1;justify-self:start}
+.gc.snc:not(.mine) .gckick{margin-bottom:8px}
+/* تنفتح أكثر مع المؤشر، ولصاحب الموقع مفتوحة دايمًا */
+.gc.snc:hover .sndoor i.l,.gc.snc:focus-visible .sndoor i.l,.gc.snc.mine .sndoor i.l{transform:scaleX(.8)}
+.gc.snc:hover .sndoor i.r,.gc.snc:focus-visible .sndoor i.r,.gc.snc.mine .sndoor i.r{transform:scaleX(-.8)}
+@media (max-width:899px){.gc.snc .gcbody{padding-top:26px}.snc .snw{font-size:1.75rem}}
+/* النافذة */
+.sheet.sns{text-align:center;max-width:460px;padding-top:0!important;overflow-x:hidden}
+.ov>.sheet.sns:not(.sjq)::before{display:none}
+#app .sns .snst{position:relative;display:block;width:calc(100% + 36px);margin:0 -18px 14px;padding:0;height:min(52vh,410px);border:0;border-radius:0;overflow:hidden;background:#17143f;box-shadow:none;cursor:pointer}
+.snst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+.snst .sndoor i{background-size:100% auto;background-color:transparent;height:104%}
+.snst .snw{font-size:3.4rem;top:2%}
+.sns h2{margin:0 0 2px!important;font-size:2.3rem!important;color:var(--w-saf,#f0a01c)}
+.sns p{margin:0 0 14px;font-size:1.08rem;line-height:1.7}
+.sns>button.g{width:100%;padding:13px}
+@media (prefers-reduced-motion:no-preference){
+.snst.k0 .sndoor i.l{animation:snl0 4.2s .35s both}.snst.k0 .sndoor i.r{animation:snr0 4.2s .35s both}
+.snst.k1 .sndoor i.l{animation:snl1 4.2s both}.snst.k1 .sndoor i.r{animation:snr1 4.2s both}
+.snst.k0 .sndoor{animation:snd0 4.2s .35s both}.snst.k1 .sndoor{animation:snd1 4.2s both}}
+@keyframes snl0{0%,100%{transform:none}22%{transform:scaleX(.5)}30%,68%{transform:scaleX(.54)}90%{transform:scaleX(1.03)}}
+@keyframes snr0{0%,100%{transform:scaleX(-1)}22%{transform:scaleX(-.5)}30%,68%{transform:scaleX(-.54)}90%{transform:scaleX(-1.03)}}
+@keyframes snl1{0%,100%{transform:none}22%{transform:scaleX(.5)}30%,68%{transform:scaleX(.54)}90%{transform:scaleX(1.03)}}
+@keyframes snr1{0%,100%{transform:scaleX(-1)}22%{transform:scaleX(-.5)}30%,68%{transform:scaleX(-.54)}90%{transform:scaleX(-1.03)}}
+@keyframes snd0{0%,100%{background-color:transparent}30%,68%{background-color:rgba(255,190,90,.12)}}
+@keyframes snd1{0%,100%{background-color:transparent}30%,68%{background-color:rgba(255,190,90,.12)}}
+#dvr .sng button.ch{outline:3px dashed var(--w-saf,#f0a01c);outline-offset:2px}
+#dvr .snk{margin-top:14px;padding:12px;border-radius:12px;background:var(--card2,rgba(0,0,0,.08))}
+#dvr .snbar{position:sticky;bottom:0;margin:14px -4px 0;padding:10px 4px;background:var(--card);z-index:2}

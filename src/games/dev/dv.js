@@ -14,12 +14,12 @@ function dvAnsBtn(){return dvGame()&&!L.presenter?'<button class="sm" data-a="dv
 function dvNote(){return dvGame()?'<p class="dvn">⏱️ اللعبة ما توقف وأنت هنا، والوقت يمشي.'+(dvMask()?' وأجوبة الأسئلة مخفية عشان اللي يشوفون شاشتك.':'')+'</p>':'';}
 function dvBox(){var t=dvGet().t;return '<h3 style="margin:14px 0 6px">🛠️ زر وضع المطور</h3><p class="muted" style="margin:0 0 6px">يطلع في كل صفحة ولعبة على هذا الجهاز وحده، وما يطلع في شاشة العرض. اسحبه لأي مكان على الطرف، واضغطه مطوّلًا يصغر ويصير خطًا، واضغط الخط يرجع.</p><button class="sm" data-a="dv_tuck">'+(t?'↔️ كبّر الزر':'🤏 صغّر الزر')+'</button>';}
 function dvAct(a,el,v,t){
- var r=/^dv_cs/.test(a)?csAct(a,el,v):/^dv_st/.test(a)?stAct(a,el,v):/^dv_tj/.test(a)?tjAct(a,el,v):false;if(r)return r;
+ var r=/^dv_cs/.test(a)?csAct(a,el,v):/^dv_st/.test(a)?stAct(a,el,v):/^dv_tj/.test(a)?tjAct(a,el,v):/^dv_sn/.test(a)?snDv(a,el):false;if(r)return r;
  if(a==="dv_ans"){L.dAns=!L.dAns;render();return "local";}
  if(a==="dv_tuck"){dvGet().t=DVS.t?0:1;dvSave();render();return "local";}
  return false;}
 /* ---------- الأقسام ---------- */
-function dvTabs(){var n=eDraftN(),l=[["gen","📊 عام"],["q","❓ الأسئلة"],["cat","📁 الفئات"],["g","🎮 الألعاب"],["cs","🗂️ المسابقات"],["st","📈 الإحصاءات"],["tj","🧪 التجربة"],["fl","🚩 البلاغات"+(DVN?" ("+ar(DVN)+")":"")],["pub","📤 النشر"+(n?" ("+ar(n)+")":"")]];if(dvGame())l.unshift(["now","🎯 السؤال"]);return l;}
+function dvTabs(){var n=eDraftN(),l=[["gen","📊 عام"],["q","❓ الأسئلة"],["cat","📁 الفئات"],["g","🎮 الألعاب"],["sn","⏳ قريبًا"],["cs","🗂️ المسابقات"],["st","📈 الإحصاءات"],["tj","🧪 التجربة"],["fl","🚩 البلاغات"+(DVN?" ("+ar(DVN)+")":"")],["pub","📤 النشر"+(n?" ("+ar(n)+")":"")]];if(dvGame())l.unshift(["now","🎯 السؤال"]);return l;}
 /* السؤال اللي قدامك: آخر سؤال طلع في هذه اللعبة، وتحته اللي قبله */
 function vDevNow(){var l=rpQs(),on=false;if(!l.length)return '<p>ما طلع سؤال في هذه اللعبة للحين.</p>';try{on=!!bellKey()||(/^(bl|ka|nj|md|rh|ld|au|xsv|xbm|xsm|ct|tb|fq)$/.test(G.v)&&!RV[l[0]].p);}catch(e){}
  var ab=dvAnsBtn();return (ab?'<div class="top" style="margin:0 0 8px">'+ab+'</div>':'')+'<h3 style="margin:4px 0 6px">'+(on?'🎯 السؤال اللي قدامك':'🎯 آخر سؤال طلع')+'</h3>'+dvNowRow(l[0])+(l.length>1?'<h3 style="margin:14px 0 6px">اللي قبله</h3>'+l.slice(1).map(dvNowRow).join(""):'');}

@@ -343,6 +343,8 @@ def build():
     crids = sorted(f[:-5] for f in os.listdir(crd) if f.endswith('.webp')) if os.path.isdir(crd) else []
     for k in crids:
         assets['crests/%s.webp' % k] = fh(os.path.join(crd, k + '.webp'))
+    snf = os.path.join(SRC, 'soon', 'flap.webp')  # ستارة ألعاب «قريبًا»
+    assets['soon/flap.webp'] = fh(snf)
     thids = sorted(f for f in os.listdir(THD) if f.endswith(('.webp', '.mp3')))
     for f in thids:
         assets['themes/' + f] = fh(os.path.join(THD, f))
@@ -374,7 +376,7 @@ def build():
         covmap = {k: ('covers/%s.webp?v=%s' % (k, assets['covers/%s.webp' % k]) if online else 'data:image/webp;base64,' + b64(os.path.join(covd, k + '.webp'))) for k in covids}
         catmap = {chr(int(k[1:], 16)): ('catimg/%s.webp' % k if online else 'data:image/webp;base64,' + b64(os.path.join(catd, k + '.webp'))) for k in catids}
         crmap = {k: ('crests/%s.webp?v=%s' % (k, assets['crests/%s.webp' % k]) if online else 'data:image/webp;base64,' + b64(os.path.join(crd, k + '.webp'))) for k in crids}
-        body = ('var OFFA=%s;\nvar COVT=%s;\n' % (js(offa), js(covt)) if online else '') + pube + 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var CREST=%s;\n' % js(crmap) + 'var BR=%s;\n' % js(BR) + ('' if online else 'var SRCT=%s;\n' % js(credits_text(False)) + 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + themesnd(app, online).replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
+        body = ('var OFFA=%s;\nvar COVT=%s;\n' % (js(offa), js(covt)) if online else '') + pube + 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var CREST=%s;\n' % js(crmap) + 'var SNF=%s;\n' % js('soon/flap.webp?v=' + assets['soon/flap.webp'] if online else 'data:image/webp;base64,' + b64(snf)) + 'var BR=%s;\n' % js(BR) + ('' if online else 'var SRCT=%s;\n' % js(credits_text(False)) + 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + themesnd(app, online).replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
         meta = ''
         if online:
             meta = (rd(head_extra) if os.path.exists(head_extra) else '') + \
@@ -437,6 +439,8 @@ def build():
         os.makedirs(os.path.join(OUT, 'crests'), exist_ok=True)
         for k in crids:
             shutil.copy(os.path.join(crd, k + '.webp'), os.path.join(OUT, 'crests', k + '.webp'))
+    os.makedirs(os.path.join(OUT, 'soon'), exist_ok=True)
+    shutil.copy(snf, os.path.join(OUT, 'soon', 'flap.webp'))
     shutil.rmtree(os.path.join(OUT, 'themes'), ignore_errors=True)
     os.makedirs(os.path.join(OUT, 'themes'))
     for f in thids:
