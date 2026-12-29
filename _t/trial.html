@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تجربة فيود من الجوال</title>
+<meta name="claude:search" content="نسخة تجربة من لعبة فيود ونهايتها بعد أربع جولات: شاشة كبيرة وثلاثة جوالات في صفحة واحدة. تكتب الإجابة في جوال كل أسرة وتشاهد الشاشة تحكم: المواجهة، ثم صاحب أعلى إجابة يأخذ السؤال أو يعطيه خصمه، وبعد ثلاثة أخطاء تأتي فرصة الخصم. لعبة أسر على طريقة استبيان الناس.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b1207;--deep:#1c0b04;--ink:#fff6e6;--soft:#e8cfae;--gold:#f2a93b;--red:#c8432b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:auto 0 0;height:38vh;background:radial-gradient(120% 100% at 80% 100%,#5a270f 0,#3a180a 46%,transparent 47%),radial-gradient(120% 90% at 10% 100%,#471d0b 0,#331409 50%,transparent 51%);z-index:-1}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:14px 20px 10px;max-width:1700px;margin:auto}
+h1{font:400 34px/1.15 Lalezar,"Readex Pro",sans-serif;margin:0;color:var(--gold)}
+header p{margin:0;flex:1 1 340px;color:var(--soft)}
+button,summary{font:inherit;cursor:pointer}
+.jp{display:flex;flex-wrap:wrap;gap:8px}.jp button{min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:#fff8ea;color:#17164a;font-weight:700}.jp .go{background:var(--red);color:#fff;font-weight:800}
+.jp button:focus-visible,.tabs button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;padding:0 20px 14px;max-width:1700px;margin:auto;align-items:start}
+section h2{font-size:17px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+section h2 i{font-style:normal;font-size:14px;font-weight:600;background:var(--gold);color:var(--deep);border-radius:99px;padding:1px 12px;visibility:hidden}
+section.now h2 i{visibility:visible}
+section.hid{position:absolute;visibility:hidden;pointer-events:none;height:0;overflow:hidden}
+h2 button{position:relative;min-height:32px;padding:2px 14px;border:0;border-radius:99px;background:var(--deep);color:var(--ink);font-weight:600;font-size:15px}h2 button[aria-pressed=true]{background:#fff8ea;color:#17164a}h2 button.now::after{content:"";position:absolute;top:-3px;inset-inline-start:-3px;width:12px;height:12px;border-radius:50%;background:var(--gold)}h2 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.f{position:relative;overflow:hidden;background:var(--deep);border-radius:16px;box-shadow:0 0 0 4px #120702,0 0 0 6px #7a4a2a}
+.p .f{border-radius:26px}
+section.now .f{box-shadow:0 0 0 4px #120702,0 0 0 7px var(--gold)}
+iframe{border:0;position:absolute;top:0;right:0;transform-origin:100% 0;background:var(--deep)}
+.f span{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+.f.on span{display:none}
+details{margin:16px 0 0}
+summary{display:inline-block;min-height:44px;padding:9px 18px;border-radius:12px;background:var(--deep);color:var(--ink);font-weight:600}
+ol{display:flex;flex-wrap:wrap;gap:8px 10px;list-style:none;margin:12px 0 0;padding:0}
+ol li{background:#fff8ea;color:#17164a;border-radius:10px;padding:6px 14px;font-weight:600}ol li b{color:var(--red)}ol li.o{opacity:.55}
+.tabs{display:none}
+@media(max-width:899px){
+header{padding:12px 14px 8px}h1{font-size:28px}header p{font-size:15px;flex-basis:100%;order:3}.jp{display:grid;grid-template-columns:repeat(5,auto);gap:6px;width:100%;order:4}.jp button{padding:6px 4px;font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 14px 10px;position:sticky;top:0;z-index:3;background:var(--bg)}
+.tabs button{position:relative;min-height:48px;padding:4px 6px;border:0;border-radius:12px;background:var(--deep);color:var(--ink);font-weight:600;font-size:15px;line-height:1.25}
+.tabs button[aria-pressed=true]{background:#fff8ea;color:#17164a}
+.tabs button.now::after{content:"";position:absolute;top:6px;inset-inline-start:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--deep)}
+main{display:block;padding:0 8px 10px}main section h2{display:none}main section:not(.sel){position:absolute;visibility:hidden;pointer-events:none;height:0;overflow:hidden}
+details{padding:0 6px}}
+</style>
+</head>
+<body>
+<header><h1>فيود من الجوال</h1><p>أنت هنا المقدم والأسرتان معًا: اضغط «ابدأ» في الشاشة واكتب من الجوالات، أو انتقل إلى النهاية من هذه الأزرار. للصقور جوالان، والنقطة الصفراء على من يمثّلهم. هذه تجربة لا يراها غيرك، والموقعان كما هما.</p><div class="jp" role="group" aria-label="انتقل إلى"><button data-j="r3">الجولة ٣</button><button data-j="r4">الجولة ٤</button><button data-j="tie">التعادل</button><button data-j="win">الفائز</button><button class="go" id="again">من البداية</button></div></header>
+<nav class="tabs" id="tabs" aria-label="الشاشات"></nav>
+<main id="main"></main>
+<details id="ans"><summary>إجابات هذا السؤال (للتجربة فقط)</summary><ol id="list"><li>تظهر هنا بعد أن تضغط «ابدأ» في الشاشة</li></ol></details>
+<script>
+{
+const S=[{k:"host",t:"الشاشة الكبيرة",u:"me=host",w:1280},{k:"p0",t:"جوال الصقور",n:"سعد",u:"me=p0&t=0&nm=سعد",w:390},{k:"p2",t:"جوال ثانٍ للصقور",n:"خالد",u:"me=p2&t=0&nm=خالد",w:390},{k:"p1",t:"جوال النمور",u:"me=p1&t=1&nm=فهد",w:390}];
+const main=document.getElementById("main"),tabs=document.getElementById("tabs"),list=document.getElementById("list"),narrow=matchMedia("(max-width:899px)");
+let docs={},peers={},sel="host",run=0,duo="p0";
+const send=(s,o)=>s.fr&&s.fr.contentWindow&&s.fr.contentWindow.postMessage(Object.assign({fd:1},o),"*");
+const all=o=>S.forEach(s=>send(s,o)),room=()=>all({t:"peers",l:Object.values(peers)});
+S.forEach(s=>{
+ s.el=document.createElement("section");s.el.className=s.k==="host"?"h":"p"+(s.n?" d":"");
+ s.el.innerHTML='<h2>'+(s.n?'جوال الصقور'+S.filter(x=>x.n).map(x=>'<button data-d="'+x.k+'">'+x.n+'</button>').join(''):s.t)+'<i>'+(s.k==="host"?"":s.n?"دوره الآن":"دورهم الآن")+'</i></h2><div class="f"><span>لحظة، نجهّزها…</span></div>';s.box=s.el.querySelector(".f");main.append(s.el);
+ s.tab=document.createElement("button");s.tab.textContent=s.t;s.tab.id="tab-"+s.k;s.tab.onclick=()=>{sel=s.k;fit();};tabs.append(s.tab);});
+function fit(){const n=narrow.matches,H=innerHeight;S.forEach(s=>{const h=s.k==="host";let w,ht,k;
+ if(n){w=Math.min(document.documentElement.clientWidth-16,620);ht=Math.max(460,H-main.offsetTop-12);k=1;s.vw=w;s.vh=ht;}
+ else{const ph=Math.max(480,Math.min(H-150,820)),pk=ph/800,pw=390*pk,col=main.clientWidth-40-2*(pw+18)-8;if(h){k=col/1280;w=col;ht=Math.min(ph,col*.66);s.vw=1280;s.vh=ht/k;}else{k=pk;w=pw;ht=ph;s.vw=390;s.vh=800;}}
+ s.box.style.width=w+"px";s.box.style.height=ht+"px";if(s.fr){s.fr.style.width=s.vw+"px";s.fr.style.height=s.vh+"px";s.fr.style.transform="scale("+k+")";}
+ if(s.n)s.el.classList.toggle("hid",!n&&duo!==s.k);s.el.classList.toggle("sel",sel===s.k);s.tab.setAttribute("aria-pressed",sel===s.k);document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===duo));});}
+function start(){run++;docs={};peers={};S.forEach(s=>{if(s.fr)s.fr.remove();s.box.classList.remove("on");s.el.classList.remove("now");s.tab.classList.remove("now");
+ s.fr=document.createElement("iframe");s.fr.title=s.t;s.fr.src="screen.html?r="+run+"#"+s.u;s.box.append(s.fr);});fit();}
+addEventListener("message",e=>{const d=e.data,s=S.find(x=>x.fr&&x.fr.contentWindow===e.source);if(!s||!d||!d.fd)return;
+ if(d.t==="set"){docs[d.p]=d.v;all({t:"doc",p:d.p,v:d.v});}
+ if(d.t==="pr"){const m=peers[s.k]||(peers[s.k]={peer:s.k,presence:{}});for(const k in d.v)d.v[k]===null?delete m.presence[k]:m.presence[k]=d.v[k];m.updatedAt=Date.now();room();}
+ if(d.t==="ready"){s.box.classList.add("on");for(const p in docs)send(s,{t:"doc",p,v:docs[p]});room();}
+ if(d.t==="now"){if(s.k==="host"){if(d.q){list.textContent="";d.a.forEach((a,i)=>{const l=document.createElement("li"),b=document.createElement("b");b.textContent=(i+1).toLocaleString("ar-SA-u-nu-arab")+". ";l.append(b,a[0]);if(a[2])l.className="o";list.append(l);});}}else{s.el.classList.toggle("now",!!d.w);s.tab.classList.toggle("now",!!d.w);document.querySelectorAll('[data-d="'+s.k+'"]').forEach(b=>b.classList.toggle("now",!!d.w));}}
+});
+S[0].el.append(document.getElementById("ans"));main.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b){duo=b.dataset.d;fit();}});document.getElementById("again").onclick=start;document.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{send(S[0],{t:"jump",k:b.dataset.j});sel="host";fit();});addEventListener("resize",fit);start();
+}
+</script>
+</body>
+</html>

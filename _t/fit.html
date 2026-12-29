@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><title>fit</title><body style="margin:0;font:13px monospace"><pre id=o></pre><script>
+var O=document.getElementById("o"),W=function(ms){return new Promise(function(r){setTimeout(r,ms);});};
+addEventListener("message",function(e){var d=e.data;if(d&&d.fd&&d.t==="err")O.textContent+="ERR "+d.m+"\n";});
+(async function(){var X=new URLSearchParams(location.hash.slice(1)),tv=X.get("tv")!=="0",Z=(X.get("z")||"1920x1080,1366x768,1280x720").split(","),NN=(X.get("n")||"2,4").split(","),out=[];
+var S={face:"fdNew()",chance:"fdNew();fdHit(2,1,'قهوة','فهد')",pick:"fdNew();fdHit(2,1,'قهوة','فهد');fdHit(1,0,'حطب','سعد');while(G.fd.st==='chance')fdMiss(fdLeftT()[0],'س','ص')",turn:"fdNew();fdHit(0,0,'خيمة','سعد');fdPlay(0);fdMiss(0,'سيارة','سعد');fdMiss(0,'مظلة','خالد')",r3:"G.fd.n=2;G.fd.mult=2;fdNew()",r4:"G.fd.n=3;G.fd.mult=3;fdNew();fdHit(0,0,'خيمة','سعد');fdPlay(0);fdPay(0)",tie:"G.fd.n=4;G.fd.tie=[0,1];fdNew()",tieend:"G.fd.n=4;G.fd.tie=[0,1];fdNew();fdShow();G.fd.st='end'",tiepaid:"G.fd.n=4;G.fd.tie=[0,1];fdNew();fdHit(0,1,'خيمة','فهد')",fin:"G.fd.n=4;G.teams[0].s=240;G.fd.fin=1;fdNew()",near:"fdNew();fdHit(0,0,'خيمة','سعد');fdPlay(0);G.fd.q={k:'near',t:0,w:'خبز',by:'سعد',i:4}",steal:"fdNew();fdHit(0,0,'خيمة','سعد');fdPlay(0);fdMiss(0,'سيارة','سعد');fdMiss(0,'مظلة','خالد');fdMiss(0,'قلم','سعد')",paid:"fdNew();fdHit(0,0,'خيمة','سعد');fdPlay(0);fdPay(0)",end:"fdNew();fdHit(2,1,'قهوة','فهد');fdShow();G.fd.st='end'",paidu:"G.fd.ru=1;G.fd.n=5;fdNew();fdHit(0,0,'خيمة','سعد');fdPlay(0);fdPay(0)"};
+var long="اذكر شيئاً يأخذه الناس معهم في رحلة البر";
+for(var a=0;a<Z.length;a++)for(var b=0;b<NN.length;b++){var z=Z[a].split("x"),fr=document.createElement("iframe");fr.style.cssText="position:absolute;top:900px;left:0;border:0;width:"+z[0]+"px;height:"+z[1]+"px";fr.src="screen.html#me=host&go=1&n="+NN[b]+(tv?"&tv=1":"")+"&x="+a+b;document.body.appendChild(fr);
+ var w=fr.contentWindow,t=Date.now();while(Date.now()-t<15000){try{if(w.eval("G.v")==="fd"&&w.document.querySelector(".fdban"))break;}catch(e){}await W(80);}
+ var ks=(X.get("k")||Object.keys(S).join()).split(",");for(var k=0;k<ks.length;k++){w.eval('G.teams.forEach(function(t){t.s=120;});G.fd.cur=FEUD.findIndex(function(x){return x[0]==="'+long+'";});G.fd.rev={};G.fd.paid=null;G.fd.tie=null;G.fd.fin=0;G.fd.n=0;G.fd.mult=1;'+S[ks[k]]+';fdRid();render();1');await W(120);var d=w.document,h=d.documentElement,ov=[];
+  [].forEach.call(d.querySelectorAll(".fdban,.fdsay,.fdchips,.gq,.fdnote,.fdmode,.gact,.fdml,.gaws"),function(e){if(e.scrollWidth>e.clientWidth+2)ov.push(e.className);});
+  var g=d.querySelector(".gxb"),last=0;if(g)[].forEach.call(g.children,function(e){last=Math.max(last,e.getBoundingClientRect().bottom+w.scrollY);});
+  out.push(Z[a]+" n"+NN[b]+" "+ks[k]+" h "+h.scrollHeight+"/"+h.clientHeight+" panel "+Math.round(last)+(h.scrollHeight>h.clientHeight?" <<":"")+(h.scrollWidth>h.clientWidth?" WIDE":"")+(ov.length?" ov "+ov.join():""));}
+ if(X.get("keep")){fr.style.top="0";O.style.display="none";return document.title="DONE";}fr.remove();O.textContent=out.join("\n");}
+document.title="DONE";})();
+</script>
