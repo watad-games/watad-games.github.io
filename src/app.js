@@ -2915,7 +2915,7 @@ function vA11y(){return '<div class="ov" data-a="a11x"><div class="sheet" data-s
 /* ---------- وضع المطور (خاص بصاحب الموقع) ----------
    يفتح بالضغط على الشعار ٧ مرات ورا بعض، ثم الرمز السري. الرمز نفسه ما ينحفظ هنا، بس بصمته.
    التعديلات تنحفظ كمسودة في جهاز المطور، وتنتشر للكل لما يضغط «انشر» (يكتب edits.json في GitHub). */
-var DEVH="040542bba62ac56ebf1be3c23876b57ea4e8583ced58ca723039f2c6abe95181";
+var DEVK={"p":"BHEv-Pgbz5TXaC7ahDL7xZKkHNcsFhg1slnmnbziUWJrJUhBCCwR1fO1qGqdNL9ZzIEZQffA3OSLirpv1UT_5fk","s":"ZWibNNVsxF703hGcxIrZvA","v":"P2GA5OIBMNuOF6pX","w":"5Nr1QgyA-VHpMRcHyPk8x5MlDoismyAJ6C4S1kZdNVAo5Y0gReHAXAKw5nxmIcYlEPokGU2pC3W9KV2JakibKl1PmxCQ71QWJbaQujgAk9gmNq9od0DPZLoyvtYDZytXPRUPtZf_oPNGV00Hrk95CuIsOfqIO3ecjePnrShh1bnp7yW-zYMtSMpqk6REmkiFCHu0tvsoeEdX-w"};var DEVH="040542bba62ac56ebf1be3c23876b57ea4e8583ced58ca723039f2c6abe95181";
 function sha256h(s){var K=[],H=[],i,j,P=function(n){for(var d=2;d*d<=n;d++)if(n%d===0)return false;return true;},f=function(x){return (x-Math.floor(x))*4294967296|0;};
  for(i=2,j=0;j<64;i++)if(P(i)){if(j<8)H[j]=f(Math.pow(i,1/2));K[j++]=f(Math.pow(i,1/3));}
  var b=unescape(encodeURIComponent(s)),l=b.length,w=[],r=function(x,n){return (x>>>n)|(x<<(32-n));};
