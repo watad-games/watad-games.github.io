@@ -4,7 +4,7 @@ function mjMix(c,k){var h=String(c||"#2a62d0").replace("#",""),q=[0,2,4].map(fun
 function mjRug(){return window.CREST?'--rug:url('+CREST.rug+')':'';}
 /* o: tag نوع العنصر، at خصائصه، sub السطر تحت الاسم، cls */
 function famCard(i,o){o=o||{};var c=COL[i%8],k=EMB[embIx(i)],t=o.tag||"div";
- return '<'+t+' class="fmc'+(o.cls?' '+o.cls:'')+'"'+(o.at?' '+o.at:'')+' style="--c:'+c+';--n:'+mjMix(c,.58)+';--d:'+mjMix(c,.26)+'"><span class="fmv">'+(window.CREST&&CREST[k]?'<img src="'+CREST[k]+'" alt="" decoding="async" draggable="false">':emb(i,"emb xl"))+'</span><b>'+esc(tname(i))+'</b>'+(o.sub?'<small>'+o.sub+'</small>':'')+'</'+t+'>';}
+ return '<'+t+' class="fmc'+(o.cls?' '+o.cls:'')+'"'+(o.at?' '+o.at:'')+' style="--c:'+c+';--n:'+mjMix(c,.58)+';--d:'+mjMix(c,.26)+'"><span class="fmv">'+crIm(k,"t"+i)+'</span><b>'+esc(tname(i))+'</b>'+(o.sub?'<small>'+o.sub+'</small>':'')+'</'+t+'>';}
 function famGrid(n,cards){return '<div class="fmg'+(n>8?' fmsm':n>4?' fmmd':'')+'" style="--fn:'+(n>8?0:n>4?Math.ceil(n/2):n)+'">'+cards+'</div>';}
 /* مين دخل قبل شوي؟ بطاقة أسرته تلمع مرة وحدة */
 var MJC=null;
@@ -22,4 +22,4 @@ function vLobby(){
 }
 /* شريط «أسرتك» فوق صفحة اللاعب */
 function pvMe(){var i=L.myTeam,c=COL[i%8],k=EMB[embIx(i)];
- return '<div class="card pvme" style="--c:'+c+';--tc:'+c+';--n:'+mjMix(c,.58)+';--d:'+mjMix(c,.26)+'"><span class="fmv">'+(window.CREST&&CREST[k]?'<img src="'+CREST[k]+'" alt="" decoding="async">':emb(i,"emb xl"))+'</span><div class="muted">'+(G.indiv?'أنت':'أسرتك')+'</div><h2>'+esc(tname(i))+'</h2><div class="pvmb">'+(G.tlock?'<span class="muted">🔒 المقدم ثبّت الأسر</span>':'<button class="sm" data-a="'+(G.indiv&&!G.grp?'rename2">✏️ عدّل اسمك':'unpick">تغيير الأسرة')+'</button>')+'<button class="sm" data-a="ppick">🎨 '+(G.indiv?'لونك وشعارك':'لون وشعار أسرتك')+'</button></div></div>';}
+ return '<div class="card pvme" style="--c:'+c+';--tc:'+c+';--n:'+mjMix(c,.58)+';--d:'+mjMix(c,.26)+'"><span class="fmv">'+crIm(k,"t"+i)+'</span><div class="muted">'+(G.indiv?'أنت':'أسرتك')+'</div><h2>'+esc(tname(i))+'</h2><div class="pvmb">'+(G.tlock?'<span class="muted">🔒 المقدم ثبّت الأسر</span>':'<button class="sm" data-a="'+(G.indiv&&!G.grp?'rename2">✏️ عدّل اسمك':'unpick">تغيير الأسرة')+'</button>')+'<button class="sm" data-a="ppick">🎨 '+(G.indiv?'لونك وشعارك':'لون وشعار أسرتك')+'</button></div></div>';}

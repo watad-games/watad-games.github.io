@@ -154,6 +154,8 @@ def credits_page(title, cr, used):
         if x['n'] in names or x.get('for') in names:
             cars += '<tr><td>%s</td>%s</tr>' % (html.escape(x['n']), '<td dir="auto">%s</td><td dir="auto">%s</td><td>%s</td>' % (
                 alink(x['u'], x['t']), html.escape(x['by']), html.escape(x['lic'])) if x.get('by') else '<td colspan="3">ملف مجاني من الإنترنت، واسم مصممه غير مسجّل عندنا</td>')
+    anim = ''.join('<tr><td>%s</td><td dir="auto">%s</td><td dir="auto">%s</td><td>%s</td></tr>' % (html.escape(x['n']), alink(x['u'], x['t']), html.escape(x['by']), html.escape(x['lic'])) for x in c['anim'])
+    lics.update(x['lic'] for x in c['anim'])
     rows = ''
     for f, x in sorted(cr.items()):
         if f in used and x.get('lic') not in OWNLIC:
@@ -163,7 +165,7 @@ def credits_page(title, cr, used):
     snds = ''
     if c.get('themesnd'):
         lics.update(x['lic'] for x in c['themesnd'])
-        snds = '<li>أصوات ثيم الزواج: %s (Freesound)</li>' % '، '.join('%s <span dir="ltr">%s</span> (%s)' % (alink(x['u'], x['t']), html.escape(x['by']), x['lic']) for x in c['themesnd'])
+        snds = '<li>أصوات ثيم الزواج وشعار الهايلكس: %s (Freesound)</li>' % '، '.join('%s <span dir="ltr">%s</span> (%s)' % (alink(x['u'], x['t']), html.escape(x['by']), x['lic']) for x in c['themesnd'])
     texts = ' · '.join(alink(licurl(x), x) for x in sorted(lics) if licurl(x))
     return ('<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
             '<title>المصادر - %s</title><style>:root{color-scheme:dark}body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#14123f;color:#fbeed8;margin:0 auto;padding:20px 16px 60px;max-width:900px;line-height:1.7}'
@@ -171,15 +173,17 @@ def credits_page(title, cr, used):
             'table{border-collapse:collapse;width:100%%;font-size:.9rem}th,td{border-bottom:1px solid rgba(251,238,216,.2);padding:7px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}.c td:first-child{overflow-wrap:normal}th{font-size:.82rem;color:#d9cde2}'
             '.mit{font-size:.72rem;color:#d9cde2;line-height:1.5}</style></head><body>'
             '<p><a href="../">رجوع إلى %s</a></p><h1>المصادر</h1><p>شكر لكل من شارك عمله. هنا أسماء أصحاب الصور والمجسمات والخطوط المستخدمة في الألعاب.</p>'
-            '<h2>سيارات إنجاد</h2><p>المجسمات معدّلة: مخففة، وتغيّرت ألوانها وبعض قطعها. نسختنا المعدلة من رابتر بنفس رخصتها.</p>'
+            '<h2>سيارات إنجاد وشعارات الأسر</h2><p>المجسمات معدّلة: مخففة، وتغيّرت ألوانها وبعض قطعها. نسختنا المعدلة من رابتر بنفس رخصتها.</p>'
             '<table class="c"><tr><th>السيارة</th><th>المجسم</th><th>المصمم</th><th>الرخصة</th></tr>%s</table>'
+            '<h2>حيوانات شعارات الأسر</h2><p>المجسمات معدّلة: غيّرنا ألوانها وأجسامها وأضفنا لها الشعر وأزلنا ملامحها. وصور الشعارات المرسومة من مجسمات 0 A.D. بنفس رخصتها. بقية الحيوانات من رسمنا.</p>'
+            '<table class="c"><tr><th>الحيوان</th><th>المجسم</th><th>المصمم</th><th>الرخصة</th></tr>%s</table>'
             '%s<h2>الأعلام والرسمات والخرائط والبرامج</h2><ul>%s<li>أجسام الرجال في إنجاد ومدينة الأسرة: MakeHuman (ملكية عامة)، وملابسهم من تصميمنا</li><li>حدود الخرائط: Natural Earth (ملكية عامة)</li><li>اللعب الجماعي: Firebase JS SDK, Copyright Google LLC, %s</li>%s</ul>'
             '<p>بطاقات التفسير من التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف). بقية البطاقات المرسومة وصور الألعاب والأقسام من تصميم الموقع.</p>'
-            '<h2>أصوات مدينة الأسرة</h2><p>تسجيلات من freesound.org تركها أصحابها للجميع (%s)، وقصصناها ورتبناها.</p><ul>%s</ul>'
+            '<h2>أصوات مدينة الأسرة وشعارات الأسر</h2><p>تسجيلات من freesound.org تركها أصحابها للجميع (%s)، وقصصناها ورتبناها.</p><ul>%s</ul>'
             '<h2>صور الأسئلة</h2><p>من ويكيميديا كومنز وفليكر وأنسبلاش وبيكساباي. الصور معدّلة بالقص والتصغير، والمعدّل من الصور اللي رخصتها فيها SA بنفس رخصتها.</p>'
             '<table><tr><th>الصورة</th><th>صاحبها</th><th>الرخصة</th></tr>%s</table>'
             '<h2>نصوص الرخص</h2><p dir="ltr">%s</p><p class="mit" dir="ltr">MIT License. %s</p></body></html>\n') % (
-        html.escape(title), html.escape(title), cars, credits_text(True).replace('<h3>', '<h2>').replace('</h3>', '</h2>'),
+        html.escape(title), html.escape(title), cars, anim, credits_text(True).replace('<h3>', '<h2>').replace('</h3>', '</h2>'),
         ''.join('<li>%s، <span dir="ltr">%s</span> (MIT)</li>' % (alink(x['u'], x['n']), html.escape(x['c'])) for x in c['mit']),
         alink('https://www.apache.org/licenses/LICENSE-2.0', 'Apache License 2.0'), snds,
         alink('https://creativecommons.org/publicdomain/zero/1.0/', 'CC0 1.0'), ''.join('<li dir="ltr">%s: %s</li>' % (alink(x['u'], x['t']), html.escape(x['by'])) for x in c.get('snd', [])), rows, texts, html.escape(MIT, quote=False))
@@ -345,6 +349,10 @@ def build():
         assets['crests/%s.webp' % k] = fh(os.path.join(crd, k + '.webp'))
     snf = os.path.join(SRC, 'soon', 'flap.webp')  # ستارة ألعاب «قريبًا»
     assets['soon/flap.webp'] = fh(snf)
+    crsd = os.path.join(crd, 'snd')  # أصوات الشعارات
+    crsn = sorted(f[:-4] for f in os.listdir(crsd) if f.endswith('.mp3')) if os.path.isdir(crsd) else []
+    for k in crsn:
+        assets['crests/%s.mp3' % k] = fh(os.path.join(crsd, k + '.mp3'))
     thids = sorted(f for f in os.listdir(THD) if f.endswith(('.webp', '.mp3')))
     for f in thids:
         assets['themes/' + f] = fh(os.path.join(THD, f))
@@ -375,8 +383,8 @@ def build():
     for name, online in (('index.html', True), ('offline.html', False)):
         covmap = {k: ('covers/%s.webp?v=%s' % (k, assets['covers/%s.webp' % k]) if online else 'data:image/webp;base64,' + b64(os.path.join(covd, k + '.webp'))) for k in covids}
         catmap = {chr(int(k[1:], 16)): ('catimg/%s.webp' % k if online else 'data:image/webp;base64,' + b64(os.path.join(catd, k + '.webp'))) for k in catids}
-        crmap = {k: ('crests/%s.webp?v=%s' % (k, assets['crests/%s.webp' % k]) if online else 'data:image/webp;base64,' + b64(os.path.join(crd, k + '.webp'))) for k in crids}
-        body = ('var OFFA=%s;\nvar COVT=%s;\n' % (js(offa), js(covt)) if online else '') + pube + 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var CREST=%s;\n' % js(crmap) + 'var SNF=%s;\n' % js('soon/flap.webp?v=' + assets['soon/flap.webp'] if online else 'data:image/webp;base64,' + b64(snf)) + 'var BR=%s;\n' % js(BR) + ('' if online else 'var SRCT=%s;\n' % js(credits_text(False)) + 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + themesnd(app, online).replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
+        crmap = {k: ('crests/%s.webp?v=%s' % (k, assets['crests/%s.webp' % k]) if online else 'data:image/webp;base64,' + b64(os.path.join(crd, k + '.webp'))) for k in crids if online or not k.startswith('a-')}  # لوحات الحركة للموقع بس
+        body = ('var OFFA=%s;\nvar COVT=%s;\n' % (js(offa), js(covt)) if online else '') + pube + 'var QIMG=%s;\n' % js(qimg if online else {}) + 'var CATIMG=%s;\n' % js(catmap) + 'var COVER=%s;\n' % js(covmap) + 'var CREST=%s;\n' % js(crmap) + 'var CRSND=%s;\n' % js({k: 'crests/%s.mp3?v=%s' % (k, assets['crests/%s.mp3' % k]) for k in crsn} if online else {}) + 'var SNF=%s;\n' % js('soon/flap.webp?v=' + assets['soon/flap.webp'] if online else 'data:image/webp;base64,' + b64(snf)) + 'var BR=%s;\n' % js(BR) + ('' if online else 'var SRCT=%s;\n' % js(credits_text(False)) + 'window.QURAN_INLINE=%s;\n' % rd(os.path.join(SRC, 'quran.json')).replace('</', '<\\/')) + themesnd(app, online).replace('/*@@ONLINE@@*/', rd(os.path.join(SRC, 'online.js' if online else 'offline-stub.js')), 1)
         meta = ''
         if online:
             meta = (rd(head_extra) if os.path.exists(head_extra) else '') + \
@@ -439,6 +447,8 @@ def build():
         os.makedirs(os.path.join(OUT, 'crests'), exist_ok=True)
         for k in crids:
             shutil.copy(os.path.join(crd, k + '.webp'), os.path.join(OUT, 'crests', k + '.webp'))
+        for k in crsn:
+            shutil.copy(os.path.join(crsd, k + '.mp3'), os.path.join(OUT, 'crests', k + '.mp3'))
     os.makedirs(os.path.join(OUT, 'soon'), exist_ok=True)
     shutil.copy(snf, os.path.join(OUT, 'soon', 'flap.webp'))
     shutil.rmtree(os.path.join(OUT, 'themes'), ignore_errors=True)
