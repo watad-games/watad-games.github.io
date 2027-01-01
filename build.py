@@ -151,7 +151,7 @@ def credits_page(title, cr, used):
     lics = set(x['lic'] for x in c['cars'] if x.get('lic'))
     cars = ''
     for x in c['cars']:
-        if x['n'] in names:
+        if x['n'] in names or x.get('for') in names:
             cars += '<tr><td>%s</td>%s</tr>' % (html.escape(x['n']), '<td dir="auto">%s</td><td dir="auto">%s</td><td>%s</td>' % (
                 alink(x['u'], x['t']), html.escape(x['by']), html.escape(x['lic'])) if x.get('by') else '<td colspan="3">ملف مجاني من الإنترنت، واسم مصممه غير مسجّل عندنا</td>')
     rows = ''
