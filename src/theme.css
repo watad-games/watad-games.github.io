@@ -1297,7 +1297,7 @@ button.aw:disabled{opacity:.35}.whh{margin:8px 0;font-size:clamp(1.05rem,1.5vw,1
 
 /* أقرب رقم: خط الأرقام */
 .nmin{-webkit-text-security:disc}
-.nmln{position:relative;direction:ltr;margin:14px 6px 2px}
+.nmln{position:relative;direction:ltr;margin:14px auto 2px;width:min(94%,860px);align-self:center;box-sizing:border-box}
 .nmax{height:6px;border-radius:6px;background:currentColor;opacity:.35;position:relative}
 .nmax i{position:absolute;left:50%;top:-7px;width:6px;height:20px;margin-left:-3px;border-radius:4px;background:currentColor}
 .nmlb{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.9rem}
