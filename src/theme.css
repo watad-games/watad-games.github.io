@@ -1271,7 +1271,7 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 
 /* ===== دفعة ٤٥: خلية الحروف والكلمة الكبيرة ===== */
 .bigw{position:fixed;inset:0;display:grid;place-items:center;z-index:9990;pointer-events:none;font-family:Lalezar,Readex Pro,sans-serif;font-size:clamp(5rem,20vw,17rem);line-height:1;color:#fff;-webkit-text-stroke:.05em #15132f;paint-order:stroke fill;text-align:center;animation:bigw 1.6s ease both}
-.bigw.gold{color:#ffd84d}.bigw.cnt{font-size:clamp(9rem,34vw,26rem);color:#ffe9c2;opacity:.9;animation:bigc .95s ease both}.bigw.cnt.l2{color:#ff6b5e}
+.bigw.gold{color:#ffd84d}.bigw.red{color:#ff6b5e}.bigw.cnt{font-size:clamp(9rem,34vw,26rem);color:#ffe9c2;opacity:.9;animation:bigc .95s ease both}.bigw.cnt.l2{color:#ff6b5e}
 @keyframes bigw{0%{transform:scale(.3);opacity:0}18%{transform:scale(1.12);opacity:1}28%,72%{transform:scale(1);opacity:1}100%{transform:scale(1.25);opacity:0}}
 @keyframes bigc{0%{transform:scale(1.35);opacity:0}25%{transform:scale(1);opacity:.85}70%{opacity:.7}100%{transform:scale(.85);opacity:0}}
 .hxmany{padding:10px 12px;margin-bottom:10px;border-radius:14px;background:var(--card2);border-inline-start:6px solid var(--acc,#f2a93b)}.hxmany .chips{margin-top:8px;align-items:center}
@@ -1294,3 +1294,23 @@ button.aw:disabled{opacity:.35}.whh{margin:8px 0;font-size:clamp(1.05rem,1.5vw,1
 .rkturn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:10px;border-radius:16px;border:3px solid var(--c);background:var(--card2)}.rkturn .ic{width:34px;height:34px;margin:0}.rkturn b{font-size:clamp(1.1rem,1.6vw,1.7rem)}.rkturn span{flex:1;min-width:180px;font-size:.9rem}
 .rkown{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:12px;border:2px solid var(--c);background:var(--card2)}.rkown .ic{width:26px;height:26px;margin:0}.rktie{opacity:.85}
 .rkend{padding:12px;margin:10px 0;border-radius:16px;background:var(--card2);text-align:center}.rkend .chips{justify-content:center;margin-top:8px}.rkend .chip .ic{width:20px;height:20px;margin:0;vertical-align:middle}
+
+/* أقرب رقم: خط الأرقام */
+.nmin{-webkit-text-security:disc}
+.nmln{position:relative;direction:ltr;margin:14px 6px 2px}
+.nmax{height:6px;border-radius:6px;background:currentColor;opacity:.35;position:relative}
+.nmax i{position:absolute;left:50%;top:-7px;width:6px;height:20px;margin-left:-3px;border-radius:4px;background:currentColor}
+.nmlb{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.9rem}
+.nmlb b{font-size:1.1rem}
+.nmk{position:absolute;bottom:38px;margin-bottom:calc(var(--l)*58px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;line-height:1.1;z-index:1}
+.nmk b{font-size:.85rem;padding:1px 7px;border-radius:9px;background:var(--c);color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.nmk i{width:2px;height:calc(6px + var(--l)*58px);position:absolute;top:100%;background:var(--c);opacity:.7}
+.nmk.w b{outline:3px solid var(--c3)}
+.nmd{opacity:.8;margin-inline-start:10px;min-width:74px;text-align:center}
+.nmhint{text-align:center}
+.kfast{text-align:center;font-size:1.15rem;margin:10px 0}
+.tf2{color:var(--c3)}
+.trn{display:block;font-size:.72rem;opacity:.8;font-weight:600}
+.tbsd{text-align:center;font-weight:900;font-size:1.5rem;padding:12px;border-radius:16px;background:#c21f1f;color:#fff;margin:8px 0}
+.tbl{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tbl>b{flex:0 0 100%}
