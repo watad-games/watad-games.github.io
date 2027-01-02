@@ -1422,7 +1422,7 @@ function tbKey(){return G.tb.round+":"+G.tb.cur;}
 function tbSaid(){var b=G.tb;if(!ROOM||G.v!=="tb"||b.st!=="go")return [];var o=[];peersAt("tbx",tbKey()).forEach(function(p){var t=p.presence.team;if(t!==b.team&&o.indexOf(t)<0)o.push(t);});return o;}
 /* نهاية الدور في «ممنوع تقول» و«جولة البرق»: نعدّ الدور وننتقل إلى الأسرة التالية */
 function trEnd(b){b.st="end";b.lt=b.team;b.pl=b.pl||{};b.pl[b.team]=(b.pl[b.team]||0)+1;b.team=(b.team+1)%G.teams.length;}
-function trBtns(b,a){return G.teams.map(function(_,t){var n=b.pl&&b.pl[t]||0;return '<button class="sm'+(b.team===t?' g':'')+'" data-a="'+a+'" data-t="'+t+'">'+emb(t)+esc(tname(t))+'<small class="trn">'+(n?'لعب'+(G.indiv?'':'ت')+' '+cw(n,"دور"):'لم '+(G.indiv?'يلعب':'تلعب'))+'</small></button>';}).join('');}
+function trBtns(b,a){return G.teams.map(function(_,t){var n=b.pl&&b.pl[t]||0;return '<button class="sm'+(b.team===t?' g':'')+'" data-a="'+a+'" data-t="'+t+'">'+emb(t)+esc(tname(t))+'<small class="trn">'+(n?'لعب'+(G.indiv?'':'ت')+' '+(n===1?'دورًا':cw(n,"دور")):'لم '+(G.indiv?'يلعب':'تلعب'))+'</small></button>';}).join('');}
 function tbCardH(c,big){return '<div class="tbcard'+(big?' big':'')+'"><b>'+esc(c[0])+'</b><div>'+c[1].map(function(w){return '<span>🚫 '+esc(w)+'</span>';}).join('')+'</div></div>';}
 function tbStart(){var b=G.tb;if(b.team<0||b.team>=G.teams.length)b.team=0;b.st=tbPh()||L.presenter?"go":"ready";b.log=[];b.cnt=0;b.round="b"+Date.now().toString(36);b.qAt=Date.now();tbCard();}
 function vTB(){
