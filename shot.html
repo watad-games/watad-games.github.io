@@ -36,6 +36,10 @@ sj70(){go('sj',3);C('[data-a="sjgo"]');C('[data-a="sjq"]:not([disabled])');C('[d
 sj67(){go('sj',2);C('[data-a="sjgo"]');const al=k=>q('(function(){var n=0;while(!sjDone()&&n++<60){var b=G.sj.board;for(var i=0;i<b.length;i++)for(var j=0;j<6;j++)if(!b[i][j].d&&!G.sj.cur&&!sjDone()){G.sj.cur=[i,j];G.sj.phase="rev";sjWin((i+j)%5==0?1:'+k+');}}render();})()');al(0);},
 rk(){go('rank',3);C('[data-a="cat"]');C('[data-a="rv"]');},
 rkt(){go('rank',3);const ci=E('CATS.findIndex(c=>/الأكثر ذكر/.test(c.t))');C('[data-a="cat"][data-v="'+ci+'"]');q('G.open[G.cat]=[2,3,4];render()');},
+rk93(){go('rank',3);C('[data-a="cat"][data-v="5"]');[2,6,8].forEach((k,i)=>{q('G.open[G.cat]=G.open[G.cat]||[];render()');C('.cover[data-v="'+k+'"]');if(i<2){C('[data-a="rkno"]');C('[data-a="rkno"]');}});},
+sj72(){go('sj',2);C('[data-a="sjgo"]');q('(function(){var b=G.sj.board,n=0;for(var i=0;i<b.length;i++)for(var j=0;j<6;j++){b[i][j].g=0;if(n++<sjMax()-2){b[i][j].d=1;b[i][j].w=(i*j+i)%2;G.sj.sc[(i*j+i)%2]+=b[i][j].v;}}G.teams.forEach((t,i)=>t.s=G.sj.sc[i]);render();})()');},
+fd2(){S.fd();setTimeout(()=>w.scrollTo(0,170),300);},
+win(){go('whoami',3);q('G.teams[0].s=12;G.teams[1].s=7;G.teams[2].s=9;G.v="win";render()');},
 x(){}};
 try{(S[sn]||S.x)();}catch(e){document.title='ERR '+e.message;}await W(400);const ex=P.get('e');if(ex)q(ex);const y=+P.get('y')||0;if(y)w.scrollTo(0,y);if(!--left)document.title='ready '+document.title;};});});
 </script>
