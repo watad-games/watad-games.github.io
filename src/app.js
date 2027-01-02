@@ -199,14 +199,14 @@ var WHO=[
 ["سليمان عليه السلام","نبي",["أنا نبي وملك","ورثت أبي داود","سُخّرت لي الريح","فهمت كلام النمل والطير","أرسلت كتاباً إلى ملكة سبأ"]],
 ["القلب","جسم الإنسان",["أنا عضو في جسمك","أعمل بدون توقف","عندي أربع حجرات","أضخ الدم","«إذا صلحت صلح الجسد كله»"]],
 ["الماء","علوم",["ليس لي لون ولا طعم ولا رائحة","أتجمد عند الصفر المئوي","أتكوّن من هيدروجين وأكسجين","القرآن ذكر أن الله جعل منّي أصل كل شيء حي","تشربني كل يوم"]],
-["التمر","طعام",["أنا من ثمار الجزيرة العربية","تحملني النخلة","العجوة والسكري من أنواعي","يفطر عليّ الصائمون","أنا التمر"]],
-["القهوة العربية","ضيافة",["أُقدَّم للضيف أول ما يجلس","أُصب في فنجال صغير","يُضاف لي الهيل","دلّتي رمز للكرم","أنا القهوة"]],
+["التمر","طعام",["أنا من ثمار الجزيرة العربية","تحملني النخلة","العجوة والسكري من أنواعي","يفطر عليّ الصائمون","داخلي نواة، وطعمي حلو"]],
+["القهوة العربية","ضيافة",["أُقدَّم للضيف أول ما يجلس","أُصب في فنجال صغير","يُضاف لي الهيل","دلّتي رمز للكرم","لوني أشقر، وأُشرب مع التمر"]],
 ["البوصلة","أداة",["أنا أداة صغيرة","فيّ إبرة","أتأثر بالمغناطيس","يستعملني المسافر والبحّار","أدلّك على الشمال"]],
 ["البطريق","طائر",["أنا طائر","لا أطير","أجيد السباحة","أعيش في نصف الكرة الجنوبي","لوني أبيض وأسود وأمشي بتمايل"]],
 ["الزرافة","حيوان",["أعيش في أفريقيا","آكل أوراق الأشجار العالية","لساني طويل","جلدي مرقّط","أنا أطول الحيوانات"]],
 ["الحوت الأزرق","حيوان",["أعيش في البحر","لست سمكة","أتنفس الهواء","أكبر حيوان على الأرض","اسمي فيه لون"]],
-["الصقر","طائر",["أطير عالياً","نظري حاد جداً","يربّيني هواة المقناص","الشاهين من أنواعي","أنا الصقر"]],
-["الجوال","جهاز",["أنا جهاز","أكون في جيبك","فيني كاميرا","تتصل وتراسل بي","أنا الجوال"]],
+["الصقر","طائر",["أطير عالياً","نظري حاد جداً","يربّيني هواة المقناص","الشاهين من أنواعي","أصيد لصاحبي الحبارى والأرانب"]],
+["الجوال","جهاز",["أنا جهاز","أكون في جيبك","فيني كاميرا","تتصل وتراسل بي","أرنّ إذا اتصل بك أحد"]],
 ["الكعبة المشرفة","مكان",["أنا بناء مكعّب الشكل","رفع قواعدي إبراهيم وإسماعيل عليهما السلام","يطوف حولي الناس","يتجه إليّ المسلمون في صلاتهم","أنا في المسجد الحرام"]],
 ["الأسد","حيوان",["أعيش في مجموعات","الأنثى عندي هي اللي تصطاد غالباً","صوتي يُسمع من بعيد جداً","حول رأسي لبدة كثيفة","يسمّوني ملك الغابة"]],
 ["النملة","حشرة",["أنا صغيرة جداً","أحمل أضعاف وزني","أعيش في مستعمرة تحت الأرض","في القرآن سورة باسمي","حذّرت قومي من جنود سليمان عليه السلام"]],
@@ -249,19 +249,19 @@ var WHO=[
 ["الغراب","طائر",["معروف بالذكاء وحل المشكلات","آكل كل شي تقريباً","علّمتُ ابن آدم كيف يدفن أخاه","صوتي نعيق","لوني أسود"]],
 ["البقرة","حيوان",["معدتي أربع حجرات","سميت باسمي أطول سورة في القرآن","آكل العشب وأجترّه","صغيري اسمه عجل","يشرب الناس حليبي"]],
 ["النعامة","طائر",["بيضي أكبر بيض بين الطيور","لي إصبعان في كل قدم","أركض أسرع من الحصان أحياناً","لي أجنحة وما أطير","أنا أكبر الطيور"]],
-["الكويت","دولة",["لي جزيرة اسمها فيلكا","تقع على رأس الخليج العربي","عملتي من أغلى العملات","من دول مجلس التعاون","معروفة بأبراجها الثلاثة"]],
-["عُمان","دولة",["عملتي الريال","فيها الجبل الأخضر","تطل على بحر العرب","خريف صلالة فيها مشهور","عاصمتي مسقط"]],
+["الكويت","دولة",["لي جزيرة اسمها فيلكا","أقع على رأس الخليج العربي","عملتي من أغلى العملات","أنا من دول مجلس التعاون","أشتهر بأبراجي الثلاثة"]],
+["عُمان","دولة",["عملتي الريال","فيّ الجبل الأخضر","أطل على بحر العرب","خريف صلالة عندي مشهور","عاصمتي مسقط"]],
 ["قطر","دولة",["شبه جزيرة في الخليج العربي","لي حدود برية مع دولة وحدة","عملتي الريال","من أكبر الدول المصدّرة للغاز الطبيعي","عاصمتي الدوحة"]],
-["الهند","دولة",["عملتي الروبية","فيها نهر الغانج","من أكثر دول العالم سكاناً","فيها تاج محل","عاصمتي نيودلهي"]],
-["البرازيل","دولة",["عملتي الريال","لغتي الرسمية البرتغالية","يمر فيها نهر الأمازون","أكبر دولة في أمريكا الجنوبية","أكبر دولة منتجة للقهوة في العالم"]],
+["الهند","دولة",["عملتي الروبية","فيّ نهر الغانج","أنا من أكثر دول العالم سكانًا","فيّ تاج محل","عاصمتي نيودلهي"]],
+["البرازيل","دولة",["عملتي الريال","لغتي الرسمية البرتغالية","يمر فيّ نهر الأمازون","أنا أكبر دولة في أمريكا الجنوبية","أنا أكبر دولة منتجة للقهوة في العالم"]],
 ["إندونيسيا","دولة",["أتكوّن من آلاف الجزر","عملتي الروبية","من جزري سومطرة وجاوة","في جنوب شرق آسيا","عاصمتي جاكرتا"]],
 ["كندا","دولة",["لي عشر مقاطعات","من لغاتي الرسمية الفرنسية","ثاني أكبر دولة في العالم مساحة","جارتي الجنوبية أمريكا","على علمي ورقة شجر حمراء"]],
-["إيطاليا","دولة",["في داخلي أصغر دولة في العالم","فيها مدينة البندقية","خريطتي تشبه الحذاء","مشهورة بالبيتزا والمعكرونة","عاصمتي روما"]],
+["إيطاليا","دولة",["في داخلي أصغر دولة في العالم","فيّ مدينة البندقية","خريطتي تشبه الحذاء","أشتهر بالبيتزا والمعكرونة","عاصمتي روما"]],
 ["دمشق","مدينة",["يمر فيها نهر بردى","من أقدم المدن المسكونة","يطل عليها جبل قاسيون","فيها الجامع الأموي","عاصمة سوريا"]],
 ["القاهرة","مدينة",["بناها جوهر الصقلي","تلقّب بمدينة الألف مئذنة","فيها الجامع الأزهر","يمر فيها نهر النيل","عاصمة مصر"]],
-["إسطنبول","مدينة",["كان اسمي القسطنطينية","فتحها السلطان محمد الفاتح","تقع على قارتين","يقسمها مضيق البوسفور","أكبر مدن تركيا"]],
+["إسطنبول","مدينة",["كان اسمي القسطنطينية","فتحني السلطان محمد الفاتح","أقع على قارتين","يقسمني مضيق البوسفور","أنا أكبر مدن تركيا"]],
 ["الطائف","مدينة",["كانت تسكنها قبيلة ثقيف","على ارتفاع عالٍ وجوّي معتدل","قريبة من مكة","من مصايف السعودية","مشهورة بالورد"]],
-["أبها","مدينة",["في جنوب السعودية","جوّي بارد في الصيف","يكثر فيها الضباب","قريبة من جبل السودة","عاصمة منطقة عسير"]],
+["أبها","مدينة",["أقع في جنوب السعودية","جوّي بارد في الصيف","يكثر عندي الضباب","أنا قريبة من جبل السودة","أنا عاصمة منطقة عسير"]],
 ["الدمام","مدينة",["أول بئر نفط تجاري في السعودية قريب مني","فيها ميناء الملك عبدالعزيز","على ساحل الخليج العربي","جارتي الخبر","عاصمة المنطقة الشرقية"]],
 ["جبل أحد","مكان",["في منطقة المدينة المنورة","حدثت عندي غزوة في السنة الثالثة للهجرة","بجنبي تلّ وقف عليه الرماة","عندي قبور شهداء من الصحابة","قال عني النبي ﷺ: «جبل يحبنا ونحبه»"]],
 ["غار حراء","مكان",["في جبل بمكة","كان النبي ﷺ يتعبّد فيّ","جبلي يسمّى جبل النور","نزل فيّ جبريل عليه السلام","نزلت فيّ أول آيات القرآن"]],
@@ -1093,27 +1093,27 @@ function cyc(v,arr){var i=arr.indexOf(v);return arr[(i+1)%arr.length];}
 function tLbl(t){return fmtDur(t);}
 
 /* ===== من أنا؟ ===== */
-function wmNext(){var w=G.wm;if(!w.deck.length)w.deck=freshDeck(WHO.length,function(i){return "w"+hq(WHO[i][0]);});w.cur=w.deck.pop();w.k=1;w.rev=false;markSeen("w"+hq(WHO[w.cur][0]),WHO[w.cur]);}
+function wmNext(){var w=G.wm;if(!w.deck.length)w.deck=freshDeck(WHO.length,function(i){return "w"+hq(WHO[i][0]);});w.cur=w.deck.pop();w.k=1;w.rev=false;w.bl=null;markSeen("w"+hq(WHO[w.cur][0]),WHO[w.cur]);}
 function vWM(){
  var w=G.wm;if(w.cur<0||!WHO[w.cur])wmNext();var it=WHO[w.cur],pts=6-w.k;
  var h=topbar()+'<h1>🕵️ من أنا؟</h1><p class="muted">التلميحات تنكشف وحدة وحدة، وكل ما عرفتوها بدري زادت النقاط</p>';
  h+='<div class="card" style="text-align:center"><span class="chip">'+esc(it[1])+'</span>'+(w.rev?'':' <span class="chip" style="background:var(--c3)">تستاهل الحين '+cw(pts,"نقطة")+'</span>')+'<div class="clues">';
  it[2].forEach(function(c,i){var o=i<w.k||w.rev;h+='<div class="clue'+(o?' open':'')+'"><span class="cn">'+ar(5-i)+'</span><span class="ct">'+(o?esc(c):'🔒 التلميح '+(ORDW[i]||ar(i+1)))+'</span>'+(o?'':'<span class="cvp">'+ar(5-i)+' ن</span>')+'</div>';});
  h+='</div>'+(w.rev?'<div class="win" style="margin:10px 0 0"><b style="font-size:1.6rem">'+esc(it[0])+'</b></div>':peekBox(esc(it[0])))+'</div>'+bzStrip();
- if(!w.rev)h+=(w.k<5?'<button class="g" style="width:100%;padding:14px;margin-bottom:8px" data-a="wmk">💡 التلميح التالي</button>':'')+'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="aw" data-v="'+pts+'">✓ أحد عرفها: أعطِ '+cw(pts,"نقطة")+'</button><button style="width:100%;padding:12px" data-a="wmr">👀 اعرض الجواب</button>';
- else h+='<button class="g" style="width:100%;padding:14px" data-a="wmn">التالي ⬅️</button>';
+ if(!w.rev)h+=(w.k<5?'<button class="g" style="width:100%;padding:14px;margin-bottom:8px" data-a="wmk">💡 التلميح التالي</button>':'')+blkRow()+'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="aw" data-v="'+pts+'">✓ أحد عرفها: أعطِ '+cw(pts,"نقطة")+'</button><button style="width:100%;padding:12px" data-a="wmr">👀 اعرض الجواب</button>';
+ else h+=(tkd()?tkBox(tkd()):'')+'<button class="g" style="width:100%;padding:14px" data-a="wmn">التالي ⬅️</button>';
  return h+'<div style="height:80px"></div>';
 }
 /* ===== اربط الكلمات ===== */
-function lkNext(){var w=G.lk;if(!w.deck.length)w.deck=freshDeck(LINKS.length,function(i){return "k"+hq(LINKS[i][0]);});w.cur=w.deck.pop();w.k=1;w.rev=false;markSeen("k"+hq(LINKS[w.cur][0]),LINKS[w.cur]);}
+function lkNext(){var w=G.lk;if(!w.deck.length)w.deck=freshDeck(LINKS.length,function(i){return "k"+hq(LINKS[i][0]);});w.cur=w.deck.pop();w.k=1;w.rev=false;w.bl=null;markSeen("k"+hq(LINKS[w.cur][0]),LINKS[w.cur]);}
 function vLK(){
  var w=G.lk;if(w.cur<0||!LINKS[w.cur])lkNext();var it=LINKS[w.cur],pts=5-w.k;
  var h=topbar()+'<h1>🔗 اربط الكلمات</h1><p class="muted">وش الشي اللي يجمع الكلمات؟ كل ما عرفتوه بكلمات أقل زادت النقاط</p>';
  h+='<div class="card" style="text-align:center">'+(w.rev?'':'<span class="chip" style="background:var(--c3)">تستاهل الحين '+cw(pts,"نقطة")+'</span>')+'<div class="lkgrid">';
  it[1].forEach(function(c,i){var o=i<w.k||w.rev,k=KC[i%KC.length];h+='<div class="lkw'+(o?' open':'')+'" style="--k:'+k[0]+';--on:'+k[1]+'">'+(o?esc(c):'؟')+'</div>';});
  h+='</div>'+(w.rev?'<div class="win" style="margin:10px 0 0"><span>الرابط</span><b style="font-size:1.5rem">'+esc(it[0])+'</b></div>':peekBox(esc(it[0])))+'</div>'+bzStrip();
- if(!w.rev)h+=(w.k<4?'<button class="g" style="width:100%;padding:14px;margin-bottom:8px" data-a="lkk">➕ اكشف كلمة</button>':'')+'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="aw" data-v="'+pts+'">✓ أحد عرفه: أعطِ '+cw(pts,"نقطة")+'</button><button style="width:100%;padding:12px" data-a="lkr">👀 اعرض الرابط</button>';
- else h+='<button class="g" style="width:100%;padding:14px" data-a="lkn">التالي ⬅️</button>';
+ if(!w.rev)h+=(w.k<4?'<button class="g" style="width:100%;padding:14px;margin-bottom:8px" data-a="lkk">➕ اكشف كلمة</button>':'')+blkRow()+'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="aw" data-v="'+pts+'">✓ أحد عرفه: أعطِ '+cw(pts,"نقطة")+'</button><button style="width:100%;padding:12px" data-a="lkr">👀 اعرض الرابط</button>';
+ else h+=(tkd()?tkBox(tkd()):'')+'<button class="g" style="width:100%;padding:14px" data-a="lkn">التالي ⬅️</button>';
  return h+'<div style="height:80px"></div>';
 }
 /* ===== صح ولا خطأ ===== */
@@ -1369,7 +1369,8 @@ function starOf(){var ps=G.ps||{},best=null;Object.keys(ps).forEach(function(n){
 function vStar(){var s=starOf();return s?'<div class="star"><span>⭐ نجم الليلة</span><b>'+esc(s.n)+'</b><small>'+ar(s.v)+' إجابة صحيحة</small></div>':'';}
 
 /* ===== إنسان حيوان جماد ===== */
-function ihNew(){var x=G.ih;x.on=true;x.L=IHL[Math.floor(Math.random()*IHL.length)];x.round="i"+Date.now().toString(36);x.qAt=Date.now();x.rev=false;x.ans={};x.pts={};x.done=false;}
+/* لا يعود الحرف حتى تنتهي الحروف كلها */
+function ihNew(){var x=G.ih;x.on=true;if(!x.dk||!x.dk.length)x.dk=shuf(IHL.filter(function(l){return l!==x.L;}));x.L=x.dk.pop();x.round="i"+Date.now().toString(36);x.qAt=Date.now();x.rev=false;x.ans={};x.pts={};x.done=false;}
 /* متى تغيّر جواب كل جوال فعلاً. حضور الجوال يتجدد مع كل حركة (تعبير، جرس)، فما ينفع نعتمد على وقته */
 var PT={};
 function ptScan(){if(!ROOM)return;try{ROOM.peers().forEach(function(p){var r=p.presence||{},k=String(p.peer||r.cid),t=PT[k]||(PT[k]={ia:[],it:[]}),u=p.updatedAt||Date.now(),s;
@@ -1389,7 +1390,7 @@ function vIH(){
  if(!x.on)return h+'<p class="muted">يطلع حرف، وكل أسرة تكتب من جوالها إنسان وحيوان ونبات وجماد وبلاد تبدأ بالحرف. الإجابة الصحيحة اللي ما كررها أحد بـ١٠، والمكررة بـ٥. بدون جوالات؟ الأسر تكتب على ورقة والمقدم يضغط على الخانات ويعطي النقاط.</p><div class="card"><div class="opt"><span class="n">⏱ وقت الجولة</span><button class="sm" data-a="iht">'+tLbl(x.t)+'</button></div></div>'+bigBtn("ihgo","🎲 حرف جديد وابدأ")+'<div style="height:80px"></div>';
  h+='<div class="card" style="text-align:center"><div class="muted">الحرف</div><div class="ihl">'+x.L+'</div>'+(!x.rev&&x.t?tmHtml():'')+'<div class="chips" style="justify-content:center">'+IHC.map(function(c){return '<span class="chip">'+c+'</span>';}).join('')+'</div></div>';
  if(!x.rev){var sub=ihSubs();if(ROOM)h+='<div class="chips" style="justify-content:center">'+G.teams.map(function(_,t){var s=sub[t],n=s?s.a.filter(function(v){return v;}).length:0;return '<span class="chip" style="background:'+COL[t%8]+'"><bdi>'+esc(tname(t))+'</bdi>: '+(n?ar(n)+' من ٥':'…')+'</span>';}).join('')+'</div>';
-  return h+bigBtn("ihrv","👀 اكشف الإجابات")+'<div style="height:80px"></div>';}
+  return h+bigBtn("ihrv","👀 اكشف الإجابات")+'<button style="width:100%;padding:13px" data-a="ihgo">🔁 غيّر الحرف</button>'+'<div style="height:80px"></div>';}
  h+='<div class="card" style="overflow-x:auto"><table class="tour ihtab"><thead><tr><th>الأسرة</th>'+IHC.map(function(c){return '<th>'+c+'</th>';}).join('')+'<th>المجموع</th></tr></thead><tbody>';
  G.teams.forEach(function(_,t){var a=x.ans[t]||[];h+='<tr><td><span class="dot" style="background:'+COL[t%8]+'"></span> '+esc(tname(t))+'</td>'+IHC.map(function(_,c){var p=(x.pts[t]||[])[c]||0;return '<td><button class="ihc p'+p+'" data-a="ihp" data-t="'+t+'" data-v="'+c+'" '+(x.done?'disabled':'')+'><span>'+(a[c]?esc(a[c]):'—')+'</span><b>'+ar(p)+'</b></button></td>';}).join('')+'<td><b>'+ar(ihSum(t))+'</b></td></tr>';});
  h+='</tbody></table><p class="muted">اضغط على أي خانة عشان تغيّر نقاطها: ١٠ صحيحة وما تكررت، ٥ مكررة، ٠ خطأ</p></div>';
@@ -1447,7 +1448,7 @@ function vPlayerNM(){var x=G.nm,q=NUMQ[x.cur];if(!q)return '';var mine=L.nmd&&L.
 function pvNext(){var x=G.pv;if(!x.deck.length)x.deck=freshDeck(PROV.length,function(i){return "p"+hq(PROV[i][0]);});x.cur=x.deck.pop();x.rev=false;markSeen("p"+hq(PROV[x.cur][0]),PROV[x.cur]);}
 function vPV(){var x=G.pv;if(x.cur<0||!PROV[x.cur])pvNext();var p=PROV[x.cur];
  var h=topbar()+'<h1>📜 أكمل المثل</h1><p class="muted">أول أسرة تكمل المثل صح تاخذ نقطة</p><div class="card" style="text-align:center"><div class="pvtxt">«'+esc(p[0])+' <span class="'+(x.rev?'':'pvgap')+'">'+(x.rev?esc(p[1]):'…')+'</span>»</div>'+(x.rev?'':peekBox(esc(p[1])))+'</div>'+bzStrip();
- h+=x.rev?bigBtn("aw","⭐ أعطِ نقطة لأسرة",1)+'<button style="width:100%;padding:13px" data-a="pvn">التالي ⬅️</button>':bigBtn("pvr","👀 اعرض التكملة")+'<button style="width:100%;padding:13px" data-a="pvn">تخطي ⬅️</button>';
+ h+=x.rev?awOne()+'<button style="width:100%;padding:13px" data-a="pvn">التالي ⬅️</button>':bigBtn("pvr","👀 اعرض التكملة")+'<button style="width:100%;padding:13px" data-a="pvn">تخطي ⬅️</button>';
  return h+'<div style="height:80px"></div>';}
 
 /* ===== جولة البرق ===== */
@@ -1595,11 +1596,11 @@ var TMOPT=[0,5,10,15,20,30,45,60,90,120,180,300,600];
 function tmStep(t,d){var st=t<60?5:t<180?15:30;if(d<0&&t<=60&&t>5)st=5;if(d<0&&t>60&&t<=180)st=15;var n=t+d*st;if(!t&&d>0)n=5;return Math.max(5,Math.min(600,n));}
 function gameOfView(){var v=G.v;return {au:"auction",mw:"mystery",qc:"qcomplete",qs:"qsurah",qa:"qaround",q:"rank",hub:"rank",wh:"where",hx:"hex",fd:"feud",wm:"whoami",lk:"link",nm:"num",pv:"proverb",xlg:"lugha",xsh:"sahaba",xsc:"scramble",xlc:"luck",xcr:"crime",sj:"sj",tf:"tf",ct:"count",ih:"ihj",tb:"taboo",bl:"blitz",xsm:smTick()?"sem":""}[v]||"";}
 function tmOwn(g){return {sj:[G.sj,"t"],tf:[G.tf,"t"],count:[G.ct,"t"],ihj:[G.ih,"t"],taboo:[G.tb,"t"],blitz:[G.bl,"t"],sem:[G.sm,G.sm&&G.sm.st==="vote"?"vt":"t"]}[g]||null;}
-function tmGet(g){var o=tmOwn(g);if(o)return o[0][o[1]]||0;G.tmx=G.tmx||{};return G.tmx[g]!=null?G.tmx[g]:(TMDEF[g]||0);}
+function tmGet(g){var o=tmOwn(g);if(o)return o[0][o[1]]||0;G.tmx=G.tmx||{};return G.tmx[g]!=null?G.tmx[g]:g==="rank"&&rkOn()?10:(TMDEF[g]||0);}
 function tmSet(g,v){var o=tmOwn(g);if(o){o[0][o[1]]=v;return;}G.tmx=G.tmx||{};G.tmx[g]=v;G.tmat=Date.now();}
 function genKey(){var k=genKey0();if(!k)return "";var bz=G.bz&&G.bz.round?":b"+G.bz.round+(G.bz.open?"o":"c"):"";return k+bz;}
 function genKey0(){var v=G.v,x;
- if(v==="q"){var op=(G.open[G.cat]||[]).length,n=CATS[G.cat]?CATS[G.cat].i.length:0;return op<n?"q:"+G.cat+":"+op:"";}
+ if(v==="q"){var op=(G.open[G.cat]||[]).length,n=CATS[G.cat]?CATS[G.cat].i.length:0;return op<n?"q:"+G.cat+":"+op+(rkOn()?":"+(rkS().sq||0):""):"";}
  if(v==="hx"){x=G.hx;return x.q&&!x.rev?"hx:"+x.q:"";}
  if(v==="wh"){x=G.wh;return x.cur>=0&&!x.rev?"wh:"+x.cur:"";}
  if(v==="fd"){x=G.fd;var q=FEUD[x.cur];if(x.fin)return "";if(q&&fdOn())return x.paid!=null||x.st==="end"||x.st==="pick"||(x.q&&x.q.k==="near")?"":"fd:"+fdTok()+":"+x.st;if(!q)return "";var all=q[1].every(function(_,i){return x.rev[i];});return all||x.strikes>=3?"":"fd:"+x.cur+":"+Object.keys(x.rev||{}).length+":"+x.strikes+":"+x.a;}
@@ -2779,7 +2780,7 @@ function vQK(kind){
  else{var t=x.dir==="a"?list[i+1]:list[i-1];h+=qRef(v)+qAyah(v[2])+'<div class="qask">'+(x.dir==="a"?'⬇️ اقرأ الآية اللي بعدها':'⬆️ اقرأ الآية اللي قبلها')+'</div>'+(t?(x.rev?qAyah(t[2],"ans"):peekBox('<span class="ayah sm">'+esc(t[2])+'</span>')):'');}
  h+='</div>'+bzStrip();
  if(!x.rev){h+=(kind==="qc"&&w.length>Math.max(2,Math.ceil(w.length*.4))+(x.k||0)?'<button style="width:100%;margin-bottom:8px" data-a="qhint">➕ اكشف كلمة زيادة</button>':'')+bigBtn("qrev","👀 اعرض الجواب");}
- else h+=bigBtn("aw","⭐ أعطِ نقطة لأسرة",1);
+ else h+=awOne();
  h+='<button style="width:100%;padding:13px" data-a="qnext" data-v="'+kind+'">'+(x.rev?'الآية التالية ⬅️':'تخطي ⬅️')+'</button>';
  return h+'<p class="muted" style="text-align:center;font-size:.8rem">النص بالرسم العثماني من مصدر موثّق</p><div style="height:80px"></div>';}
 function quranAct(a,el,v,t){var x=G.qr;
@@ -3445,7 +3446,7 @@ function lgNext(){var x=G.lg;if(!x.deck.length)x.deck=freshDeck(LUGHA.length,fun
 function vLG(){var x=G.lg;if(x.cur<0||!LUGHA[x.cur])lgNext();var it=LUGHA[x.cur];
  var h=topbar()+'<h1>✍️ الأخطاء اللغوية</h1><p class="muted">جملة فيها أخطاء إملائية أو لغوية، وأول أسرة تصحّحها كلها تاخذ النقطة</p>';
  h+='<div class="card" style="text-align:center"><span class="chip">فيها '+(it[2]===1?'خطأ واحد':it[2]===2?'خطآن':ar(it[2])+' أخطاء')+'</span>'+(x.rev?'':' <span class="chip" style="background:var(--c3)">تستاهل الحين نقطة</span>')+'<div class="pvtxt">'+esc(it[0])+'</div>'+(x.rev?'<div class="win" style="margin:10px 0 0"><span>الصحيح</span><b style="font-size:1.5rem">'+esc(it[1])+'</b></div>':peekBox(esc(it[1])))+'</div>'+bzStrip();
- h+=x.rev?bigBtn("aw","⭐ أعطِ نقطة لأسرة",1)+'<button style="width:100%;padding:13px" data-a="lgn">التالي ⬅️</button>':bigBtn("lgr","👀 اعرض التصحيح")+'<button style="width:100%;padding:13px" data-a="lgn">🔁 غيّر الجملة</button>';
+ h+=x.rev?awOne()+'<button style="width:100%;padding:13px" data-a="lgn">التالي ⬅️</button>':bigBtn("lgr","👀 اعرض التصحيح")+'<button style="width:100%;padding:13px" data-a="lgn">🔁 غيّر الجملة</button>';
  h+='<p class="muted" style="text-align:center">الجملة '+ar(x.n||1)+' من '+ar(LUGHA.length)+'</p>';
  return h+'<div style="height:80px"></div>';}
 /* ----- مقولات الصحابة ----- */
@@ -3455,7 +3456,7 @@ function shNext(){var x=G.shq;if(!x.deck.length)x.deck=freshDeck(SAHABA.length,f
 function vSH(){var x=G.shq;if(x.cur<0||!SAHABA[x.cur]||!x.o||x.o.length!==4)shNext();var it=SAHABA[x.cur];
  var h=topbar()+'<h1>💬 مقولات الصحابة</h1><p class="muted">من قائل هذه المقولة؟ أول أسرة تعرف صاحبها تاخذ النقطة</p>';
  h+='<div class="card" style="text-align:center">'+(x.rev?'':'<span class="chip" style="background:var(--c3)">تستاهل الحين نقطة</span>')+'<div class="pvtxt">«'+esc(it[0])+'»</div>'+(x.rev?'':peekBox(esc(it[1])))+'</div>'+optTiles(x.o,x.c,{rev:x.rev})+bzStrip();
- h+=x.rev?bigBtn("aw","⭐ أعطِ نقطة لأسرة",1)+'<button style="width:100%;padding:13px" data-a="shn">التالي ⬅️</button>':bigBtn("shr","👀 اعرض القائل")+'<button style="width:100%;padding:13px" data-a="shn">🔁 غيّر المقولة</button>';
+ h+=x.rev?awOne()+'<button style="width:100%;padding:13px" data-a="shn">التالي ⬅️</button>':bigBtn("shr","👀 اعرض القائل")+'<button style="width:100%;padding:13px" data-a="shn">🔁 غيّر المقولة</button>';
  h+='<p class="muted" style="text-align:center">المقولة '+ar(x.n||1)+' من '+ar(SAHABA.length)+'</p>';
  return h+'<div style="height:80px"></div>';}
 /* ----- الكلمات المبعثرة: من إجابات بنك الأسئلة ----- */
@@ -3470,7 +3471,7 @@ function vSC(){var x=G.scw;if(!x.q||!Q(x.q))scNext();var r=Q(x.q);if(!r)return t
  if(x.hint||x.rev)h+='<p class="muted" style="margin:6px 0">💡 '+esc(r[1])+'</p>';
  h+=(x.rev?'<div class="win" style="margin:10px 0 0"><b style="font-size:1.6rem">'+esc(x.w)+'</b></div>':peekBox(esc(x.w)))+'</div>'+bzStrip();
  if(!x.rev)h+=(x.hint?'':'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="sch">💡 تلميح: اعرض السؤال (تنقص النقاط)</button>')+'<button style="width:100%;padding:12px;margin-bottom:8px" data-a="aw" data-v="'+pts+'">✓ أحد عرفها: أعطِ '+cw(pts,"نقطة")+'</button>'+bigBtn("scr","👀 اعرض الكلمة")+'<button style="width:100%;padding:12px" data-a="scn">🔁 غيّر الكلمة</button>';
- else h+='<button class="g" style="width:100%;padding:14px" data-a="scn">التالي ⬅️</button>';
+ else h+=(tkd()?tkBox(tkd()):'')+'<button class="g" style="width:100%;padding:14px" data-a="scn">التالي ⬅️</button>';
  return h+'<div style="height:80px"></div>';}
 /* ----- أنت وحظك ----- */
 /* الأساس ٣٠: ٢٤ ورقة عادية و٦ مفاجآت (كل نوع ورقتين). اللي يطفّيه المقدم ترجع مكانه أوراق عادية، ولو زاد العدد تزيد كل الأنواع بنفس النسبة */
@@ -3980,7 +3981,7 @@ function vMM(){var x=G.mm,w=mmW(),h=topbar()+'<h1>🧠 قوة الذاكرة</h1
  if(x.st==="show"){h+='<div class="mmhead"><b>احفظوا البطاقات!</b>'+mmRing(x)+'</div>'+mmGrid(x,true,null,now-x.at<2500?"in":null)+bigBtn("mmhide","🙈 اقلب البطاقات وابدأ الأسئلة");return h+pad;}
  if(x.st==="q"){var q=x.qs[x.k],op=x.rev?(q[3]||[]):[],an=x.rev?(x.rvAt&&now-x.rvAt<1500?"hl":null):(x.hid&&now-x.hid<2000&&x.k===0?"out":null);
   h+='<div class="muted" style="text-align:center">السؤال '+ar(x.k+1)+' من '+ar(x.qs.length)+'</div>'+mmGrid(x,false,op,an,true)+'<div class="card" style="text-align:center"><h2 style="font-size:1.5rem;margin:8px 0">'+esc(q[0])+'</h2>'+(x.rev?'':peekBox(esc(q[1][q[2]])))+'</div>'+optTiles(q[1],q[2],{rev:x.rev})+bzStrip();
-  if(!x.rev)h+=bigBtn("mmrv","👀 اعرض الجواب");else h+=bigBtn("aw","⭐ أعطِ نقطة لأسرة",1)+(x.k+1<x.qs.length?'<button style="width:100%;padding:13px;margin-bottom:8px" data-a="mmnx">السؤال التالي ⬅️</button>':'<button style="width:100%;padding:13px;margin-bottom:8px" data-a="mmend">📷 اقلب كل البطاقات</button>');
+  if(!x.rev)h+=bigBtn("mmrv","👀 اعرض الجواب");else h+=awOne()+(x.k+1<x.qs.length?'<button style="width:100%;padding:13px;margin-bottom:8px" data-a="mmnx">السؤال التالي ⬅️</button>':'<button style="width:100%;padding:13px;margin-bottom:8px" data-a="mmend">📷 اقلب كل البطاقات</button>');
   return h+pad;}
  h+='<div class="mmhead"><b>هذي كانت البطاقات</b></div>'+mmGrid(x,true,null,x.hid&&now-x.hid<2500?"in":null)+bigBtn("mmgo","🧠 بطاقات جديدة");
  return h+pad;}
@@ -4390,7 +4391,7 @@ function pcUpd(){try{var e=app.querySelector("[data-pcnt]");if(!e)return;var n=p
 var PDN=0,PDT=0;function renderSoft(){if(PDN&&Date.now()-PDN<1200){clearTimeout(PDT);PDT=setTimeout(renderSoft,90);return;}render();}
 document.addEventListener("pointerdown",function(){PDN=Date.now();},true);["pointerup","pointercancel"].forEach(function(k){document.addEventListener(k,function(){setTimeout(function(){PDN=0;},30);},true);});
 function players(){if(!ROOM)return [];return ROOM.peers().filter(function(p){return p.presence&&typeof p.presence.team==="number";});}
-function bzList(){resetOrder();var seenT={},o=[];var tk=G.v==="tbk"&&G.tbk?G.tbk.teams:null;ORD.list.forEach(function(x){if(tk&&tk.indexOf(x.team)<0)return;if(!seenT[x.team]&&x.team<G.teams.length){seenT[x.team]=1;o.push(x.team);}});return o;}
+function bzList(){resetOrder();var seenT={},o=[];var tk=G.v==="tbk"&&G.tbk?G.tbk.teams:null;ORD.list.forEach(function(x){if(tk&&tk.indexOf(x.team)<0)return;if(blk(x.team))return;if(!seenT[x.team]&&x.team<G.teams.length){seenT[x.team]=1;o.push(x.team);}});return o;}
 
 /* ===== الأصوات ===== */
 var AC=null;
@@ -4415,7 +4416,7 @@ function sfx(k){if(!L.snd||!AC)return;
  else if(k==="win"){rocket(0);rocket(0.7);rocket(1.25);}}
 /* كلمة كبيرة تظهر وسط الشاشة ثم تختفي وحدها */
 function bigWord(t,c,ms){if(!studioOn()||L.mode==="player")return;var o=document.querySelector(".bigw");if(o)o.remove();var d=document.createElement("div");d.className="bigw"+(c?" "+c:"");d.setAttribute("aria-hidden","true");d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},ms||1700);}
-var LASTS=null,LASTB=null,LASTV=null,LASTMW=null,LASTH=null,LASTF=null;
+var LASTS=null,LASTB=null,LASTV=null,LASTMW=null,LASTH=null,LASTF=null,LASTK=null;
 function soundWatch(){
  var sc=G.teams.map(function(t){return t.s;});
  if(LASTS&&LASTS.length===sc.length){var up=false,dn=false;sc.forEach(function(v,i){if(v>LASTS[i])up=true;if(v<LASTS[i])dn=true;});if(up){sfx("ok");try{thDash();}catch(_){}}else if(dn)sfx("no");}
@@ -4424,6 +4425,7 @@ function soundWatch(){
  var mwe=G.mw&&G.mw.ev&&G.mw.ev.at;if(mwe&&LASTMW!==null&&mwe!==LASTMW){var mk2=G.mw.ev.k;sfx(mk2==="hit"||mk2==="gok"?"ok":"no");}LASTMW=mwe||0;
  var hw=G.v==="hx"?hxWarn().map(function(w){return w.k;}).join():"";if(LASTH!==null&&hw&&hw!==LASTH&&hw.split(",").some(function(k){return LASTH.split(",").indexOf(k)<0;}))sfx("knock");LASTH=hw;
  var fk=G.v==="fd"&&G.fd&&G.fd.cur>=0?G.fd.cur+":"+(G.fd.rev&&G.fd.rev[0]===1?1:0):"";if(LASTF&&fk&&fk!==LASTF&&fk===LASTF.split(":")[0]+":1"){sfx("first");bigWord("الأولى!","gold");}LASTF=fk;
+ var sk=G.str&&G.str.n>=3?G.str.t+":"+G.str.n:"";if(LASTK!==null&&sk&&sk!==LASTK)sfx("first");LASTK=sk;
  if(LASTV!==null&&G.v==="win"&&LASTV!=="win")sfx("win");LASTV=G.v;
 }
 /* ===== السجل ===== */
@@ -4541,12 +4543,12 @@ document.addEventListener("pointerdown",fxRipple,{passive:true});
 var GXV={hub:"rank",q:"rank",wh:"where",hx:"hex",fd:"feud",wm:"whoami",lk:"link",tf:"tf",ct:"count",ih:"ihj",tb:"taboo",nm:"num",pv:"fast",xlg:"fast",xsh:"fast",xsc:"fast",qc:"fast",fq:"fast",bl:"blitz",ka:"ka",xsv:"surv",xbm:"bomb",ko:"ko",ld:"ladder",sa:"saalu",qs:"qsurah",qa:"qaround",mw:"mystery",au:"auction",xlc:"luck",xcr:"crime",xmm:"memory",xsm:"sem"};
 var GXSET='[data-a="tfgo"],[data-a="iht"],[data-a="tbteam"],[data-a="blteam"],[data-a="kan"],[data-a="svhow"],[data-a="bmgo"],[data-a="kogo"],[data-a="qgo"],[data-a="mwn"],[data-a="aumd"],.lcleg,[data-a="crf"],.mmintro,[data-a="hxm"],[data-a="ldgo"],[data-a="samode"],[data-a="smgo"],.howc';
 /* زر أسرة مباشر بنفس قالب النقاط */
-function awB(i,at,pt){return '<button class="aw" style="--c:'+COL[i%8]+';--ci:'+inkOn(COL[i%8])+'" '+at+'>'+emb(i)+'<b>'+esc(tname(i))+(G.v!=="au"?' <small class="pts">'+ar(G.teams[i].s||0)+'</small>':'')+'</b>'+(pt?'<i>'+pt+'</i>':'')+'</button>';}
+function awB(i,at,pt){return '<button class="aw"'+(/"g[ai][wv]e?"/.test(at)&&blk(i)?' disabled':'')+' style="--c:'+COL[i%8]+';--ci:'+inkOn(COL[i%8])+'" '+at+'>'+emb(i)+'<b>'+esc(tname(i))+(G.v!=="au"?' <small class="pts">'+ar(G.teams[i].s||0)+'</small>':'')+'</b>'+(pt?'<i>'+pt+'</i>':'')+'</button>';}
 /* الأسرة اللي عليه الدور الحين */
 function gxTurn(v){try{if(v==="fd")return fdOn()&&/^(turn|pick)$/.test(G.fd.st)&&G.fd.paid==null?G.fd.tn:-1;if(v==="tb"||v==="bl")return G[v].team;if(v==="hx")return G.hx.order[G.hx.pos];if(v==="ld")return G.ld.team;if(v==="xlc")return /^(pick|tgt)$/.test(G.lc.st)?G.lc.t:-1;if(v==="mw")return /^(tgt|act|guess)$/.test(G.mw.st)?G.mw.t:-1;if(v==="xcr")return G.cr.how==="quiz"&&G.cr.st==="inv"?G.cr.turn%G.teams.length:-1;if(v==="ct")return G.ct.st==="go"?G.ct.team:-1;}catch(e){}return -1;}
 function gxTeams(v){if(!G.teams.length||/^(xsv|xbm|ko|au|sa)$/.test(v)||(v==="ka"&&G.indiv))return "";var on=gxTurn(v),l=G.teams.map(function(_,i){return i;});
  if(l.length>8)l=l.slice().sort(function(a,b){return (b===on)-(a===on)||G.teams[b].s-G.teams[a].s;}).slice(0,8);
- return '<div class="sjteams gxt">'+l.map(function(i){return '<div class="sjteam'+(i===on?' turn':'')+'" style="--c:'+COL[i%8]+'"><div class="top" style="margin:0">'+emb(i)+'<b>'+esc(tname(i))+'</b><div class="sp"></div><span class="sjsc">'+ar(G.teams[i].s||0)+'</span></div></div>';}).join('')+'</div>';}
+ return '<div class="sjteams gxt">'+l.map(function(i){return '<div class="sjteam'+(i===on?' turn':'')+'" style="--c:'+COL[i%8]+'"><div class="top" style="margin:0">'+emb(i)+'<b>'+esc(tname(i))+'</b>'+(FQV.test(v)&&G.game==="fast"?tkHot(i):'')+'<div class="sp"></div><span class="sjsc">'+ar(G.teams[i].s||0)+'</span></div></div>';}).join('')+'</div>';}
 function x_mmq(){return G.mm&&G.mm.st==="q";}
 function gFrame(v,h){var ST=gxStart(v),id=v==="how"?G.game:ST||GXV[v];if(!id||!G.teams.length||(v==="xlc"&&lkFSon()))return h;
  var d=document.createElement("template");d.innerHTML=h;var R=d.content,D=R.ownerDocument,S="",each=function(q,f,r){[].forEach.call((r||R).querySelectorAll(q),f);};
@@ -4747,25 +4749,58 @@ function vHome(){
 /* كلمة «المصادر» الصغيرة آخر الصفحة الأولى: كل الحقوق وراها في صفحة وحدة (build.py: credits_page)، وفي الملف اللي بدون نت تطلع في نافذة */
 function srcLnk(){return '<p class="srcw">'+(window.WOFFILE?'<a href="#" data-a="srcs">المصادر</a></p>'+(L.srcs?'<div class="ov" data-a="srcs"><div class="sheet" data-stop="1"><div class="top"><h2 style="margin:0">المصادر</h2><div class="sp"></div><button class="sm" data-a="srcs">✕ إغلاق</button></div>'+SRCT+'</div></div>':''):'<a href="qimg/credits.html" target="_blank" rel="noopener">المصادر</a></p>');}
 function gBanner(){var id=G.game,g=GAMES.filter(function(x){return x.id===id;})[0];if(!g||!window.COVER||!COVER[id])return "";return '<div class="gban" style="--s:'+(GSH[id]||"#121140")+'"><img src="'+covU(id)+'" alt="" decoding="async"'+'><span class="gcwm">'+g.name+'</span></div>';}
+/* من أخذ نقطة السؤال الذي على الشاشة: النقطة تُعطى مرة واحدة، وتختفي الأزرار بعدها */
+var TKV=/^(wh|pv|xlg|xsh|xsc|qc|qs|qa|wm|lk|xmm)$/,FQV=/^(pv|xlg|xsh|xsc|qc|qs|qa)$/;
+function tkKey(){return G.v==="xmm"?"mm:"+((G.mm||{}).at||"")+":"+(G.mm||{}).k:bellKey();}
+function tkd(){return G.tk&&TKV.test(G.v)&&G.tk.k===tkKey()?G.tk:null;}
+function tkSet(t,v){var k=tkKey();if(!TKV.test(G.v)||!k)return;G.tk={k:k,t:t,v:v,at:Date.now()};if(FQV.test(G.v)&&G.game==="fast"){var s=G.str;G.str=s&&s.t===t?{t:t,n:s.n+1}:{t:t,n:1};}}
+/* تغيّر السؤال: تُمسح علامة السؤال السابق، وإذا لم يأخذه أحد تنقطع المتتالية */
+function tkMove(k0){if(!TKV.test(G.v))return;var k=tkKey();if(k===k0)return;if(!G.tk||G.tk.k!==k0)G.str=null;G.tk=null;}
+function tkHot(t){var s=G.str;return s&&s.t===t&&s.n>=3?' <span class="hot3">🔥 '+ar(s.n)+' متتالية</span>':'';}
+function awOne(){var k=tkd();if(!k)return bigBtn("aw","⭐ أعطِ نقطة لأسرة",1);return tkBox(k);}
+function tkBox(k){var x=G.v==="wh"?["📖 +١ قرأ الآية كاملة غيبًا","📖 +١ لقراءة الآية كاملة"]:G.v==="lk"?["➕ +١ كلمة خامسة من الرابط نفسه","➕ +١ للكلمة الخامسة"]:null,el=Date.now()-(k.at||0);
+ return '<div class="tkn" style="--c:'+COL[k.t%8]+'">'+emb(k.t)+'<b>✓ '+(k.v===1?'النقطة':cw(k.v,"نقطة"))+' لـ'+(G.indiv&&!G.grp?'':'أسرة ')+esc(tname(k.t))+'</b>'+tkHot(k.t)+'</div>'+(!x?'':k.x?'<p class="tknx">✓ '+x[1]+'</p>':'<button style="width:100%;padding:13px;margin-bottom:8px" data-a="tkx">'+x[0]+'</button>'+(G.v==="lk"&&el<5000?'<div class="bar5" style="animation-delay:-'+(el/1000).toFixed(1)+'s"></div>':''));}
+/* محاولة واحدة مع كل تلميح: من أخطأ ينتظر التلميح التالي */
+function blkG(){return G.v==="wm"?G.wm:G.v==="lk"?G.lk:null;}
+function blk(t){var w=blkG();return !!(w&&!w.rev&&w.bl&&w.bl.k===w.k&&w.bl.t[t]);}
+function blkRow(){var w=blkG();if(!w||w.rev||G.teams.length>12)return '';var last=w.k>=(G.v==="wm"?5:4);
+ return '<div class="blkr"><span>✗ من أخطأ '+(last?'تنتهي محاولاته في هذا السؤال':G.v==="wm"?'ينتظر التلميح التالي':'ينتظر الكلمة التالية')+':</span><div class="chips">'+G.teams.map(function(_,t){return '<button class="sm'+(blk(t)?' on':'')+'" style="--c:'+COL[t%8]+'" data-a="blk" data-v="'+t+'" aria-pressed="'+blk(t)+'">'+(blk(t)?'✋ ':'✗ ')+esc(tname(t))+'</button>';}).join('')+'</div></div>';}
+function blkSet(t){var w=blkG();if(!w||w.rev)return;if(!w.bl||w.bl.k!==w.k)w.bl={k:w.k,t:{}};if(w.bl.t[t])delete w.bl.t[t];else{w.bl.t[t]=1;if(G.bz.open)bzOpen();}}
+/* الجزء الذي تقع فيه الآية */
+var JZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+function juzOf(p){var j=0;JZ.forEach(function(z,i){if(p[0]>z[0]||(p[0]===z[0]&&p[1]>=z[1]))j=i+1;});return j;}
+function whHint(a){var p=anRef(a[2]),n=G.wh.h||0,h='';if(!n||!p)return '';h='💡 '+(ANALT[a[0]]?'أحد مواضعه في ':'في ')+'الجزء <b>'+ar(juzOf(p))+'</b>';if(n>1){var w=whTwo(a);h+=w?' · أول الآية: «<b>'+esc(w)+'</b> …»':'';}return '<p class="whh">'+h+'</p>';}
+function whTwo(a){var y=anAyah(a[2]);if(y.st!=="ok")return '';var w=y.t.split(/\s+/).slice(0,2).join(" "),b=function(s){return s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[ٱأإآ]/g,"ا");},k=b(a[0]).split(" ")[0].replace(/^ال/,"");return b(w).indexOf(k.slice(0,3))>=0?'':w;}
 function topbar(){return '<div class="top"><button class="sm" data-a="home" aria-label="الألعاب">🏠<i class="hmx"> الألعاب</i></button>'+pres()+tmCtl()+rpBtn()+'<div class="sp"></div><button class="sm" data-a="finish">🏁<i class="hmy"><em> إنهاء وإعلان</em> الفائز</i></button></div>'+koChip()+genTimer()+gBanner()+fqBar();}
 function cnt(ci){return (G.open[ci]||[]).length;}
 function vHub(){
- var h=topbar()+'<h1>🏆 لعبة الترتيب</h1><p class="muted">'+HOW.rank[1].slice(1).join(" ")+'</p><h2>اختر الفئة</h2><div class="grid ggrid">';
+ var h=topbar()+'<h1>🏆 لعبة الترتيب</h1><p class="muted">'+HOW.rank[1].slice(1).join(" ")+'</p>'+(G.teams.length<=8?'<div class="card"><h2>🔁 الأدوار</h2><div class="chips"><button class="sm'+(rkS().on?' g':'')+'" data-a="rkmd" data-v="1">كل أسرة بدورها</button><button class="sm'+(rkS().on?'':' g')+'" data-a="rkmd" data-v="0">بلا أدوار</button></div><p class="muted">'+(rkS().on?'كل أسرة تقول اسمًا واحدًا خلال '+fmtDur(tmGet("rank"))+'، والخطأ ينقل الدور إلى الأسرة التالية.':'يجيب من يشاء، والمقدم يعطي النقاط بيده.')+'</p></div>':'')+'<h2>اختر الفئة</h2><div class="grid ggrid">';
  CATS.forEach(function(c,ci){var k=KC[4%KC.length];h+='<button class="cat" style="--k:'+k[0]+';--on:'+k[1]+'" data-a="cat" data-v="'+ci+'"><span class="art">'+(RART[ci]||icon(RANKICON[ci]||"bulb"))+'</span><b>'+c.t+'</b><small>'+(cnt(ci)?ar(cnt(ci))+" من "+ar(c.i.length)+" مكشوف":cw(c.i.length,"مركز")+"")+'</small></button>';});
  return h+'</div><div style="height:80px"></div>';
 }
 var ORDW=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر"];
+/* المتساويان في العدد لهما النقاط نفسها، ولا يشمل ذلك ما رُتّب بالتاريخ */
+function rkTie(k){var it=CATS[G.cat].i,v=(it[k]||[])[1];if(!v||/هـ/.test(v))return -1;var a=k,b=k;while(a>0&&it[a-1][1]===v)a--;while(b<it.length-1&&it[b+1][1]===v)b++;return a===b?-1:b;}
+function rkPts(k){var b=rkTie(k);return (b<0?k:b)+1;}
+function rkS(){return G.rk=G.rk||{on:1,t:0,sq:0};}
+function rkOn(){var n=G.teams.length;return rkS().on&&n>=2&&n<=8;}
+function rkOwner(k){var o=(G.rown||{})[G.cat]||{};return o[k]!=null&&o[k]<G.teams.length&&(G.open[G.cat]||[]).indexOf(k)>=0?o[k]:-1;}
+function rkOwn(k,t){G.rown=G.rown||{};var o=G.rown[G.cat]||(G.rown[G.cat]={});if(t==null)delete o[k];else o[k]=t;var p=G.open[G.cat]||(G.open[G.cat]=[]);if(p.indexOf(k)<0)p.push(k);}
+function rkNext(){var s=rkS();s.t=(s.t+1)%G.teams.length;s.sq=(s.sq||0)+1;}
+/* كشف مركز: إذا كانت الأدوار مفعّلة يأخذه صاحب الدور، ثم ينتقل الدور */
+function rkOpen(k){var o=G.open[G.cat]||[];if(o.indexOf(k)>=0)return;if(G.rown&&G.rown[G.cat])delete G.rown[G.cat][k];if(rkOn()){var t=rkS().t%G.teams.length;rkOwn(k,t);addPts(t,rkPts(k));rkNext();}else rkOwn(k,null);}
 function vQ(){
- var c=CATS[G.cat],h='<div class="top"><button class="sm" data-a="hub">⬅️ الفئات</button>'+pres()+tmCtl()+'<div class="sp"></div><button class="sm" data-a="all">👁️ كشف الكل</button><button class="sm" data-a="none">🙈 إخفاء الكل</button></div>'+genTimer()+'<h2>'+c.q+'</h2>';
- var op=G.open[G.cat]||[];
+ var c=CATS[G.cat],h='<div class="top"><button class="sm" data-a="home" aria-label="الألعاب">🏠<i class="hmx"> الألعاب</i></button><button class="sm" data-a="hub">⬅️ الفئات</button>'+pres()+tmCtl()+'<div class="sp"></div><button class="sm" data-a="all">👁️ كشف الكل</button><button class="sm" data-a="none">🙈 إخفاء الكل</button><button class="sm" data-a="finish">🏁<i class="hmy"> الفائز</i></button></div>'+genTimer()+'<h2>'+c.q+'</h2>';
+ var op=G.open[G.cat]||[],full=op.length>=c.i.length,on=rkOn(),T=rkS().t%Math.max(1,G.teams.length);
+ if(on&&!full)h+='<div class="rkturn" style="--c:'+COL[T%8]+'">'+emb(T)+'<b>الدور على '+esc(tname(T))+'</b><span>اسم واحد فقط: الصحيح يأخذ نقاط مركزه، والخطأ ينقل الدور</span><button data-a="rkno">❌ خطأ، الدور لغيرهم</button></div>';
  c.i.forEach(function(it,k){
-  var o=op.indexOf(k)>-1,peek=!o&&L.presenter,col=COL[k%8];
-  h+='<div class="item t'+(k<3?k+1:0)+(o||peek?' open':'')+'" style="--c:'+col+'"><div class="rk">'+ar(k+1)+'</div><div class="nm"><b>'+it[0]+'</b>'+(it[1]?'<small>'+it[1]+'</small>':'')+(peek?'<small class="peek">مخفي عن الشاشة، اضغط للكشف</small>':'')+'</div>'+(peek?'<button class="sm" data-a="rv" data-v="'+k+'">👁️ اكشف</button>':'')+'<button class="sm g ask" data-a="aw" data-v="'+(k+1)+'">+ '+ar(k+1)+'</button>'+(o||peek?'':'<button class="cover rkc t'+(k<3?k+1:0)+'" data-a="rv" data-v="'+k+'"><span class="cvn">'+ar(k+1)+'</span><span class="cvt">المركز <b>'+(ORDW[k]||ar(k+1))+'</b></span><span class="cvp">+'+ar(k+1)+'</span></button>')+'</div>';
+  var o=op.indexOf(k)>-1,peek=!o&&L.presenter,col=COL[k%8],P=rkPts(k),w=rkOwner(k),ti=rkTie(k)>=0;
+  h+='<div class="item t'+(k<3?k+1:0)+(o||peek?' open':'')+'" style="--c:'+col+'"><div class="rk">'+ar(k+1)+'</div><div class="nm"><b>'+it[0]+'</b>'+(it[1]?'<small>'+it[1]+'</small>':'')+(ti?'<small class="rktie">متساويان في العدد، فأي ترتيب بينهما صحيح</small>':'')+(peek?'<small class="peek">مخفي عن الشاشة، اضغط للكشف</small>':'')+'</div>'+(peek?'<button class="sm" data-a="rv" data-v="'+k+'">👁️ اكشف</button>':'')+(w>=0?'<button class="rkown" style="--c:'+COL[w%8]+'" data-a="rkch" data-v="'+k+'" title="أخذه '+esc(tname(w))+'، اضغط لتغييره">'+emb(w)+'<small>+'+ar(P)+'</small></button>':'<button class="sm g ask" data-a="rkaw" data-v="'+k+'">+ '+ar(P)+'</button>')+(o||peek?'':'<button class="cover rkc t'+(k<3?k+1:0)+'" data-a="rv" data-v="'+k+'"><span class="cvn">'+ar(k+1)+'</span><span class="cvt">المركز <b>'+(ORDW[k]||ar(k+1))+'</b></span><span class="cvp">+'+ar(P)+'</span></button>')+'</div>';
  });
+ if(full)h+='<div class="rkend"><b>انكشفت المراكز كلها</b><div class="chips">'+sortedW().slice(0,12).map(function(x){return '<span class="chip" style="background:'+COL[x.i%8]+';color:'+inkOn(COL[x.i%8])+'">'+emb(x.i)+' '+esc(x.n)+': <b>'+ar(x.s)+'</b></span>';}).join('')+'</div></div>'+bigBtn("hub","📋 فئة أخرى")+bigBtn("finish","🏁 أعلن الفائز",0,"alt");
  return h+'<div style="height:80px"></div>';
 }
-/* ===== أين ذُكر ===== */
-function wdraw(){var w=G.wh;if(!w.d.length)w.d=freshDeck(AN.length,function(i){return "a"+hq(AN[i][0]);});w.cur=w.d.pop();w.rev=false;markSeen("a"+hq(AN[w.cur][0]),AN[w.cur]);}
+function wdraw(){var w=G.wh;if(!w.d.length)w.d=freshDeck(AN.length,function(i){return "a"+hq(AN[i][0]);});w.cur=w.d.pop();w.rev=false;w.h=0;markSeen("a"+hq(AN[w.cur][0]),AN[w.cur]);}
 /* صور الأسئلة والإجابات: تنحمّل بس لما يطلع السؤال */
 function qImg(id){var m=window.QIMG,i=id&&id.charAt(0)==="b"?id.slice(1):null,x=m&&i!==null?m[i]:null;var f=function(y){return y?(y.charAt(0)==="!"?y:"qimg/"+y):null;};return x?[f(x[0]),f(x[1])]:[null,null];}
 /* البطاقات المرسومة (خرائط، بطاقات معلومات…): "!رقم"، وتنرسم أول ما يجهز ملفها وخطها */
@@ -4786,9 +4821,9 @@ function vWH(){
  var h=topbar()+'<h1>📖 أين ذُكر في القرآن؟</h1><p class="muted">أول أسرة تذكر الآية المقصودة تكسب نقطة</p>';
  var AI=(window.QIMG||{})["an:"+a[0]];h+='<div class="card" style="text-align:center"><span class="chip">'+a[1]+'</span><div class="word">'+a[0]+'</div>'+(AI&&AI[0]?qImgHtml("qimg/"+AI[0]):'')+'<h2>'+(ANNUM?"في أي آية ذُكر؟":"في أي سورة ذُكر؟")+'</h2>';
  if(G.wh.rev)h+='<div class="win" style="margin:10px 0 0;display:block"><b style="font-size:1.3rem">'+a[2]+'</b>'+anAyahHtml(a[2],1)+(a[4]?'<div style="font-size:.9rem">'+a[4]+'</div>':'')+anAltH(a[0])+'</div>';
- else h+=peekBox(a[2]+(ANALT[a[0]]?' · وكذلك: '+anAlt(a[0]):''));
+ else h+=whHint(a)+peekBox(a[2]+(ANALT[a[0]]?' · وكذلك: '+anAlt(a[0]):''));
  h+='</div>'+bzStrip();
- h+=G.wh.rev?'<button class="g" style="width:100%;padding:15px;font-size:1.1rem;margin-bottom:8px" data-a="aw" data-v="1">⭐ أعطِ نقطة لأسرة</button><button style="width:100%;padding:13px" data-a="wdraw">التالي ⬅️</button>':'<button class="g" style="width:100%;padding:15px;font-size:1.1rem;margin-bottom:8px" data-a="wr">👀 اعرض الجواب</button><button style="width:100%;padding:13px" data-a="wdraw">تخطي ⬅️</button>';
+ h+=G.wh.rev?awOne()+'<button style="width:100%;padding:13px" data-a="wdraw">التالي ⬅️</button>':'<button class="g" style="width:100%;padding:15px;font-size:1.1rem;margin-bottom:8px" data-a="wr">👀 اعرض الجواب</button>'+((G.wh.h||0)<1||(G.wh.h===1&&whTwo(a))?'<button style="width:100%;padding:13px" data-a="whh">💡 '+(G.wh.h?'تلميح ثانٍ: أول الآية':'تلميح: رقم الجزء')+'</button>':'')+'<button style="width:100%;padding:13px" data-a="wdraw">تخطي ⬅️</button>';
  return h+'<p class="muted" style="text-align:center;margin-top:10px">السؤال '+ar(AN.length-G.wh.d.length)+' من '+ar(AN.length)+'</p><div style="height:80px"></div>';
 }
 /* ===== شريط الجرس داخل الألعاب ===== */
@@ -5204,6 +5239,7 @@ function vPlayer(){
  else if(G.v==="ld"&&G.ld.on&&G.ld.aud&&G.ld.st==="q"&&G.ld.team!==L.myTeam)h+=vPlayerLD();
  else if(G.v==="tbk"&&G.tbk&&G.tbk.teams.indexOf(L.myTeam)<0)h+='<div class="buzz off">⚔️<small>الحسم بين '+G.tbk.teams.map(function(i){return esc(tname(i));}).join(' و ')+'</small></div>';
  else if(!G.bz.open)h+=pvWaitH();
+ else if(blk(L.myTeam))h+='<div class="buzz done">✋<small>'+(G.v==="lk"?'انتظر الكلمة التالية':'انتظر التلميح التالي')+'</small></div>';
  else if(!meIn)h+='<button class="buzz" data-a="buzz">🔔<small>اضغط!</small></button>';
  else if(ORD.list.some(function(x){return x.me&&!x.ok;}))h+='<div class="buzz done">✋<small>نرسل ضغطتك…</small></div>';
  else h+='<div class="buzz done">'+(pos===0?'🥇':'✋')+'<small>'+(pos===0?'أسرتك الأولى!':pos>0?'أسرتك رقم '+ar(pos+1):'وصلت ضغطتك')+'</small></div>';
@@ -5224,6 +5260,10 @@ function pvQ(){try{var v=G.v;
  if(v==="xsc"&&G.scw.q&&G.scw.s){var w=G.scw,rq=Q(w.q);return pvCard('<div class="muted">🔀 رتّب الحروف</div><div class="sctiles">'+(w.rev?w.w.split(""):w.s).map(function(ch,i){var k=KC[i%KC.length];return '<span class="sctile'+(w.rev?' open':'')+'" style="--k:'+k[0]+';--on:'+k[1]+'">'+esc(ch)+'</span>';}).join('')+'</div>'+((w.hint||w.rev)&&rq?'<p class="muted" style="margin:6px 0">💡 '+esc(rq[1])+'</p>':''));}
  if(v==="qc"&&G.qr.kind==="qc"&&G.qr.cur){var list=qList();if(!list)return pvCard('<p class="muted">⏳ يجهز الآية…</p>');var qi=qFind(list,G.qr.cur);if(qi<0)return '';var va=list[qi],ww=qWords(va[2]),n=Math.min(ww.length,Math.max(2,Math.ceil(ww.length*.4))+(G.qr.k||0));
   return pvCard('<div class="muted">📖 أكمل الآية</div>'+qRef(va)+(G.qr.rev?qAyah(va[2]):qAyah(ww.slice(0,n).join(" ")+" …")));}
+ if(v==="wm"&&WHO[G.wm.cur]){var wm=G.wm,wi=WHO[wm.cur];return pvCard('<div class="muted">🕵️ من أنا؟ <span class="chip">'+esc(wi[1])+'</span></div><div class="pvcl">'+wi[2].slice(0,wm.rev?5:wm.k).map(function(c,i){return '<div><span>'+ar(i+1)+'</span>'+esc(c)+'</div>';}).join('')+'</div>'+(wm.rev?pvAns(esc(wi[0])):''));}
+ if(v==="lk"&&LINKS[G.lk.cur]){var lk=G.lk,li=LINKS[lk.cur];return pvCard('<div class="muted">🔗 ما الذي يجمع الكلمات؟</div><div class="pvlk">'+li[1].map(function(c,i){return '<b>'+(i<lk.k||lk.rev?esc(c):'؟')+'</b>';}).join('')+'</div>'+(lk.rev?pvAns(esc(li[0])):''));}
+ if(v==="wh"&&AN[G.wh.cur]){var wa=AN[G.wh.cur];return pvCard('<div class="muted">📖 في أي سورة ذُكر؟</div><div class="pvtxt">'+esc(wa[0])+'</div>'+(G.wh.rev?pvAns(esc(wa[2])):whHint(wa)));}
+ if(v==="hx"&&G.hx.on&&G.hx.q&&Q(G.hx.q)){var hq0=Q(G.hx.q),hl=G.hx.letters[G.hx.cur];return pvCard('<div class="muted">🔤 الجواب يبدأ بحرف</div><div class="ihl">'+esc(hl)+'</div><h2 style="font-size:1.3rem;margin:10px 0">'+esc(hq0[1])+'</h2>'+(G.hx.rev?pvAns(esc(hq0[2])):''));}
  if(v==="q"&&CATS[G.cat])return pvRankList();
  if(v==="fd"&&G.fd.cur>=0&&FEUD[G.fd.cur])return pvFeud();
  }catch(e){}return '';}
@@ -5388,7 +5428,7 @@ function resetAll(){G.gpk=null;resetGames();var F=freshG(),k=function(o,f,ks){ks
  G.au=k(G.au,F.au,["n","start","mode"]);G.rh=k(G.rh,F.rh,["opt","lv"]);
  ["md","nj"].forEach(function(x){var o=G[x]||F[x];o.on=false;o.tm=[];o.st="";G[x]=o;});
  if(G.fq){G.fq.n=0;G.fq.cur="";G.fq.bag=[];}if(G.qr){G.qr.cur=null;G.qr.rev=false;G.qr.k=0;}
- G.pb={};G.tbk=null;if(G.prog&&G.prog.base)G.prog.base=G.teams.map(function(){return 0;});}
+ G.pb={};G.tbk=null;G.tk=null;G.str=null;G.rown={};if(G.rk)G.rk.t=0;if(G.prog&&G.prog.base)G.prog.base=G.teams.map(function(){return 0;});}
 /* السؤال اللي على الشاشة: إذا تغيّر والجرس مفتوح ينفتح من جديد، وإذا ما فيه سؤال ينقفل */
 function bellKey(){var v=G.v,x;if(v==="au"||v==="tbk")return null;
  if(v==="q")return "q:"+G.cat+":"+(G.open[G.cat]||[]).length;
@@ -5451,7 +5491,7 @@ app.addEventListener("click",function(e){
  RVCHG=/chg$/.test(a)?Date.now():0;
  if(a==="undo"){undoGo();return;}
  var PRE=(L.mode!=="player"&&UNDO_SKIP.indexOf(a)<0)?JSON.stringify(G):null;
- var BK0=PRE?bellKey():null,PREL=PRE&&G.v==="sa"?JSON.stringify({n:L.saNight||null,s:L.saSt||null,w:L.saSwapShow||null}):null;
+ var TK0=PRE&&TKV.test(G.v)?tkKey():null;var BK0=PRE?bellKey():null,PREL=PRE&&G.v==="sa"?JSON.stringify({n:L.saNight||null,s:L.saSt||null,w:L.saSwapShow||null}):null;
  if(G.grp&&(a==="home"||a==="game"))grpPark();else if(G.grp&&(a==="newgo"||a==="setup"))grpEnd();
  if(a==="nt"){L.stAsk=false;var ns0=sSrc();L.nTeams=Math.min(sInd()?50:8,Math.max(2,L.nTeams+v));if(L.src){L.src=ns0.slice(0,L.nTeams);while(L.src.length<L.nTeams)L.src.push(-1);}L.names=L.names.slice(0,L.nTeams);ch=false;}
  else if(a==="tdel"){if(L.nTeams>2){L.src=sSrc();L.stAsk=false;for(var tz=0;tz<L.nTeams;tz++){if(L.names[tz]===undefined)L.names[tz]="";if(L.embs[tz]==null)L.embs[tz]=tz;}L.cols=L.cols||[];while(L.cols.length<L.nTeams)L.cols.push(null);[L.names,L.embs,L.cols,L.src].forEach(function(q){q.splice(v,1);});L.nTeams--;}ch=false;}
@@ -5501,11 +5541,18 @@ app.addEventListener("click",function(e){
  else if(a==="back"){G.v=gv();}
  else if(a==="hub"){G.v="hub";L.confirmNew=false;}
  else if(a==="cat"){G.cat=v;G.v="q";window.scrollTo(0,0);}
- else if(a==="rv"){var o=G.open[G.cat]||(G.open[G.cat]=[]);if(o.indexOf(v)<0)o.push(v);}
+ else if(a==="rv"){rkOpen(v);}
+ else if(a==="rkaw"){L.awk=v;L.award=rkPts(v);ch=false;}
+ else if(a==="rkch"){var rw=rkOwner(v);if(rw>=0){addPts(rw,-rkPts(v));rkOwn(v,null);L.awk=v;L.award=rkPts(v);}}
+ else if(a==="rkno"){rkNext();sfx("no");}
+ else if(a==="rkmd"){rkS().on=v;}
  else if(a==="all"){G.open[G.cat]=CATS[G.cat].i.map(function(_,k){return k});}
  else if(a==="none"){G.open[G.cat]=[];}
  else if(a==="wdraw"){wdraw();}
  else if(a==="wr"){G.wh.rev=true;}
+ else if(a==="whh"){G.wh.h=(G.wh.h||0)+1;}
+ else if(a==="tkx"){var tk1=tkd();if(tk1&&!tk1.x){tk1.x=1;addPts(tk1.t,1);}}
+ else if(a==="blk"){blkSet(v);}
  else if(a==="hxm"){var pp=hxParts(),ix=pp.indexOf(v);if(ix>=0)pp.splice(ix,1);else if(pp.length<6||pp.length===7){pp.push(v);pp.sort(function(a1,b1){return a1-b1;});}else{toast("أكثر عدد ٦ أسر. أخرج أسرة مشاركة أولًا"+(G.teams.length===8?"، أو اضغط «العبوا كلكم: ٤ ضد ٤»":""));ch=false;}x.al=[];}
  else if(a==="hx8"){x.parts=G.teams.map(function(_,i){return i;}).slice(0,v);x.al=[];if(v===8)x.ally=true;}
  else if(a==="hxsp"){hxSpSet(v===1);}
@@ -5554,8 +5601,9 @@ app.addEventListener("click",function(e){
  else if(a==="fdg"){if(G.fd.paid==null&&fdBank()>0){addPts(v,fdBank());G.fd.paid=v;fdShow();}else ch=false;}
  else if(a==="fdn"){fdStep();}
  else if(a==="aw"){L.award=v;ch=false;}
- else if(a==="give"||a==="gaw"){if(a==="gaw")L.award=v;psCreditBuzz(t);addPts(t,L.award);L.award=null;if(G.v==="wm")G.wm.rev=true;if(G.v==="lk")G.lk.rev=true;if(G.v==="xsc")G.scw.rev=true;}
- else if(a==="closeaward"){L.award=null;ch=false;}
+ else if((a==="give"||a==="gaw")&&tkd()){L.award=null;ch=false;toast("✓ أُعطيت نقطة هذا السؤال. للتعديل اضغط «تراجع»");}
+ else if(a==="give"||a==="gaw"){if(a==="gaw")L.award=v;if(G.v==="q"&&L.awk!=null){rkOwn(L.awk,t);L.awk=null;}tkSet(t,L.award);psCreditBuzz(t);addPts(t,L.award);L.award=null;if(G.v==="wm")G.wm.rev=true;if(G.v==="lk")G.lk.rev=true;if(G.v==="xsc")G.scw.rev=true;}
+ else if(a==="closeaward"){L.award=null;L.awk=null;ch=false;}
  else if(a==="panel"){L.panel=true;ch=false;}
  else if(a==="closepanel"){L.panel=false;ch=false;}
  else if(a==="bzp"){L.bzPanel=true;ch=false;}
@@ -5573,6 +5621,7 @@ app.addEventListener("click",function(e){
  else if(a==="srcs"){e.preventDefault();L.srcs=!L.srcs;render();return;}
  else if(a==="online"){e.preventDefault();location.hash="";location.reload();return;}
  else{var mr=dalilAct(a,el);if(!mr)mr=snAct(a,el);if(!mr)mr=moreAct(a,el,v,t);if(!mr)mr=more2Act(a,el,v,t);if(!mr)mr=more3Act(a,el,v,t);if(!mr)mr=quranAct(a,el,v,t);if(!mr)mr=more4Act(a,el,v,t);if(!mr)mr=devAct(a,el,v,t);if(!mr)mr=saAct(a,el,v,t);if(!mr)mr=njAct(a,el,v,t);if(!mr)mr=mdAct(a,el,v,t);if(!mr)mr=auAct(a,el,v,t);if(!mr)mr=mwAct(a,el,v,t);if(!mr)mr=smAct(a,el,v,t);if(!mr)mr=xAct(a,el,v,t);if(!mr)mr=sbAct(a,el,v,t);if(!mr)mr=refAct(a,el,v,t);if(!mr)mr=crAct(a,el,v,t);if(mr==="local")return;if(!mr)ch=false;}
+ if(ch&&TK0!==null)tkMove(TK0);
  if(ch){try{if(PRE)bellSync(a,BK0);}catch(_){}if(PRE&&PRE!==JSON.stringify(G)){UNDO.push(PRE);UNDOL.push(PREL);if(UNDO.length>25){UNDO.shift();UNDOL.shift();}}try{tmTouch();}catch(_){}commit();}else saveLocal();
  render();
 });
