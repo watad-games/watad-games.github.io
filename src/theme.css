@@ -1280,3 +1280,7 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .hxsx{padding:12px 16px;margin-bottom:8px;border-radius:16px;background:var(--card2);border:3px solid var(--c);text-align:center}.hxsx span{display:block;font-family:Lalezar,Readex Pro,sans-serif;font-size:clamp(1.6rem,2.6vw,2.8rem);line-height:1.2}.hxsx p{margin:4px 0;font-size:clamp(1rem,1.3vw,1.4rem)}.hxsx.done{padding:8px 14px}
 .hxring{pointer-events:none;animation:hxring .7s ease-in-out infinite alternate}@keyframes hxring{from{opacity:.35}to{opacity:1}}.hxcell.opt{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.hxwarn,.hxring,.bigw,.bigw.cnt{animation:none}}
+.wmem{text-align:center;margin:6px 0;font-size:clamp(1rem,1.4vw,1.5rem);line-height:1.6}
+.sjfair{text-align:center}.sjtot{align-self:center;white-space:nowrap}.sjthis{display:block;margin-top:6px;font-size:.95em}.sjthis b{display:inline;font-size:1em}
+.sjprob{display:block;width:auto!important;margin:22px auto 0;padding:8px 14px!important;font-size:.82rem;opacity:.75;background:transparent;box-shadow:none;border:1px dashed var(--line2)}
+.sjcall .sjring{width:130px;height:130px}.sjcall .sjring .tl{font-size:3rem!important;color:var(--acc,#f2a93b)}.wide .sjcall .sjring{width:clamp(150px,16vw,300px)!important;height:clamp(150px,16vw,300px)!important}.wide .sjcall .sjring .tl{font-size:clamp(3.4rem,7vw,7.5rem)!important}

@@ -36,7 +36,7 @@ function fdTieQ(){var d=G.fd.deck,k=d.length-1,j=k;while(j>=0){var a=FEUD[d[j]][
 function fdStep(end){var f=G.fd,w;if(f.fin)return;if(f.paid==null){if(!end)fdNext();return;}
  if(!f.tie){f.n=(f.n||0)+1;f.mm=0;if(!end&&f.n<fdR()){f.mult=fdMul(f.n);fdNext();return;}}
  w=fdTop();if(w.length>1){f.tie=w;f.mult=1;fdNext();return;}
- f.tie=null;if(G.grp)grpEnd();else f.fin=1;
+ f.tie=null;f.fin=1;
  fxSet("conf");G.v="win";L.confirmNew=false;L.saved=false;}
 function fdNxB(){var f=G.fd,p=f.paid!=null,l=fdLastR(),e=fdTop().length>1?'⚔️ سؤال التعادل':'🏁 أعلن الفائز';return bigBtn("fdn",!p?'سؤال آخر ⬅️':!l?'الجولة التالية ⬅️':e)+(!p||f.tie?'':(f.ru?'<button style="width:100%;margin-bottom:8px" data-a="fdend">'+e+'</button>':'')+'<div class="top fdml" style="justify-content:center">'+fdStB()+'</div>');}
 /* لعبة جديدة: النقاط من الصفر، ونقاط السهرة تبقى محسوبة */
