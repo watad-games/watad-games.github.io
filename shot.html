@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;height:100%;background:#111}iframe{border:0;width:100%;height:100%;display:block}</style><iframe id=f></iframe><script>
+const P=new URLSearchParams(location.search),f=document.getElementById('f'),b=P.get('v')||'t45',R=location.pathname.split('/').slice(1,3).join('/');
+f.src='/'+R+'/'+b+'/index.html?tajriba#solo';const W=ms=>new Promise(r=>setTimeout(r,ms));
+f.onload=async()=>{const w=f.contentWindow,d=()=>w.document,E=c=>w.eval(c),C=(s)=>{const e=d().querySelector(s);if(e)e.click();return !!e;},T=(s,v)=>{const e=d().querySelector(s);if(e){e.value=v;e.dispatchEvent(new w.Event('input',{bubbles:true}));}};
+await W(900);const go=(id,n)=>{E('L.mode="host";CANEDIT=true;L.presenter=false;G.indiv=false;L.nTeams='+(n||4)+';L.names=["الصقور","النمور","الفهود","الوعول"];mk();resetGames();startGame("'+id+'");render()');C('[data-a="howgo"]');};
+const q=(x)=>{try{E(x)}catch(e){document.title=e.message}};
+const S={
+hxset(){go('hex',2)},
+hx(){go('hex',2);q('G.hx.hid=true');},
+sj(){go('sj',4)},
+fd(){go('feud',3);q('G.fd.ph=0;render()');C('[data-a="fdrv"]');for(let i=0;i<3;i++)C('[data-a="fdx"]');},
+wh(){go('where',3);q('G.wh.cur=AN.findIndex(a=>a[0]==="الفيل");render()');C('[data-a="whh"]');},
+wh2(){go('where',3);q('G.wh.cur=AN.findIndex(a=>a[0]==="الفيل");render()');C('[data-a="wr"]');C('[data-a="gaw"][data-t="1"]');},
+wm(){go('whoami',3)},
+rk(){go('rank',3);C('[data-a="cat"]');},
+ka(){go('ka',3)},
+kaend(){go('ka',3);q('G.ka.on=true;G.ka.done=true;G.ka.q=null;G.ka.lb={};render()');},
+karev(){go('ka',2);q('G.ka.n=5;kaStart();G.ka.qAt=Date.now()-5000;G.ka.rev=true;G.ka.lb={"سعد":980,"فهد":840};G.ka.res={dist:[2,1,0,0],n:3,f:{n:"سعد",t:2100},p:{"سعد":{ok:true,pts:980,team:0},"فهد":{ok:true,pts:840,team:1}}};render()');},
+nm0(){go('num',4);q('G.nm.cur=NUMQ.findIndex(q=>q[2]==="أشواط");render()');T('[data-nmm="0"]','7');T('[data-nmm="1"]','12');},
+nm(){go('num',4);q('G.nm.cur=NUMQ.findIndex(q=>q[1]===1932);render()');[1940,1925,1900,1933].forEach((v,i)=>T('[data-nmm="'+i+'"]',v));C('[data-a="nmrv"]');},
+tf(){go('tf',4);q('G.tf.n=5');C('[data-a="tfgo"]');q('G.tf.deck=[];render()');},
+tfend(){go('tf',4);q('G.tf.on=true;G.tf.done=true;G.tf.i=-1;G.tf.sc={0:2,1:4,3:3};render()');},
+tb0(){go('taboo',3);C('[data-a="tbgo"]');},
+tb1(){go('taboo',3);C('[data-a="tbgo"]');C('[data-a="tbsee"]');C('[data-a="tbst"]');C('[data-a="tbok"]');},
+tbno(){S.tb1();C('[data-a="tbno"]');},
+tbend(){go('taboo',3);C('[data-a="tbgo"]');q('G.tb.st="go";render()');['tbok','tbok','tbsk','tbok','tbno','tbok','tbend'].forEach(a=>C('[data-a="'+a+'"]'));},
+xsh(){go('fast',2);q('G.v="xsh";G.shq.cur=SAHABA.findIndex(s=>/أب لي سواه/.test(s[0]));G.shq.o=["سلمان الفارسي","بلال بن رباح","صهيب الرومي","خباب بن الأرت"];G.shq.c=0;G.shq.rev=true;render()');},
+x(){}};
+(S[P.get('s')]||S.x)();const y=+P.get('y')||0;await W(300);w.scrollTo(0,y);const ex=P.get('e');if(ex)q(ex);document.title='ready '+document.title;};
+</script>
