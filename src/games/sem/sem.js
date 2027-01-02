@@ -109,7 +109,7 @@ function vSM(){var x=G.sm;
  /* الكشف */
  var dn=smDone();h+=smCard(dn?smQ()[1]:"",dn?smWhy():'');h+=smOpts(x.ord.slice(0,x.rk));
  if(!dn){var nx=x.rk===x.ord.length-1;h+=bigBtn("smnx",nx?"🍯 وين العسل؟ اكشف الصحيح":"🧪 اكشف اللي بعده")+(nx?'':'<button data-a="small">⏩ اكشف الكل</button>');}
- else{h+='<div class="smrows pts" style="--n:'+(all.length>4?Math.ceil(all.length/2):all.length)+'">'+all.slice().sort(function(a,b){return (x.pts[b]||0)-(x.pts[a]||0);}).map(function(t){return '<div class="smrow ok" style="--c:'+COL[t%8]+'">'+emb(t)+'<b><bdi>'+esc(tname(t))+'</bdi><small>'+(x.tw.indexOf(t)>=0?'كتبوا الصحيح من أول 👏 · ':'')+'المجموع '+ar(G.teams[t].s||0)+'</small></b><i>+'+ar(x.pts[t]||0)+'</i></div>';}).join('')+'</div>';
+ else{h+='<div class="smrows pts" style="--n:'+(all.length>4?Math.ceil(all.length/2):all.length)+'">'+all.slice().sort(function(a,b){return (x.pts[b]||0)-(x.pts[a]||0);}).map(function(t){return '<div class="smrow ok" style="--c:'+COL[t%8]+'">'+emb(t)+'<b><bdi>'+esc(tname(t))+'</bdi><small>'+(x.tw.indexOf(t)>=0?'كتبوا الصحيح من أول ✨ · ':'')+'المجموع '+ar(G.teams[t].s||0)+'</small></b><i>+'+ar(x.pts[t]||0)+'</i></div>';}).join('')+'</div>';
   h+=x.n&&x.k>=x.n?bigBtn("smend","🏁 نتيجة اللعبة"):bigBtn("smgo2","السؤال التالي ⬅️")+(x.n?'':'<button data-a="smend">🏁 نكتفي</button>');}
  return h+'<div style="height:80px"></div>';}
 function tmActive1(){return smTick()?tmHtml():'';}
@@ -160,7 +160,7 @@ function vPlayerSM(){var x=G.sm,t=L.myTeam,h='';if(!x.on||x.st==="set"||!smQ())r
  if(x.st==="write"){var f=smFakes()[t],rj=x.rej[t]||[],d=L.smd&&L.smd.r===x.round?L.smd.w:"";
   if(rj.length&&!f)h+='<p class="smmsg">المقدم شال جوابكم، اكتبوا جواب غيره</p>';
   h+='<div class="card"><h2 style="text-align:center">🧪 دسّوا جواب مزيّف</h2><p class="muted" style="text-align:center">'+(smQ()[6]!=null?'الجواب رقم، اكتبوا رقم يقنع الباقين 🤫':smQ()[7]?'جواب قصير يقنع الباقين 🤫':'كلمة أو كلمتين تركب مكان الفراغ وتقنع الباقين 🤫')+'</p><input data-keep="1" data-smin="1" data-smph="1" maxlength="32" autocomplete="off" class="smin" '+smNumIn()+'placeholder="اكتبوا هنا" value="'+esc(d)+'">'+smMsg()+'<button class="g" style="width:100%;padding:14px" data-a="smsend">'+(f?'غيّروا الجواب':'دسّوه')+' ✓</button>'+(f?'<p class="smgot">✓ وصل: <b>'+esc(f.w)+'</b>'+(f.by?' <small>(من '+esc(f.by)+')</small>':'')+'</p>':'')+'</div>';return h;}
- if(x.st==="vote"){if(x.tw.indexOf(t)>=0)return h+'<div class="win"><span>👏 الجواب اللي كتبتوه طلع هو الصحيح</span><b>'+esc(smQ()[1])+'</b><span>نقاطه لكم، ولا تعلّمون أحد 🤫</span></div>';
+ if(x.st==="vote"){if(x.tw.indexOf(t)>=0)return h+'<div class="win"><span>✨ الجواب اللي كتبتوه طلع هو الصحيح</span><b>'+esc(smQ()[1])+'</b><span>نقاطه لكم، ولا تعلّمون أحد 🤫</span></div>';
   var v=smVotes()[t],my=L.smv&&L.smv.r===x.round?L.smv.i:(v?v.i:-1);return h+'<div class="card"><h2 style="text-align:center">🍯 وين العسل؟</h2><p class="muted" style="text-align:center">واحد بس صحيح، والباقي سم. تقدرون تغيّرون لين يكشف المقدم.</p>'+smPickH(t,"smpv",my)+'</div>';}
  if(!dn)return h+'<div class="card pvwait" style="text-align:center"><div style="font-size:2.6rem">👀</div><h2>شوفوا الشاشة، ينكشف السم…</h2></div>';
  var fl=0;x.op.forEach(function(o,i){if(o.o.indexOf(t)>=0)fl+=smWho(i).length;});var kn=x.vo[t]===smTi(),vi=x.vo[t];

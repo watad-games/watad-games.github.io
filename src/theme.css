@@ -1268,3 +1268,15 @@ button.g:not(:disabled):not(.sm)::after{content:"";position:absolute;top:0;botto
 .pv .pvme h2{font-size:1.2rem!important;margin:0 0 4px!important}
 .pv .buzz{width:min(62vw,232px);height:min(62vw,232px);margin:12px auto}
 }
+
+/* ===== دفعة ٤٥: خلية الحروف والكلمة الكبيرة ===== */
+.bigw{position:fixed;inset:0;display:grid;place-items:center;z-index:9990;pointer-events:none;font-family:Lalezar,Readex Pro,sans-serif;font-size:clamp(5rem,20vw,17rem);line-height:1;color:#fff;-webkit-text-stroke:.05em #15132f;paint-order:stroke fill;text-align:center;animation:bigw 1.6s ease both}
+.bigw.gold{color:#ffd84d}.bigw.cnt{font-size:clamp(9rem,34vw,26rem);color:#ffe9c2;opacity:.9;animation:bigc .95s ease both}.bigw.cnt.l2{color:#ff6b5e}
+@keyframes bigw{0%{transform:scale(.3);opacity:0}18%{transform:scale(1.12);opacity:1}28%,72%{transform:scale(1);opacity:1}100%{transform:scale(1.25);opacity:0}}
+@keyframes bigc{0%{transform:scale(1.35);opacity:0}25%{transform:scale(1);opacity:.85}70%{opacity:.7}100%{transform:scale(.85);opacity:0}}
+.hxmany{padding:10px 12px;margin-bottom:10px;border-radius:14px;background:var(--card2);border-inline-start:6px solid var(--acc,#f2a93b)}.hxmany .chips{margin-top:8px;align-items:center}
+.hxwarn{display:block;padding:12px 16px;margin-bottom:8px;border-radius:16px;background:var(--c);color:var(--ci);font-size:clamp(1.15rem,1.7vw,1.9rem);font-weight:700;line-height:1.35;text-align:center;border:3px solid #fff;box-shadow:0 4px 0 #0005;animation:hxwarn 1s ease-in-out infinite alternate}
+@keyframes hxwarn{to{transform:scale(1.025)}}
+.hxsx{padding:12px 16px;margin-bottom:8px;border-radius:16px;background:var(--card2);border:3px solid var(--c);text-align:center}.hxsx span{display:block;font-family:Lalezar,Readex Pro,sans-serif;font-size:clamp(1.6rem,2.6vw,2.8rem);line-height:1.2}.hxsx p{margin:4px 0;font-size:clamp(1rem,1.3vw,1.4rem)}.hxsx.done{padding:8px 14px}
+.hxring{pointer-events:none;animation:hxring .7s ease-in-out infinite alternate}@keyframes hxring{from{opacity:.35}to{opacity:1}}.hxcell.opt{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.hxwarn,.hxring,.bigw,.bigw.cnt{animation:none}}
