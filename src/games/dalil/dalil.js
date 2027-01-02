@@ -40,10 +40,10 @@ function howBody(id){var y=id==="feud"&&FDHOW[(G.fd||{}).ph],x=y||HOW[id],n=y?y[
 /* ألعاب كانت تبدأ والوقت يمشي بدون أي شرح: يطلع شرحها أول، والسؤال ما يظهر إلا بعد «ابدأ». مرة وحدة لكل جلسة */
 var HOW1={feud:1,where:1,whoami:1,link:1,count:1,num:1};
 function howGate(){var g=G.game;if(HOW1[g]&&HOW[g]&&!(G.hws||{})[g]&&G.v===gv())G.v="how";}
-function vHow(){var g=G.game;return topbar()+'<h1>'+esc(gname(g))+'</h1>'+(g==="feud"&&L.mode!=="player"?fdModes()+fdSet():'')+'<div class="card howc"><h2>كيف نلعب؟</h2>'+howBody(g)+'</div>'+(L.mode!=="player"?bigBtn("howgo","▶️ ابدأ"):'')+'<div style="height:80px"></div>';}
+function vHow(){var g=G.game;return topbar()+'<h1>'+esc(gname(g))+'</h1>'+(g==="feud"&&L.mode!=="player"?fdModes()+fdSet():'')+'<div class="pxw"><div class="card howc"><h2>كيف نلعب؟</h2>'+howBody(g)+'</div>'+pxCard(g)+'</div>'+(L.mode!=="player"?bigBtn("howgo","▶️ ابدأ"):'')+'<div style="height:80px"></div>';}
 /* زر «كيف نلعب؟»: يفتح الشرح على كل الشاشات (الكبيرة وجوال التحكم)، وإذا انقفل يبدأ وقت السؤال من جديد */
 function howBtn(c){return L.mode==="player"||L.tv||!HOW[G.game]||!G.teams.length||/^(setup|home|win|lobby|how)$/.test(G.v)?'':'<button class="'+(c||"sm")+' howb" data-a="how" title="شرح اللعبة">❓<i class="hwl"> كيف نلعب؟</i><i class="hws">الشرح</i></button>';}
-function vHowOv(){var g=G.hwo;if(!g||!HOW[g]||g!==G.game)return '';return '<div class="ov rpov" data-a="howx"><div class="sheet hows" data-stop="1" role="dialog" aria-label="كيف نلعب؟"><h2>❓ كيف نلعب «'+esc(gname(g))+'»؟</h2>'+howBody(g)+(L.tv?'':'<button class="g" style="width:100%;padding:14px" data-a="howx">✓ فهمنا، نكمل</button>')+'</div></div>';}
+function vHowOv(){var g=G.hwo;if(!g||!HOW[g]||g!==G.game)return '';return '<div class="ov rpov" data-a="howx"><div class="sheet hows'+(pxHas(g)?' hpx':'')+'" data-stop="1" role="dialog" aria-label="كيف نلعب؟"><h2>❓ كيف نلعب «'+esc(gname(g))+'»؟</h2><div class="pxw'+(G.px?' pxfst':'')+'"><div>'+howBody(g)+'</div>'+pxCard(g)+'</div>'+(L.tv?'':'<button class="g" style="width:100%;padding:14px" data-a="howx">✓ فهمنا، نكمل</button>')+'</div></div>';}
 
 /* ربط الجوالات من جلسة الجهاز الواحد: يفتح غرفة وينقل الأسر والنقاط لها، ثم يطلع رمز الدخول */
 function phCan(){return !ROOM&&!!window.WSOLO&&!window.WOFFILE&&!!window.WSNEW&&!REMOTE;}
@@ -73,7 +73,7 @@ function vGuide(){var k=L.gd,h='<div class="ov rpov" data-a="gdx"><div class="sh
 /* بطاقات «وش يميّز الموقع؟»: الضغط يقول وين تلقاها */
 var FEATS=[["📱","جرس من الجوال","كل لاعب يضغط من جواله، والسرعة بالأجزاء من الثانية","أنشئ غرفة، ويدخل الطلاب بالرمز. وفي أي سؤال اضغط «🔔» وافتح الجرس، ويطلع لك اسم أول من ضغط."],["🖥️","شاشة عرض","افتح الشاشة الكبيرة ويتحدث كل شي لحاله","في صفحة الألعاب اضغط «📺 شاشة العرض»: يكبر الكلام وتختفي الأجوبة. ومع «📱 تحكم من الجوال» تدير اللعبة من جوالك."],["🎬","سهرة جاهزة","برنامج كامل يمشي معك خطوة بخطوة","في صفحة الألعاب اضغط «🎬 السهرة الجاهزة» واختر المدة. الموقع يرتّب الألعاب من الافتتاح لين إعلان الفائز."],["🏆","دوري وألقاب","نتائج تتجمع من ليلة لليلة","آخر الليلة اضغط «احفظ في السجل» من شاشة الفائز. والترتيب كله تلقاه في «☰ المزيد» ثم «🏆 الدوري»."],["📴","بدون نت","نسخة ملف تشتغل حتى بدون إنترنت","نزّل «نسخة ملف بدون نت» من آخر هذي الصفحة وافتحها في أي جهاز. تلعبون فيها على شاشة وحدة."],["🔒","غرف آمنة","رمز خاص لكل غرفة وما أحد يدخل غيركم","كل غرفة لها رمز جديد من ٨ خانات، وما يدخلها إلا اللي معه الرمز. والنقاط ما يتحكم فيها إلا جهازك."]];
 function vFeat(){var f=FEATS[L.ftip];return f?'<div class="ov rpov" data-a="ftx"><div class="sheet" data-stop="1" role="dialog" aria-label="'+f[1]+'"><h2>'+f[0]+' '+f[1]+'</h2><p style="line-height:1.9">'+f[3]+'</p><button class="g" style="width:100%;padding:13px" data-a="ftx">تمام</button></div></div>':'';}
-function dalilOv(){return (L.soon?vSoon():'')+(L.gd?vGuide():'')+(L.ftip!=null?vFeat():'');}
+function dalilOv(){return (L.soon?vSoon():'')+(L.gd?vGuide():'')+vWn()+(L.ftip!=null?vFeat():'');}
 
 /* «المزيد»: مجموعات، وتحت كل زر سطر يشرحه */
 function mmRow(a,ic,t,d,on,x){return '<button class="mmr'+(on?' on':'')+'" data-a="'+a+'"'+(x||'')+'><span>'+ic+'</span><b>'+t+'</b><small>'+d+'</small></button>';}
@@ -107,8 +107,8 @@ function dalilAct(a,el){
  if(a==="ftip"){L.ftip=+el.dataset.v;render();return "local";}
  if(a==="ftx"){L.ftip=null;render();return "local";}
  if(a==="phon"){phGo();return "local";}
- if(a==="how"){G.hwo=G.game;return true;}
- if(a==="howx"){G.hwo="";if(genActive()||G.v==="sj"&&G.sj.cur&&G.sj.phase!=="rev")tmRestart();return true;}
- if(a==="howgo"){G.hws=G.hws||{};G.hws[G.game]=1;G.v=gv();window.scrollTo(0,0);return true;}
+ if(a==="how"){G.hwo=G.game;G.px=null;return true;}
+ if(a==="howx"){G.hwo="";G.px=null;if(genActive()||G.v==="sj"&&G.sj.cur&&G.sj.phase!=="rev")tmRestart();return true;}
+ if(a==="howgo"){G.px=null;G.hws=G.hws||{};G.hws[G.game]=1;G.v=gv();window.scrollTo(0,0);return true;}
  if(a==="lbgo"){var g=G.nxg;G.nxg="";if(g&&GAMES.some(function(x){return x.id===g;}))startGame(g);else G.v="home";return true;}
  return false;}
